@@ -14,7 +14,8 @@ import ProBand from '../components/ProBand.astro';
 import Icon from '../components/Icon.astro';
 import Capsule from '../components/Capsule.astro';
 import Photo from '../components/Photo.astro';
-import { getPage, getSite, section, md, photoOf } from '../lib/content.js';
+import Blob from '../components/Blob.astro';
+import { getPage, getSite, section, md, mdInline, photoOf, IS_PREVIEW } from '../lib/content.js';
 
 const { locale, routePath } = Astro.props;
 const { data: page, fallback } = getPage(locale, 'memowell');
@@ -23,7 +24,6 @@ const navLabel = site.nav.find((n: any) => n.href === '/memowell')?.label;
 const s = (id: string) => section(page, id);
 const intro = s('intro'), composition = s('composition'), directions = s('directions'), cautions = s('cautions'), storage = s('storage'), summary = s('summary');
 const directionsPhoto = photoOf(locale, 'memowell', 'directions');
-const compositionPhoto = photoOf(locale, 'memowell', 'composition');
 const glutenPhoto = photoOf(locale, 'memowell', 'gluten');
 // The gluten note: its first line (bold) is the section heading, the rest the body.
 const glutenParts = (composition.gluten ?? '').split(/\n\s*\n/);
@@ -31,12 +31,28 @@ const glutenHeading = glutenParts[0]?.replace(/^\*\*|\*\*$/g, '') ?? '';
 const glutenBody = glutenParts.slice(1).join('\n\n');
 const accent = (t: string) => t.includes('Memowell®') ? t.replace('Memowell®', '<span class="accent">Memowell®</span>') : t;
 const num = (i: number, n = 5) => `${String(i).padStart(2, '0')}<span> / ${String(n).padStart(2, '0')}</span>`;
-// The three ingredients, as named in the approved composition sentence; the amount from the approved per-capsule line.
-// Three cards beside the photograph; the bar is the approved standardisation ("standardised to 40% boswellic acids").
-const ingredients = composition.ingredients ?? [
-  { name: 'K-Vie™ boswellic acids', note: composition.per_capsule_amount ? '333 mg per capsule' : '', bar: { value: 40, label: '40% boswellic acids' } },
-  { name: 'Bacosides from Bacopa', note: '' },
-  { name: 'Vitamin D3', note: '' },
+// The composition stage (2026-11-29, client, after the VitaBoost "Inside every formula" section): the bottle in the
+// middle, a capsule floating beside each entry. The entries come from the CMS (composition.ingredients), written from
+// the approved sentences; this fallback says the same.
+const ingredients: any[] = composition.ingredients ?? [
+  { name: 'K-Vie™ boswellic acids', note: 'From the resin of *Boswellia* trees. 333 mg in each capsule.', bar: { value: 40, label: '40% boswellic acids' } },
+  { name: 'Bacosides from *Bacopa*', note: 'From the *Bacopa* plant, in every capsule.' },
+  { name: 'Vitamin D3', note: 'In every capsule, alongside K-Vie™ and bacosides.' },
+  { name: 'Vegetarian, gluten-free capsule', note: 'The capsules are vegetarian and gluten-free.', link: 'gluten' },
+];
+// The body's first paragraph leads under the heading; the rest is the K-Vie™ story under the stage. A paragraph that
+// an entry already says word for word is not repeated.
+const notes = new Set(ingredients.map((it) => (it.note ?? '').trim()));
+const paras = String(composition.body ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const lead = paras[0] ?? '';
+const story = paras.slice(1).filter((p) => !notes.has(p)).join('\n\n');
+// Where each capsule floats around the bottle (per cent of the stage) and how it is turned; the side tells the
+// entrance which way to travel (out from behind the bottle). Mirrored for RTL in CSS.
+const caps = [
+  { x: 4, y: 14, r: 36, s: 1, side: 'start' },
+  { x: 74, y: 4, r: -48, s: 0.86, side: 'end' },
+  { x: 0, y: 70, r: 22, s: 0.94, side: 'start' },
+  { x: 72, y: 66, r: -34, s: 1.08, side: 'end' },
 ];
 ---
 <Base locale={locale} routePath={routePath} title={page.meta_title} description={page.meta_description} fallback={fallback} status={page.status} bodyClass="page-product">
@@ -44,39 +60,52 @@ const ingredients = composition.ingredients ?? [
     <BottleStage slot="media" id="product" alt={intro.image_alt} />
   </PageHead>
 
-  <!-- 1 · What's inside (2026-11-28, after an Untitled UI section: copy on the start side; on the end side a tall
-       photograph with one arched corner, floating detail cards over its lower start edge, and a quiet pattern behind
-       its far corner). Here: the capsule-and-resin photograph with the label's corner, the three ingredients as cards
-       (the K-Vie™ card carries the approved amount and the 40% standardisation as a bar), and the label's stripe blob
-       behind the far corner. With motion the cards rise in one after another as the section is read. -->
+  <!-- 1 · What's inside (2026-11-29, client, after the VitaBoost "Inside every formula" section): a centred head, then
+       the official bottle in the middle with the real capsule floating around it in space and each ingredient set
+       beside its capsule (start side right-aligned toward the bottle, end side left-aligned, the end row a step lower);
+       the K-Vie™ story follows under the stage. Motion as in the reference: the bottle rises into place, the capsules
+       slide out from behind it, the entries rise row by row, and the stage holds for a moment while it is read
+       (product-scenes.js). Reduced motion and no-JS: the resolved composition. Phones: the stage, then the entries. -->
   <section class="section p-sec p-inside" id="composition" aria-labelledby="composition-title" data-inside>
-    <div class="wrap p-inside__grid">
-      <div class="p-copy p-inside__copy">
-        <p class="ed-num" data-reveal set:html={num(1)} />
-        <h2 id="composition-title" class="ed-title" data-split set:html={accent(composition.heading)} />
-        <div class="prose" data-reveal set:html={md(composition.body)} />
-        {composition.per_capsule_amount
-          ? <p class="ed-pull p-amount" data-reveal>{composition.per_capsule_amount}</p>
-          : <Pending label="amount of active ingredient per capsule" detail="Not supplied by the client (brief Part 9). Shown here once confirmed." />}
-      </div>
-      <div class="p-inside__side">
-        <div class="p-inside__stage">
-          <div class="p-inside__pattern" aria-hidden="true"><svg viewBox="0 0 440 330" focusable="false"><defs><pattern id="inside-stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.2" height="9" fill="var(--cyan-stripe)" /></pattern></defs><path fill="url(#inside-stripes)" d="M232 40C300 24 384 56 398 124C412 192 364 264 300 286C236 308 160 284 128 228C96 172 164 56 232 40Z" /></svg></div>
-          {compositionPhoto && <div class="p-inside__photo" data-reveal><Photo photo={compositionPhoto} variant="portrait" sizes="(min-width: 64rem) 520px, 92vw" /></div>}
-          <ul class="ing-cards" role="list" aria-label={composition.heading}>
-            {ingredients.map((it: any, i: number) => (
-              <li class="ing-card" data-ing-card style={`--i: ${i}`}>
-                <span class="ing-card__icon" aria-hidden="true"><Capsule id={`ing-cap-${i}`} /></span>
-                <span class="ing-card__body">
-                  <span class="ing-card__name">{it.name}</span>
-                  {it.note && <span class="ing-card__note">{it.note}</span>}
-                  {it.bar && <span class="ing-card__bar" role="img" aria-label={it.bar.label}><span class="ing-card__fill" style={`--w: ${it.bar.value}%`}></span><span class="ing-card__pct">{it.bar.label}</span></span>}
-                </span>
-              </li>
-            ))}
-          </ul>
+    <div class="wrap">
+      <header class="p-inside__head">
+        <p class="ed-num" data-inside-head set:html={num(1)} />
+        <h2 id="composition-title" class="ed-title" data-inside-head set:html={accent(composition.heading)} />
+        <div class="p-inside__lead" data-inside-head set:html={md(lead)} />
+      </header>
+      <div class="formula" data-formula>
+        <div class="formula__stage" aria-hidden="true">
+          <div class="formula__blob"><Blob id="formula-blob" tone="white" stripes={false} /></div>
+          {caps.slice(0, ingredients.length).map((c, i) => (
+            <span class="formula__cap" data-formula-cap data-side={c.side} style={`--x: ${c.x}%; --y: ${c.y}%; --r: ${c.r}deg; --s: ${c.s}`}>
+              <span class="formula__cap-float" data-formula-float><Capsule id={`formula-cap-${i}`} look="round" /></span>
+            </span>
+          ))}
+          <img class="formula__bottle" data-formula-bottle src="/img/bottle-560.webp" srcset="/img/bottle-360.webp 360w, /img/bottle-560.webp 560w, /img/bottle-820.webp 820w" sizes="(min-width: 56.25rem) 220px, 40vw" width="895" height="1713" alt="" loading="lazy" decoding="async" />
         </div>
+        <ul class="formula__list" role="list">
+          {ingredients.map((it: any, i: number) => (
+            <li class:list={['formula__item', `formula__item--${caps[i]?.side ?? 'end'}`]} data-formula-item data-row={Math.floor(i / 2)} style={`--i: ${i}`}>
+              <span class="formula__mark" aria-hidden="true"><Capsule id={`formula-mark-${i}`} look="round" /></span>
+              <h3 class="formula__name"><span class="formula__dot" aria-hidden="true"></span><span set:html={mdInline(it.name)} /></h3>
+              {it.note && <p class="formula__note" set:html={mdInline(it.note)} />}
+              {it.bar && <p class="formula__bar" role="img" aria-label={it.bar.label}><span class="formula__fill" style={`--w: ${it.bar.value}%`}></span><span class="formula__pct">{it.bar.label}</span></p>}
+              {it.link === 'gluten' && composition.gluten && <a class="text-link formula__link" href="#gluten-free"><span>{glutenHeading}</span><Icon name="arrow" class="arrow" /></a>}
+              {IS_PREVIEW && it.pending && <Pending label={it.pending} inline />}
+            </li>
+          ))}
+        </ul>
       </div>
+      {(story || composition.per_capsule_amount) && (
+        <div class="p-inside__story ed-split" data-reveal>
+          <div class="prose ed-split__a" set:html={md(story)} />
+          <div class="ed-split__b">
+            {composition.per_capsule_amount
+              ? <p class="ed-pull p-amount">{composition.per_capsule_amount}</p>
+              : <Pending label="amount of active ingredient per capsule" detail="Not supplied by the client (brief Part 9). Shown here once confirmed." />}
+          </div>
+        </div>
+      )}
     </div>
   </section>
 
@@ -172,31 +201,57 @@ const ingredients = composition.ingredients ?? [
   .p-copy :global(.prose) { max-width: 36rem; }
   .p-amount { margin-block-start: var(--s-2); padding-block-start: var(--s-3); border-block-start: 1px solid var(--line-strong); }
 
-  /* ---- 1 · What's inside: copy beside a tall photograph with floating ingredient cards ---- */
-  .p-inside { overflow-x: clip; }
-  .p-inside__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); align-items: start; }
-  .p-inside__copy { grid-column: 1 / span 6; }
-  .p-inside__side { grid-column: 7 / span 6; min-width: 0; align-self: stretch; }
-  /* The stage keeps pace with the long composition: sticky while the copy is read. */
-  .p-inside__stage { position: sticky; top: calc(var(--header-h) + 1.5rem); }
-  .p-inside__stage { isolation: isolate; padding-inline-start: clamp(2rem, 5vw, 5rem); padding-block: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 2vw, 2rem); }
-  /* The label's stripe blob behind the far top corner, faint (the pattern's dashes). */
-  .p-inside__pattern { position: absolute; z-index: -1; inset-inline-end: 0; top: 0; width: 42%; opacity: 0.55; pointer-events: none; }
-  .p-inside__pattern svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .p-inside__photo :global(.photo) { aspect-ratio: 4 / 5; border-radius: var(--r-m); border-start-start-radius: clamp(5rem, 12vw, 11rem); box-shadow: none; }
-  /* The cards float over the photograph's lower start edge, stacked. */
-  .ing-cards { position: absolute; z-index: 2; inset-inline-start: 0; bottom: clamp(1.5rem, 4vw, 3.5rem); display: grid; gap: 0.75rem; width: min(78%, 24rem); list-style: none; margin: 0; padding: 0; }
-  .ing-card { display: grid; grid-template-columns: auto 1fr; column-gap: 0.9rem; align-items: start; padding: 0.9rem 1.1rem; border-radius: var(--r-m); background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 24px 50px -24px rgba(27, 42, 90, 0.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-  .ing-card__icon { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 12px; background: var(--sky); }
-  .ing-card__icon :global(.capsule) { width: 1.7rem; rotate: -20deg; }
-  .ing-card__body { display: grid; gap: 0.3rem; min-width: 0; }
-  .ing-card__name { font: 700 1.0625rem/1.3 var(--font-display); color: var(--ink); letter-spacing: -0.01em; }
-  .ing-card__note { font-size: 0.9375rem; color: var(--ink-soft); }
-  .ing-card__bar { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 0.75rem; margin-block-start: 0.35rem; }
-  .ing-card__fill { position: relative; height: 0.5rem; border-radius: 999px; background: var(--line); overflow: hidden; }
-  .ing-card__fill::after { content: ''; position: absolute; inset: 0; width: var(--w); border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--cyan)); transform-origin: 0 50%; transform: scaleX(var(--fill, 1)); }
-  :global([dir='rtl']) .ing-card__fill::after { transform-origin: 100% 50%; }
-  .ing-card__pct { font: 700 0.875rem/1 var(--font-body); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* ---- 1 · What's inside: the bottle in the middle, the capsules floating round it, an entry beside each ---- */
+  /* A pale wash in the label's sky blue, deepest around the stage and white again at both ends (no seam). */
+  .p-inside { overflow-x: clip; background: linear-gradient(180deg, #fff 0%, var(--paper-2) 18%, var(--sky) 52%, var(--paper-2) 84%, #fff 100%); padding-block-end: var(--section); }
+  .p-inside__head { display: grid; justify-items: center; gap: var(--s-2); text-align: center; max-width: 44rem; margin-inline: auto; }
+  .p-inside__head .ed-title { text-wrap: balance; }
+  .p-inside__lead { font-size: var(--step-1, 1.125rem); color: var(--ink-soft); max-width: 38rem; }
+  .p-inside__lead :global(p) { margin: 0; }
+
+  /* Three columns on wide screens: entries | stage | entries. The list is `display: contents` so its items sit in
+     the stage's grid; reading order stays row by row (start, end, start, end), as it is seen. */
+  .formula { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 27rem) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: clamp(1rem, 3vw, 3rem); align-items: center; margin-block-start: clamp(2.5rem, 5vw, 4.5rem); }
+  .formula__list { display: contents; list-style: none; margin: 0; padding: 0; }
+  .formula__stage { position: relative; isolation: isolate; grid-column: 2; grid-row: 1 / span 2; aspect-ratio: 0.86; }
+  /* The label's shape in white behind the bottle, as the light it stands in. */
+  .formula__blob { position: absolute; z-index: -2; left: 50%; top: 50%; width: 112%; translate: -50% -50%; opacity: 0.95; filter: drop-shadow(0 30px 60px rgba(94, 207, 217, 0.18)); }
+  .formula__bottle { position: absolute; z-index: 1; left: 50%; top: 50%; width: 46%; height: auto; translate: -50% -50%; rotate: 7deg; filter: drop-shadow(0 34px 30px rgba(27, 42, 90, 0.3)); }
+  :global([dir='rtl']) .formula__bottle { rotate: -7deg; }
+  /* Each capsule floats at its place; the outer element takes the entrance, the inner one the idle float. */
+  .formula__cap { position: absolute; z-index: 0; inset-inline-start: var(--x); top: var(--y); width: calc(26% * var(--s)); rotate: var(--r); }
+  :global([dir='rtl']) .formula__cap { rotate: calc(var(--r) * -1); }
+  .formula__cap-float { display: block; }
+  .formula__cap :global(.capsule) { display: block; width: 100%; height: auto; filter: drop-shadow(0 16px 14px rgba(27, 42, 90, 0.22)); }
+  /* Capsules lying in front of the bottle's foot stay in front of it. */
+  .formula__cap:nth-child(n + 4) { z-index: 2; }
+
+  .formula__item { display: grid; gap: 0.45rem; max-width: 19rem; }
+  .formula__item:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .formula__item:nth-child(2) { grid-column: 3; grid-row: 1; margin-block-start: clamp(2rem, 5vw, 4rem); }
+  .formula__item:nth-child(3) { grid-column: 1; grid-row: 2; }
+  .formula__item:nth-child(4) { grid-column: 3; grid-row: 2; margin-block-start: clamp(2rem, 5vw, 4rem); }
+  .formula__item--start { justify-self: end; justify-items: end; text-align: end; }
+  .formula__item--end { justify-self: start; justify-items: start; text-align: start; }
+  .formula__mark { display: none; }
+  .formula__name { display: flex; align-items: center; gap: 0.7rem; margin: 0; font: 700 clamp(1.125rem, 1rem + 0.4vw, 1.375rem)/1.25 var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
+  .formula__item--start .formula__name { flex-direction: row-reverse; }
+  .formula__name :global(em) { font-style: italic; }
+  /* The marker: the label's cyan as a lit point with a soft ring, on the side that faces the bottle. */
+  .formula__dot { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 0.35rem rgba(6, 178, 200, 0.16), 0 0 14px 2px rgba(94, 207, 217, 0.55); }
+  .formula__note { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-soft); }
+  .formula__bar { display: grid; grid-template-columns: minmax(6rem, 9rem) auto; align-items: center; column-gap: 0.75rem; margin: 0.2rem 0 0; }
+  .formula__item--start .formula__bar { grid-template-columns: auto minmax(6rem, 9rem); }
+  .formula__item--start .formula__fill { order: 2; }
+  .formula__fill { position: relative; height: 0.45rem; border-radius: 999px; background: rgba(36, 54, 119, 0.12); overflow: hidden; }
+  .formula__fill::after { content: ''; position: absolute; inset: 0; width: var(--w); border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--cyan)); transform-origin: 0 50%; transform: scaleX(var(--fill, 1)); }
+  :global([dir='rtl']) .formula__fill::after { transform-origin: 100% 50%; }
+  .formula__pct { font: 700 0.875rem/1 var(--font-body); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .formula__link { min-height: 2.75rem; font-size: 0.9375rem; text-align: start; }
+
+  .p-inside__story { margin-block-start: clamp(3rem, 6vw, 5.5rem); padding-block-start: var(--s-4); border-block-start: 1px solid var(--line-strong); }
+  .p-inside__story :global(.prose) { max-width: 40rem; }
+  .p-inside__story .p-amount { margin: 0; padding: 0; border: 0; }
 
   /* ---- 2 · How to take it ---- */
   .directions .wrap { display: grid; gap: var(--s-5); justify-items: start; }
@@ -236,19 +291,26 @@ const ingredients = composition.ingredients ?? [
   .summary__note { grid-column: 8 / span 5; display: flex; justify-content: center; rotate: 3deg; }
 
   @media (max-width: 63.99rem) {
-    .p-inside__copy, .p-inside__side { grid-column: 1 / -1; }
-    .p-inside__side { margin-block-start: var(--s-5); max-width: 34rem; }
-    .p-inside__stage { position: static; }
     .gluten__stage { max-width: 30rem; order: 1; }
     .steps { grid-template-columns: 1fr; }
     .storage { margin-block-start: 0; }
     .summary__copy, .summary__note { grid-column: 1 / -1; }
     .summary__note { margin-block-start: var(--s-4); }
   }
+  @media (max-width: 56.24rem) {
+    /* Narrow screens: the stage on its own, then the entries in two columns (one on phones), each led by its capsule. */
+    .formula { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; column-gap: var(--s-4); row-gap: var(--s-4); }
+    .formula__stage { grid-column: 1 / -1; grid-row: auto; width: min(24rem, 92%); justify-self: center; margin-block-end: var(--s-3); }
+    .formula__item:nth-child(n) { grid-column: auto; grid-row: auto; margin: 0; justify-self: stretch; justify-items: start; text-align: start; max-width: none; grid-template-columns: auto 1fr; column-gap: 0.9rem; align-content: start; }
+    .formula__item > :not(.formula__mark) { grid-column: 2; }
+    .formula__mark { display: block; grid-column: 1; grid-row: 1 / span 4; width: 2.6rem; padding-block-start: 0.2rem; }
+    .formula__mark :global(.capsule) { display: block; width: 100%; height: auto; rotate: -24deg; }
+    .formula__dot { display: none; }
+    .formula__item--start .formula__name { flex-direction: row; }
+    .formula__item--start .formula__bar { grid-template-columns: minmax(6rem, 9rem) auto; }
+    .formula__item--start .formula__fill { order: 0; }
+  }
   @media (max-width: 40rem) {
-    /* Phones: the cards sit under the photograph in flow rather than over it. */
-    .p-inside__stage { padding-inline-start: 0; padding-block-end: 0; display: grid; gap: var(--s-3); }
-    .ing-cards { position: static; width: 100%; }
-    .p-inside__photo :global(.photo) { aspect-ratio: 4 / 4; }
+    .formula { grid-template-columns: 1fr; }
   }
 </style>

@@ -491,6 +491,8 @@ Meta description: `Memowell® is a dietary supplement containing K-Vie™ boswel
 
 *Note (2026-11-28, redesign):* the section's capsule stage carries three decorative labels (aria-hidden; the prose carries the facts), taken from the approved sentences: "K-Vie™ boswellic acids — 333 mg per capsule", "Bacosides from Bacopa", "Vitamin D3". UI microcopy, for agency approval.
 
+*Note (2026-11-29, client direction):* the section is now a stage — the bottle in the middle, a capsule floating beside each ingredient — and the entries became real content (a list, not decorative labels). Each is reworded only from the approved sentences above, adds no claim, and is editable in the CMS: K-Vie™ boswellic acids, "From the resin of *Boswellia* trees. 333 mg in each capsule." with a bar for "40% boswellic acids"; Bacosides from *Bacopa*, "From the *Bacopa* plant, in every capsule."; Vitamin D3, "In every capsule, alongside K-Vie™ and bacosides."; Vegetarian, gluten-free capsule, carrying the approved sentence "The capsules are vegetarian and gluten-free." and a link to the gluten-free section. The first paragraph sits under the heading, the K-Vie™ paragraphs and the per-capsule amount under the stage; every approved sentence still appears once. For agency approval. Amounts of bacosides and vitamin D3 remain an open gap (Part 9).
+
 **3. Directions**
 > ## How to take it
 >
