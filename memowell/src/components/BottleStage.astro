@@ -33,12 +33,13 @@ const { alt = '', id } = Astro.props;
     -webkit-mask-image: radial-gradient(closest-side, #000 46%, rgba(0, 0, 0, 0.5) 76%, transparent 99%);
     mask-image: radial-gradient(closest-side, #000 46%, rgba(0, 0, 0, 0.5) 76%, transparent 99%);
     -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-  /* The label's shapes as soft lights, blurred wide and blended as light. */
-  .bottle-stage__shape { position: absolute; left: 50%; top: 50%; opacity: 0.55; filter: blur(34px) saturate(1.1); mix-blend-mode: screen; will-change: translate; }
-  .bottle-stage__shape :global(.blob) { filter: drop-shadow(0 0 44px rgba(94, 207, 217, 0.35)); }
+  /* The label's shapes as light: blurred just enough to glow, never enough to lose their outline, so what moves
+     behind the bottle is read as the mark's own blobs (client 2026-11-29: the light must keep the brand's shapes). */
+  .bottle-stage__shape { position: absolute; left: 50%; top: 50%; opacity: 0.55; filter: blur(var(--soft, 18px)) saturate(1.12); mix-blend-mode: screen; will-change: translate; }
+  .bottle-stage__shape :global(.blob) { filter: drop-shadow(0 0 36px rgba(94, 207, 217, 0.3)); }
   /* Both shapes travel toward the cursor, the nearer one faster, so the light has depth (--lx/--ly rest at 50%/44%). */
-  .bottle-stage__shape--white { width: 104%; opacity: 0.22; translate: calc(-50% + (var(--lx, 50%) - 50%) * 0.16) calc(-52% + (var(--ly, 44%) - 44%) * 0.16); }
-  .bottle-stage__shape--cyan { width: 82%; rotate: -24deg; opacity: 0.46; translate: calc(-62% + (var(--lx, 50%) - 50%) * 0.3) calc(-28% + (var(--ly, 44%) - 44%) * 0.3); }
+  .bottle-stage__shape--white { --soft: 10px; width: 104%; opacity: 0.3; translate: calc(-50% + (var(--lx, 50%) - 50%) * 0.16) calc(-52% + (var(--ly, 44%) - 44%) * 0.16); }
+  .bottle-stage__shape--cyan { --soft: 5px; width: 82%; rotate: -24deg; opacity: 0.52; translate: calc(-62% + (var(--lx, 50%) - 50%) * 0.3) calc(-28% + (var(--ly, 44%) - 44%) * 0.3); }
   :global([dir='rtl']) .bottle-stage__shape--cyan { rotate: 24deg; translate: calc(-38% + (var(--lx, 50%) - 50%) * 0.3) calc(-28% + (var(--ly, 44%) - 44%) * 0.3); }
   .bottle-stage img { position: relative; z-index: 1; width: 46%; filter: drop-shadow(0 30px 34px rgba(20, 30, 80, 0.45)); }
 </style>
