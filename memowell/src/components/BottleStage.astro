@@ -16,14 +16,16 @@ const { alt = '', id } = Astro.props;
   <img src="/img/bottle-560.webp" srcset="/img/bottle-360.webp 360w, /img/bottle-560.webp 560w, /img/bottle-820.webp 820w" sizes="(min-width: 64rem) 300px, 56vw" width="895" height="1713" alt={alt} />
 </div>
 <style>
-  /* The glass frame (brand rule OWNER-20261019-GLASS): neutral white at 25-32% over a real frost blur, with a
-     luminance lift and a soft light rim. No tint of its own, so it reads as frosted glass and never as a dark box.
+  /* The glass frame: a real frost blur with a thin neutral white film and a soft light rim. The film stays low
+     (client 2026-11-29: the glass must read colourless, not milky), so the panel has no cast of its own: it only
+     blurs and lifts what is behind it. Brand rule OWNER-20261019-GLASS asks for 25-32% white over a photograph;
+     over this dark gradient that read as a cream veil, so the film is lighter and the frost carries the panel.
      It holds the bottle and the lights; the stage reuses the pointer hook of .aurora, none of its ground. */
   .bottle-stage {
     position: relative; isolation: isolate; display: grid; place-items: center; max-width: 30rem; margin-inline: auto;
     aspect-ratio: 0.9; overflow: hidden; border-radius: var(--r-l);
-    background: rgba(255, 255, 255, 0.28);
-    backdrop-filter: blur(13px) brightness(1.06); -webkit-backdrop-filter: blur(13px) brightness(1.06);
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px) brightness(1.04); -webkit-backdrop-filter: blur(18px) brightness(1.04);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 40px 70px -40px rgba(6, 12, 51, 0.5);
   }
   .bottle-stage.aurora::before { content: none; }
