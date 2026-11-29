@@ -21,7 +21,7 @@ const { data: page, fallback } = getPage(locale, 'memowell');
 const site = getSite(locale).data;
 const navLabel = site.nav.find((n: any) => n.href === '/memowell')?.label;
 const s = (id: string) => section(page, id);
-const intro = s('intro'), composition = s('composition'), directions = s('directions'), cautions = s('cautions'), storage = s('storage'), summary = s('summary');
+const intro = s('intro'), composition = s('composition'), directions = s('directions'), cautions = s('cautions'), storage = s('storage'), summary = s('summary'), buy = s('buy');
 const directionsPhoto = photoOf(locale, 'memowell', 'directions');
 const glutenPhoto = photoOf(locale, 'memowell', 'gluten');
 // The gluten note: its first line (bold) is the section heading, the rest the body.
@@ -188,6 +188,21 @@ const caps = [
     </div>
   </section>
 
+  <!-- 6 · Where to find it: the purchase step after the doctor summary (client 2026-11-29): talk it through, then buy.
+       The home's approved closing copy and its Amazon listings; the official bottle beside them. -->
+  {buy.heading && (
+    <section class="section p-sec buy" id="buy" aria-labelledby="buy-title">
+      <div class="wrap buy__inner" data-reveal>
+        <img class="buy__bottle" src="/img/bottle-360.webp" srcset="/img/bottle-360.webp 360w, /img/bottle-560.webp 560w" sizes="140px" width="895" height="1713" alt="" loading="lazy" decoding="async" />
+        <div class="buy__copy">
+          <h2 id="buy-title" class="ed-title" set:html={buy.accent ? buy.heading.replace(buy.accent, `<span class="accent">${buy.accent}</span>`) : buy.heading} />
+          <p class="buy__text">{buy.body}</p>
+        </div>
+        <div class="btn-row buy__actions">{(buy.actions ?? []).map((a: any) => <Action action={a} locale={locale} />)}</div>
+      </div>
+    </section>
+  )}
+
   <ProductDisclaimer locale={locale} />
   <ProBand locale={locale} />
 </Base>
@@ -300,10 +315,22 @@ const caps = [
   .summary__copy .ed-title { color: #fff; }
   .summary__note { grid-column: 8 / span 5; display: flex; justify-content: center; rotate: 3deg; }
 
+  /* ---- 6 · Where to find it: the bottle, the line and the two listings in one row on a hairline ---- */
+  .buy { padding-block: var(--section) 0; }
+  .buy__inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: clamp(1.5rem, 4vw, 4rem); row-gap: var(--s-4); padding-block-start: var(--s-5); border-block-start: 1px solid var(--line-strong); }
+  .buy__bottle { width: clamp(5.5rem, 8vw, 8.5rem); height: auto; rotate: 6deg; filter: drop-shadow(0 22px 22px rgba(27, 42, 90, 0.25)); }
+  :global([dir='rtl']) .buy__bottle { rotate: -6deg; }
+  .buy__copy { display: grid; gap: var(--s-2); }
+  .buy__copy .ed-title { max-width: none; font-size: clamp(2rem, 1.3rem + 2vw, 3.25rem); }
+  .buy__text { max-width: 40rem; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.55; }
+  .buy__actions { justify-content: flex-end; }
+
   @media (max-width: 63.99rem) {
     .gluten__stage { max-width: 30rem; order: 1; }
     .steps { grid-template-columns: 1fr; }
     .directions__notes { grid-template-columns: 1fr; }
+    .buy__inner { grid-template-columns: auto minmax(0, 1fr); }
+    .buy__actions { grid-column: 1 / -1; justify-content: flex-start; }
     .summary__copy, .summary__note { grid-column: 1 / -1; }
     .summary__note { margin-block-start: var(--s-4); }
   }

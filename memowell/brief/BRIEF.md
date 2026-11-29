@@ -514,13 +514,11 @@ The two ingredient texts are descriptive only — what the ingredient is and whe
 >
 > **Keep taking it under supervision.** For memory health, the supplement is intended for long-term, regular use with your doctor's oversight — not a short course. Kondor Pharma recommends a course of at least 24 weeks.
 >
-> **When should I take Memowell®?**
->
-> The nature of the compounds in Memowell® is such that if you take it with food, the active compounds in the Memowell® capsule are better absorbed in the digestive system, which speeds up the product's effect. The best time to take Memowell® is therefore after meals, in three doses: morning, noon and evening. To benefit from the Memowell® capsule in preventing the progression of forgetfulness and reducing the progression of Alzheimer's disease, it is recommended that use be continued regularly.
->
 > Follow the directions on the packaging approved in the country where you bought it. Where they differ from this page, the packaging is correct.
 
 *Note (2026-11-21, client document, section «زمان و دوره مصرف», as written):* the document's "effects appear after two to three weeks" is left out — the client's eight-week ruling stands (kept again 2026-11-21).
+
+*Note (2026-11-29, agency proposal, entered at the client's direction, PENDING CLIENT APPROVAL):* the label note's paragraph under "When should I take Memowell®?" is removed. It repeated step 01 (after meals, three doses, with food for absorption) and ended on a claim the matrix forbids in substance ("…in preventing the progression of forgetfulness and reducing the progression of Alzheimer's disease…", Part 5: prevents or halts the progression of Alzheimer's disease). The note now carries only the packaging sentence. Removed text, for the record: "The nature of the compounds in Memowell® is such that if you take it with food, the active compounds in the Memowell® capsule are better absorbed in the digestive system, which speeds up the product's effect. The best time to take Memowell® is therefore after meals, in three doses: morning, noon and evening. To benefit from the Memowell® capsule in preventing the progression of forgetfulness and reducing the progression of Alzheimer's disease, it is recommended that use be continued regularly."
 
 **4. Cautions**
 > ## Before you start
@@ -533,11 +531,13 @@ The two ingredient texts are descriptive only — what the ingredient is and whe
 >
 > Do not change or stop a prescribed medicine without talking to the doctor who prescribed it.
 >
-> **When should Memowell® not be taken?**
+> **Why under a doctor's supervision?**
 >
 > Limited digestive symptoms may appear at the start of taking the Memowell® capsule; these symptoms disappear as use continues. Also, since the active ingredient of the Memowell® capsule is obtained from frankincense resin and is highly concentrated, it is generally recommended that Memowell® be taken **under a doctor's supervision**, and that caution be exercised in **pregnancy** and **breastfeeding**.
 
 *Note:* the catalogue's "no serious side effects and no drug interactions" is removed, because the client prohibits it. *2026-11-21:* the document's «موارد منع مصرف» paragraph is added as written, without its first sentence (FDA classification, "no serious side effects or drug interactions, no contraindications"), which the client's own rules and the build's banned-word list exclude.
+
+*Note (2026-11-29, agency proposal, entered at the client's direction, PENDING CLIENT APPROVAL):* the sub-heading "When should Memowell® not be taken?" becomes "Why under a doctor's supervision?". The paragraph under it does not list contraindications: it describes the early digestive symptoms and concludes that, the active ingredient being highly concentrated, Memowell® is best taken under a doctor's supervision with caution in pregnancy and breastfeeding. The heading now names what the paragraph says; the paragraph is unchanged.
 
 **5. Storage**
 > ## What are the storage conditions for Memowell®?
@@ -557,6 +557,13 @@ The two ingredient texts are descriptive only — what the ingredient is and whe
 3. What should I watch for in the first weeks?
 4. How would we tell whether it is doing anything?
 5. How long before we review it together?
+
+**7. Where to find Memowell®** (added 2026-11-29, client direction: the product page had no purchase path; the same approved copy and listings as the home's closing)
+> ## Where to find Memowell®
+>
+> Memowell® is sold on Amazon, in bottles of 90 capsules, made by Kondor Pharma in Canada under NPN 80107357. Order it there, and keep the bottle handy for your next conversation with your doctor.
+>
+> [Buy on Amazon.ca] [Buy on Amazon.com]
 
 The PDF is built from this copy by `scripts/build-summary-pdf.mjs` and linked from the site (client direction 2026-11-21); the file still goes to the scientific officer with the rest of the batch.
 
