@@ -170,12 +170,20 @@ const caps = [
             </div>
           )}
         </div>
-        {cautionsPhoto && <div class="cautions__photo" data-cautions-photo><Photo photo={cautionsPhoto} variant="card" sizes="(min-width: 64rem) 640px, 92vw" /></div>}
+        {cautionsPhoto && (
+          <div class="cautions__media">
+            <!-- The label's striped shape behind the photograph's arched corner (client 2026-11-29: a quiet trace of
+                 the Memowell identity). -->
+            <div class="cautions__pattern" aria-hidden="true"><svg viewBox="0 0 440 330" focusable="false"><defs><pattern id="cautions-stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.2" height="9" fill="var(--cyan-stripe)" /></pattern></defs><path fill="url(#cautions-stripes)" d="M232 40C300 24 384 56 398 124C412 192 364 264 300 286C236 308 160 284 128 228C96 172 164 56 232 40Z" /></svg></div>
+            <div class="cautions__photo" data-cautions-photo><Photo photo={cautionsPhoto} variant="card" sizes="(min-width: 64rem) 640px, 92vw" /></div>
+          </div>
+        )}
       </div>
       {cautionPoints.length > 0 && (
         <ul class="cautions__points" role="list">
           {cautionPoints.map((pt, i) => (
             <li class="cautions__point" data-cautions-point>
+              <svg class="cautions__stripes" aria-hidden="true" focusable="false"><defs><pattern id={`cautions-card-stripes-${i}`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.2" height="9" fill="var(--cyan-stripe)" /></pattern></defs><rect width="100%" height="100%" fill={`url(#cautions-card-stripes-${i})`} /></svg>
               <span class="cautions__icon" aria-hidden="true">{cautionIcons[i] && <Icon name={cautionIcons[i]} />}</span>
               {cautionLabels[i] && <h3 class="cautions__label">{cautionLabels[i]}</h3>}
               <div class="cautions__text" set:html={md(pt)} />
@@ -360,11 +368,20 @@ const caps = [
   .cautions__why { display: grid; gap: var(--s-2); margin-block-start: var(--s-2); padding-inline-start: var(--s-3); border-inline-start: 2px solid var(--cyan-stripe); }
   .cautions__why-title { margin: 0; font: 700 1.0625rem/1.3 var(--font-display); color: var(--ink); }
   .cautions__why :global(.prose) { max-width: 34rem; font-size: 0.9875rem; }
-  .cautions__photo { grid-column: 7 / span 6; }
+  .cautions-wrap { overflow-x: clip; }
+  .cautions__media { grid-column: 7 / span 6; position: relative; isolation: isolate; }
+  /* The striped shape sits behind the photograph's arched corner (client 2026-11-29), faint; the arch reveals it. */
+  .cautions__pattern { position: absolute; z-index: -1; inset-inline-start: -9%; top: -15%; width: 44%; opacity: 0.42; pointer-events: none; }
+  .cautions__pattern svg { display: block; width: 100%; height: auto; overflow: visible; }
+  :global([dir='rtl']) .cautions__pattern svg { transform: scaleX(-1); }
   .cautions__photo :global(.photo) { aspect-ratio: 4 / 3; border-radius: var(--r-m); border-start-start-radius: clamp(4rem, 9vw, 9rem); box-shadow: none; }
   /* Three things to check: pale cards in the label's sky, an icon in a cyan ring, a label, the approved sentence. */
   .cautions__points { list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
-  .cautions__point { display: grid; align-content: start; gap: var(--s-2); padding: clamp(1.25rem, 2vw, 1.75rem); border-radius: var(--r-m); border-start-start-radius: clamp(1.75rem, 3vw, 2.5rem); background: linear-gradient(165deg, var(--paper-2) 0%, var(--sky) 100%); }
+  /* Each card carries a patch of the label's stripes in its far top corner, fading out toward the text. */
+  .cautions__stripes { position: absolute; z-index: -1; inset-inline-end: 0; top: 0; width: 55%; height: 75%; opacity: 0.35; pointer-events: none;
+    -webkit-mask-image: radial-gradient(farthest-side at 100% 0%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 100%); mask-image: radial-gradient(farthest-side at 100% 0%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 100%); }
+  :global([dir='rtl']) .cautions__stripes { -webkit-mask-image: radial-gradient(farthest-side at 0% 0%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 100%); mask-image: radial-gradient(farthest-side at 0% 0%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 100%); }
+  .cautions__point { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: start; gap: var(--s-2); padding: clamp(1.25rem, 2vw, 1.75rem); border-radius: var(--r-m); border-start-start-radius: clamp(1.75rem, 3vw, 2.5rem); background: linear-gradient(165deg, var(--paper-2) 0%, var(--sky) 100%); }
   .cautions__icon { display: grid; place-items: center; width: 3rem; height: 3rem; margin-block-end: var(--s-1); border-radius: 50%; color: var(--cyan-ink); background: #fff; box-shadow: 0 0 0 0.35rem rgba(6, 178, 200, 0.12); }
   .cautions__icon :global(svg) { width: 1.5rem; height: 1.5rem; }
   .cautions__label { margin: 0; font: 700 clamp(1.125rem, 1rem + 0.35vw, 1.3125rem)/1.25 var(--font-display); letter-spacing: -0.012em; color: var(--ink); }
@@ -393,8 +410,9 @@ const caps = [
     .gluten__title { max-width: 20ch; }
     .steps { grid-template-columns: 1fr; }
     .directions__notes { grid-template-columns: 1fr; }
-    .cautions__copy, .cautions__photo { grid-column: 1 / -1; }
-    .cautions__photo { max-width: 40rem; }
+    .cautions__copy, .cautions__media { grid-column: 1 / -1; }
+    .cautions__media { max-width: 40rem; }
+    .cautions__pattern { top: -10%; inset-inline-start: -4%; width: 38%; }
     .cautions__points { grid-template-columns: 1fr; }
     .buy__inner { grid-template-columns: auto minmax(0, 1fr); }
     .buy__actions { grid-column: 1 / -1; justify-content: flex-start; }
