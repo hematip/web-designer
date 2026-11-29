@@ -128,13 +128,10 @@ collections:
             widget: list
             required: false
             i18n: true
-            hint: "One floating capsule per entry on the product page, the entry beside it. Use only approved facts."
+            hint: "One floating capsule per entry on the product page, the entry beside it: a title and one line. Use only approved facts."
             fields:
               - { label: Name, name: name, widget: string }
               - { label: Note, name: note, widget: string, required: false }
-              - { label: "Bar (percentage)", name: bar, widget: object, required: false, fields: [{ label: Value, name: value, widget: number }, { label: Label, name: label, widget: string }] }
-              - { label: "Pending marker (internal, preview only)", name: pending, widget: string, required: false }
-              - { label: "Link", name: link, widget: select, required: false, options: [gluten] }
           - { label: "Gluten note (its own section)", name: gluten, widget: markdown, required: false, i18n: true, buttons: [bold, italic], editor_components: [], hint: "The question (first bold line) and paragraph on why the products are gluten-free; shown as section 3 of the product page (client direction 2026-11-28)." }
           - { label: "Form", name: form, widget: select, required: false, i18n: duplicate, options: [general, scientific, feedback, partnership] }
           - { label: "Text beside the submit button", name: beside_submit, widget: text, required: false, i18n: true }

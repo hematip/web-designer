@@ -41,7 +41,6 @@ mm.add(MQ.motion, () => {
   tl.from(bottle, { opacity: 0, y: wide ? 300 : 160, duration: 1.4, ease }, 0)
     .from(caps, { opacity: 0, x: (i, el) => inward(el), duration: 1.3, ease, stagger: 0.07 }, 0.3);
   rows.forEach((row, r) => tl.from(row, { opacity: 0, y: 50, duration: 1.1, ease, stagger: 0.06 }, 0.35 + r * 0.16));
-  tl.fromTo(formula, { '--fill': 0 }, { '--fill': 1, duration: 1, ease: 'power2.out' }, 0.8);
 
   // The hold: wide screens only, and only when the whole stage fits the viewport, so nothing is cut while pinned.
   let hold;
@@ -51,7 +50,6 @@ mm.add(MQ.motion, () => {
   return () => {
     intro.scrollTrigger?.kill(); intro.kill(); tl.scrollTrigger?.kill(); tl.kill(); hold?.kill(); float.forEach((t) => t.kill());
     gsap.set([...head, bottle, ...caps, ...floats, ...items], { clearProps: 'opacity,transform' });
-    formula.style.removeProperty('--fill');
   };
 });
 

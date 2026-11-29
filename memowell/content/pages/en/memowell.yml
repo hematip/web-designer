@@ -38,23 +38,18 @@ sections:
       Gluten is a combination of two proteins, gliadin and glutelin, and is found in wheat, barley and rye. Of the two proteins that make up gluten, gliadin has inflammatory properties, and about 1% of people are sensitive to the presence of this protein in their diet and in medicinal products; their digestive system shows an inflammatory reaction to it. One of the most important inflammatory diseases that arises for this reason is coeliac disease. Since Kondor Pharma's products are anti-inflammatory products, they must be completely free of inflammatory compounds, including gluten. With this in mind, Kondor Pharma's specialists source and process the raw materials used in Kondor Pharma's products while making sure they are gluten-free.
     # Client product document, November 2026.
     per_capsule_amount: "Each capsule contains 333 mg of K-Vie™."
-    # The composition stage (2026-11-29): one floating capsule per entry, the entry beside it. Names and notes are
-    # taken from the approved sentences above; nothing here adds a claim. `bar` draws the approved standardisation.
-    # `link: gluten` adds a link to the gluten-free section below. Amounts of bacosides and vitamin D3 are an open
-    # gap (brief Part 9): leave them out until the client confirms them.
+    # The composition stage (2026-11-29): one floating capsule per entry, the entry beside it — a title and one
+    # line, nothing more (client). Names and notes are taken from the approved sentences above; nothing here adds a
+    # claim. Amounts of bacosides and vitamin D3 are an open gap (brief Part 9): leave them out until confirmed.
     ingredients:
       - name: "K-Vie™ boswellic acids"
         note: "From the resin of *Boswellia* trees. 333 mg in each capsule."
-        bar: { value: 40, label: "40% boswellic acids" }
       - name: "Bacosides from *Bacopa*"
         note: "From the *Bacopa* plant, in every capsule."
-        pending: "amount of bacosides per capsule"
       - name: "Vitamin D3"
         note: "In every capsule, alongside K-Vie™ and bacosides."
-        pending: "amount of vitamin D3 per capsule"
       - name: "Vegetarian, gluten-free capsule"
         note: "The capsules are vegetarian and gluten-free."
-        link: gluten
     image_alt: "A single cream-coloured Memowell® capsule held between finger and thumb."
 
   - id: directions

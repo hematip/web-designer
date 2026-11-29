@@ -15,7 +15,7 @@ import Icon from '../components/Icon.astro';
 import Capsule from '../components/Capsule.astro';
 import Photo from '../components/Photo.astro';
 import Blob from '../components/Blob.astro';
-import { getPage, getSite, section, md, mdInline, photoOf, IS_PREVIEW } from '../lib/content.js';
+import { getPage, getSite, section, md, mdInline, photoOf } from '../lib/content.js';
 
 const { locale, routePath } = Astro.props;
 const { data: page, fallback } = getPage(locale, 'memowell');
@@ -35,10 +35,10 @@ const num = (i: number, n = 5) => `${String(i).padStart(2, '0')}<span> / ${Strin
 // middle, a capsule floating beside each entry. The entries come from the CMS (composition.ingredients), written from
 // the approved sentences; this fallback says the same.
 const ingredients: any[] = composition.ingredients ?? [
-  { name: 'K-Vie™ boswellic acids', note: 'From the resin of *Boswellia* trees. 333 mg in each capsule.', bar: { value: 40, label: '40% boswellic acids' } },
+  { name: 'K-Vie™ boswellic acids', note: 'From the resin of *Boswellia* trees. 333 mg in each capsule.' },
   { name: 'Bacosides from *Bacopa*', note: 'From the *Bacopa* plant, in every capsule.' },
   { name: 'Vitamin D3', note: 'In every capsule, alongside K-Vie™ and bacosides.' },
-  { name: 'Vegetarian, gluten-free capsule', note: 'The capsules are vegetarian and gluten-free.', link: 'gluten' },
+  { name: 'Vegetarian, gluten-free capsule', note: 'The capsules are vegetarian and gluten-free.' },
 ];
 // The body's first paragraph leads under the heading; the rest is the K-Vie™ story under the stage. A paragraph that
 // an entry already says word for word is not repeated.
@@ -49,12 +49,13 @@ const story = paras.slice(1).filter((p) => !notes.has(p)).join('\n\n');
 // Where each capsule floats around the bottle (its centre, per cent of the stage) and how it is turned; the side
 // tells the entrance which way to travel (out from behind the bottle). Mirrored for RTL in CSS. Proportions follow
 // the client's reference, measured at 1440 x 900 (2026-11-29): each capsule about a fifth of the bottle's height, the
-// four close round it — two at the shoulders, two at the foot — and reaching a little past the stage.
+// four round it — two at the shoulders, two at the foot — with clear air between them and the bottle (client,
+// later the same day), so they reach past the stage.
 const caps = [
-  { x: 13, y: 12, r: 40, s: 1, side: 'start' },
-  { x: 94, y: 1, r: -50, s: 0.9, side: 'end' },
-  { x: 5, y: 87, r: 28, s: 1.04, side: 'start' },
-  { x: 95, y: 84, r: -36, s: 1.1, side: 'end' },
+  { x: 5, y: 7, r: 40, s: 1, side: 'start' },
+  { x: 104, y: -5, r: -50, s: 0.9, side: 'end' },
+  { x: -5, y: 91, r: 28, s: 1.04, side: 'start' },
+  { x: 105, y: 88, r: -36, s: 1.1, side: 'end' },
 ];
 ---
 <Base locale={locale} routePath={routePath} title={page.meta_title} description={page.meta_description} fallback={fallback} status={page.status} bodyClass="page-product">
@@ -91,9 +92,6 @@ const caps = [
               <span class="formula__mark" aria-hidden="true"><Capsule id={`formula-mark-${i}`} look="round" /></span>
               <h3 class="formula__name"><span class="formula__dot" aria-hidden="true"></span><span set:html={mdInline(it.name)} /></h3>
               {it.note && <p class="formula__note" set:html={mdInline(it.note)} />}
-              {it.bar && <p class="formula__bar" role="img" aria-label={it.bar.label}><span class="formula__fill" style={`--w: ${it.bar.value}%`}></span><span class="formula__pct">{it.bar.label}</span></p>}
-              {it.link === 'gluten' && composition.gluten && <a class="text-link formula__link" href="#gluten-free"><span>{glutenHeading}</span><Icon name="arrow" class="arrow" /></a>}
-              {IS_PREVIEW && it.pending && <Pending label={it.pending} inline />}
             </li>
           ))}
         </ul>
@@ -213,7 +211,7 @@ const caps = [
 
   /* Three columns on wide screens: entries | stage | entries. The list is `display: contents` so its items sit in
      the stage's grid; reading order stays row by row (start, end, start, end), as it is seen. */
-  .formula { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, min(28rem, 38vw)) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: clamp(1.5rem, 4vw, 4rem); align-items: center; margin-block-start: clamp(2.5rem, 5vw, 4.5rem); }
+  .formula { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, min(28rem, 38vw)) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: clamp(2rem, 6.5vw, 5.5rem); align-items: center; margin-block-start: clamp(2.5rem, 5vw, 4.5rem); }
   .formula__list { display: contents; list-style: none; margin: 0; padding: 0; }
   /* The stage is the bottle plus a little air (the bottle is 62% of its width, as large against the page as in the
      reference: about 280px wide at 1440); the capsules reach past it. */
@@ -243,17 +241,10 @@ const caps = [
   .formula__name { display: flex; align-items: center; gap: 0.7rem; margin: 0; font: 700 clamp(1.125rem, 1rem + 0.4vw, 1.375rem)/1.25 var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
   .formula__item--start .formula__name { flex-direction: row-reverse; }
   .formula__name :global(em) { font-style: italic; }
-  /* The marker: the label's cyan as a lit point with a soft ring, on the side that faces the bottle. */
-  .formula__dot { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 0.35rem rgba(6, 178, 200, 0.16), 0 0 14px 2px rgba(94, 207, 217, 0.55); }
+  /* The marker, on the side that faces the bottle: one flat element after the client's reference — a solid core in
+     the label's cyan inside two paler rings (diameters about 2 : 4 : 7), no glow. */
+  .formula__dot { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: radial-gradient(circle closest-side, var(--cyan) 0 27%, rgba(6, 178, 200, 0.3) 29% 56%, rgba(6, 178, 200, 0.11) 58% 99%, transparent 100%); }
   .formula__note { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-soft); }
-  .formula__bar { display: grid; grid-template-columns: minmax(6rem, 9rem) auto; align-items: center; column-gap: 0.75rem; margin: 0.2rem 0 0; }
-  .formula__item--start .formula__bar { grid-template-columns: auto minmax(6rem, 9rem); }
-  .formula__item--start .formula__fill { order: 2; }
-  .formula__fill { position: relative; height: 0.45rem; border-radius: 999px; background: rgba(36, 54, 119, 0.12); overflow: hidden; }
-  .formula__fill::after { content: ''; position: absolute; inset: 0; width: var(--w); border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--cyan)); transform-origin: 0 50%; transform: scaleX(var(--fill, 1)); }
-  :global([dir='rtl']) .formula__fill::after { transform-origin: 100% 50%; }
-  .formula__pct { font: 700 0.875rem/1 var(--font-body); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .formula__link { min-height: 2.75rem; font-size: 0.9375rem; text-align: start; }
 
   .p-inside__story { margin-block-start: clamp(3rem, 6vw, 5.5rem); padding-block-start: var(--s-4); border-block-start: 1px solid var(--line-strong); }
   .p-inside__story :global(.prose) { max-width: 40rem; }
@@ -306,15 +297,13 @@ const caps = [
   @media (max-width: 56.24rem) {
     /* Narrow screens: the stage on its own, then the entries in two columns (one on phones), each led by its capsule. */
     .formula { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; column-gap: var(--s-4); row-gap: var(--s-4); }
-    .formula__stage { grid-column: 1 / -1; grid-row: auto; width: min(21rem, 76%); justify-self: center; margin-block: var(--s-3) var(--s-4); }
+    .formula__stage { grid-column: 1 / -1; grid-row: auto; width: min(19rem, 68%); justify-self: center; margin-block: var(--s-4) var(--s-5); }
     .formula__item:nth-child(n) { grid-column: auto; grid-row: auto; margin: 0; justify-self: stretch; justify-items: start; text-align: start; max-width: none; grid-template-columns: auto 1fr; column-gap: 0.9rem; align-content: start; }
     .formula__item > :not(.formula__mark) { grid-column: 2; }
     .formula__mark { display: block; grid-column: 1; grid-row: 1 / span 4; width: 2.6rem; padding-block-start: 0.2rem; }
     .formula__mark :global(.capsule) { display: block; width: 100%; height: auto; rotate: -24deg; }
     .formula__dot { display: none; }
     .formula__item--start .formula__name { flex-direction: row; }
-    .formula__item--start .formula__bar { grid-template-columns: minmax(6rem, 9rem) auto; }
-    .formula__item--start .formula__fill { order: 0; }
   }
   @media (max-width: 40rem) {
     .formula { grid-template-columns: 1fr; }
