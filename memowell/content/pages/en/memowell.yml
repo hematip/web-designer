@@ -23,12 +23,25 @@ sections:
     heading: "What's inside Memowell®"
     body: |-
       Memowell® combines K-Vie™ boswellic acids with bacosides from *Bacopa* and vitamin D3.
+    # Under the stage, one description per ingredient, then the capsule itself (client direction 2026-11-29). The
+    # K-Vie™ text is the approved copy, moved here unchanged from the body above. The Bacopa and vitamin D3 texts are
+    # new, descriptive only (what the ingredient is and where it comes from, no effect claimed): they need the
+    # scientific officer's approval before launch (brief Part 4 note, Part 5).
+    details:
+      - heading: "K-Vie™ boswellic acids"
+        body: |-
+          The boswellic acids are drawn from the resin of *Boswellia* trees — the tree that produces frankincense. Boswellic acids have been studied for their anti-inflammatory activity.
 
-      The boswellic acids are drawn from the resin of *Boswellia* trees — the tree that produces frankincense. Boswellic acids have been studied for their anti-inflammatory activity.
-
-      Ordinary frankincense resin contains these compounds, but the digestive system absorbs very little of them. Drawing on current knowledge of preparation, standardisation and formulation, Kondor Pharma developed K-Vie™ to carry the maximum amount of boswellic acids: the resin is standardised to 40% boswellic acids, then micronized and microcrystalline so that more of the compound reaches the bloodstream.
-
-      The capsules are vegetarian and gluten-free.
+          Ordinary frankincense resin contains these compounds, but the digestive system absorbs very little of them. Drawing on current knowledge of preparation, standardisation and formulation, Kondor Pharma developed K-Vie™ to carry the maximum amount of boswellic acids: the resin is standardised to 40% boswellic acids, then micronized and microcrystalline so that more of the compound reaches the bloodstream.
+      - heading: "Bacosides from *Bacopa*"
+        body: |-
+          *Bacopa monnieri* is a small creeping herb of the wetlands of South and Southeast Asia, with a long history in traditional Ayurvedic practice. Bacosides are the group of natural compounds that characterise the plant. In Memowell®, they are combined with K-Vie™ in every capsule.
+      - heading: "Vitamin D3"
+        body: |-
+          Vitamin D3, or cholecalciferol, is the form of vitamin D that the skin makes in sunlight; it is also found in foods such as oily fish and egg yolks. It is a fat-soluble vitamin. In Memowell®, it completes the formula alongside K-Vie™ and *Bacopa* bacosides.
+      - heading: "A vegetarian, gluten-free capsule"
+        body: |-
+          The capsules are vegetarian and gluten-free. As an anti-inflammatory product, Memowell® is kept free of inflammatory compounds, gluten among them; the next section explains why.
     # The gluten explanation (client document, section 4) is shown in the next section, "How to take it", beside the
     # label note (client direction 2026-11-28); it stays part of the composition entry for the CMS and the brief.
     # The gluten section is its own entry below (id: gluten); it carries only the photograph.
@@ -43,7 +56,7 @@ sections:
     # claim. Amounts of bacosides and vitamin D3 are an open gap (brief Part 9): leave them out until confirmed.
     ingredients:
       - name: "K-Vie™ boswellic acids"
-        note: "From the resin of *Boswellia* trees. 333 mg in each capsule."
+        note: "From the resin of *Boswellia* trees. Each capsule contains 333 mg of K-Vie™."
       - name: "Bacosides from *Bacopa*"
         note: "From the *Bacopa* plant, in every capsule."
       - name: "Vitamin D3"

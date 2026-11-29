@@ -123,6 +123,15 @@ collections:
               - { label: "Image description (alt text; leave empty if decorative)", name: alt, widget: string, required: false, i18n: true }
               - { label: "Visible note on the image", name: note, widget: string, required: false, i18n: true }
           - { label: "Active ingredient per capsule", name: per_capsule_amount, widget: string, required: false, i18n: true, hint: "Leave empty until the client confirms (open gap)." }
+          - label: "Ingredient details (under the composition stage)"
+            name: details
+            widget: list
+            required: false
+            i18n: true
+            hint: "One block per ingredient under the stage, then the capsule. Use only approved facts; new text needs the scientific officer's approval."
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Text, name: body, widget: markdown, buttons: [bold, italic], editor_components: [] }
           - label: "Ingredients (composition stage)"
             name: ingredients
             widget: list

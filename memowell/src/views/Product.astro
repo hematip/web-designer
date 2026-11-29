@@ -8,7 +8,6 @@ import PageHead from '../components/PageHead.astro';
 import BottleStage from '../components/BottleStage.astro';
 import Action from '../components/Action.astro';
 import Note from '../components/Note.astro';
-import Pending from '../components/Pending.astro';
 import ProductDisclaimer from '../components/ProductDisclaimer.astro';
 import ProBand from '../components/ProBand.astro';
 import Icon from '../components/Icon.astro';
@@ -34,17 +33,19 @@ const accent = (t: string) => t.includes('Memowell®') ? t.replace('Memowell®',
 // middle, a capsule floating beside each entry. The entries come from the CMS (composition.ingredients), written from
 // the approved sentences; this fallback says the same.
 const ingredients: any[] = composition.ingredients ?? [
-  { name: 'K-Vie™ boswellic acids', note: 'From the resin of *Boswellia* trees. 333 mg in each capsule.' },
+  { name: 'K-Vie™ boswellic acids', note: 'From the resin of *Boswellia* trees. Each capsule contains 333 mg of K-Vie™.' },
   { name: 'Bacosides from *Bacopa*', note: 'From the *Bacopa* plant, in every capsule.' },
   { name: 'Vitamin D3', note: 'In every capsule, alongside K-Vie™ and bacosides.' },
   { name: 'Vegetarian, gluten-free capsule', note: 'The capsules are vegetarian and gluten-free.' },
 ];
-// The body's first paragraph leads under the heading; the rest is the K-Vie™ story under the stage. A paragraph that
-// an entry already says word for word is not repeated.
+// The body's first paragraph leads under the heading. Under the stage, one block per ingredient and then the capsule
+// (composition.details, client direction 2026-11-29); without that list the rest of the body stands there as one
+// block, minus any paragraph an entry already says word for word.
 const notes = new Set(ingredients.map((it) => (it.note ?? '').trim()));
 const paras = String(composition.body ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 const lead = paras[0] ?? '';
-const story = paras.slice(1).filter((p) => !notes.has(p)).join('\n\n');
+const rest = paras.slice(1).filter((p) => !notes.has(p)).join('\n\n');
+const details: any[] = composition.details ?? (rest ? [{ heading: composition.heading, body: rest }] : []);
 // Where each capsule floats around the bottle (its centre, per cent of the stage) and how it is turned; the side
 // tells the entrance which way to travel (out from behind the bottle). Mirrored for RTL in CSS. Proportions follow
 // the client's reference, measured at 1440 x 900 (2026-11-29): each capsule about a fifth of the bottle's height, the
@@ -65,7 +66,7 @@ const caps = [
   <!-- 1 · What's inside (2026-11-29, client, after the VitaBoost "Inside every formula" section): a centred head, then
        the official bottle in the middle with the real capsule floating around it in space and each ingredient set
        beside its capsule (start side right-aligned toward the bottle, end side left-aligned, the end row a step lower);
-       the K-Vie™ story follows under the stage. Motion as in the reference: the bottle rises into place, the capsules
+       under the stage, one description per ingredient and then the capsule. Motion as in the reference: the bottle rises into place, the capsules
        slide out from behind it, the entries rise row by row, and the stage holds for a moment while it is read
        (product-scenes.js). Reduced motion and no-JS: the resolved composition. Phones: the stage, then the entries. -->
   <section class="section p-sec p-inside" id="composition" aria-labelledby="composition-title" data-inside>
@@ -94,14 +95,14 @@ const caps = [
           ))}
         </ul>
       </div>
-      {(story || composition.per_capsule_amount) && (
-        <div class="p-inside__story ed-split" data-reveal>
-          <div class="prose ed-split__a" set:html={md(story)} />
-          <div class="ed-split__b">
-            {composition.per_capsule_amount
-              ? <p class="ed-pull p-amount">{composition.per_capsule_amount}</p>
-              : <Pending label="amount of active ingredient per capsule" detail="Not supplied by the client (brief Part 9). Shown here once confirmed." />}
-          </div>
+      {details.length > 0 && (
+        <div class="p-details">
+          {details.map((d: any) => (
+            <section class="p-detail" data-reveal>
+              <h3 class="p-detail__title"><span class="formula__dot" aria-hidden="true"></span><span set:html={mdInline(d.heading)} /></h3>
+              <div class="prose p-detail__body" set:html={md(d.body)} />
+            </section>
+          ))}
         </div>
       )}
     </div>
@@ -193,7 +194,6 @@ const caps = [
   .p-sec { padding-block: var(--section) 0; }
   .p-copy { display: grid; gap: var(--s-3); justify-items: start; }
   .p-copy :global(.prose) { max-width: 36rem; }
-  .p-amount { margin-block-start: var(--s-2); padding-block-start: var(--s-3); border-block-start: 1px solid var(--line-strong); }
 
   /* ---- 1 · What's inside: the bottle in the middle, the capsules floating round it, an entry beside each ---- */
   /* A pale wash in the label's sky blue, deepest around the stage and white again at both ends (no seam). */
@@ -241,9 +241,13 @@ const caps = [
   .formula__dot { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: radial-gradient(circle closest-side, var(--cyan) 0 27%, rgba(6, 178, 200, 0.3) 29% 56%, rgba(6, 178, 200, 0.11) 58% 99%, transparent 100%); }
   .formula__note { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-soft); }
 
-  .p-inside__story { margin-block-start: clamp(3rem, 6vw, 5.5rem); padding-block-start: var(--s-4); border-block-start: 1px solid var(--line-strong); }
-  .p-inside__story :global(.prose) { max-width: 40rem; }
-  .p-inside__story .p-amount { margin: 0; padding: 0; border: 0; }
+  /* Under the stage: one row per ingredient, the heading on the start side and its text beside it, on hairlines. */
+  .p-details { display: grid; margin-block-start: clamp(3rem, 6vw, 5.5rem); }
+  .p-detail { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-2); padding-block: var(--s-4); border-block-start: 1px solid var(--line-strong); }
+  .p-detail__title { display: flex; align-items: flex-start; gap: 0.7rem; margin: 0; font: 700 clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem)/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
+  .p-detail__title .formula__dot { margin-block-start: 0.05em; }
+  .p-detail__body { max-width: 44rem; }
+  @media (max-width: 47.99rem) { .p-detail { grid-template-columns: 1fr; } }
 
   /* ---- 2 · How to take it ---- */
   .directions .wrap { display: grid; gap: var(--s-5); justify-items: start; }

@@ -493,6 +493,14 @@ Meta description: `Memowell® is a dietary supplement containing K-Vie™ boswel
 
 *Note (2026-11-29, client direction):* the section is now a stage — the bottle in the middle, a capsule floating beside each ingredient — and the entries became real content (a list, not decorative labels). Each is reworded only from the approved sentences above, adds no claim, and is editable in the CMS: K-Vie™ boswellic acids, "From the resin of *Boswellia* trees. 333 mg in each capsule."; Bacosides from *Bacopa*, "From the *Bacopa* plant, in every capsule."; Vitamin D3, "In every capsule, alongside K-Vie™ and bacosides."; Vegetarian, gluten-free capsule, carrying the approved sentence "The capsules are vegetarian and gluten-free." Each entry is a title and one line only (client, later the same day: no bar, no link, no pending marker). The first paragraph sits under the heading, the K-Vie™ paragraphs and the per-capsule amount under the stage; every approved sentence still appears once. For agency approval. Amounts of bacosides and vitamin D3 remain an open gap (Part 9).
 
+*Note (2026-11-29, client direction, later):* the per-capsule line ("Each capsule contains 333 mg of K-Vie™.") is no longer repeated as a pull under the stage; it now forms the K-Vie™ entry's line on the stage, verbatim. Under the stage each ingredient has its own block, then the capsule:
+- **K-Vie™ boswellic acids** — the two approved paragraphs above ("The boswellic acids are drawn…", "Ordinary frankincense resin…"), moved unchanged.
+- **Bacosides from *Bacopa*** — NEW: "*Bacopa monnieri* is a small creeping herb of the wetlands of South and Southeast Asia, with a long history in traditional Ayurvedic practice. Bacosides are the group of natural compounds that characterise the plant. In Memowell®, they are combined with K-Vie™ in every capsule."
+- **Vitamin D3** — NEW: "Vitamin D3, or cholecalciferol, is the form of vitamin D that the skin makes in sunlight; it is also found in foods such as oily fish and egg yolks. It is a fat-soluble vitamin. In Memowell®, it completes the formula alongside K-Vie™ and *Bacopa* bacosides."
+- **A vegetarian, gluten-free capsule** — the approved sentence "The capsules are vegetarian and gluten-free.", then NEW, derived from the approved gluten paragraph: "As an anti-inflammatory product, Memowell® is kept free of inflammatory compounds, gluten among them; the next section explains why."
+
+The two ingredient texts are descriptive only — what the ingredient is and where it comes from — and claim no effect, but they are not in the claim matrix: **they need the scientific officer's approval before launch.** The amounts of bacosides and vitamin D3 remain an open gap (Part 9).
+
 **3. Directions**
 > ## How to take it
 >
