@@ -505,6 +505,8 @@ The two ingredient texts are descriptive only — what the ingredient is and whe
 
 *Note (2026-11-29, client direction, later):* "Before you start" now comes before "How to take it", as in a patient leaflet (what to know before taking, then how to take, then storage); storage moves from beside the cautions to close the directions, beside the label note. Page order: What's inside, Why gluten-free, Before you start, How to take it (with storage), Taking this to your doctor. Copy unchanged.
 
+*Note (2026-11-29, client direction):* the gluten explanation is no longer a full section with a photograph. It is the closing row of "What's inside", told in three beats along a line: "What gluten is" (first sentence), "Why it matters" (next two), "How Kondor Pharma keeps it out" (the rest). The labels are new structural microcopy (no claim), for agency approval. Every sentence of the paragraph is unchanged; three phrases are set in the brand blue for emphasis ("wheat, barley and rye", "gliadin has inflammatory properties", "completely free of inflammatory compounds, including gluten"). Page order: What's inside (with the gluten row), Before you start, How to take it, Taking this to your doctor, Where to find Memowell®.
+
 **3. Directions**
 > ## How to take it
 >

@@ -42,13 +42,13 @@ sections:
       - heading: "A vegetarian, gluten-free capsule"
         body: |-
           The capsules are vegetarian and gluten-free. As an anti-inflammatory product, Memowell® is kept free of inflammatory compounds, gluten among them; the next section explains why.
-    # The gluten explanation (client document, section 4) is its own section, directly after this one (client
-    # direction 2026-11-28; moved up 2026-11-29). It stays part of the composition entry for the CMS and the brief.
-    # The gluten section is its own entry below (id: gluten); it carries only the photograph.
+    # The gluten explanation (client document, section 4): since 2026-11-29 the closing row of this section, told in
+    # three beats (first sentence; next two; the rest), each under a short label (gluten_labels). Text unchanged.
     gluten: |-
       **Why are Kondor Pharma's products gluten-free?**
 
       Gluten is a combination of two proteins, gliadin and glutelin, and is found in wheat, barley and rye. Of the two proteins that make up gluten, gliadin has inflammatory properties, and about 1% of people are sensitive to the presence of this protein in their diet and in medicinal products; their digestive system shows an inflammatory reaction to it. One of the most important inflammatory diseases that arises for this reason is coeliac disease. Since Kondor Pharma's products are anti-inflammatory products, they must be completely free of inflammatory compounds, including gluten. With this in mind, Kondor Pharma's specialists source and process the raw materials used in Kondor Pharma's products while making sure they are gluten-free.
+    gluten_labels: ["What gluten is", "Why it matters", "How Kondor Pharma keeps it out"]
     # Client product document, November 2026.
     per_capsule_amount: "Each capsule contains 333 mg of K-Vie™."
     # The composition stage (2026-11-29): one floating capsule per entry, the entry beside it — a title and one
@@ -82,10 +82,8 @@ sections:
       focus: "40% 30%"
       alt: ""
 
-  # Section 2 on the page (after the composition since 2026-11-29), "Why are Kondor Pharma's products gluten-free?". The question and its paragraph stay on the
-  # composition entry above (field `gluten`, client direction 2026-11-28); this entry carries only the photograph, so it
-  # can be changed or removed in the CMS without touching the approved copy. Remove the photo and the section falls back
-  # to the official bottle cutout alone, as it stood before 2026-11-28.
+  # Not shown since 2026-11-29: the gluten explanation is now the closing row of the composition, told in three beats
+  # without a photograph (client direction). The packshot stays here, unused, in case it is wanted again.
   - id: gluten
     # Illustrative photography (AI-generated, Seedream 5.0 Pro; official bottle cutout composited over the generated
     # front bottle, so the only label in frame is the official one). Needs client approval: see README.

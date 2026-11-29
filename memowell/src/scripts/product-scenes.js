@@ -65,6 +65,29 @@ mm.add(MQ.motion, () => {
   };
 });
 
+// 2 · Why gluten-free (2026-11-29, client: told on from the composition, with text motion): the line between the
+//     beats draws as each beat is read, and a beat's marker lights when the reading reaches it, so the three beats
+//     read as one chain. The words brighten as they are read (the shared [data-text-emphasis] effect). Reduced motion
+//     and no-JS: the whole line, every marker lit.
+mm.add(MQ.motion, () => {
+  const g = one('[data-gluten]');
+  if (!g) return;
+  const beats = all('[data-gluten-beat]', g);
+  g.classList.add('is-staged');
+  const triggers = beats.map((beat, i) => {
+    const lit = ScrollTrigger.create({ trigger: beat, start: 'top 72%', onEnter: () => beat.classList.add('is-lit'), onLeaveBack: () => beat.classList.remove('is-lit') });
+    const draw = i < beats.length - 1
+      ? gsap.fromTo(beat, { '--draw': 0 }, { '--draw': 1, ease: 'none', scrollTrigger: { trigger: beat, start: 'top 72%', end: () => `bottom+=${parseFloat(getComputedStyle(beats[i + 1].parentElement).rowGap) || 0} 72%`, scrub: 0.4 } })
+      : null;
+    return { lit, draw };
+  });
+  return () => {
+    triggers.forEach(({ lit, draw }) => { lit.kill(); draw?.scrollTrigger?.kill(); draw?.kill(); });
+    beats.forEach((b) => { b.classList.remove('is-lit'); b.style.removeProperty('--draw'); });
+    g.classList.remove('is-staged');
+  };
+});
+
 // (The capsule stage and its handoff, 2026-11-28 first pass, stay available for a page that marks [data-cap-stage].)
 mm.add({ motion: MQ.motion, desktop: MQ.desktop }, (ctx) => {
   if (!ctx.conditions.motion) return;

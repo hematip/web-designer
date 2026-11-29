@@ -23,11 +23,22 @@ const navLabel = site.nav.find((n: any) => n.href === '/memowell')?.label;
 const s = (id: string) => section(page, id);
 const intro = s('intro'), composition = s('composition'), directions = s('directions'), cautions = s('cautions'), storage = s('storage'), summary = s('summary'), buy = s('buy');
 const directionsPhoto = photoOf(locale, 'memowell', 'directions');
-const glutenPhoto = photoOf(locale, 'memowell', 'gluten');
 // The gluten note: its first line (bold) is the section heading, the rest the body.
 const glutenParts = (composition.gluten ?? '').split(/\n\s*\n/);
 const glutenHeading = glutenParts[0]?.replace(/^\*\*|\*\*$/g, '') ?? '';
 const glutenBody = glutenParts.slice(1).join('\n\n');
+// The gluten paragraph told in three beats: the first sentence (what gluten is), the next two (why it matters), the
+// rest (what Kondor Pharma does). Sentences are kept whole and in order; a shorter text falls back to fewer beats.
+// One phrase per beat is set in the brand blue (design emphasis only; the words are the client's).
+const glutenSentences = mdInline(glutenBody).split(/(?<=[.?!])\s+(?=[A-Z])/).map((t) => t.trim()).filter(Boolean);
+const glutenGroups = [glutenSentences.slice(0, 1), glutenSentences.slice(1, 3), glutenSentences.slice(3)].filter((g) => g.length);
+const glutenKeys = ['wheat, barley and rye', 'gliadin has inflammatory properties', 'completely free of inflammatory compounds, including gluten'];
+const glutenBeats = glutenGroups.map((g, i) => {
+  const text = g.join(' ');
+  const key = glutenKeys[i];
+  return key && text.includes(key) ? text.replace(key, `<span class="gluten__key">${key}</span>`) : text;
+});
+const glutenLabels: string[] = composition.gluten_labels ?? ['What gluten is', 'Why it matters', 'How Kondor Pharma keeps it out'];
 const accent = (t: string) => t.includes('Memowell®') ? t.replace('Memowell®', '<span class="accent">Memowell®</span>') : t;
 // The composition stage (2026-11-29, client, after the VitaBoost "Inside every formula" section): the bottle in the
 // middle, a capsule floating beside each entry. The entries come from the CMS (composition.ingredients), written from
@@ -109,28 +120,29 @@ const caps = [
           ))}
         </div>
       )}
+      <!-- Why gluten-free (client 2026-11-29): not a section of its own any more but the closing row of the
+           composition, on the same grid and hairline, told in three beats along a line in the label's cyan: what
+           gluten is, why it matters, how Kondor Pharma keeps it out. The client's paragraph, sentence for sentence;
+           only its split into beats and a few highlighted words are the design's. With motion the line draws as it is
+           read, each beat's marker lights as the line reaches it, and the words brighten as they are read. -->
+      {composition.gluten && (
+        <section class="gluten" id="gluten-free" aria-labelledby="gluten-title" data-gluten>
+          <div class="gluten__head">
+            <h2 id="gluten-title" class="gluten__title">{glutenHeading}</h2>
+          </div>
+          <ol class="gluten__beats" role="list">
+            {glutenBeats.map((beat, i) => (
+              <li class="gluten__beat" data-gluten-beat>
+                <span class="formula__dot gluten__dot" aria-hidden="true"></span>
+                {glutenLabels[i] && <p class="gluten__label">{glutenLabels[i]}</p>}
+                <p class="gluten__text" data-text-emphasis set:html={beat} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
     </div>
   </section>
-
-  <!-- 2 · Why gluten-free (moved to follow the composition, client 2026-11-29, so the topic runs on from the capsule entry): the client document's question as its own section (client direction 2026-11-28). A
-       packshot fills the stage beside the copy (client direction 2026-11-28, later the same day): two bottles on a
-       matte white surface, the front one carrying the official cutout, capsules in front. Without that photograph
-       (removed in the CMS) the stage falls back to the official bottle cutout alone on the label's pale ground. -->
-  {composition.gluten && (
-    <section class="section p-sec gluten" id="gluten-free" aria-labelledby="gluten-title">
-      <div class="wrap ed-split ed-split--center">
-        <div class:list={['ed-split__a', 'gluten__stage', glutenPhoto && 'gluten__stage--photo']} data-reveal>
-          {glutenPhoto
-            ? <Photo photo={glutenPhoto} variant="portrait" sizes="(min-width: 64rem) 520px, 92vw" />
-            : <img src="/img/bottle-560.webp" srcset="/img/bottle-360.webp 360w, /img/bottle-560.webp 560w, /img/bottle-820.webp 820w" sizes="(min-width: 64rem) 260px, 40vw" width="895" height="1713" alt={intro.image_alt} loading="lazy" decoding="async" />}
-        </div>
-        <div class="p-copy ed-split__b" data-reveal>
-          <h2 id="gluten-title" class="ed-title">{glutenHeading}</h2>
-          <div class="prose" set:html={md(glutenBody)} />
-        </div>
-      </div>
-    </section>
-  )}
 
   <!-- 3 · Before you start: the cautions on their own, ahead of the directions (client 2026-11-29: what to know before
        starting comes before how to take it, as in a patient leaflet). -->
@@ -292,16 +304,21 @@ const caps = [
   .label-note :global(svg) { width: 1.6rem; height: 1.6rem; color: var(--blue); margin-top: 0.2rem; }
   .label-note :global(.prose) { max-width: none; }
 
-  /* ---- 2 · Why gluten-free ---- */
-  /* The stage keeps the label's corner either way: the packshot fills it, or — without a photograph — the official
-     cutout alone stands on the label's pale ground with a contact shadow. */
-  .gluten__stage { display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: var(--r-m); border-start-start-radius: clamp(3rem, 6vw, 6rem); background: linear-gradient(160deg, var(--paper-2) 0%, var(--sky) 100%); }
-  .gluten__stage img { width: 46%; height: auto; filter: drop-shadow(0 28px 30px rgba(27, 42, 90, 0.28)); }
-  .gluten__stage--photo { overflow: hidden; }
-  .gluten__stage--photo :global(.photo) { width: 100%; aspect-ratio: 4 / 5; border-radius: inherit; box-shadow: none; }
-  .gluten__stage--photo :global(.photo img) { width: 100%; filter: none; }
-  .gluten .p-copy :global(.prose) { max-width: 34rem; }
-  .gluten .ed-title { max-width: 18ch; }
+  /* ---- Why gluten-free: the closing row of the composition, three beats on a cyan line ---- */
+  .gluten { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-4); padding-block-start: var(--s-5); border-block-start: 1px solid var(--line-strong); }
+  .gluten__head { align-self: start; position: sticky; top: calc(var(--header-h) + 2rem); }
+  .gluten__title { max-width: none; margin: 0; font: 700 clamp(1.625rem, 1.2rem + 1.1vw, 2.25rem)/1.12 var(--font-display); letter-spacing: -0.022em; color: var(--ink); text-wrap: balance; }
+  .gluten__beats { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  /* Each beat: its marker on the line, a small label, then the text. The line runs from this marker to the next one
+     (--draw scales it in as the beat is read; whole without motion). */
+  .gluten__beat { --dot: 1.6rem; position: relative; display: grid; grid-template-columns: var(--dot) minmax(0, 1fr); column-gap: 1rem; row-gap: 0.35rem; }
+  .gluten__beat:not(:last-child)::before { content: ''; position: absolute; inset-inline-start: calc(var(--dot) / 2 - 1px); top: calc(var(--dot) / 2); bottom: calc(-1 * var(--s-4) - var(--dot) / 2); width: 2px; border-radius: 2px; background: linear-gradient(var(--cyan), var(--cyan-stripe)); transform-origin: 50% 0; transform: scaleY(var(--draw, 1)); }
+  .gluten__dot { grid-column: 1; grid-row: 1; position: relative; z-index: 1; transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out); }
+  .gluten__label { grid-column: 2; grid-row: 1; align-self: center; margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-ink); }
+  .gluten__text { grid-column: 2; margin: 0; max-width: 44rem; font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem); line-height: 1.55; color: var(--ink); }
+  .gluten__text :global(.gluten__key) { color: var(--blue-bright); font-weight: 600; }
+  /* With motion, markers wait unlit until the line reaches them. */
+  .gluten.is-staged .gluten__beat:not(.is-lit) .gluten__dot { opacity: 0.35; transform: scale(0.7); }
 
   /* ---- 3 · Before you start ---- */
   .cautions :global(p:first-child strong) { display: block; max-width: 24ch; font: 500 clamp(1.5rem, 1.2rem + 1vw, 2.25rem)/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
@@ -326,7 +343,9 @@ const caps = [
   .buy__actions { justify-content: flex-end; }
 
   @media (max-width: 63.99rem) {
-    .gluten__stage { max-width: 30rem; order: 1; }
+    .gluten { grid-template-columns: 1fr; }
+    .gluten__head { position: static; }
+    .gluten__title { max-width: 20ch; }
     .steps { grid-template-columns: 1fr; }
     .directions__notes { grid-template-columns: 1fr; }
     .buy__inner { grid-template-columns: auto minmax(0, 1fr); }
@@ -343,6 +362,7 @@ const caps = [
     .formula__mark { display: block; grid-column: 1; grid-row: 1 / span 4; width: 2.6rem; padding-block-start: 0.2rem; }
     .formula__mark :global(.capsule) { display: block; width: 100%; height: auto; rotate: -24deg; }
     .formula__dot { display: none; }
+    .gluten__dot { display: block; }
     .formula__item--start .formula__name { flex-direction: row; }
   }
   @media (max-width: 40rem) {
