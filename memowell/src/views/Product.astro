@@ -46,13 +46,15 @@ const notes = new Set(ingredients.map((it) => (it.note ?? '').trim()));
 const paras = String(composition.body ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 const lead = paras[0] ?? '';
 const story = paras.slice(1).filter((p) => !notes.has(p)).join('\n\n');
-// Where each capsule floats around the bottle (per cent of the stage) and how it is turned; the side tells the
-// entrance which way to travel (out from behind the bottle). Mirrored for RTL in CSS.
+// Where each capsule floats around the bottle (its centre, per cent of the stage) and how it is turned; the side
+// tells the entrance which way to travel (out from behind the bottle). Mirrored for RTL in CSS. Proportions follow
+// the client's reference, measured at 1440 x 900 (2026-11-29): each capsule about a fifth of the bottle's height, the
+// four close round it — two at the shoulders, two at the foot — and reaching a little past the stage.
 const caps = [
-  { x: 4, y: 14, r: 36, s: 1, side: 'start' },
-  { x: 74, y: 4, r: -48, s: 0.86, side: 'end' },
-  { x: 0, y: 70, r: 22, s: 0.94, side: 'start' },
-  { x: 72, y: 66, r: -34, s: 1.08, side: 'end' },
+  { x: 13, y: 12, r: 40, s: 1, side: 'start' },
+  { x: 94, y: 1, r: -50, s: 0.9, side: 'end' },
+  { x: 5, y: 87, r: 28, s: 1.04, side: 'start' },
+  { x: 95, y: 84, r: -36, s: 1.1, side: 'end' },
 ];
 ---
 <Base locale={locale} routePath={routePath} title={page.meta_title} description={page.meta_description} fallback={fallback} status={page.status} bodyClass="page-product">
@@ -211,15 +213,19 @@ const caps = [
 
   /* Three columns on wide screens: entries | stage | entries. The list is `display: contents` so its items sit in
      the stage's grid; reading order stays row by row (start, end, start, end), as it is seen. */
-  .formula { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 27rem) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: clamp(1rem, 3vw, 3rem); align-items: center; margin-block-start: clamp(2.5rem, 5vw, 4.5rem); }
+  .formula { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, min(28rem, 38vw)) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: clamp(1.5rem, 4vw, 4rem); align-items: center; margin-block-start: clamp(2.5rem, 5vw, 4.5rem); }
   .formula__list { display: contents; list-style: none; margin: 0; padding: 0; }
-  .formula__stage { position: relative; isolation: isolate; grid-column: 2; grid-row: 1 / span 2; aspect-ratio: 0.86; }
+  /* The stage is the bottle plus a little air (the bottle is 62% of its width, as large against the page as in the
+     reference: about 280px wide at 1440); the capsules reach past it. */
+  .formula__stage { position: relative; isolation: isolate; grid-column: 2; grid-row: 1 / span 2; aspect-ratio: 0.766; }
   /* The label's shape in white behind the bottle, as the light it stands in. */
-  .formula__blob { position: absolute; z-index: -2; left: 50%; top: 50%; width: 112%; translate: -50% -50%; opacity: 0.95; filter: drop-shadow(0 30px 60px rgba(94, 207, 217, 0.18)); }
-  .formula__bottle { position: absolute; z-index: 1; left: 50%; top: 50%; width: 46%; height: auto; translate: -50% -50%; rotate: 7deg; filter: drop-shadow(0 34px 30px rgba(27, 42, 90, 0.3)); }
+  .formula__blob { position: absolute; z-index: -2; left: 50%; top: 50%; width: 120%; translate: -50% -50%; opacity: 0.95; filter: drop-shadow(0 30px 60px rgba(94, 207, 217, 0.18)); }
+  .formula__bottle { position: absolute; z-index: 1; left: 50%; top: 50%; width: 62%; height: auto; translate: -50% -50%; rotate: 7deg; filter: drop-shadow(0 34px 30px rgba(27, 42, 90, 0.3)); }
   :global([dir='rtl']) .formula__bottle { rotate: -7deg; }
   /* Each capsule floats at its place; the outer element takes the entrance, the inner one the idle float. */
-  .formula__cap { position: absolute; z-index: 0; inset-inline-start: var(--x); top: var(--y); width: calc(26% * var(--s)); rotate: var(--r); }
+  /* A capsule is about a fifth of the bottle's height: 24% of the stage's width (its drawing has a little margin). */
+  .formula__cap { position: absolute; z-index: 0; inset-inline-start: var(--x); top: var(--y); width: calc(24% * var(--s)); translate: -50% -50%; rotate: var(--r); }
+  :global([dir='rtl']) .formula__cap { translate: 50% -50%; }
   :global([dir='rtl']) .formula__cap { rotate: calc(var(--r) * -1); }
   .formula__cap-float { display: block; }
   .formula__cap :global(.capsule) { display: block; width: 100%; height: auto; filter: drop-shadow(0 16px 14px rgba(27, 42, 90, 0.22)); }
@@ -300,7 +306,7 @@ const caps = [
   @media (max-width: 56.24rem) {
     /* Narrow screens: the stage on its own, then the entries in two columns (one on phones), each led by its capsule. */
     .formula { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; column-gap: var(--s-4); row-gap: var(--s-4); }
-    .formula__stage { grid-column: 1 / -1; grid-row: auto; width: min(24rem, 92%); justify-self: center; margin-block-end: var(--s-3); }
+    .formula__stage { grid-column: 1 / -1; grid-row: auto; width: min(21rem, 76%); justify-self: center; margin-block: var(--s-3) var(--s-4); }
     .formula__item:nth-child(n) { grid-column: auto; grid-row: auto; margin: 0; justify-self: stretch; justify-items: start; text-align: start; max-width: none; grid-template-columns: auto 1fr; column-gap: 0.9rem; align-content: start; }
     .formula__item > :not(.formula__mark) { grid-column: 2; }
     .formula__mark { display: block; grid-column: 1; grid-row: 1 / span 4; width: 2.6rem; padding-block-start: 0.2rem; }
