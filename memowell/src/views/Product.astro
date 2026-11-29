@@ -14,6 +14,7 @@ import ProBand from '../components/ProBand.astro';
 import Icon from '../components/Icon.astro';
 import Capsule from '../components/Capsule.astro';
 import Photo from '../components/Photo.astro';
+import Blob from '../components/Blob.astro';
 import { getPage, getSite, section, md, mdInline, photoOf } from '../lib/content.js';
 
 const { locale, routePath } = Astro.props;
@@ -77,7 +78,7 @@ const caps = [
       </header>
       <div class="formula" data-formula>
         <div class="formula__stage" aria-hidden="true">
-          <div class="formula__blob"><svg viewBox="34 1 440 330" focusable="false"><defs><pattern id="formula-stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.2" height="9" fill="var(--cyan-stripe)" /></pattern></defs><path fill="url(#formula-stripes)" d="M232 40C300 24 384 56 398 124C412 192 364 264 300 286C236 308 160 284 128 228C96 172 164 56 232 40Z" /></svg></div>
+          <div class="formula__blob"><Blob id="formula-blob" tone="white" stripes={false} /></div>
           {caps.slice(0, ingredients.length).map((c, i) => (
             <span class="formula__cap" data-formula-cap data-side={c.side} style={`--x: ${c.x}%; --y: ${c.y}%; --r: ${c.r}deg; --s: ${c.s}`}>
               <span class="formula__cap-float" data-formula-float><Capsule id={`formula-cap-${i}`} look="round" /></span>
@@ -215,11 +216,9 @@ const caps = [
   /* The stage is the bottle plus a little air (the bottle is 62% of its width, as large against the page as in the
      reference: about 280px wide at 1440); the capsules reach past it. */
   .formula__stage { position: relative; isolation: isolate; grid-column: 2; grid-row: 1 / span 2; aspect-ratio: 0.766; }
-  /* The label's striped shape behind the bottle (client 2026-11-29: the pattern blob in place of the white one), faint
-     and wide so it reads as part of the ground: the stripes stay sharp, only their strength is low. */
-  /* The viewBox is shifted so the shape (drawn off-centre in the label's artwork) is centred on the bottle. */
-  .formula__blob { position: absolute; z-index: -2; left: 50%; top: 50%; width: 150%; translate: -50% -50%; opacity: 0.22; }
-  .formula__blob svg { display: block; width: 100%; height: auto; overflow: visible; }
+  /* The label's shape in white behind the bottle, wide and soft so it belongs to the ground (client 2026-11-29: the
+     white shape, a little clearer than the faintest pass). */
+  .formula__blob { position: absolute; z-index: -2; left: 50%; top: 50%; width: 132%; translate: -50% -50%; opacity: 0.72; filter: blur(1.5px); }
   .formula__bottle { position: absolute; z-index: 1; left: 50%; top: 50%; width: 62%; height: auto; translate: -50% -50%; rotate: 7deg; filter: drop-shadow(0 34px 30px rgba(27, 42, 90, 0.3)); }
   :global([dir='rtl']) .formula__bottle { rotate: -7deg; }
   /* Each capsule floats at its place; the outer element takes the entrance, the inner one the idle float. */
