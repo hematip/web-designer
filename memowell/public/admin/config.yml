@@ -123,6 +123,9 @@ collections:
               - { label: "Image description (alt text; leave empty if decorative)", name: alt, widget: string, required: false, i18n: true }
               - { label: "Visible note on the image", name: note, widget: string, required: false, i18n: true }
           - { label: "Active ingredient per capsule", name: per_capsule_amount, widget: string, required: false, i18n: true, hint: "Leave empty until the client confirms (open gap)." }
+          - { label: "How to take it: part labels", name: phase_labels, widget: list, required: false, i18n: true, hint: "Two short labels: over the daily step, and over the course timeline." }
+          - { label: "How to take it: meal labels", name: day_labels, widget: list, required: false, i18n: true, hint: "The three moments of the day under the capsules (from the approved step: morning, noon and evening)." }
+          - { label: "How to take it: course marks", name: course_marks, widget: list, required: false, i18n: true, hint: "Labels for the two marks on the timeline, in step order (from the approved copy: eight weeks, 24 weeks)." }
           - { label: "Before you start: point labels", name: point_labels, widget: list, required: false, i18n: true, hint: "Short labels over the points between the opening statement and the bold sub-heading, in order." }
           - { label: "Gluten note: beat labels", name: gluten_labels, widget: list, required: false, i18n: true, hint: "Three short labels over the gluten note's three beats (first sentence; next two; the rest)." }
           - label: "Ingredient details (under the composition stage)"

@@ -79,8 +79,14 @@ sections:
       width: 2000
       height: 1063
       widths: [640, 1024, 1600, 2000]
-      focus: "40% 30%"
+      focus: "30% 40%"
       alt: ""
+    # Redesign 2026-11-29 (client, bex-web-design): the first step as the daily rhythm (one capsule at each meal), the
+    # other two as a course timeline, then the packaging note and storage. Structural labels only; the approved
+    # sentences are unchanged. Week marks follow the approved copy ("about eight weeks", "at least 24 weeks").
+    phase_labels: ["Every day", "Over the weeks"]
+    day_labels: ["Morning", "Noon", "Evening"]
+    course_marks: ["Week 8", "Week 24"]
 
   # Not shown since 2026-11-29: the gluten explanation is now the closing row of the composition, told in three beats
   # without a photograph (client direction). The packshot stays here, unused, in case it is wanted again.

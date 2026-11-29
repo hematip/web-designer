@@ -69,6 +69,16 @@ const cautionWhy = cautionSubAt > 0 ? cautionParas.slice(cautionSubAt + 1).join(
 const cautionLabels: string[] = cautions.point_labels ?? [];
 const cautionIcons = ['consult', 'calendar', 'prescription'] as const;
 const cautionsPhoto = photoOf(locale, 'memowell', 'cautions');
+// How to take it (redesign 2026-11-29): step 1 is the daily rhythm, steps 2-3 the course; storage as four facts.
+const dirSteps: any[] = directions.items ?? [];
+const dirPhases: string[] = directions.phase_labels ?? [];
+const dirDay: string[] = directions.day_labels ?? [];
+const dirMarks: string[] = directions.course_marks ?? [];
+// The timeline runs from the first capsule to week 32 (it fades out: the course goes on); marks sit at their week.
+const markWeeks = dirMarks.map((m) => Number((m.match(/\d+/) ?? [0])[0]));
+const markPos = (w: number) => Math.round((w / 32) * 1000) / 10;
+const storageFacts = String(storage.body ?? '').split(/(?<=[.?!])\s+/).map((t) => t.trim()).filter(Boolean);
+const storageIcons = ['thermometer', 'shade', 'lock', 'calendar'] as const;
 // Where each capsule floats around the bottle (its centre, per cent of the stage) and how it is turned; the side
 // tells the entrance which way to travel (out from behind the bottle). Mirrored for RTL in CSS. Proportions follow
 // the client's reference, measured at 1440 x 900 (2026-11-29): each capsule about a fifth of the bottle's height, the
@@ -193,31 +203,75 @@ const caps = [
     </div>
   </section>
 
-  <!-- 4 · How to take it: the photograph, then three steps on hairlines; the label note and storage close it (storage
-       moved here from beside the cautions, 2026-11-29: keeping the capsules follows taking them). -->
-  <section class="section p-sec directions" id="directions" aria-labelledby="directions-title">
+  <!-- 4 · How to take it (redesign 2026-11-29, client, bex-web-design). Three parts, each in the page's own language:
+       the daily rhythm (the meal photograph with the label's arched corner and its stripe shape; beside it the first
+       step as a statement and the real capsule at morning, noon and evening), the course (a timeline from the first
+       capsule that fills with the scroll and lights week 8 and week 24 as it reaches them, steps 2 and 3 under their
+       marks), and the close (the packaging note and storage as four facts on a pale panel). Approved sentences
+       unchanged. Reduced motion and no-JS: the resolved section, the timeline full. -->
+  <section class="section p-sec directions" id="directions" aria-labelledby="directions-title" data-directions>
     <div class="wrap">
-      <div class="ed-head" data-reveal>
-        <h2 id="directions-title" class="ed-title">{directions.heading}</h2>
+      <div class="dir__top">
+        {directionsPhoto && (
+          <div class="dir__media">
+            <div class="dir__pattern" aria-hidden="true"><svg viewBox="0 0 440 330" focusable="false"><defs><pattern id="dir-stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.2" height="9" fill="var(--cyan-stripe)" /></pattern></defs><path fill="url(#dir-stripes)" d="M232 40C300 24 384 56 398 124C412 192 364 264 300 286C236 308 160 284 128 228C96 172 164 56 232 40Z" /></svg></div>
+            <div class="dir__photo" data-dir-photo><Photo photo={directionsPhoto} variant="card" sizes="(min-width: 64rem) 640px, 92vw" /></div>
+          </div>
+        )}
+        <div class="dir__copy">
+          <h2 id="directions-title" class="ed-title">{directions.heading}</h2>
+          {dirSteps[0] && (
+            <div class="dir__daily">
+              {dirPhases[0] && <p class="dir__kicker">{dirPhases[0]}</p>}
+              <h3 class="dir__statement">{dirSteps[0].title}</h3>
+              <p class="dir__body" data-text-emphasis>{dirSteps[0].body}</p>
+              {dirDay.length > 0 && (
+                <ol class="dir__day" role="list" data-dir-day>
+                  {dirDay.map((d, i) => (
+                    <li class="dir__meal">
+                      <span class="dir__cap" aria-hidden="true" data-dir-cap><Capsule id={`dir-cap-${i}`} look="round" /></span>
+                      <span class="dir__meal-label">{d}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          )}
+        </div>
       </div>
-      {directionsPhoto && <div class="directions__photo ed-photo" data-reveal><Photo photo={directionsPhoto} variant="landscape" sizes="(min-width: 90rem) 1360px, 94vw" /></div>}
-      <ol class="steps" role="list">
-        {directions.items.map((item: any, i: number) => (
-          <li class="step" data-reveal>
-            <p class="step__num" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
-              {i === 0 && <span class="step__art"><span class="step__art-inner"><Capsule id="step-cap" /></span></span>}
-            </p>
-            <h3>{item.title}</h3>
-            <p class="step__body">{item.body}</p>
-          </li>
-        ))}
-      </ol>
-      <div class="directions__notes">
+
+      {dirSteps.length > 1 && (
+        <div class="dir__course" data-course style={`--marks: ${dirSteps.length - 1}`}>
+          {dirPhases[1] && <p class="dir__kicker">{dirPhases[1]}</p>}
+          <div class="dir__track" aria-hidden="true">
+            <span class="dir__fill"></span>
+            {markWeeks.map((w, i) => <span class="formula__dot dir__dot" data-course-dot style={`--at: ${markPos(w)}%`}></span>)}
+          </div>
+          <ol class="dir__marks" role="list">
+            {dirSteps.slice(1).map((st, i) => (
+              <li class="dir__mark" data-course-mark style={`--at: ${markPos(markWeeks[i] ?? 0)}%`}>
+                <span class="formula__dot dir__dot dir__dot--inline" aria-hidden="true"></span>
+                {dirMarks[i] && <p class="dir__when">{dirMarks[i]}</p>}
+                <h3 class="dir__mark-title">{st.title}</h3>
+                <p class="dir__mark-body" data-text-emphasis>{st.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+
+      <div class="dir__close">
         <div class="ed-aside label-note" data-reveal><Icon name="info" /><div class="prose" set:html={md(directions.body)} /></div>
-        <aside class="ed-aside storage" id="storage" data-reveal aria-labelledby="storage-title">
-          <h3 id="storage-title">{storage.heading}</h3>
-          <div class="prose" set:html={md(storage.body)} />
+        <aside class="storage" id="storage" aria-labelledby="storage-title">
+          <h3 id="storage-title" class="storage__title">{storage.heading}</h3>
+          <ul class="storage__facts" role="list">
+            {storageFacts.map((f, i) => (
+              <li class="storage__fact" data-storage-fact>
+                <span class="storage__icon" aria-hidden="true">{storageIcons[i] && <Icon name={storageIcons[i]} />}</span>
+                <span class="storage__text">{f}</span>
+              </li>
+            ))}
+          </ul>
         </aside>
       </div>
     </div>
@@ -326,40 +380,64 @@ const caps = [
   .p-detail__body { max-width: 44rem; }
   @media (max-width: 47.99rem) { .p-detail { grid-template-columns: 1fr; } }
 
-  /* ---- 4 · How to take it ---- */
-  .directions .wrap { display: grid; gap: var(--s-5); justify-items: start; }
-  .directions__photo { width: 100%; }
-  .directions__photo :global(.photo) { aspect-ratio: 21 / 9; }
-  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); width: 100%; }
-  .step { position: relative; display: grid; gap: var(--s-2); align-content: start; padding-block: var(--s-4) var(--s-3); border-block-start: 1px solid var(--line-strong); }
-  .step__num { display: flex; align-items: center; gap: var(--s-3); font: 800 clamp(3rem, 2rem + 3vw, 4.75rem)/0.9 var(--font-display); letter-spacing: -0.03em; color: var(--blue-bright); }
-  .step__art { display: block; width: 6.5rem; aspect-ratio: 220 / 90; }
-  .step__art-inner { display: block; width: 100%; height: 100%; rotate: -20deg; filter: drop-shadow(0 10px 10px rgba(20, 30, 80, 0.25)); }
-  .step h3 { max-width: 16ch; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); line-height: 1.15; letter-spacing: -0.02em; }
-  .step__body { color: var(--ink-soft); max-width: 30rem; }
-  /* The label note and storage close the directions side by side. */
-  .directions__notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-4); width: 100%; align-items: start; }
-  .label-note { grid-template-columns: auto 1fr; column-gap: var(--s-2); max-width: 46rem; }
+  /* ---- 4 · How to take it: the daily rhythm, the course, the close ---- */
+  .directions { overflow-x: clip; }
+  .dir__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-5); align-items: center; }
+  .dir__media { grid-column: 1 / span 6; position: relative; isolation: isolate; }
+  .dir__photo :global(.photo) { aspect-ratio: 3 / 2; border-radius: var(--r-m); border-start-end-radius: clamp(4rem, 9vw, 9rem); box-shadow: none; }
+  /* The label's striped shape behind the photograph's arched corner, as in "Before you start" (mirrored side). */
+  .dir__pattern { position: absolute; z-index: -1; inset-inline-end: -16%; top: -22%; width: 64%; opacity: 0.24; pointer-events: none; }
+  .dir__pattern svg { display: block; width: 100%; height: auto; overflow: visible; }
+  :global([dir='rtl']) .dir__pattern svg { transform: scaleX(-1); }
+  .dir__copy { grid-column: 8 / span 5; display: grid; gap: var(--s-4); justify-items: start; }
+  .dir__daily { display: grid; gap: var(--s-2); justify-items: start; }
+  .dir__kicker { margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-ink); }
+  .dir__statement { margin: 0; max-width: 20ch; font: 500 clamp(1.5rem, 1.15rem + 1.1vw, 2.25rem)/1.22 var(--font-display); letter-spacing: -0.018em; color: var(--ink); text-wrap: balance; }
+  .dir__body { margin: 0; max-width: 32rem; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.55; }
+  /* Morning, noon, evening: the real capsule in a white disc on a cyan ring, on a dotted line in the label's cyan. */
+  .dir__day { position: relative; list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 26rem); }
+  .dir__day::before { content: ''; position: absolute; inset-inline: 16.6%; top: 2.25rem; height: 2px; background: repeating-linear-gradient(90deg, var(--cyan-stripe) 0 6px, transparent 6px 12px); transform-origin: 0 50%; transform: scaleX(var(--line, 1)); }
+  :global([dir='rtl']) .dir__day::before { transform-origin: 100% 50%; }
+  .dir__meal { position: relative; display: grid; justify-items: center; gap: 0.65rem; }
+  .dir__cap { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.4rem rgba(6, 178, 200, 0.12), 0 14px 24px -14px rgba(27, 42, 90, 0.35); }
+  .dir__cap :global(.capsule) { display: block; width: 2.9rem; height: auto; rotate: -28deg; }
+  .dir__meal-label { font: 700 0.9375rem/1.2 var(--font-display); color: var(--ink); }
+
+  /* The course: a track from the first capsule to week 32 that fills with the scroll (--course, 0..1; full without
+     motion), the two marks on it, and steps 2 and 3 centred under their marks. */
+  .dir__course { display: grid; gap: var(--s-4); margin-block-start: clamp(4rem, 8vw, 7rem); padding-block-start: var(--s-5); border-block-start: 1px solid var(--line-strong); }
+  .dir__track { position: relative; height: 1.6rem; }
+  .dir__track::before, .dir__fill { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 4px; }
+  .dir__track::before { background: linear-gradient(90deg, rgba(36, 54, 119, 0.12) 85%, transparent); }
+  .dir__fill { background: linear-gradient(90deg, var(--cyan), var(--cyan-stripe) 85%, transparent); transform-origin: 0 50%; transform: scaleX(var(--course, 1)); }
+  :global([dir='rtl']) .dir__fill { transform-origin: 100% 50%; background: linear-gradient(270deg, var(--cyan), var(--cyan-stripe) 85%, transparent); }
+  :global([dir='rtl']) .dir__track::before { background: linear-gradient(270deg, rgba(36, 54, 119, 0.12) 85%, transparent); }
+  .dir__dot { position: absolute; top: 50%; inset-inline-start: var(--at); translate: -50% -50%; transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out); }
+  :global([dir='rtl']) .dir__dot { translate: 50% -50%; }
+  .dir__marks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--marks), minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 4rem); }
+  .dir__mark { display: grid; justify-items: center; text-align: center; gap: var(--s-2); align-content: start; max-width: 28rem; margin-inline: auto; }
+  .dir__dot--inline { display: none; }
+  .dir__when { margin: 0; font: 800 clamp(1.75rem, 1.3rem + 1.4vw, 2.75rem)/1 var(--font-display); letter-spacing: -0.02em; color: var(--blue-bright); }
+  .dir__mark-title { margin: 0; font: 700 clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem)/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
+  .dir__mark-body { margin: 0; color: var(--ink-soft); line-height: 1.6; }
+  /* With motion, a mark waits unlit until the fill reaches it. */
+  .dir__course.is-staged [data-course-dot]:not(.is-lit) { opacity: 0.35; transform: scale(0.7); }
+  .dir__course.is-staged .dir__mark:not(.is-lit) .dir__when { color: rgba(18, 74, 149, 0.35); }
+  .dir__when { transition: color 0.5s var(--ease-out); }
+
+  /* The close: the packaging note on the start side; storage as four facts on a pale sky panel with the label's
+     arched corner. */
+  .dir__close { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-4); align-items: start; margin-block-start: clamp(3.5rem, 7vw, 6rem); }
+  .label-note { grid-column: 1 / span 4; grid-template-columns: auto 1fr; column-gap: var(--s-2); }
   .label-note :global(svg) { width: 1.6rem; height: 1.6rem; color: var(--blue); margin-top: 0.2rem; }
   .label-note :global(.prose) { max-width: none; }
-
-  /* ---- Why gluten-free: the closing row of the composition, three beats on a cyan line ---- */
-  .gluten { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-4); padding-block-start: var(--s-5); border-block-start: 1px solid var(--line-strong); }
-  .gluten__head { align-self: start; position: sticky; top: calc(var(--header-h) + 2rem); }
-  .gluten__title { max-width: none; margin: 0; font: 700 clamp(1.625rem, 1.2rem + 1.1vw, 2.25rem)/1.12 var(--font-display); letter-spacing: -0.022em; color: var(--ink); text-wrap: balance; }
-  .gluten__beats { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
-  /* Each beat: its marker on the line, a small label, then the text. The line runs from this marker to the next one
-     (--draw scales it in as the beat is read; whole without motion). */
-  .gluten__beat { --dot: 1.6rem; position: relative; display: grid; grid-template-columns: var(--dot) minmax(0, 1fr); column-gap: 1rem; row-gap: 0.35rem; }
-  .gluten__beat:not(:last-child)::before { content: ''; position: absolute; inset-inline-start: calc(var(--dot) / 2 - 1px); top: calc(var(--dot) / 2); bottom: calc(-1 * var(--s-4) - var(--dot) / 2); width: 2px; border-radius: 2px; background: linear-gradient(var(--cyan), var(--cyan-stripe)); transform-origin: 50% 0; transform: scaleY(var(--draw, 1)); }
-  .gluten__dot { grid-column: 1; grid-row: 1; position: relative; z-index: 1; transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out); }
-  .gluten__label { grid-column: 2; grid-row: 1; align-self: center; margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-ink); }
-  .gluten__text { grid-column: 2; margin: 0; max-width: 44rem; font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem); line-height: 1.55; color: var(--ink); }
-  .gluten__text :global(.gluten__key) { color: var(--blue-bright); font-weight: 600; }
-  /* With motion, markers wait unlit until the line reaches them. */
-  .gluten.is-staged .gluten__beat:not(.is-lit) .gluten__dot { opacity: 0.35; transform: scale(0.7); }
-
-  .storage h3 { font: 700 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
+  .storage { grid-column: 6 / span 7; display: grid; gap: var(--s-3); padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--r-m); border-start-start-radius: clamp(2.5rem, 5vw, 4rem); background: linear-gradient(165deg, var(--paper-2) 0%, var(--sky) 100%); }
+  .storage__title { margin: 0; font: 700 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
+  .storage__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-4); }
+  .storage__fact { display: grid; grid-template-columns: auto 1fr; column-gap: 0.85rem; align-items: center; }
+  .storage__icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--cyan-ink); background: #fff; box-shadow: 0 0 0 0.3rem rgba(6, 178, 200, 0.12); }
+  .storage__icon :global(svg) { width: 1.35rem; height: 1.35rem; }
+  .storage__text { color: var(--ink); line-height: 1.45; }
   /* ---- 3 · Before you start: statement and note beside the consultation, then three things to check ---- */
   .cautions__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-5); align-items: center; }
   .cautions__copy { grid-column: 1 / span 5; display: grid; gap: var(--s-3); justify-items: start; }
@@ -403,8 +481,10 @@ const caps = [
     .gluten { grid-template-columns: 1fr; }
     .gluten__head { position: static; }
     .gluten__title { max-width: 20ch; }
-    .steps { grid-template-columns: 1fr; }
-    .directions__notes { grid-template-columns: 1fr; }
+    .dir__media, .dir__copy { grid-column: 1 / -1; }
+    .dir__media { max-width: 40rem; }
+    .dir__pattern { top: -12%; inset-inline-end: -14%; width: 64%; }
+    .label-note, .storage { grid-column: 1 / -1; }
     .cautions__copy, .cautions__media { grid-column: 1 / -1; }
     .cautions__media { max-width: 40rem; }
     .cautions__pattern { top: -12%; inset-inline-start: -14%; width: 64%; }
@@ -425,6 +505,18 @@ const caps = [
     .formula__dot { display: none; }
     .gluten__dot { display: block; }
     .formula__item--start .formula__name { flex-direction: row; }
+  }
+  @media (max-width: 47.99rem) {
+    /* Narrow screens: the course becomes a vertical line on the start side, each mark's dot on it (as the gluten
+       beats); the horizontal track is not shown. */
+    .dir__track { display: none; }
+    .dir__marks { grid-template-columns: 1fr; row-gap: var(--s-4); padding-inline-start: 2.25rem; position: relative; }
+    .dir__marks::before { content: ''; position: absolute; inset-inline-start: calc(0.8rem - 1px); top: 0.8rem; bottom: 0; width: 2px; background: linear-gradient(var(--cyan), var(--cyan-stripe) 80%, transparent); transform-origin: 50% 0; transform: scaleY(var(--course, 1)); }
+    .dir__mark { position: relative; justify-items: start; text-align: start; margin: 0; max-width: none; }
+    .dir__dot--inline { display: block; position: absolute; inset-inline-start: -2.25rem; top: 0.35rem; translate: 0 0; }
+    :global([dir='rtl']) .dir__dot--inline { translate: 0 0; }
+    .dir__course.is-staged .dir__mark:not(.is-lit) .dir__dot--inline { opacity: 0.35; transform: scale(0.7); }
+    .storage__facts { grid-template-columns: 1fr; }
   }
   @media (max-width: 40rem) {
     .formula { grid-template-columns: 1fr; }

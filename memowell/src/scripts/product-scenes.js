@@ -137,6 +137,76 @@ mm.add(MQ.motion, () => {
   };
 });
 
+// 4 · How to take it (redesign 2026-11-29): the meal photograph opens from its arched corner; the dotted line between
+//     morning, noon and evening draws and a capsule drops into each disc in turn; the course timeline fills with the
+//     scroll and each mark (week 8, week 24) lights when the fill reaches it; the storage facts rise in turn. The
+//     entrances replay on every entry; the timeline follows the scroll both ways. Reduced motion and no-JS: resolved.
+mm.add(MQ.motion, () => {
+  const section = one('[data-directions]');
+  if (!section) return;
+  const rtl = document.documentElement.dir === 'rtl';
+  const replay = (tl, trigger, start) => ScrollTrigger.create({
+    trigger, start, end: 'bottom top',
+    onEnter: () => tl.restart(), onEnterBack: () => tl.restart(),
+    onLeave: () => tl.pause(0), onLeaveBack: () => tl.pause(0),
+  });
+  const made = [];
+  const triggers = [];
+
+  const photo = one('[data-dir-photo]', section);
+  const img = photo && one('img', photo);
+  if (photo) {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(photo, { clipPath: rtl ? 'inset(0% 100% 100% 0% round 0px)' : 'inset(0% 0% 100% 100% round 0px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.4, ease: 'expo.inOut', clearProps: 'clipPath' }, 0);
+    if (img) tl.fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, 0.1);
+    made.push(tl); triggers.push(replay(tl, photo, 'top 80%'));
+  }
+
+  const day = one('[data-dir-day]', section);
+  const caps = all('[data-dir-cap]', section);
+  if (day && caps.length) {
+    const inner = caps.map((c) => one('.capsule', c)).filter(Boolean);
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(day, { '--line': 0 }, { '--line': 1, duration: 0.9, ease: 'power2.inOut' }, 0)
+      .from(caps, { scale: 0.6, opacity: 0, duration: 0.6, ease: 'back.out(1.8)', stagger: 0.22 }, 0.1)
+      .from(inner, { y: -26, rotation: 50, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.22 }, 0.25);
+    made.push(tl); triggers.push(replay(tl, day, 'top 88%'));
+  }
+
+  const course = one('[data-course]', section);
+  if (course) {
+    const dots = all('[data-course-dot]', course);
+    const marks = all('[data-course-mark]', course);
+    const at = marks.map((m) => parseFloat(m.style.getPropertyValue('--at')) / 100 || 0);
+    course.classList.add('is-staged');
+    const set = (p) => {
+      course.style.setProperty('--course', p.toFixed(4));
+      at.forEach((a, i) => { const lit = p >= a - 0.005; dots[i]?.classList.toggle('is-lit', lit); marks[i]?.classList.toggle('is-lit', lit); });
+    };
+    set(0);
+    // Wide screens read the timeline as it crosses the middle of the viewport; on narrow screens the vertical line
+    // follows the marks as they are read.
+    const wide = window.matchMedia('(min-width: 48rem)').matches;
+    triggers.push(ScrollTrigger.create({
+      trigger: course, start: wide ? 'top 75%' : 'top 70%', end: wide ? 'top 25%' : 'bottom 55%', scrub: 0.5,
+      onUpdate: (self) => set(self.progress),
+    }));
+    made.push({ kill: () => { course.classList.remove('is-staged'); course.style.removeProperty('--course'); [...dots, ...marks].forEach((e) => e.classList.remove('is-lit')); } });
+  }
+
+  const facts = all('[data-storage-fact]', section);
+  if (facts.length) {
+    const tl = gsap.timeline({ paused: true });
+    tl.from(facts, { opacity: 0, y: 28, duration: 0.9, ease: 'expo.out', stagger: 0.1 }, 0);
+    made.push(tl); triggers.push(replay(tl, facts[0].parentElement, 'top 88%'));
+  }
+
+  return () => {
+    triggers.forEach((t) => t.kill()); made.forEach((t) => t.kill());
+    gsap.set([photo, img, day, ...caps, ...caps.map((c) => one('.capsule', c)), ...facts].filter(Boolean), { clearProps: 'opacity,transform,clipPath,--line' });
+  };
+});
+
 // (The capsule stage and its handoff, 2026-11-28 first pass, stay available for a page that marks [data-cap-stage].)
 mm.add({ motion: MQ.motion, desktop: MQ.desktop }, (ctx) => {
   if (!ctx.conditions.motion) return;
