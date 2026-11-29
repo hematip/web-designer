@@ -101,6 +101,42 @@ mm.add(MQ.motion, () => {
   };
 });
 
+// 3 · Before you start (redesign 2026-11-29): the consulting-room photograph opens from its arched corner (clip-path,
+//     with a slight settle of the image inside), then the three cards rise in turn and each icon ring pops in. Replayed
+//     on every entry, reset once off screen, like the composition. The statement arrives line by line and the
+//     supervision note brightens as read (shared text motion). Reduced motion and no-JS: the resolved section.
+mm.add(MQ.motion, () => {
+  const section = one('[data-cautions]');
+  if (!section) return;
+  const photo = one('[data-cautions-photo]', section);
+  const img = photo && one('img', photo);
+  const points = all('[data-cautions-point]', section);
+  const icons = points.map((p) => one('.cautions__icon', p)).filter(Boolean);
+  const replay = (tl, trigger, start) => ScrollTrigger.create({
+    trigger, start, end: 'bottom top',
+    onEnter: () => tl.restart(), onEnterBack: () => tl.restart(),
+    onLeave: () => tl.pause(0), onLeaveBack: () => tl.pause(0),
+  });
+  const made = [];
+  if (photo) {
+    const rtl = document.documentElement.dir === 'rtl';
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(photo, { clipPath: rtl ? 'inset(0% 0% 100% 100% round 0px)' : 'inset(0% 100% 100% 0% round 0px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.4, ease: 'expo.inOut', clearProps: 'clipPath' }, 0);
+    if (img) tl.fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, 0.1);
+    made.push([tl, replay(tl, photo, 'top 80%')]);
+  }
+  if (points.length) {
+    const tl = gsap.timeline({ paused: true });
+    tl.from(points, { opacity: 0, y: 48, duration: 1, ease: 'expo.out', stagger: 0.14 }, 0)
+      .from(icons, { scale: 0.4, opacity: 0, duration: 0.7, ease: 'back.out(2)', stagger: 0.14 }, 0.2);
+    made.push([tl, replay(tl, points[0].parentElement, 'top 85%')]);
+  }
+  return () => {
+    made.forEach(([tl, st]) => { st.kill(); tl.kill(); });
+    gsap.set([photo, img, ...points, ...icons].filter(Boolean), { clearProps: 'opacity,transform,clipPath' });
+  };
+});
+
 // (The capsule stage and its handoff, 2026-11-28 first pass, stay available for a page that marks [data-cap-stage].)
 mm.add({ motion: MQ.motion, desktop: MQ.desktop }, (ctx) => {
   if (!ctx.conditions.motion) return;

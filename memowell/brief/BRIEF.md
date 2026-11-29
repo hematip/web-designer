@@ -541,6 +541,8 @@ The two ingredient texts are descriptive only — what the ingredient is and whe
 
 *Note (2026-11-29, agency proposal, entered at the client's direction, PENDING CLIENT APPROVAL):* the sub-heading "When should Memowell® not be taken?" becomes "Why under a doctor's supervision?". The paragraph under it does not list contraindications: it describes the early digestive symptoms and concludes that, the active ingredient being highly concentrated, Memowell® is best taken under a doctor's supervision with caution in pregnancy and breastfeeding. The heading now names what the paragraph says; the paragraph is unchanged.
 
+*Note (2026-11-29, redesign):* the section is laid out as the opening statement with the supervision note under it, beside a consultation photograph, then the three sentences between them as cards with new labels: "Check your health history" (liver, kidney, heart…), "Watch the first days" (mild digestive discomfort…), "Keep your prescriptions" (do not change or stop a prescribed medicine…). Labels are structural microcopy, no claim, for agency approval. Every approved sentence is unchanged.
+
 **5. Storage**
 > ## What are the storage conditions for Memowell®?
 >

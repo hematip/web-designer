@@ -97,6 +97,18 @@ sections:
 
   - id: cautions
     heading: "Before you start"
+    # Redesign 2026-11-29 (client, with the bex-web-design skill): the opening statement beside a consultation
+    # photograph, the three things to check as labelled points (point_labels, in order), and the supervision note.
+    # The photograph is `researcher-lab` (illustrative, AI-generated; official bottle cutout composited on the shelf;
+    # unused since 2026-11-22). Needs client approval: see README.
+    photo:
+      src: "/img/photos/researcher-lab"
+      width: 1600
+      height: 1197
+      widths: [640, 1024, 1600]
+      focus: "50% 45%"
+      alt: ""
+    point_labels: ["Check your health history", "Watch the first days", "Keep your prescriptions"]
     body: |-
       **Take Memowell® under a doctor's supervision, and take particular care during pregnancy or breastfeeding.**
 
