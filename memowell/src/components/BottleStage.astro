@@ -1,9 +1,9 @@
 ---
 // The official front-view bottle inside a glass frame (2026-11-29, client): a rounded panel over the page head's
-// gradient, colourless, with a thin light rim. Inside it the light follows the cursor: a sheen that tracks the
-// pointer exactly, and the label's two organic shapes drifting behind it at their own depth (--lx/--ly, written by
-// product-scenes.js). Without a fine pointer, with reduced motion or without JS the light rests where the HTML
-// puts it. Decorative only; the bottle is the official cutout, never redrawn.
+// gradient, colourless, with a thin light rim. Behind the bottle stand the label's two organic shapes as soft
+// light gradients: they follow the cursor at their own depth (--lx/--ly, written by product-scenes.js) and reach a
+// little past the frame. Without a fine pointer, with reduced motion or without JS they rest where the HTML puts
+// them. Decorative only; the bottle is the official cutout, never redrawn.
 import Blob from './Blob.astro';
 interface Props { alt?: string; id: string }
 const { alt = '', id } = Astro.props;
@@ -13,7 +13,6 @@ const { alt = '', id } = Astro.props;
     <div class="bottle-stage__shape bottle-stage__shape--white"><Blob id={`${id}-white`} tone="white" stripes={false} /></div>
     <div class="bottle-stage__shape bottle-stage__shape--cyan"><Blob id={`${id}-cyan`} tone="cyan" stripes={false} /></div>
   </div>
-  <span class="bottle-stage__sheen" aria-hidden="true"></span>
   <img src="/img/bottle-560.webp" srcset="/img/bottle-360.webp 360w, /img/bottle-560.webp 560w, /img/bottle-820.webp 820w" sizes="(min-width: 64rem) 300px, 56vw" width="895" height="1713" alt={alt} />
 </div>
 <style>
@@ -23,27 +22,23 @@ const { alt = '', id } = Astro.props;
      over this dark gradient that read as a cream veil, so the film is lighter and the frost carries the panel. */
   .bottle-stage {
     position: relative; isolation: isolate; display: grid; place-items: center; max-width: 30rem; margin-inline: auto;
-    aspect-ratio: 0.9; overflow: hidden; border-radius: var(--r-l);
+    aspect-ratio: 0.9; border-radius: var(--r-l);
     background: rgba(255, 255, 255, 0.14);
     backdrop-filter: blur(18px) brightness(1.04); -webkit-backdrop-filter: blur(18px) brightness(1.04);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 40px 70px -40px rgba(6, 12, 51, 0.5);
   }
-  /* The lights live inside the glass and fade out before its rim: `closest-side` puts the mask's transparent stop on
-     the nearest edge, so nothing is ever cut into a straight edge. */
-  .bottle-stage__mark { position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  /* The lights reach a little past the glass (client 2026-11-29) and fade out on their own: `closest-side` puts the
+     mask's transparent stop on the nearest edge of this box, so nothing is ever cut into a straight edge. */
+  .bottle-stage__mark { position: absolute; z-index: -1; inset: -13%; pointer-events: none;
     -webkit-mask-image: radial-gradient(closest-side, #000 46%, rgba(0, 0, 0, 0.5) 76%, transparent 99%);
     mask-image: radial-gradient(closest-side, #000 46%, rgba(0, 0, 0, 0.5) 76%, transparent 99%);
     -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
   /* The label's shapes as soft lights, blurred wide and blended as light. */
-  .bottle-stage__shape { position: absolute; left: 50%; top: 50%; opacity: 0.55; filter: blur(44px) saturate(1.1); mix-blend-mode: screen; will-change: translate; }
-  .bottle-stage__shape :global(.blob) { filter: drop-shadow(0 0 60px rgba(94, 207, 217, 0.35)); }
-  /* Each shape follows the cursor at its own depth, one with it and one against it (--lx/--ly rest at 50%/44%). */
-  .bottle-stage__shape--white { width: 150%; opacity: 0.22; translate: calc(-50% + (var(--lx, 50%) - 50%) * 0.1) calc(-52% + (var(--ly, 44%) - 44%) * 0.1); }
-  .bottle-stage__shape--cyan { width: 125%; rotate: -24deg; opacity: 0.46; translate: calc(-62% + (var(--lx, 50%) - 50%) * -0.14) calc(-28% + (var(--ly, 44%) - 44%) * -0.14); }
-  :global([dir='rtl']) .bottle-stage__shape--cyan { rotate: 24deg; translate: calc(-38% + (var(--lx, 50%) - 50%) * -0.14) calc(-28% + (var(--ly, 44%) - 44%) * -0.14); }
-  /* The sheen: the glass catching the light exactly where the cursor is. */
-  .bottle-stage__sheen { position: absolute; z-index: 0; inset: 0; pointer-events: none; mix-blend-mode: screen; filter: blur(26px);
-    background: radial-gradient(32% 30% at var(--lx, 50%) var(--ly, 44%), rgba(140, 228, 238, 0.5), rgba(94, 207, 217, 0.2) 48%, transparent 76%); }
+  .bottle-stage__shape { position: absolute; left: 50%; top: 50%; opacity: 0.55; filter: blur(34px) saturate(1.1); mix-blend-mode: screen; will-change: translate; }
+  .bottle-stage__shape :global(.blob) { filter: drop-shadow(0 0 44px rgba(94, 207, 217, 0.35)); }
+  /* Both shapes travel toward the cursor, the nearer one faster, so the light has depth (--lx/--ly rest at 50%/44%). */
+  .bottle-stage__shape--white { width: 104%; opacity: 0.22; translate: calc(-50% + (var(--lx, 50%) - 50%) * 0.16) calc(-52% + (var(--ly, 44%) - 44%) * 0.16); }
+  .bottle-stage__shape--cyan { width: 82%; rotate: -24deg; opacity: 0.46; translate: calc(-62% + (var(--lx, 50%) - 50%) * 0.3) calc(-28% + (var(--ly, 44%) - 44%) * 0.3); }
+  :global([dir='rtl']) .bottle-stage__shape--cyan { rotate: 24deg; translate: calc(-38% + (var(--lx, 50%) - 50%) * 0.3) calc(-28% + (var(--ly, 44%) - 44%) * 0.3); }
   .bottle-stage img { position: relative; z-index: 1; width: 46%; filter: drop-shadow(0 30px 34px rgba(20, 30, 80, 0.45)); }
-  @media (prefers-reduced-motion: reduce) { .bottle-stage__sheen { opacity: 0.7; } }
 </style>
