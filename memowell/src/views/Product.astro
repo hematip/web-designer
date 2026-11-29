@@ -216,8 +216,9 @@ const caps = [
   /* The stage is the bottle plus a little air (the bottle is 62% of its width, as large against the page as in the
      reference: about 280px wide at 1440); the capsules reach past it. */
   .formula__stage { position: relative; isolation: isolate; grid-column: 2; grid-row: 1 / span 2; aspect-ratio: 0.766; }
-  /* The label's shape in white behind the bottle, as the light it stands in. */
-  .formula__blob { position: absolute; z-index: -2; left: 50%; top: 50%; width: 120%; translate: -50% -50%; opacity: 0.95; filter: drop-shadow(0 30px 60px rgba(94, 207, 217, 0.18)); }
+  /* The label's shape in white behind the bottle, faint and wide so it reads as part of the ground, a pattern in
+     the wash rather than an object (client 2026-11-29): half strength, softened edge, no shadow. */
+  .formula__blob { position: absolute; z-index: -2; left: 50%; top: 50%; width: 132%; translate: -50% -50%; opacity: 0.5; filter: blur(2px); }
   .formula__bottle { position: absolute; z-index: 1; left: 50%; top: 50%; width: 62%; height: auto; translate: -50% -50%; rotate: 7deg; filter: drop-shadow(0 34px 30px rgba(27, 42, 90, 0.3)); }
   :global([dir='rtl']) .formula__bottle { rotate: -7deg; }
   /* Each capsule floats at its place; the outer element takes the entrance, the inner one the idle float. */

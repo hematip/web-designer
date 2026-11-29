@@ -10,10 +10,11 @@ const all = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 // 1 · What's inside (2026-11-29, client: the motion of the VitaBoost "Inside every formula" section, measured on
 //     that page): when the stage comes into view the head rises 50px into place, the bottle rises 300px as it fades in,
-//     the capsules slide 100px out from behind it to their places, and the entries rise 50px row by row; all on a soft
-//     spring-like ease, played once. On wide screens the stage then holds for a moment (about 300px of scroll) while
-//     the entries are read. Once in place the capsules float, slowly, each on its own beat. Reduced motion and no-JS:
-//     the resolved composition, no hold, no float.
+//     the capsules slide 100px out from behind it to their places, and the entries rise 50px row by row, on a soft
+//     spring-like ease. It plays every time the section comes into view, scrolling down or back up, and resets once
+//     it has left the screen (client, later the same day: the reference's play-once felt broken). On wide screens the
+//     stage holds for a moment (about 300px of scroll) while the entries are read. The capsules float slowly, each on
+//     its own beat. Reduced motion and no-JS: the resolved composition, no hold, no float.
 mm.add(MQ.motion, () => {
   const section = one('[data-inside]');
   const formula = one('[data-formula]', section ?? document);
@@ -28,19 +29,28 @@ mm.add(MQ.motion, () => {
   const wide = window.matchMedia('(min-width: 56.25rem)').matches;
   const ease = 'expo.out';
 
-  const intro = gsap.from(head, { opacity: 0, y: 50, duration: 1, ease, stagger: 0.08, scrollTrigger: { trigger: section, start: 'top 80%', once: true } });
+  // Replays on every entry, from either direction; back to the start only once fully off screen, so it never
+  // resets in view.
+  const replay = (tl, trigger, start, end) => ScrollTrigger.create({
+    trigger, start, end,
+    onEnter: () => tl.restart(), onEnterBack: () => tl.restart(),
+    onLeave: () => tl.pause(0), onLeaveBack: () => tl.pause(0),
+  });
+
+  const intro = gsap.timeline({ paused: true });
+  intro.from(head, { opacity: 0, y: 50, duration: 1, ease, stagger: 0.08 });
+  const introST = replay(intro, section.querySelector('.p-inside__head'), 'top 92%', 'bottom top');
 
   // Out from behind the bottle: a capsule on the start side begins 100px toward the centre (+x in LTR), one on the
   // end side 100px the other way; mirrored in RTL.
   const inward = (el) => (el.dataset.side === 'start' ? 1 : -1) * (rtl ? -1 : 1) * (wide ? 100 : 60);
-  const float = [];
-  const tl = gsap.timeline({
-    scrollTrigger: { trigger: formula, start: wide ? 'top 72%' : 'top 82%', once: true },
-    onComplete: () => floats.forEach((el, i) => float.push(gsap.to(el, { y: i % 2 ? 7 : -7, rotation: i % 2 ? -2 : 2, duration: 3.2 + i * 0.45, ease: 'sine.inOut', yoyo: true, repeat: -1 }))),
-  });
+  const tl = gsap.timeline({ paused: true });
   tl.from(bottle, { opacity: 0, y: wide ? 300 : 160, duration: 1.4, ease }, 0)
     .from(caps, { opacity: 0, x: (i, el) => inward(el), duration: 1.3, ease, stagger: 0.07 }, 0.3);
   rows.forEach((row, r) => tl.from(row, { opacity: 0, y: 50, duration: 1.1, ease, stagger: 0.06 }, 0.35 + r * 0.16));
+  const formulaST = replay(tl, formula, wide ? 'top 88%' : 'top 92%', 'bottom top');
+
+  const float = floats.map((el, i) => gsap.to(el, { y: i % 2 ? 7 : -7, rotation: i % 2 ? -2 : 2, duration: 3.2 + i * 0.45, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
 
   // The hold: wide screens only, and only when the whole stage fits the viewport, so nothing is cut while pinned.
   let hold;
@@ -48,7 +58,7 @@ mm.add(MQ.motion, () => {
     hold = ScrollTrigger.create({ trigger: formula, start: 'center 52%', end: '+=300', pin: true, anticipatePin: 1 });
   }
   return () => {
-    intro.scrollTrigger?.kill(); intro.kill(); tl.scrollTrigger?.kill(); tl.kill(); hold?.kill(); float.forEach((t) => t.kill());
+    introST.kill(); intro.kill(); formulaST.kill(); tl.kill(); hold?.kill(); float.forEach((t) => t.kill());
     gsap.set([...head, bottle, ...caps, ...floats, ...items], { clearProps: 'opacity,transform' });
   };
 });
