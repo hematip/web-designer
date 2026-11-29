@@ -111,11 +111,11 @@ const caps = [
         </ul>
       </div>
       {details.length > 0 && (
-        <div class="p-details">
+        <div class="p-details" data-details>
           {details.map((d: any) => (
-            <section class="p-detail" data-reveal>
-              <h3 class="p-detail__title"><span class="formula__dot" aria-hidden="true"></span><span set:html={mdInline(d.heading)} /></h3>
-              <div class="prose p-detail__body" set:html={md(d.body)} />
+            <section class="p-detail" data-detail>
+              <h3 class="p-detail__title"><span class="formula__dot p-detail__dot" aria-hidden="true"></span><span set:html={mdInline(d.heading)} /></h3>
+              <div class="prose p-detail__body" data-text-emphasis set:html={md(d.body)} />
             </section>
           ))}
         </div>
@@ -283,7 +283,9 @@ const caps = [
   .p-details { display: grid; margin-block-start: clamp(3rem, 6vw, 5.5rem); }
   .p-detail { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-2); padding-block: var(--s-4); border-block-start: 1px solid var(--line-strong); }
   .p-detail__title { display: flex; align-items: flex-start; gap: 0.7rem; margin: 0; font: 700 clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem)/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
-  .p-detail__title .formula__dot { margin-block-start: 0.05em; }
+  .p-detail__title .formula__dot { margin-block-start: 0.05em; transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out); }
+  /* With motion, a row's marker waits unlit until the reading reaches it (as in the gluten beats below). */
+  .p-details.is-staged .p-detail:not(.is-lit) .p-detail__dot { opacity: 0.35; transform: scale(0.7); }
   .p-detail__body { max-width: 44rem; }
   @media (max-width: 47.99rem) { .p-detail { grid-template-columns: 1fr; } }
 

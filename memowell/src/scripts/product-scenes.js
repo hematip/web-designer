@@ -65,6 +65,19 @@ mm.add(MQ.motion, () => {
   };
 });
 
+// 1b · The ingredient rows under the stage (2026-11-29, client: they too come in, in order, with the scroll): each
+//     row's marker lights when the reading reaches it, its title's words rise (shared h3 motion) and its text
+//     brightens word by word as it is read (the shared [data-text-emphasis] effect), so the four rows and the gluten
+//     beats after them read as one sequence. Reduced motion and no-JS: every marker lit, every word at full strength.
+mm.add(MQ.motion, () => {
+  const list = one('[data-details]');
+  if (!list) return;
+  const rows = all('[data-detail]', list);
+  list.classList.add('is-staged');
+  const lit = rows.map((row) => ScrollTrigger.create({ trigger: row, start: 'top 85%', onEnter: () => row.classList.add('is-lit'), onLeaveBack: () => row.classList.remove('is-lit') }));
+  return () => { lit.forEach((t) => t.kill()); rows.forEach((r) => r.classList.remove('is-lit')); list.classList.remove('is-staged'); };
+});
+
 // 2 · Why gluten-free (2026-11-29, client: told on from the composition, with text motion): the line between the
 //     beats draws as each beat is read, and a beat's marker lights when the reading reaches it, so the three beats
 //     read as one chain. The words brighten as they are read (the shared [data-text-emphasis] effect). Reduced motion
