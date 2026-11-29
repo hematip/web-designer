@@ -6,6 +6,38 @@ import { gsap, ScrollTrigger, mm, MQ } from './motion.js';
 const one = (sel, root = document) => root.querySelector(sel);
 const all = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+// 0 · The glass frame's light follows the cursor (client 2026-11-29): --lx/--ly are the pointer's place in the
+// stage, in per cent, eased so the light trails the cursor instead of snapping to it. The sheen sits exactly there
+// and the two shapes behind it move at their own depth, one with the cursor and one against it. The pointer is
+// read across the whole page head, so the light answers before the cursor reaches the glass, and it returns to rest
+// when the pointer leaves. Fine pointers only; coarse pointers, reduced motion and no-JS keep the resting light.
+mm.add(MQ.motion, () => {
+  const stage = one('[data-bottle-stage]');
+  if (!stage || !window.matchMedia('(pointer: fine)').matches) return;
+  const area = stage.closest('.page-head') ?? stage;
+  const rest = { x: 50, y: 44 };
+  const at = { ...rest };
+  const write = () => { stage.style.setProperty('--lx', `${at.x}%`); stage.style.setProperty('--ly', `${at.y}%`); };
+  const setX = gsap.quickTo(at, 'x', { duration: 0.55, ease: 'power3.out', onUpdate: write });
+  const setY = gsap.quickTo(at, 'y', { duration: 0.55, ease: 'power3.out', onUpdate: write });
+  // Clamped a little beyond the panel, so a cursor out in the copy pulls the light to that side without losing it.
+  const clamp = (v) => Math.max(-25, Math.min(125, v));
+  const move = (e) => {
+    const r = stage.getBoundingClientRect();
+    setX(clamp(((e.clientX - r.left) / r.width) * 100));
+    setY(clamp(((e.clientY - r.top) / r.height) * 100));
+  };
+  const leave = () => { setX(rest.x); setY(rest.y); };
+  area.addEventListener('pointermove', move, { passive: true });
+  area.addEventListener('pointerleave', leave);
+  return () => {
+    area.removeEventListener('pointermove', move);
+    area.removeEventListener('pointerleave', leave);
+    gsap.killTweensOf(at);
+    stage.style.removeProperty('--lx'); stage.style.removeProperty('--ly');
+  };
+});
+
 // 1 · What's inside: the ingredient cards rise in one after another as the section is read; the K-Vie™ bar fills.
 mm.add(MQ.motion, () => {
   const section = one('[data-inside]');
