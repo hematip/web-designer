@@ -30,7 +30,6 @@ const glutenParts = (composition.gluten ?? '').split(/\n\s*\n/);
 const glutenHeading = glutenParts[0]?.replace(/^\*\*|\*\*$/g, '') ?? '';
 const glutenBody = glutenParts.slice(1).join('\n\n');
 const accent = (t: string) => t.includes('Memowell®') ? t.replace('Memowell®', '<span class="accent">Memowell®</span>') : t;
-const num = (i: number, n = 5) => `${String(i).padStart(2, '0')}<span> / ${String(n).padStart(2, '0')}</span>`;
 // The composition stage (2026-11-29, client, after the VitaBoost "Inside every formula" section): the bottle in the
 // middle, a capsule floating beside each entry. The entries come from the CMS (composition.ingredients), written from
 // the approved sentences; this fallback says the same.
@@ -72,7 +71,6 @@ const caps = [
   <section class="section p-sec p-inside" id="composition" aria-labelledby="composition-title" data-inside>
     <div class="wrap">
       <header class="p-inside__head">
-        <p class="ed-num" data-inside-head set:html={num(1)} />
         <h2 id="composition-title" class="ed-title" data-inside-head set:html={accent(composition.heading)} />
         <div class="p-inside__lead" data-inside-head set:html={md(lead)} />
       </header>
@@ -113,7 +111,6 @@ const caps = [
   <section class="section p-sec directions" id="directions" aria-labelledby="directions-title">
     <div class="wrap">
       <div class="ed-head" data-reveal>
-        <p class="ed-num" set:html={num(2)} />
         <h2 id="directions-title" class="ed-title">{directions.heading}</h2>
       </div>
       {directionsPhoto && <div class="directions__photo ed-photo" data-reveal><Photo photo={directionsPhoto} variant="landscape" sizes="(min-width: 90rem) 1360px, 94vw" /></div>}
@@ -146,7 +143,6 @@ const caps = [
             : <img src="/img/bottle-560.webp" srcset="/img/bottle-360.webp 360w, /img/bottle-560.webp 560w, /img/bottle-820.webp 820w" sizes="(min-width: 64rem) 260px, 40vw" width="895" height="1713" alt={intro.image_alt} loading="lazy" decoding="async" />}
         </div>
         <div class="p-copy ed-split__b" data-reveal>
-          <p class="ed-num" set:html={num(3)} />
           <h2 id="gluten-title" class="ed-title">{glutenHeading}</h2>
           <div class="prose" set:html={md(glutenBody)} />
         </div>
@@ -158,7 +154,6 @@ const caps = [
   <section class="section p-sec cautions-wrap" id="cautions" aria-labelledby="cautions-title">
     <div class="wrap ed-split ed-split--wide">
       <div class="ed-split__a p-copy cautions" data-reveal>
-        <p class="ed-num" set:html={num(4)} />
         <h2 id="cautions-title" class="ed-title">{cautions.heading}</h2>
         <div class="prose" set:html={md(cautions.body)} />
       </div>
@@ -174,7 +169,6 @@ const caps = [
     <div class="wrap">
       <div class="ed-panel is-dark aurora summary__panel" data-pointer>
         <div class="summary__copy">
-          <p class="ed-num" set:html={num(5)} />
           <h2 id="summary-title" class="ed-title" data-split>{summary.heading}</h2>
           <div class="ed-lead" set:html={md(summary.body)} />
           <div class="btn-row">{summary.actions.map((a: any) => <Action action={a} locale={locale} variant="light" />)}</div>

@@ -374,10 +374,6 @@ fieldset:disabled .field input, fieldset:disabled .field textarea { background: 
 .is-dark :is(.ed-title, .ed-head) .accent, .on-dark :is(.ed-title, .ed-head) .accent { color: var(--cyan); }
 .ed-lead { max-width: 38rem; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.5; text-wrap: pretty; }
 .is-dark .ed-lead { color: var(--on-dark-soft); }
-.ed-num { font: 700 0.8125rem/1 var(--font-body); letter-spacing: 0.16em; color: var(--cyan-ink); font-variant-numeric: tabular-nums; }
-.ed-num span { color: var(--ink-soft); opacity: 0.7; }
-.is-dark .ed-num { color: var(--cyan-stripe); }
-.is-dark .ed-num span { color: rgba(255, 255, 255, 0.5); opacity: 1; }
 .ed-photo .photo { border-radius: var(--r-m); border-start-end-radius: clamp(3rem, 6vw, 6rem); box-shadow: none; }
 .ed-photo--start .photo { border-start-end-radius: var(--r-m); border-start-start-radius: clamp(3rem, 6vw, 6rem); }
 .ed-photo--low .photo { border-start-end-radius: var(--r-m); border-end-end-radius: clamp(3rem, 6vw, 6rem); }

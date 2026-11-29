@@ -39,7 +39,6 @@ const photo = photoOf(locale, 'who-its-for', 'intro');
     <div class="ed-split__b ed-entries">
       {groups.map((g: any, i: number) => (
         <section class="ed-entry group" data-reveal id={g.id} aria-labelledby={`${g.id}-title`}>
-          <p class="ed-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}<span> / {String(groups.length).padStart(2, '0')}</span></p>
           <h2 id={`${g.id}-title`}>{g.heading}</h2>
           <div class="prose" set:html={md(g.body)} />
           {g.pending === 'mid-life-dose' && (

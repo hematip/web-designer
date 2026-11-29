@@ -130,7 +130,6 @@ const description = page.meta_description || contact?.meta_description || '';
             <article class="ed-entry contact-route" id={r.id} aria-labelledby={`${r.id}-title`} data-reveal>
               <div class="ed-split ed-split--narrow">
                 <div class="ed-split__a contact-route__intro">
-                  <p class="ed-num">{String(i + 1).padStart(2, '0')}<span> / {String(routes.length).padStart(2, '0')}</span></p>
                   <h3 id={`${r.id}-title`}>{r.heading}</h3>
                   <div class="prose" set:html={md(r.body)} />
                 </div>

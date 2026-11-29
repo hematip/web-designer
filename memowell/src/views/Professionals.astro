@@ -1,6 +1,6 @@
 ---
 // The professional section, in the home page's language (2026-11-25): an index row under the photograph, then the
-// sections as numbered open entries parted by hairlines; the studies table and chart keep their own forms. Copy unchanged.
+// sections as open entries parted by hairlines; the studies table and chart keep their own forms. Copy unchanged.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Sources from '../components/Sources.astro';
@@ -30,7 +30,6 @@ const entries = [
   withMeds?.heading && { id: 'with-medicines', title: withMeds.heading },
   { id: 'case-reports', title: cases.heading },
 ].filter(Boolean) as { id: string; title: string }[];
-const n = (id: string) => `${String(entries.findIndex((e) => e.id === id) + 1).padStart(2, '0')}<span> / ${String(entries.length).padStart(2, '0')}</span>`;
 ---
 <Base locale={locale} routePath={routePath} title={page.meta_title} description={page.meta_description} fallback={fallback} status={page.status} bodyClass="page-pro">
   <PageHead locale={locale} title={entrance.heading} body={entrance.body} note={entrance.note} accent="Memowell®" kicker={navLabel} wide />
@@ -44,14 +43,12 @@ const n = (id: string) => `${String(entries.findIndex((e) => e.id === id) + 1).p
   <div class="wrap pro-entries ed-entries">
     {evidenceIntro?.heading && (
       <section class="ed-entry pro-entry" id="evidence" aria-labelledby="evidence-title" data-reveal>
-        <p class="ed-num" set:html={n('evidence')} />
         <h2 id="evidence-title">{evidenceIntro.heading}</h2>
         <div class="prose" set:html={md(evidenceIntro.body)} />
       </section>
     )}
 
     <section class="ed-entry pro-entry pro-entry--wide" id="studies" aria-labelledby="studies-title">
-      <p class="ed-num" set:html={n('studies')} data-reveal />
       <h2 id="studies-title" data-reveal>{studies.heading}</h2>
       <div class="table-wrap" data-reveal>
         <table class="studies-table">
@@ -84,7 +81,6 @@ const n = (id: string) => `${String(entries.findIndex((e) => e.id === id) + 1).p
 
     {narrative?.heading && (
       <section class="ed-entry pro-entry pro-entry--wide" id="studies-narrative" aria-labelledby="narrative-title" data-reveal>
-        <p class="ed-num" set:html={n('studies-narrative')} />
         <h2 id="narrative-title">{narrative.heading}</h2>
         <div class="prose" set:html={md(narrative.body)} />
         {narrative.chart_caption && <div class="pro-chart"><TrialChart caption={narrative.chart_caption} /></div>}
@@ -93,14 +89,12 @@ const n = (id: string) => `${String(entries.findIndex((e) => e.id === id) + 1).p
     )}
 
     <section class="ed-entry pro-entry" id="composition" aria-labelledby="comp-title" data-reveal>
-      <p class="ed-num" set:html={n('composition')} />
       <h2 id="comp-title">{composition.heading}</h2>
       <div class="prose spec" set:html={md(composition.body)} />
     </section>
 
     {mechanism?.heading && (
       <section class="ed-entry pro-entry" id="mechanism" aria-labelledby="mech-title" data-reveal>
-        <p class="ed-num" set:html={n('mechanism')} />
         <h2 id="mech-title">{mechanism.heading}</h2>
         <div class="prose" set:html={md(mechanism.body)} />
         <Sources dois={mechanism.sources} locale={locale} />
@@ -108,7 +102,6 @@ const n = (id: string) => `${String(entries.findIndex((e) => e.id === id) + 1).p
     )}
 
     <section class="ed-entry pro-entry" id="monitoring" aria-labelledby="mon-title" data-reveal>
-      <p class="ed-num" set:html={n('monitoring')} />
       <h2 id="mon-title">{monitoring.heading}</h2>
       <div class="prose" set:html={md(monitoring.body)} />
       <Sources dois={monitoring.sources} locale={locale} />
@@ -116,14 +109,12 @@ const n = (id: string) => `${String(entries.findIndex((e) => e.id === id) + 1).p
 
     {withMeds?.heading && (
       <section class="ed-entry pro-entry" id="with-medicines" aria-labelledby="meds-title" data-reveal>
-        <p class="ed-num" set:html={n('with-medicines')} />
         <h2 id="meds-title">{withMeds.heading}</h2>
         <div class="prose" set:html={md(withMeds.body)} />
       </section>
     )}
 
     <section class="ed-entry pro-entry" id="case-reports" aria-labelledby="cases-title" data-reveal>
-      <p class="ed-num" set:html={n('case-reports')} />
       <h2 id="cases-title">{cases.heading}</h2>
       <div class="prose" set:html={md(cases.body)} />
       <div class="btn-row">{cases.actions.map((a: any) => <Action action={a} locale={locale} variant="secondary" />)}</div>

@@ -20,7 +20,6 @@ const reports = section(page, 'reports');
       ? <p class="pending"><strong>Awaiting approved English text from the scientific officer.</strong> The five case reports exist only as the client's Persian catalogue summaries, written as success stories; they are not published.</p>
       : (reports.items.map((r: any, i: number) => (
         <article class="ed-entry case" data-reveal>
-          <p class="ed-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}<span> / {String(reports.items.length).padStart(2, '0')}</span></p>
           <div class="prose" set:html={md(r.body)} />
         </article>
       )))}
