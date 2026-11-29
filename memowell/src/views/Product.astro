@@ -198,8 +198,10 @@ const caps = [
   /* ---- 1 · What's inside: the bottle in the middle, the capsules floating round it, an entry beside each ---- */
   /* A pale wash in the label's sky blue, deepest around the stage and white again at both ends (no seam). */
   .p-inside { overflow-x: clip; background: linear-gradient(180deg, #fff 0%, var(--paper-2) 18%, var(--sky) 52%, var(--paper-2) 84%, #fff 100%); padding-block-end: var(--section); }
-  .p-inside__head { display: grid; justify-items: center; gap: var(--s-2); text-align: center; max-width: 44rem; margin-inline: auto; }
-  .p-inside__head .ed-title { text-wrap: balance; }
+  .p-inside__head { display: grid; justify-items: center; gap: var(--s-2); text-align: center; max-width: 60rem; margin-inline: auto; }
+  /* The heading on one line wherever it fits (client 2026-11-29); phones, where it cannot, wrap it balanced. */
+  .p-inside__head .ed-title { max-width: none; text-wrap: balance; }
+  @media (min-width: 40rem) { .p-inside__head .ed-title { white-space: nowrap; } }
   .p-inside__lead { font-size: var(--step-1, 1.125rem); color: var(--ink-soft); max-width: 38rem; }
   .p-inside__lead :global(p) { margin: 0; }
 

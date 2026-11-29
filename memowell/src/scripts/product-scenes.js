@@ -9,8 +9,8 @@ const all = (sel, root = document) => [...root.querySelectorAll(sel)];
 // 0 · (The hero's lights are still since 2026-11-29, client: no scene here.)
 
 // 1 · What's inside (2026-11-29, client: the motion of the VitaBoost "Inside every formula" section, measured on
-//     that page): when the stage comes into view the head rises 50px into place, the bottle rises 300px as it fades in,
-//     the capsules slide 100px out from behind it to their places, and the entries rise 50px row by row, on a soft
+//     that page): when the stage comes into view the head rises 50px into place, the entries rise 50px row by row, then
+//     the bottle rises 300px as it fades in and the capsules slide 100px out from behind it to their places, on a soft
 //     spring-like ease. It plays every time the section comes into view, scrolling down or back up, and resets once
 //     it has left the screen (client, later the same day: the reference's play-once felt broken). On wide screens the
 //     stage holds for a moment (about 300px of scroll) while the entries are read. The capsules float slowly, each on
@@ -45,10 +45,12 @@ mm.add(MQ.motion, () => {
   // end side 100px the other way; mirrored in RTL.
   const inward = (el) => (el.dataset.side === 'start' ? 1 : -1) * (rtl ? -1 : 1) * (wide ? 100 : 60);
   const tl = gsap.timeline({ paused: true });
-  tl.from(bottle, { opacity: 0, y: wide ? 300 : 160, duration: 1.4, ease }, 0)
-    .from(caps, { opacity: 0, x: (i, el) => inward(el), duration: 1.3, ease, stagger: 0.07 }, 0.3);
-  rows.forEach((row, r) => tl.from(row, { opacity: 0, y: 50, duration: 1.1, ease, stagger: 0.06 }, 0.35 + r * 0.16));
-  const formulaST = replay(tl, formula, wide ? 'top 88%' : 'top 92%', 'bottom top');
+  // The entries lead; the bottle follows a beat later, once the stage is well on screen (client 2026-11-29: the
+  // bottle appears with more delay), and the capsules come out from behind it as it settles.
+  rows.forEach((row, r) => tl.from(row, { opacity: 0, y: 50, duration: 1.1, ease, stagger: 0.06 }, r * 0.16));
+  tl.from(bottle, { opacity: 0, y: wide ? 300 : 160, duration: 1.5, ease }, 0.6)
+    .from(caps, { opacity: 0, x: (i, el) => inward(el), duration: 1.3, ease, stagger: 0.07 }, 1.0);
+  const formulaST = replay(tl, formula, wide ? 'top 75%' : 'top 85%', 'bottom top');
 
   const float = floats.map((el, i) => gsap.to(el, { y: i % 2 ? 7 : -7, rotation: i % 2 ? -2 : 2, duration: 3.2 + i * 0.45, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
 
