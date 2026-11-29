@@ -42,8 +42,8 @@ sections:
       - heading: "A vegetarian, gluten-free capsule"
         body: |-
           The capsules are vegetarian and gluten-free. As an anti-inflammatory product, Memowell® is kept free of inflammatory compounds, gluten among them; the next section explains why.
-    # The gluten explanation (client document, section 4) is shown in the next section, "How to take it", beside the
-    # label note (client direction 2026-11-28); it stays part of the composition entry for the CMS and the brief.
+    # The gluten explanation (client document, section 4) is its own section, directly after this one (client
+    # direction 2026-11-28; moved up 2026-11-29). It stays part of the composition entry for the CMS and the brief.
     # The gluten section is its own entry below (id: gluten); it carries only the photograph.
     gluten: |-
       **Why are Kondor Pharma's products gluten-free?**
@@ -86,7 +86,7 @@ sections:
       focus: "40% 30%"
       alt: ""
 
-  # Section 3 on the page, "Why are Kondor Pharma's products gluten-free?". The question and its paragraph stay on the
+  # Section 2 on the page (after the composition since 2026-11-29), "Why are Kondor Pharma's products gluten-free?". The question and its paragraph stay on the
   # composition entry above (field `gluten`, client direction 2026-11-28); this entry carries only the photograph, so it
   # can be changed or removed in the CMS without touching the approved copy. Remove the photo and the section falls back
   # to the official bottle cutout alone, as it stood before 2026-11-28.

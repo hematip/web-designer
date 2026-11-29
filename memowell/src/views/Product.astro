@@ -108,7 +108,27 @@ const caps = [
     </div>
   </section>
 
-  <!-- 2 · How to take it: the photograph, then three steps on hairlines; the capsule from above lands in step 01. -->
+  <!-- 2 · Why gluten-free (moved to follow the composition, client 2026-11-29, so the topic runs on from the capsule entry): the client document's question as its own section (client direction 2026-11-28). A
+       packshot fills the stage beside the copy (client direction 2026-11-28, later the same day): two bottles on a
+       matte white surface, the front one carrying the official cutout, capsules in front. Without that photograph
+       (removed in the CMS) the stage falls back to the official bottle cutout alone on the label's pale ground. -->
+  {composition.gluten && (
+    <section class="section p-sec gluten" id="gluten-free" aria-labelledby="gluten-title">
+      <div class="wrap ed-split ed-split--center">
+        <div class:list={['ed-split__a', 'gluten__stage', glutenPhoto && 'gluten__stage--photo']} data-reveal>
+          {glutenPhoto
+            ? <Photo photo={glutenPhoto} variant="portrait" sizes="(min-width: 64rem) 520px, 92vw" />
+            : <img src="/img/bottle-560.webp" srcset="/img/bottle-360.webp 360w, /img/bottle-560.webp 560w, /img/bottle-820.webp 820w" sizes="(min-width: 64rem) 260px, 40vw" width="895" height="1713" alt={intro.image_alt} loading="lazy" decoding="async" />}
+        </div>
+        <div class="p-copy ed-split__b" data-reveal>
+          <h2 id="gluten-title" class="ed-title">{glutenHeading}</h2>
+          <div class="prose" set:html={md(glutenBody)} />
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 3 · How to take it: the photograph, then three steps on hairlines; the capsule from above lands in step 01. -->
   <section class="section p-sec directions" id="directions" aria-labelledby="directions-title">
     <div class="wrap">
       <div class="ed-head" data-reveal>
@@ -130,26 +150,6 @@ const caps = [
       <div class="ed-aside label-note" data-reveal><Icon name="info" /><div class="prose" set:html={md(directions.body)} /></div>
     </div>
   </section>
-
-  <!-- 3 · Why gluten-free: the client document's question as its own section (client direction 2026-11-28). A
-       packshot fills the stage beside the copy (client direction 2026-11-28, later the same day): two bottles on a
-       matte white surface, the front one carrying the official cutout, capsules in front. Without that photograph
-       (removed in the CMS) the stage falls back to the official bottle cutout alone on the label's pale ground. -->
-  {composition.gluten && (
-    <section class="section p-sec gluten" id="gluten-free" aria-labelledby="gluten-title">
-      <div class="wrap ed-split ed-split--center">
-        <div class:list={['ed-split__a', 'gluten__stage', glutenPhoto && 'gluten__stage--photo']} data-reveal>
-          {glutenPhoto
-            ? <Photo photo={glutenPhoto} variant="portrait" sizes="(min-width: 64rem) 520px, 92vw" />
-            : <img src="/img/bottle-560.webp" srcset="/img/bottle-360.webp 360w, /img/bottle-560.webp 560w, /img/bottle-820.webp 820w" sizes="(min-width: 64rem) 260px, 40vw" width="895" height="1713" alt={intro.image_alt} loading="lazy" decoding="async" />}
-        </div>
-        <div class="p-copy ed-split__b" data-reveal>
-          <h2 id="gluten-title" class="ed-title">{glutenHeading}</h2>
-          <div class="prose" set:html={md(glutenBody)} />
-        </div>
-      </div>
-    </section>
-  )}
 
   <!-- 4 · Before you start, with storage beside it. -->
   <section class="section p-sec cautions-wrap" id="cautions" aria-labelledby="cautions-title">
@@ -251,7 +251,7 @@ const caps = [
   .p-detail__body { max-width: 44rem; }
   @media (max-width: 47.99rem) { .p-detail { grid-template-columns: 1fr; } }
 
-  /* ---- 2 · How to take it ---- */
+  /* ---- 3 · How to take it ---- */
   .directions .wrap { display: grid; gap: var(--s-5); justify-items: start; }
   .directions__photo { width: 100%; }
   .directions__photo :global(.photo) { aspect-ratio: 21 / 9; }
@@ -266,7 +266,7 @@ const caps = [
   .label-note :global(svg) { width: 1.6rem; height: 1.6rem; color: var(--blue); margin-top: 0.2rem; }
   .label-note :global(.prose) { max-width: none; }
 
-  /* ---- 3 · Why gluten-free ---- */
+  /* ---- 2 · Why gluten-free ---- */
   /* The stage keeps the label's corner either way: the packshot fills it, or — without a photograph — the official
      cutout alone stands on the label's pale ground with a contact shadow. */
   .gluten__stage { display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: var(--r-m); border-start-start-radius: clamp(3rem, 6vw, 6rem); background: linear-gradient(160deg, var(--paper-2) 0%, var(--sky) 100%); }
@@ -281,7 +281,7 @@ const caps = [
   .cautions :global(p:first-child strong) { display: block; max-width: 24ch; font: 500 clamp(1.5rem, 1.2rem + 1vw, 2.25rem)/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
   .storage { margin-block-start: clamp(4.5rem, 6vw, 7rem); }
 
-  /* ---- 4 · To the doctor ---- */
+  /* ---- 5 · To the doctor ---- */
   .summary { padding-block: var(--section) 0; }
   .summary__panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); align-items: center; }
   .summary__copy { grid-column: 1 / span 6; display: grid; gap: var(--s-3); justify-items: start; }

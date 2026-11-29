@@ -501,6 +501,8 @@ Meta description: `Memowell® is a dietary supplement containing K-Vie™ boswel
 
 The two ingredient texts are descriptive only — what the ingredient is and where it comes from — and claim no effect, but they are not in the claim matrix: **they need the scientific officer's approval before launch.** The amounts of bacosides and vitamin D3 remain an open gap (Part 9).
 
+*Note (2026-11-29, client direction):* the gluten section ("Why are Kondor Pharma's products gluten-free?") moves up to follow the composition directly, so the topic runs on from the capsule entry and its bridge ("the next section explains why") is true. Page order: What's inside, Why gluten-free, How to take it, Before you start, Taking this to your doctor. Copy unchanged.
+
 **3. Directions**
 > ## How to take it
 >
