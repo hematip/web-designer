@@ -46,6 +46,10 @@ const paras = String(composition.body ?? '').split(/\n\s*\n/).map((p) => p.trim(
 const lead = paras[0] ?? '';
 const rest = paras.slice(1).filter((p) => !notes.has(p)).join('\n\n');
 const details: any[] = composition.details ?? (rest ? [{ heading: composition.heading, body: rest }] : []);
+// Before you start: the heading and the opening statement on the start side, the rest of the cautions beside them.
+const cautionParas = String(cautions.body ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const cautionLead = cautionParas[0] ?? '';
+const cautionRest = cautionParas.slice(1).join('\n\n');
 // Where each capsule floats around the bottle (its centre, per cent of the stage) and how it is turned; the side
 // tells the entrance which way to travel (out from behind the bottle). Mirrored for RTL in CSS. Proportions follow
 // the client's reference, measured at 1440 x 900 (2026-11-29): each capsule about a fifth of the bottle's height, the
@@ -128,7 +132,20 @@ const caps = [
     </section>
   )}
 
-  <!-- 3 · How to take it: the photograph, then three steps on hairlines; the capsule from above lands in step 01. -->
+  <!-- 3 · Before you start: the cautions on their own, ahead of the directions (client 2026-11-29: what to know before
+       starting comes before how to take it, as in a patient leaflet). -->
+  <section class="section p-sec cautions-wrap" id="cautions" aria-labelledby="cautions-title">
+    <div class="wrap ed-split ed-split--even">
+      <div class="ed-split__a p-copy cautions" data-reveal>
+        <h2 id="cautions-title" class="ed-title">{cautions.heading}</h2>
+        <div class="prose" set:html={md(cautionLead)} />
+      </div>
+      {cautionRest && <div class="ed-split__b prose cautions__rest" data-reveal set:html={md(cautionRest)} />}
+    </div>
+  </section>
+
+  <!-- 4 · How to take it: the photograph, then three steps on hairlines; the label note and storage close it (storage
+       moved here from beside the cautions, 2026-11-29: keeping the capsules follows taking them). -->
   <section class="section p-sec directions" id="directions" aria-labelledby="directions-title">
     <div class="wrap">
       <div class="ed-head" data-reveal>
@@ -147,21 +164,13 @@ const caps = [
           </li>
         ))}
       </ol>
-      <div class="ed-aside label-note" data-reveal><Icon name="info" /><div class="prose" set:html={md(directions.body)} /></div>
-    </div>
-  </section>
-
-  <!-- 4 · Before you start, with storage beside it. -->
-  <section class="section p-sec cautions-wrap" id="cautions" aria-labelledby="cautions-title">
-    <div class="wrap ed-split ed-split--wide">
-      <div class="ed-split__a p-copy cautions" data-reveal>
-        <h2 id="cautions-title" class="ed-title">{cautions.heading}</h2>
-        <div class="prose" set:html={md(cautions.body)} />
+      <div class="directions__notes">
+        <div class="ed-aside label-note" data-reveal><Icon name="info" /><div class="prose" set:html={md(directions.body)} /></div>
+        <aside class="ed-aside storage" id="storage" data-reveal aria-labelledby="storage-title">
+          <h3 id="storage-title">{storage.heading}</h3>
+          <div class="prose" set:html={md(storage.body)} />
+        </aside>
       </div>
-      <aside class="ed-split__b ed-aside storage" id="storage" data-reveal aria-labelledby="storage-title">
-        <h2 id="storage-title">{storage.heading}</h2>
-        <div class="prose" set:html={md(storage.body)} />
-      </aside>
     </div>
   </section>
 
@@ -251,7 +260,7 @@ const caps = [
   .p-detail__body { max-width: 44rem; }
   @media (max-width: 47.99rem) { .p-detail { grid-template-columns: 1fr; } }
 
-  /* ---- 3 · How to take it ---- */
+  /* ---- 4 · How to take it ---- */
   .directions .wrap { display: grid; gap: var(--s-5); justify-items: start; }
   .directions__photo { width: 100%; }
   .directions__photo :global(.photo) { aspect-ratio: 21 / 9; }
@@ -262,6 +271,8 @@ const caps = [
   .step__art-inner { display: block; width: 100%; height: 100%; rotate: -20deg; filter: drop-shadow(0 10px 10px rgba(20, 30, 80, 0.25)); }
   .step h3 { max-width: 16ch; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); line-height: 1.15; letter-spacing: -0.02em; }
   .step__body { color: var(--ink-soft); max-width: 30rem; }
+  /* The label note and storage close the directions side by side. */
+  .directions__notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-4); width: 100%; align-items: start; }
   .label-note { grid-template-columns: auto 1fr; column-gap: var(--s-2); max-width: 46rem; }
   .label-note :global(svg) { width: 1.6rem; height: 1.6rem; color: var(--blue); margin-top: 0.2rem; }
   .label-note :global(.prose) { max-width: none; }
@@ -277,9 +288,10 @@ const caps = [
   .gluten .p-copy :global(.prose) { max-width: 34rem; }
   .gluten .ed-title { max-width: 18ch; }
 
-  /* ---- 4 · Before you start ---- */
+  /* ---- 3 · Before you start ---- */
   .cautions :global(p:first-child strong) { display: block; max-width: 24ch; font: 500 clamp(1.5rem, 1.2rem + 1vw, 2.25rem)/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
-  .storage { margin-block-start: clamp(4.5rem, 6vw, 7rem); }
+  .storage h3 { font: 700 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
+  .cautions__rest { max-width: 40rem; padding-block-start: clamp(0.5rem, 1.5vw, 1.25rem); }
 
   /* ---- 5 · To the doctor ---- */
   .summary { padding-block: var(--section) 0; }
@@ -291,7 +303,7 @@ const caps = [
   @media (max-width: 63.99rem) {
     .gluten__stage { max-width: 30rem; order: 1; }
     .steps { grid-template-columns: 1fr; }
-    .storage { margin-block-start: 0; }
+    .directions__notes { grid-template-columns: 1fr; }
     .summary__copy, .summary__note { grid-column: 1 / -1; }
     .summary__note { margin-block-start: var(--s-4); }
   }

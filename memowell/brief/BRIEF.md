@@ -503,6 +503,8 @@ The two ingredient texts are descriptive only — what the ingredient is and whe
 
 *Note (2026-11-29, client direction):* the gluten section ("Why are Kondor Pharma's products gluten-free?") moves up to follow the composition directly, so the topic runs on from the capsule entry and its bridge ("the next section explains why") is true. Page order: What's inside, Why gluten-free, How to take it, Before you start, Taking this to your doctor. Copy unchanged.
 
+*Note (2026-11-29, client direction, later):* "Before you start" now comes before "How to take it", as in a patient leaflet (what to know before taking, then how to take, then storage); storage moves from beside the cautions to close the directions, beside the label note. Page order: What's inside, Why gluten-free, Before you start, How to take it (with storage), Taking this to your doctor. Copy unchanged.
+
 **3. Directions**
 > ## How to take it
 >
