@@ -138,8 +138,8 @@ mm.add(MQ.motion, () => {
 });
 
 // 4 · How to take it (redesign 2026-11-29, reworked 2026-11-30): the meal photograph opens as a curtain from its centre
-//     and the glass "Every day" card rises over its edge; the course timeline fills with the
-//     scroll and each mark (week 8, week 24) lights when the fill reaches it; the storage facts rise in turn. The
+//     and the glass "Every day" card rises over its edge; the course line (vertical, beside the
+//     photograph) fills with the scroll and each mark (week 8, week 24) lights when the fill reaches it; the storage facts rise in turn. The
 //     entrances replay on every entry; the timeline follows the scroll both ways. Reduced motion and no-JS: resolved.
 mm.add(MQ.motion, () => {
   const section = one('[data-directions]');
@@ -167,23 +167,22 @@ mm.add(MQ.motion, () => {
 
   const course = one('[data-course]', section);
   if (course) {
-    const dots = all('[data-course-dot]', course);
     const marks = all('[data-course-mark]', course);
-    const at = marks.map((m) => parseFloat(m.style.getPropertyValue('--at')) / 100 || 0);
+    const line = one('.dir__marks', course);
     course.classList.add('is-staged');
+    // A mark lights when the fill reaches its dot (its offset down the line, as a share of the line's length).
+    const at = () => marks.map((m) => (line ? (m.offsetTop + 8) / Math.max(1, line.offsetHeight) : 0));
+    let stops = at();
     const set = (p) => {
-      course.style.setProperty('--course', p.toFixed(4));
-      at.forEach((a, i) => { const lit = p >= a - 0.005; dots[i]?.classList.toggle('is-lit', lit); marks[i]?.classList.toggle('is-lit', lit); });
+      line?.style.setProperty('--course', p.toFixed(4));
+      stops.forEach((a, i) => marks[i]?.classList.toggle('is-lit', p >= a - 0.005));
     };
     set(0);
-    // Wide screens read the timeline as it crosses the middle of the viewport; on narrow screens the vertical line
-    // follows the marks as they are read.
-    const wide = window.matchMedia('(min-width: 48rem)').matches;
     triggers.push(ScrollTrigger.create({
-      trigger: course, start: wide ? 'top 75%' : 'top 70%', end: wide ? 'top 25%' : 'bottom 55%', scrub: 0.5,
-      onUpdate: (self) => set(self.progress),
+      trigger: line ?? course, start: 'top 70%', end: 'bottom 55%', scrub: 0.5,
+      onRefresh: () => { stops = at(); }, onUpdate: (self) => set(self.progress),
     }));
-    made.push({ kill: () => { course.classList.remove('is-staged'); course.style.removeProperty('--course'); [...dots, ...marks].forEach((e) => e.classList.remove('is-lit')); } });
+    made.push({ kill: () => { course.classList.remove('is-staged'); line?.style.removeProperty('--course'); marks.forEach((e) => e.classList.remove('is-lit')); } });
   }
 
   const facts = all('[data-storage-fact]', section);

@@ -73,9 +73,6 @@ const cautionsPhoto = photoOf(locale, 'memowell', 'cautions');
 const dirSteps: any[] = directions.items ?? [];
 const dirPhases: string[] = directions.phase_labels ?? [];
 const dirMarks: string[] = directions.course_marks ?? [];
-// The timeline runs from the first capsule to week 32 (it fades out: the course goes on); marks sit at their week.
-const markWeeks = dirMarks.map((m) => Number((m.match(/\d+/) ?? [0])[0]));
-const markPos = (w: number) => Math.round((w / 32) * 1000) / 10;
 const storageFacts = String(storage.body ?? '').split(/(?<=[.?!])\s+/).map((t) => t.trim()).filter(Boolean);
 const storageIcons = ['thermometer', 'shade', 'lock', 'calendar'] as const;
 // Where each capsule floats around the bottle (its centre, per cent of the stage) and how it is turned; the side
@@ -202,19 +199,20 @@ const caps = [
     </div>
   </section>
 
-  <!-- 4 · How to take it (redesign 2026-11-29, client, bex-web-design; reworked 2026-11-30: it read as part of the
-       previous section). Its own chapter: a full-width pale sky sheet with large rounded top corners, so the change of
-       section is seen at once, and a grammar of its own — no arched photo corner or stripe shape here. The meal
-       photograph as a wide band with a glass "Every day" card overlapping its lower edge (the first step); the course timeline that fills with the scroll and lights week 8 and
-       week 24; then the packaging note and storage on a white card. Approved sentences unchanged. Reduced motion and
-       no-JS: the resolved section, the timeline full. -->
+  <!-- 4 · How to take it (redesign 2026-11-29, client, bex-web-design; reworked 2026-11-30). Its own chapter on a pale
+       sky sheet rounded at both ends. One frame, two halves side by side: on the start side every day (the meal
+       photograph with a frosted-glass card over its foot carrying the first step), on the end side over the weeks (a
+       vertical line that fills with the scroll and lights week 8 and week 24 as it reaches them, steps 2 and 3 beside
+       the marks). Storage closes the frame on a white card. Approved sentences unchanged. Reduced motion and no-JS:
+       the resolved section, the line full. -->
   <section class="section p-sec directions" id="directions" aria-labelledby="directions-title" data-directions>
     <div class="wrap">
       <header class="dir__head">
         <h2 id="directions-title" class="ed-title">{directions.heading}</h2>
       </header>
+      <div class="dir__pair">
       <div class="dir__hero">
-        {directionsPhoto && <div class="dir__photo" data-dir-photo><Photo photo={directionsPhoto} variant="wide" sizes="(min-width: 90rem) 1280px, 94vw" /></div>}
+        {directionsPhoto && <div class="dir__photo" data-dir-photo><Photo photo={directionsPhoto} variant="card" sizes="(min-width: 64rem) 620px, 94vw" /></div>}
         {dirSteps[0] && (
           <div class="dir__daily" data-dir-card>
             {dirPhases[0] && <p class="dir__kicker">{dirPhases[0]}</p>}
@@ -227,14 +225,10 @@ const caps = [
       {dirSteps.length > 1 && (
         <div class="dir__course" data-course style={`--marks: ${dirSteps.length - 1}`}>
           {dirPhases[1] && <p class="dir__kicker">{dirPhases[1]}</p>}
-          <div class="dir__track" aria-hidden="true">
-            <span class="dir__fill"></span>
-            {markWeeks.map((w, i) => <span class="formula__dot dir__dot" data-course-dot style={`--at: ${markPos(w)}%`}></span>)}
-          </div>
           <ol class="dir__marks" role="list">
             {dirSteps.slice(1).map((st, i) => (
-              <li class="dir__mark" data-course-mark style={`--at: ${markPos(markWeeks[i] ?? 0)}%`}>
-                <span class="formula__dot dir__dot dir__dot--inline" aria-hidden="true"></span>
+              <li class="dir__mark" data-course-mark>
+                <span class="formula__dot dir__dot" aria-hidden="true"></span>
                 {dirMarks[i] && <p class="dir__when">{dirMarks[i]}</p>}
                 <h3 class="dir__mark-title">{st.title}</h3>
                 <p class="dir__mark-body" data-text-emphasis>{st.body}</p>
@@ -243,6 +237,7 @@ const caps = [
           </ol>
         </div>
       )}
+      </div>
 
       <div class="dir__close">
         <aside class="storage" id="storage" aria-labelledby="storage-title">
@@ -368,44 +363,36 @@ const caps = [
      "Before you start" above and the dark summary panel below; rounded at both ends so it reads as one sheet. */
   .directions { overflow-x: clip; margin-block-start: var(--section); padding-block: clamp(4rem, 7vw, 6.5rem); background: linear-gradient(180deg, var(--sky) 0%, var(--paper-2) 100%); border-radius: clamp(2.5rem, 7vw, 6rem); }
   .dir__head { display: flex; align-items: end; justify-content: space-between; gap: var(--s-4); margin-block-end: clamp(2rem, 4vw, 3rem); }
-  /* The meal photograph as a wide band; the "Every day" card overlaps its lower start edge. */
-  .dir__hero { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); }
-  .dir__photo { grid-column: 1 / -1; grid-row: 1; }
-  .dir__photo :global(.photo) { aspect-ratio: 21 / 9; border-radius: var(--r-m); box-shadow: none; }
-  /* The card: a plain rectangle of frosted glass (client 2026-11-30: the organic silhouette was too wavy; no icon).
-     Brand rule OWNER-20261019-GLASS: neutral white at 30% over a real frost, a slight luminance lift, a soft light rim. */
-  .dir__daily { grid-column: 1 / span 6; grid-row: 2; position: relative; z-index: 1; display: grid; gap: var(--s-2); justify-items: start; width: auto; max-width: 34rem; margin-block-start: clamp(-11rem, -14vw, -6rem); margin-inline-start: clamp(1.5rem, 4vw, 3.5rem); padding: clamp(1.75rem, 3vw, 2.5rem); border-radius: var(--r-m);
+  /* One frame, two halves side by side (client 2026-11-30): on the start side every day (the meal photograph with the
+     glass card over its foot), on the end side over the weeks (the vertical timeline). They stack under 64rem. */
+  .dir__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2rem, 6vw, 6rem); row-gap: clamp(3rem, 6vw, 4.5rem); align-items: center; }
+  .dir__hero { position: relative; display: grid; }
+  .dir__photo :global(.photo) { aspect-ratio: 4 / 3; border-radius: var(--r-m); box-shadow: none; }
+  /* The glass card overlaps the photograph's foot, inset from both sides. */
+  .dir__daily { position: relative; z-index: 1; display: grid; gap: var(--s-2); justify-items: start; margin: clamp(-9rem, -10vw, -5rem) clamp(1rem, 2.5vw, 2rem) 0; padding: clamp(1.5rem, 2.6vw, 2.25rem); border-radius: var(--r-m);
     background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(22px) saturate(1.15) brightness(1.08); -webkit-backdrop-filter: blur(22px) saturate(1.15) brightness(1.08);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 30px 60px -34px rgba(27, 42, 90, 0.35); }
   .dir__kicker { margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-ink); }
   .dir__statement { margin: 0; max-width: 20ch; font: 500 clamp(1.5rem, 1.15rem + 1.1vw, 2.25rem)/1.22 var(--font-display); letter-spacing: -0.018em; color: var(--ink); text-wrap: balance; }
   .dir__body { margin: 0; max-width: 32rem; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.55; }
 
-  /* The course: a track from the first capsule to week 32 that fills with the scroll (--course, 0..1; full without
-     motion), the two marks on it, and steps 2 and 3 centred under their marks. */
-  .dir__course { display: grid; gap: var(--s-4); margin-block-start: clamp(3.5rem, 6vw, 5.5rem); }
-  .dir__track { position: relative; height: 1.6rem; }
-  .dir__track::before, .dir__fill { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 4px; }
-  .dir__track::before { background: linear-gradient(90deg, rgba(36, 54, 119, 0.12) 85%, transparent); }
-  .dir__fill { background: linear-gradient(90deg, var(--cyan), var(--cyan-stripe) 85%, transparent); transform-origin: 0 50%; transform: scaleX(var(--course, 1)); }
-  :global([dir='rtl']) .dir__fill { transform-origin: 100% 50%; background: linear-gradient(270deg, var(--cyan), var(--cyan-stripe) 85%, transparent); }
-  :global([dir='rtl']) .dir__track::before { background: linear-gradient(270deg, rgba(36, 54, 119, 0.12) 85%, transparent); }
-  .dir__dot { position: absolute; top: 50%; inset-inline-start: var(--at); translate: -50% -50%; transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out); }
-  :global([dir='rtl']) .dir__dot { translate: 50% -50%; }
-  .dir__marks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--marks), minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 4rem); }
-  .dir__mark { display: grid; justify-items: center; text-align: center; gap: var(--s-2); align-content: start; max-width: 28rem; margin-inline: auto; }
-  .dir__dot--inline { display: none; }
-  .dir__when { margin: 0; font: 800 clamp(1.75rem, 1.3rem + 1.4vw, 2.75rem)/1 var(--font-display); letter-spacing: -0.02em; color: var(--blue-bright); }
+  /* Over the weeks: a vertical line on the start side that fills with the scroll (--course, 0..1; full without motion),
+     each mark's dot on it, lit when the fill reaches it; the week, the step and its sentence beside the dot. */
+  .dir__course { display: grid; gap: var(--s-4); align-content: center; }
+  .dir__marks { position: relative; list-style: none; margin: 0; padding: 0 0 0 0; padding-inline-start: 2.75rem; display: grid; row-gap: clamp(2rem, 4vw, 3rem); }
+  .dir__marks::before { content: ''; position: absolute; inset-inline-start: calc(0.8rem - 1px); top: 0.8rem; bottom: 0; width: 2px; border-radius: 2px; background: rgba(36, 54, 119, 0.12); }
+  .dir__marks::after { content: ''; position: absolute; inset-inline-start: calc(0.8rem - 1px); top: 0.8rem; bottom: 0; width: 2px; border-radius: 2px; background: linear-gradient(var(--cyan), var(--cyan-stripe) 80%, transparent); transform-origin: 50% 0; transform: scaleY(var(--course, 1)); }
+  .dir__mark { position: relative; display: grid; gap: var(--s-2); align-content: start; }
+  .dir__dot { position: absolute; inset-inline-start: -2.75rem; top: 0.2rem; z-index: 1; transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out); }
+  .dir__when { margin: 0; font: 800 clamp(1.75rem, 1.3rem + 1.4vw, 2.75rem)/1 var(--font-display); letter-spacing: -0.02em; color: var(--blue-bright); transition: color 0.5s var(--ease-out); }
   .dir__mark-title { margin: 0; font: 700 clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem)/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
   .dir__mark-body { margin: 0; color: var(--ink-soft); line-height: 1.6; }
   /* With motion, a mark waits unlit until the fill reaches it. */
-  .dir__course.is-staged [data-course-dot]:not(.is-lit) { opacity: 0.35; transform: scale(0.7); }
+  .dir__course.is-staged .dir__mark:not(.is-lit) .dir__dot { opacity: 0.35; transform: scale(0.7); }
   .dir__course.is-staged .dir__mark:not(.is-lit) .dir__when { color: rgba(18, 74, 149, 0.35); }
-  .dir__when { transition: color 0.5s var(--ease-out); }
 
-  /* The close: the packaging note on the start side; storage as four facts on a pale sky panel with the label's
-     arched corner. */
-  .dir__close { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-4); align-items: start; margin-block-start: clamp(3.5rem, 7vw, 6rem); }
+  /* The close: storage as four facts on a white card across the frame. */
+  .dir__close { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-4); align-items: start; margin-block-start: clamp(3rem, 6vw, 5rem); }
   .storage { grid-column: 1 / -1; display: grid; gap: var(--s-3); padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--r-m); border-start-start-radius: clamp(2.5rem, 5vw, 4rem); background: #fff; box-shadow: 0 24px 50px -36px rgba(27, 42, 90, 0.3); }
   .storage__title { margin: 0; font: 700 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
   .storage__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3) var(--s-4); }
@@ -456,7 +443,8 @@ const caps = [
     .gluten { grid-template-columns: 1fr; }
     .gluten__head { position: static; }
     .gluten__title { max-width: 20ch; }
-    .dir__daily { grid-column: 1 / span 8; }
+    .dir__pair { grid-template-columns: 1fr; }
+    .dir__hero { max-width: 40rem; }
     .storage__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cautions__copy, .cautions__media { grid-column: 1 / -1; }
     .cautions__media { max-width: 40rem; }
@@ -476,21 +464,11 @@ const caps = [
     .formula__mark { display: block; grid-column: 1; grid-row: 1 / span 4; width: 2.6rem; padding-block-start: 0.2rem; }
     .formula__mark :global(.capsule) { display: block; width: 100%; height: auto; rotate: -24deg; }
     .formula__dot { display: none; }
-    .gluten__dot { display: block; }
+    .gluten__dot, .dir__dot { display: block; }
     .formula__item--start .formula__name { flex-direction: row; }
   }
   @media (max-width: 47.99rem) {
-    .dir__photo :global(.photo) { aspect-ratio: 4 / 3; }
-    .dir__daily { grid-column: 1 / -1; margin-inline: var(--s-2); margin-block-start: -3.5rem; }
-    /* Narrow screens: the course becomes a vertical line on the start side, each mark's dot on it (as the gluten
-       beats); the horizontal track is not shown. */
-    .dir__track { display: none; }
-    .dir__marks { grid-template-columns: 1fr; row-gap: var(--s-4); padding-inline-start: 2.25rem; position: relative; }
-    .dir__marks::before { content: ''; position: absolute; inset-inline-start: calc(0.8rem - 1px); top: 0.8rem; bottom: 0; width: 2px; background: linear-gradient(var(--cyan), var(--cyan-stripe) 80%, transparent); transform-origin: 50% 0; transform: scaleY(var(--course, 1)); }
-    .dir__mark { position: relative; justify-items: start; text-align: start; margin: 0; max-width: none; }
-    .dir__dot--inline { display: block; position: absolute; inset-inline-start: -2.25rem; top: 0.35rem; translate: 0 0; }
-    :global([dir='rtl']) .dir__dot--inline { translate: 0 0; }
-    .dir__course.is-staged .dir__mark:not(.is-lit) .dir__dot--inline { opacity: 0.35; transform: scale(0.7); }
+    .dir__daily { margin-block-start: -3.5rem; margin-inline: var(--s-2); }
     .storage__facts { grid-template-columns: 1fr; }
   }
   @media (max-width: 40rem) {
