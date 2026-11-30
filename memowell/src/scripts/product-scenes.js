@@ -215,7 +215,11 @@ mm.add(MQ.motion, () => {
     note.dataset.state = 'blank';
     note.style.setProperty('--done', '0');
     const tl = gsap.timeline({ paused: true });
-    tl.from(holder, { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out' }, 0);
+    // Only a rise on the wrapper: an opacity below 1 on an ancestor turns off the card's backdrop blur, so the glass
+    // read clear until the fade ended (client 2026-11-30). The card's contents fade instead.
+    const inner = [...note.children];
+    tl.from(holder, { y: 80, duration: 1.2, ease: 'expo.out' }, 0)
+      .from(inner, { opacity: 0, duration: 0.8, ease: 'power2.out', stagger: 0.05 }, 0.1);
     rows.forEach((row, i) => tl.call(() => { row.classList.add('is-ticked'); note.style.setProperty('--done', String(i + 1)); }, null, 0.7 + i * 0.32));
     const reset = () => { tl.pause(0); rows.forEach((r) => r.classList.remove('is-ticked')); note.style.setProperty('--done', '0'); };
     made.push(tl, ScrollTrigger.create({ trigger: holder, start: 'top 80%', end: 'bottom top', onEnter: () => { reset(); tl.restart(); }, onEnterBack: () => { reset(); tl.restart(); }, onLeave: reset, onLeaveBack: reset }));
@@ -228,7 +232,7 @@ mm.add(MQ.motion, () => {
     made.forEach((t) => t.kill());
     if (note) { note.dataset.state = 'complete'; note.style.removeProperty('--done'); rows.forEach((r) => r.classList.remove('is-ticked')); }
     list?.classList.remove('is-staged'); qs.forEach((q) => q.classList.remove('is-lit'));
-    gsap.set(holder, { clearProps: 'opacity,transform' });
+    gsap.set([holder, ...(note ? [...note.children] : [])], { clearProps: 'opacity,transform' });
   };
 });
 
