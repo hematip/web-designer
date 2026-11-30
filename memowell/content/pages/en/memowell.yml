@@ -79,7 +79,7 @@ sections:
       width: 2000
       height: 1063
       widths: [640, 1024, 1600, 2000]
-      focus: "30% 40%"
+      focus: "40% 12%"
       alt: ""
     # Redesign 2026-11-29 (client, bex-web-design): the first step as the daily rhythm (one capsule at each meal), the
     # other two as a course timeline, then the packaging note and storage. Structural labels only; the approved

@@ -203,41 +203,38 @@ const caps = [
     </div>
   </section>
 
-  <!-- 4 · How to take it (redesign 2026-11-29, client, bex-web-design). Three parts, each in the page's own language:
-       the daily rhythm (the meal photograph with the label's arched corner and its stripe shape; beside it the first
-       step as a statement and the real capsule at morning, noon and evening), the course (a timeline from the first
-       capsule that fills with the scroll and lights week 8 and week 24 as it reaches them, steps 2 and 3 under their
-       marks), and the close (the packaging note and storage as four facts on a pale panel). Approved sentences
-       unchanged. Reduced motion and no-JS: the resolved section, the timeline full. -->
+  <!-- 4 · How to take it (redesign 2026-11-29, client, bex-web-design; reworked 2026-11-30: it read as part of the
+       previous section). Its own chapter: a full-width pale sky sheet with large rounded top corners, so the change of
+       section is seen at once, and a grammar of its own — no arched photo corner or stripe shape here. The meal
+       photograph as a wide band with a white "Every day" card overlapping its lower edge (the first step and the real
+       capsule at morning, noon and evening); the course timeline that fills with the scroll and lights week 8 and
+       week 24; then the packaging note and storage on a white card. Approved sentences unchanged. Reduced motion and
+       no-JS: the resolved section, the timeline full. -->
   <section class="section p-sec directions" id="directions" aria-labelledby="directions-title" data-directions>
     <div class="wrap">
-      <div class="dir__top">
-        {directionsPhoto && (
-          <div class="dir__media">
-            <div class="dir__pattern" aria-hidden="true"><svg viewBox="0 0 440 330" focusable="false"><defs><pattern id="dir-stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.2" height="9" fill="var(--cyan-stripe)" /></pattern></defs><path fill="url(#dir-stripes)" d="M232 40C300 24 384 56 398 124C412 192 364 264 300 286C236 308 160 284 128 228C96 172 164 56 232 40Z" /></svg></div>
-            <div class="dir__photo" data-dir-photo><Photo photo={directionsPhoto} variant="card" sizes="(min-width: 64rem) 640px, 92vw" /></div>
+      <header class="dir__head">
+        <h2 id="directions-title" class="ed-title">{directions.heading}</h2>
+      </header>
+      <div class="dir__hero">
+        {directionsPhoto && <div class="dir__photo" data-dir-photo><Photo photo={directionsPhoto} variant="wide" sizes="(min-width: 90rem) 1280px, 94vw" /></div>}
+        {dirSteps[0] && (
+          <div class="dir__daily" data-dir-card>
+            {dirPhases[0] && <p class="dir__kicker">{dirPhases[0]}</p>}
+            <h3 class="dir__statement">{dirSteps[0].title}</h3>
+            <p class="dir__body" data-text-emphasis>{dirSteps[0].body}</p>
+            {dirDay.length > 0 && (
+              <ol class="dir__day" role="list" data-dir-day>
+                {dirDay.map((d, i) => (
+                  <li class="dir__meal">
+                    <span class="dir__cap" aria-hidden="true" data-dir-cap><Capsule id={`dir-cap-${i}`} look="round" /></span>
+                    <span class="dir__meal-label">{d}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
           </div>
         )}
-        <div class="dir__copy">
-          <h2 id="directions-title" class="ed-title">{directions.heading}</h2>
-          {dirSteps[0] && (
-            <div class="dir__daily">
-              {dirPhases[0] && <p class="dir__kicker">{dirPhases[0]}</p>}
-              <h3 class="dir__statement">{dirSteps[0].title}</h3>
-              <p class="dir__body" data-text-emphasis>{dirSteps[0].body}</p>
-              {dirDay.length > 0 && (
-                <ol class="dir__day" role="list" data-dir-day>
-                  {dirDay.map((d, i) => (
-                    <li class="dir__meal">
-                      <span class="dir__cap" aria-hidden="true" data-dir-cap><Capsule id={`dir-cap-${i}`} look="round" /></span>
-                      <span class="dir__meal-label">{d}</span>
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </div>
-          )}
-        </div>
+        <div class="ed-aside label-note" data-reveal><Icon name="info" /><div class="prose" set:html={md(directions.body)} /></div>
       </div>
 
       {dirSteps.length > 1 && (
@@ -261,7 +258,6 @@ const caps = [
       )}
 
       <div class="dir__close">
-        <div class="ed-aside label-note" data-reveal><Icon name="info" /><div class="prose" set:html={md(directions.body)} /></div>
         <aside class="storage" id="storage" aria-labelledby="storage-title">
           <h3 id="storage-title" class="storage__title">{storage.heading}</h3>
           <ul class="storage__facts" role="list">
@@ -381,16 +377,17 @@ const caps = [
   @media (max-width: 47.99rem) { .p-detail { grid-template-columns: 1fr; } }
 
   /* ---- 4 · How to take it: the daily rhythm, the course, the close ---- */
-  .directions { overflow-x: clip; }
-  .dir__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-5); align-items: center; }
-  .dir__media { grid-column: 1 / span 6; position: relative; isolation: isolate; }
-  .dir__photo :global(.photo) { aspect-ratio: 3 / 2; border-radius: var(--r-m); border-start-end-radius: clamp(4rem, 9vw, 9rem); box-shadow: none; }
-  /* The label's striped shape behind the photograph's arched corner, as in "Before you start" (mirrored side). */
-  .dir__pattern { position: absolute; z-index: -1; inset-inline-end: -16%; top: -22%; width: 64%; opacity: 0.24; pointer-events: none; }
-  .dir__pattern svg { display: block; width: 100%; height: auto; overflow: visible; }
-  :global([dir='rtl']) .dir__pattern svg { transform: scaleX(-1); }
-  .dir__copy { grid-column: 8 / span 5; display: grid; gap: var(--s-4); justify-items: start; }
-  .dir__daily { display: grid; gap: var(--s-2); justify-items: start; }
+  /* Its own chapter: a pale sky sheet across the full width, its top corners rounded, set apart from the white
+     "Before you start" above and the dark summary panel below; rounded at both ends so it reads as one sheet. */
+  .directions { overflow-x: clip; margin-block-start: var(--section); padding-block: clamp(4rem, 7vw, 6.5rem); background: linear-gradient(180deg, var(--sky) 0%, var(--paper-2) 100%); border-radius: clamp(2.5rem, 7vw, 6rem); }
+  .dir__head { display: flex; align-items: end; justify-content: space-between; gap: var(--s-4); margin-block-end: clamp(2rem, 4vw, 3rem); }
+  /* The meal photograph as a wide band; the "Every day" card overlaps its lower start edge. */
+  .dir__hero { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); }
+  .dir__photo { grid-column: 1 / -1; grid-row: 1; }
+  /* The packaging note sits beside the card, under the photograph. */
+  .dir__hero .label-note { grid-column: 8 / span 5; grid-row: 2; align-self: start; margin-block-start: clamp(2rem, 4vw, 3rem); }
+  .dir__photo :global(.photo) { aspect-ratio: 21 / 9; border-radius: var(--r-m); box-shadow: none; }
+  .dir__daily { grid-column: 1 / span 6; grid-row: 2; position: relative; z-index: 1; display: grid; gap: var(--s-2); justify-items: start; width: auto; max-width: 34rem; margin-block-start: clamp(-11rem, -14vw, -6rem); margin-inline-start: clamp(1.5rem, 4vw, 3.5rem); padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--r-m); background: #fff; box-shadow: 0 30px 60px -34px rgba(27, 42, 90, 0.35); }
   .dir__kicker { margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-ink); }
   .dir__statement { margin: 0; max-width: 20ch; font: 500 clamp(1.5rem, 1.15rem + 1.1vw, 2.25rem)/1.22 var(--font-display); letter-spacing: -0.018em; color: var(--ink); text-wrap: balance; }
   .dir__body { margin: 0; max-width: 32rem; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.55; }
@@ -399,7 +396,7 @@ const caps = [
   .dir__day::before { content: ''; position: absolute; inset-inline: 16.6%; top: 2.25rem; height: 2px; background: repeating-linear-gradient(90deg, var(--cyan-stripe) 0 6px, transparent 6px 12px); transform-origin: 0 50%; transform: scaleX(var(--line, 1)); }
   :global([dir='rtl']) .dir__day::before { transform-origin: 100% 50%; }
   .dir__meal { position: relative; display: grid; justify-items: center; gap: 0.65rem; }
-  .dir__cap { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.4rem rgba(6, 178, 200, 0.12), 0 14px 24px -14px rgba(27, 42, 90, 0.35); }
+  .dir__cap { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--sky); box-shadow: 0 0 0 0.4rem rgba(6, 178, 200, 0.12), 0 14px 24px -14px rgba(27, 42, 90, 0.35); }
   .dir__cap :global(.capsule) { display: block; width: 2.9rem; height: auto; rotate: -28deg; }
   .dir__meal-label { font: 700 0.9375rem/1.2 var(--font-display); color: var(--ink); }
 
@@ -428,14 +425,14 @@ const caps = [
   /* The close: the packaging note on the start side; storage as four facts on a pale sky panel with the label's
      arched corner. */
   .dir__close { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-4); align-items: start; margin-block-start: clamp(3.5rem, 7vw, 6rem); }
-  .label-note { grid-column: 1 / span 4; grid-template-columns: auto 1fr; column-gap: var(--s-2); }
+  .label-note { grid-template-columns: auto 1fr; column-gap: var(--s-2); max-width: 30rem; }
   .label-note :global(svg) { width: 1.6rem; height: 1.6rem; color: var(--blue); margin-top: 0.2rem; }
   .label-note :global(.prose) { max-width: none; }
-  .storage { grid-column: 6 / span 7; display: grid; gap: var(--s-3); padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--r-m); border-start-start-radius: clamp(2.5rem, 5vw, 4rem); background: linear-gradient(165deg, var(--paper-2) 0%, var(--sky) 100%); }
+  .storage { grid-column: 1 / -1; display: grid; gap: var(--s-3); padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--r-m); border-start-start-radius: clamp(2.5rem, 5vw, 4rem); background: #fff; box-shadow: 0 24px 50px -36px rgba(27, 42, 90, 0.3); }
   .storage__title { margin: 0; font: 700 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
-  .storage__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-4); }
+  .storage__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3) var(--s-4); }
   .storage__fact { display: grid; grid-template-columns: auto 1fr; column-gap: 0.85rem; align-items: center; }
-  .storage__icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--cyan-ink); background: #fff; box-shadow: 0 0 0 0.3rem rgba(6, 178, 200, 0.12); }
+  .storage__icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--cyan-ink); background: var(--sky); box-shadow: 0 0 0 0.3rem rgba(6, 178, 200, 0.12); }
   .storage__icon :global(svg) { width: 1.35rem; height: 1.35rem; }
   .storage__text { color: var(--ink); line-height: 1.45; }
   /* ---- 3 · Before you start: statement and note beside the consultation, then three things to check ---- */
@@ -481,10 +478,9 @@ const caps = [
     .gluten { grid-template-columns: 1fr; }
     .gluten__head { position: static; }
     .gluten__title { max-width: 20ch; }
-    .dir__media, .dir__copy { grid-column: 1 / -1; }
-    .dir__media { max-width: 40rem; }
-    .dir__pattern { top: -12%; inset-inline-end: -14%; width: 64%; }
-    .label-note, .storage { grid-column: 1 / -1; }
+    .dir__daily { grid-column: 1 / span 8; }
+    .dir__hero .label-note { grid-column: 1 / -1; grid-row: 3; }
+    .storage__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cautions__copy, .cautions__media { grid-column: 1 / -1; }
     .cautions__media { max-width: 40rem; }
     .cautions__pattern { top: -12%; inset-inline-start: -14%; width: 64%; }
@@ -507,6 +503,11 @@ const caps = [
     .formula__item--start .formula__name { flex-direction: row; }
   }
   @media (max-width: 47.99rem) {
+    .dir__photo :global(.photo) { aspect-ratio: 4 / 3; }
+    .dir__daily { grid-column: 1 / -1; margin-inline: var(--s-2); margin-block-start: -3.5rem; }
+    .dir__cap { width: 3.6rem; height: 3.6rem; }
+    .dir__cap :global(.capsule) { width: 2.3rem; }
+    .dir__day::before { top: 1.8rem; }
     /* Narrow screens: the course becomes a vertical line on the start side, each mark's dot on it (as the gluten
        beats); the horizontal track is not shown. */
     .dir__track { display: none; }

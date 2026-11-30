@@ -137,7 +137,8 @@ mm.add(MQ.motion, () => {
   };
 });
 
-// 4 · How to take it (redesign 2026-11-29): the meal photograph opens from its arched corner; the dotted line between
+// 4 · How to take it (redesign 2026-11-29, reworked 2026-11-30): the meal photograph opens as a curtain from its centre
+//     and the "Every day" card rises over its edge; the dotted line between
 //     morning, noon and evening draws and a capsule drops into each disc in turn; the course timeline fills with the
 //     scroll and each mark (week 8, week 24) lights when the fill reaches it; the storage facts rise in turn. The
 //     entrances replay on every entry; the timeline follows the scroll both ways. Reduced motion and no-JS: resolved.
@@ -155,10 +156,13 @@ mm.add(MQ.motion, () => {
 
   const photo = one('[data-dir-photo]', section);
   const img = photo && one('img', photo);
+  const card = one('[data-dir-card]', section);
   if (photo) {
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(photo, { clipPath: rtl ? 'inset(0% 100% 100% 0% round 0px)' : 'inset(0% 0% 100% 100% round 0px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.4, ease: 'expo.inOut', clearProps: 'clipPath' }, 0);
-    if (img) tl.fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, 0.1);
+    // A curtain from the centre (not the arched-corner opening of "Before you start"), then the card rises over it.
+    tl.fromTo(photo, { clipPath: 'inset(0% 50% 0% 50% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1.3, ease: 'expo.inOut', clearProps: 'clipPath' }, 0);
+    if (img) tl.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.9, ease: 'expo.out' }, 0);
+    if (card) tl.from(card, { y: 70, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0.55);
     made.push(tl); triggers.push(replay(tl, photo, 'top 80%'));
   }
 
@@ -167,9 +171,9 @@ mm.add(MQ.motion, () => {
   if (day && caps.length) {
     const inner = caps.map((c) => one('.capsule', c)).filter(Boolean);
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(day, { '--line': 0 }, { '--line': 1, duration: 0.9, ease: 'power2.inOut' }, 0)
-      .from(caps, { scale: 0.6, opacity: 0, duration: 0.6, ease: 'back.out(1.8)', stagger: 0.22 }, 0.1)
-      .from(inner, { y: -26, rotation: 50, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.22 }, 0.25);
+    tl.fromTo(day, { '--line': 0 }, { '--line': 1, duration: 0.9, ease: 'power2.inOut' }, 0.6)
+      .from(caps, { scale: 0.6, opacity: 0, duration: 0.6, ease: 'back.out(1.8)', stagger: 0.22 }, 0.7)
+      .from(inner, { y: -26, rotation: 50, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.22 }, 0.85);
     made.push(tl); triggers.push(replay(tl, day, 'top 88%'));
   }
 
@@ -203,7 +207,7 @@ mm.add(MQ.motion, () => {
 
   return () => {
     triggers.forEach((t) => t.kill()); made.forEach((t) => t.kill());
-    gsap.set([photo, img, day, ...caps, ...caps.map((c) => one('.capsule', c)), ...facts].filter(Boolean), { clearProps: 'opacity,transform,clipPath,--line' });
+    gsap.set([photo, img, card, day, ...caps, ...caps.map((c) => one('.capsule', c)), ...facts].filter(Boolean), { clearProps: 'opacity,transform,clipPath,--line' });
   };
 });
 
