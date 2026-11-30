@@ -268,7 +268,7 @@ const caps = [
   <section class="summary" id="summary" aria-labelledby="summary-title" data-summary>
     <div class="wrap">
       <div class="ed-panel is-dark sum__panel">
-        <div class="sum__pattern" aria-hidden="true"><svg viewBox="0 0 440 330" focusable="false"><defs><pattern id="sum-stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.2" height="9" fill="var(--cyan-stripe)" /></pattern></defs><path fill="url(#sum-stripes)" d="M232 40C300 24 384 56 398 124C412 192 364 264 300 286C236 308 160 284 128 228C96 172 164 56 232 40Z" /></svg></div>
+        <div class="sum__pattern" aria-hidden="true"><svg viewBox="0 0 440 330" focusable="false"><defs><pattern id="sum-stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.2" height="9" fill="var(--cyan-stripe)" /></pattern></defs><path fill="url(#sum-stripes)" d="M152 64C210 22 318 14 372 58C426 102 412 182 372 236C332 290 258 318 184 296C110 274 60 230 54 178C48 126 94 106 152 64Z" /></svg></div>
         <div class="sum__copy">
           <h2 id="summary-title" class="ed-title" data-split>{summary.heading}</h2>
           <div class="ed-lead" set:html={md(summary.body)} />
@@ -464,8 +464,10 @@ const caps = [
   /* ---- 5 · Taking this to your doctor: the summary as a paper, the five questions large beside it ---- */
   .summary { padding-block: var(--section) 0; }
   .sum__panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
-  /* The label's striped shape, large, running behind the glass card so the frost blurs it (client 2026-11-30). */
-  .sum__pattern { position: absolute; z-index: -1; inset-inline-end: -14%; top: 4%; width: 68%; opacity: 0.2; pointer-events: none; }
+  /* The label's main shape (the same outline as the bottle's large blob, Blob.astro MAIN) in the label's stripes, large,
+     wrapping the panel's top end corner completely and running down behind the glass card, whose frost reduces it to a
+     haze (client 2026-11-30). */
+  .sum__pattern { position: absolute; z-index: -1; inset-inline-end: -16%; top: -26%; width: 74%; opacity: 0.2; pointer-events: none; }
   .sum__pattern svg { display: block; width: 100%; height: auto; }
   :global([dir='rtl']) .sum__pattern svg { transform: scaleX(-1); }
   .sum__copy { grid-column: 1 / span 6; grid-row: 1; display: grid; gap: var(--s-3); justify-items: start; }
@@ -509,7 +511,7 @@ const caps = [
     .buy__inner { grid-template-columns: auto minmax(0, 1fr); }
     .buy__actions { grid-column: 1 / -1; justify-content: flex-start; }
     .sum__copy, .sum__qs, .sum__note { grid-column: 1 / -1; grid-row: auto; }
-    .sum__pattern { top: 30%; width: 110%; inset-inline-end: -40%; }
+    .sum__pattern { top: -6%; width: 120%; inset-inline-end: -45%; }
   }
   @media (max-width: 56.24rem) {
     /* Narrow screens: the stage on its own, then the entries in two columns (one on phones), each led by its capsule. */
