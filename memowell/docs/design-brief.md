@@ -986,3 +986,5 @@ The client asked for the composition section to follow the VitaBoost "Inside eve
 **Motion.** The bottle rises onto its shelf (90px, 1.2s `expo.out`), then the facts and the tiles come in one after another; replayed on every entry, reset off screen. Reduced motion and no-JS: the resolved row.
 
 **Checked.** 1440, 1024, 390, reduced motion and the Arabic RTL preview; both tiles resolve to the Amazon listings; no console errors, no horizontal overflow; both builds and both copy checks pass. In the Arabic preview the untranslated English lines align by their own direction (the shared fallback rule `unicode-bidi: plaintext`), as on every page, until the Arabic copy is in.
+
+- **2026-11-30 (client).** The doctor panel is tighter: the five questions a size down (`clamp(1.0625rem, …, 1.25rem)`, from up to 1.625rem) on a smaller gap, the panel's vertical padding and row gap reduced, the glass card 20rem wide (from 22rem). The section measures 858px at 1440 (from 1098), 907 at 1024 (from 1075), 1348 at 390 (from 1474); each question fits on one line at 1440. No console errors or overflow; both builds and both copy checks pass.

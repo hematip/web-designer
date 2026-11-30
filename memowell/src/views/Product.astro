@@ -489,7 +489,8 @@ const caps = [
 
   /* ---- 5 · Taking this to your doctor: the summary as a paper, the five questions large beside it ---- */
   .summary { padding-block: var(--section) 0; }
-  .sum__panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
+  /* A tighter panel (client 2026-11-30: less height): smaller paddings and row gap, the questions a size down. */
+  .sum__panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: clamp(1.75rem, 3vw, 2.5rem); align-items: start; padding-block: clamp(2.25rem, 1.75rem + 2.5vw, 3.75rem); }
   /* The label's main shape (the same outline as the bottle's large blob, Blob.astro MAIN) in the label's stripes, large,
      wrapping the panel's top end corner completely and running down behind the glass card, whose frost reduces it to a
      haze (client 2026-11-30). */
@@ -501,13 +502,13 @@ const caps = [
   .sum__copy .ed-lead { max-width: 32rem; }
   /* The paper: the one-page summary, upright, spanning both rows on the end side. */
   .sum__note { grid-column: 8 / span 5; grid-row: 1 / span 2; align-self: center; display: flex; justify-content: center; }
-  .sum__note :global(.note) { width: min(22rem, 100%); }
-  .sum__qs { grid-column: 1 / span 6; grid-row: 2; display: grid; gap: var(--s-3); padding-block-start: var(--s-4); border-block-start: 1px solid rgba(255, 255, 255, 0.16); }
+  .sum__note :global(.note) { width: min(20rem, 100%); }
+  .sum__qs { grid-column: 1 / span 6; grid-row: 2; display: grid; gap: var(--s-2); padding-block-start: var(--s-3); border-block-start: 1px solid rgba(255, 255, 255, 0.16); }
   .sum__qs-title { margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-stripe); }
-  .sum__list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(0.9rem, 1.6vw, 1.25rem); counter-reset: none; }
-  .sum__q { display: grid; grid-template-columns: 2.25rem 1fr; column-gap: var(--s-2); align-items: baseline; transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+  .sum__list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(0.55rem, 1vw, 0.8rem); counter-reset: none; }
+  .sum__q { display: grid; grid-template-columns: 2rem 1fr; column-gap: var(--s-2); align-items: baseline; transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
   .sum__q-num { font: 700 0.875rem/1 var(--font-body); color: var(--cyan-stripe); font-variant-numeric: tabular-nums; }
-  .sum__q-text { font: 500 clamp(1.1875rem, 0.95rem + 0.7vw, 1.625rem)/1.3 var(--font-display); letter-spacing: -0.012em; color: #fff; }
+  .sum__q-text { font: 500 clamp(1.0625rem, 0.95rem + 0.3vw, 1.25rem)/1.35 var(--font-display); letter-spacing: -0.008em; color: #fff; }
   /* With motion, a question waits dim until the reading reaches it. */
   .sum__list.is-staged .sum__q:not(.is-lit) { opacity: 0.32; transform: translateX(-0.5rem); }
   :global([dir='rtl']) .sum__list.is-staged .sum__q:not(.is-lit) { transform: translateX(0.5rem); }
