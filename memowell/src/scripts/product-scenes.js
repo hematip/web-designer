@@ -226,11 +226,15 @@ mm.add(MQ.motion, () => {
   }
   if (list && qs.length) {
     list.classList.add('is-staged');
-    // One reading of the whole list (client 2026-11-30: with the panel fully on screen the last question was still dim):
-    // the questions light in order as the list comes on screen, and all are lit by the time
-    // its bottom is on screen.
-    const light = (p) => qs.forEach((q, i) => q.classList.toggle('is-lit', p >= (i + 0.5) / qs.length));
-    made.push(ScrollTrigger.create({ trigger: list, start: 'top bottom', end: 'bottom bottom', onUpdate: (self) => light(self.progress), onLeave: () => light(1), onLeaveBack: () => light(0), onRefresh: (self) => light(self.progress) }));
+    // Timed, not scrubbed (client 2026-11-30: spread over the short list's own scroll the questions lit almost at once
+    // and read as no motion): once the list's top is on screen they light one after another, 0.35s apart, and all five
+    // are lit while the list is still in view; they dim again once the list is fully off screen, ready to replay.
+    let timers = [];
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const play = () => { clear(); qs.forEach((q, i) => timers.push(setTimeout(() => q.classList.add('is-lit'), 150 + i * 350))); };
+    const reset = () => { clear(); qs.forEach((q) => q.classList.remove('is-lit')); };
+    made.push(ScrollTrigger.create({ trigger: list, start: 'top 92%', end: 'bottom top', onEnter: play, onEnterBack: play, onLeave: reset, onLeaveBack: reset }));
+    made.push({ kill: clear });
   }
   return () => {
     made.forEach((t) => t.kill());

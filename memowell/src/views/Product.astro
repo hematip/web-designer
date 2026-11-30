@@ -506,12 +506,12 @@ const caps = [
   .sum__qs { grid-column: 1 / span 6; grid-row: 2; display: grid; gap: var(--s-2); padding-block-start: var(--s-3); border-block-start: 1px solid rgba(255, 255, 255, 0.16); }
   .sum__qs-title { margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-stripe); }
   .sum__list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(0.55rem, 1vw, 0.8rem); counter-reset: none; }
-  .sum__q { display: grid; grid-template-columns: 2rem 1fr; column-gap: var(--s-2); align-items: baseline; transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+  .sum__q { display: grid; grid-template-columns: 2rem 1fr; column-gap: var(--s-2); align-items: baseline; transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
   .sum__q-num { font: 700 0.875rem/1 var(--font-body); color: var(--cyan-stripe); font-variant-numeric: tabular-nums; }
   .sum__q-text { font: 500 clamp(1.0625rem, 0.95rem + 0.3vw, 1.25rem)/1.35 var(--font-display); letter-spacing: -0.008em; color: #fff; }
   /* With motion, a question waits dim until the reading reaches it. */
-  .sum__list.is-staged .sum__q:not(.is-lit) { opacity: 0.32; transform: translateX(-0.5rem); }
-  :global([dir='rtl']) .sum__list.is-staged .sum__q:not(.is-lit) { transform: translateX(0.5rem); }
+  .sum__list.is-staged .sum__q:not(.is-lit) { opacity: 0.18; transform: translateX(-1.25rem); }
+  :global([dir='rtl']) .sum__list.is-staged .sum__q:not(.is-lit) { transform: translateX(1.25rem); }
 
   /* ---- 6 · Where to find it: the bottle on its shelf, the line, the facts and two store tiles ---- */
   .buy { padding-block: var(--section) 0; }
