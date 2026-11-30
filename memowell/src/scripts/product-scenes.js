@@ -161,7 +161,8 @@ mm.add(MQ.motion, () => {
     // A curtain from the centre (not the arched-corner opening of "Before you start"), then the card rises over it.
     tl.fromTo(photo, { clipPath: 'inset(0% 50% 0% 50% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1.3, ease: 'expo.inOut', clearProps: 'clipPath' }, 0);
     if (img) tl.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.9, ease: 'expo.out' }, 0);
-    if (card) tl.from(card, { y: 70, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0.55);
+    // The glass card waits until the photograph has opened, then rises up over it (client 2026-11-30).
+    if (card) tl.from(card, { y: 120, opacity: 0, duration: 1.3, ease: 'expo.out' }, 1.25);
     made.push(tl); triggers.push(replay(tl, photo, 'top 80%'));
   }
 
