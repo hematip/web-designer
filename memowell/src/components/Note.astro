@@ -36,33 +36,37 @@ const n = note.rows.length;
   /* Frosted glass on the dark brand panel (OWNER-20261019-GLASS): neutral white at 28% over a real frost with a
      slight luminance lift, a soft light rim brightest along the top; white type, the label's cyan for numerals,
      checks and the progress bar. */
+  /* Upright, portrait like the page it mirrors (client 2026-11-30): taller than wide, the parts spread down it. */
   .note {
-    position: relative; width: 24rem; max-width: 100%; color: #fff; font-family: var(--font-body);
-    padding: 1.75rem 1.75rem 1.5rem; border-radius: 20px;
+    position: relative; display: flex; flex-direction: column; width: 21rem; max-width: 100%; aspect-ratio: 0.72; color: #fff; font-family: var(--font-body);
+    padding: 2rem 1.75rem 1.75rem; border-radius: 22px;
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 100%);
     backdrop-filter: blur(24px) saturate(1.2) brightness(1.12); -webkit-backdrop-filter: blur(24px) saturate(1.2) brightness(1.12);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 40px 80px -40px rgba(4, 8, 40, 0.6);
   }
   .note__top { display: flex; align-items: center; justify-content: space-between; }
   .note__top img { width: 6.25rem; height: auto; }
-  .note__pdf { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.55rem 0.3rem 0.45rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.08); font: 700 0.6875rem/1 var(--font-body); letter-spacing: 0.1em; color: #fff; }
-  .note__pdf svg { width: 0.85rem; height: 0.85rem; color: var(--cyan-stripe); }
-  .note__title { margin: 1.35rem 0 0.9rem; font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -0.02em; color: #fff; }
-  .note__rows { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid rgba(255, 255, 255, 0.2); }
+  .note__pdf { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.32rem 0.6rem 0.32rem 0.5rem; border-radius: 999px; background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4); font: 600 0.6875rem/1 var(--font-body); letter-spacing: 0.12em; color: #fff; }
+  .note__pdf svg { width: 0.85rem; height: 0.85rem; color: #fff; opacity: 0.85; }
+  .note__title { margin: 1.75rem 0 1.25rem; font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -0.02em; color: #fff; }
+  .note__rows { flex: 1; display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; border-block-start: 1px solid rgba(255, 255, 255, 0.16); }
   .note__row {
-    display: grid; grid-template-columns: 1.75rem 1fr auto; align-items: center; column-gap: 0.6rem; min-height: 3rem;
-    border-block-end: 1px solid rgba(255, 255, 255, 0.2); font-weight: 600; font-size: 0.9875rem; line-height: 1.3; color: rgba(255, 255, 255, 0.6);
+    flex: 1; display: grid; grid-template-columns: 1.75rem 1fr auto; align-items: center; column-gap: 0.6rem; min-height: 3.5rem;
+    border-block-end: 1px solid rgba(255, 255, 255, 0.16); font-weight: 500; font-size: 1rem; line-height: 1.3; color: rgba(255, 255, 255, 0.55);
     transition: color 0.4s var(--ease);
   }
-  .note__num { font: 700 0.75rem/1 var(--font-body); letter-spacing: 0.04em; color: var(--cyan-stripe); font-variant-numeric: tabular-nums; }
-  .note__box { display: grid; place-items: center; width: 1.375rem; height: 1.375rem; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.45); color: var(--navy-deep); transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease); }
+  .note__num { font: 600 0.75rem/1 var(--font-body); letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.5); font-variant-numeric: tabular-nums; }
+  /* Checks as small glass discs: a faint frosted ring when open; when ticked a bright frosted disc with a light rim, a
+     soft cyan glow and the tick in the label's deep cyan. */
+  .note__box { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; color: var(--cyan-ink); background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); transition: background-color 0.35s var(--ease), box-shadow 0.35s var(--ease); }
   .note__box svg { width: 0.8rem; height: 0.8rem; }
   .note__tick { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.45s var(--ease) 0.1s; }
   .note[data-state='complete'] .note__row, .note .note__row.is-ticked { color: #fff; }
-  .note[data-state='complete'] .note__box, .note .note__row.is-ticked .note__box { background: var(--cyan-stripe); border-color: var(--cyan-stripe); }
+  .note[data-state='complete'] .note__box, .note .note__row.is-ticked .note__box { background: rgba(255, 255, 255, 0.92); box-shadow: inset 0 1px 0 #fff, 0 0 0 4px rgba(255, 255, 255, 0.1), 0 0 16px rgba(94, 207, 217, 0.55); }
+  .note[data-state='complete'] .note__num, .note .note__row.is-ticked .note__num { color: rgba(255, 255, 255, 0.8); }
   .note[data-state='complete'] .note__tick, .note .note__row.is-ticked .note__tick { stroke-dashoffset: 0; }
   /* Progress: fills a quarter per ticked part (full when complete). */
-  .note__bar { margin-block-start: 1.1rem; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
-  .note__bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--cyan), var(--cyan-stripe)); transform-origin: 0 50%; transform: scaleX(calc(var(--done, var(--rows)) / var(--rows))); transition: transform 0.5s var(--ease); }
+  .note__bar { margin-block-start: 1.5rem; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+  .note__bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, rgba(255, 255, 255, 0.7), #fff); box-shadow: 0 0 10px rgba(94, 207, 217, 0.6); transform-origin: 0 50%; transform: scaleX(calc(var(--done, var(--rows)) / var(--rows))); transition: transform 0.5s var(--ease); }
   :global([dir='rtl']) .note__bar span { transform-origin: 100% 50%; }
 </style>
