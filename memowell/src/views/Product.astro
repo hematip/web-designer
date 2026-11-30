@@ -222,7 +222,6 @@ const caps = [
             <p class="dir__body" data-text-emphasis>{dirSteps[0].body}</p>
           </div>
         )}
-        <div class="ed-aside label-note" data-reveal><Icon name="info" /><div class="prose" set:html={md(directions.body)} /></div>
       </div>
 
       {dirSteps.length > 1 && (
@@ -372,8 +371,6 @@ const caps = [
   /* The meal photograph as a wide band; the "Every day" card overlaps its lower start edge. */
   .dir__hero { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); }
   .dir__photo { grid-column: 1 / -1; grid-row: 1; }
-  /* The packaging note sits beside the card, under the photograph. */
-  .dir__hero .label-note { grid-column: 8 / span 5; grid-row: 2; align-self: start; margin-block-start: clamp(2rem, 4vw, 3rem); }
   .dir__photo :global(.photo) { aspect-ratio: 21 / 9; border-radius: var(--r-m); box-shadow: none; }
   /* The card: a plain rectangle of frosted glass (client 2026-11-30: the organic silhouette was too wavy; no icon).
      Brand rule OWNER-20261019-GLASS: neutral white at 30% over a real frost, a slight luminance lift, a soft light rim. */
@@ -409,9 +406,6 @@ const caps = [
   /* The close: the packaging note on the start side; storage as four facts on a pale sky panel with the label's
      arched corner. */
   .dir__close { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-4); align-items: start; margin-block-start: clamp(3.5rem, 7vw, 6rem); }
-  .label-note { grid-template-columns: auto 1fr; column-gap: var(--s-2); max-width: 30rem; }
-  .label-note :global(svg) { width: 1.6rem; height: 1.6rem; color: var(--blue); margin-top: 0.2rem; }
-  .label-note :global(.prose) { max-width: none; }
   .storage { grid-column: 1 / -1; display: grid; gap: var(--s-3); padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--r-m); border-start-start-radius: clamp(2.5rem, 5vw, 4rem); background: #fff; box-shadow: 0 24px 50px -36px rgba(27, 42, 90, 0.3); }
   .storage__title { margin: 0; font: 700 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
   .storage__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3) var(--s-4); }
@@ -463,7 +457,6 @@ const caps = [
     .gluten__head { position: static; }
     .gluten__title { max-width: 20ch; }
     .dir__daily { grid-column: 1 / span 8; }
-    .dir__hero .label-note { grid-column: 1 / -1; grid-row: 3; }
     .storage__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cautions__copy, .cautions__media { grid-column: 1 / -1; }
     .cautions__media { max-width: 40rem; }
