@@ -215,6 +215,7 @@ const caps = [
         {directionsPhoto && <div class="dir__photo" data-dir-photo><Photo photo={directionsPhoto} variant="card" sizes="(min-width: 64rem) 620px, 94vw" /></div>}
         {dirSteps[0] && (
           <div class="dir__daily" data-dir-card>
+            <svg class="dir__rim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="dir-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1" /><stop offset=".35" stop-color="#fff" stop-opacity=".55" /><stop offset="1" stop-color="#fff" stop-opacity=".3" /></linearGradient></defs><path d="M12 5C38 -2 74 0 90 6C100 10 99 24 96 38C94 48 101 60 100 74C99 90 94 97 80 98C58 100 30 101 13 96C2 93 0 80 1 60C2 38 -1 14 12 5Z" fill="none" stroke="url(#dir-rim)" stroke-width="3" vector-effect="non-scaling-stroke" /></svg>
             {dirPhases[0] && <p class="dir__kicker">{dirPhases[0]}</p>}
             <h3 class="dir__statement">{dirSteps[0].title}</h3>
             <p class="dir__body" data-text-emphasis>{dirSteps[0].body}</p>
@@ -368,10 +369,16 @@ const caps = [
   .dir__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2rem, 6vw, 6rem); row-gap: clamp(3rem, 6vw, 4.5rem); align-items: center; }
   .dir__hero { position: relative; display: grid; }
   .dir__photo :global(.photo) { aspect-ratio: 4 / 3; border-radius: var(--r-m); box-shadow: none; }
-  /* The glass card overlaps the photograph's foot, inset from both sides. */
-  .dir__daily { position: relative; z-index: 1; display: grid; gap: var(--s-2); justify-items: start; margin: clamp(-9rem, -10vw, -5rem) clamp(1rem, 2.5vw, 2rem) 0; padding: clamp(1.5rem, 2.6vw, 2.25rem); border-radius: var(--r-m);
+  /* The glass card overlaps the photograph's foot, inset from both sides. Its silhouette follows the brand's glass
+     panels (client 2026-11-30): irregular but calm — each side one smooth curve, one gentle dip on the far side,
+     corners of different radii, no small waves (an earlier, wavier outline was rejected). White frost at 30%
+     (OWNER-20261019-GLASS), a thin white rim brightest at the upper left, no drop shadow. The outline is an SVG mask
+     stretched to the card; the rim is the same path with a non-scaling stroke. */
+  .dir__daily { position: relative; z-index: 1; display: grid; gap: var(--s-2); justify-items: start; margin: clamp(-9rem, -10vw, -5rem) clamp(1rem, 2.5vw, 2rem) 0; padding: clamp(2rem, 3.4vw, 2.75rem) clamp(2rem, 3.4vw, 2.75rem) clamp(2.25rem, 3.8vw, 3rem);
     background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(22px) saturate(1.15) brightness(1.08); -webkit-backdrop-filter: blur(22px) saturate(1.15) brightness(1.08);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 30px 60px -34px rgba(27, 42, 90, 0.35); }
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M12 5C38 -2 74 0 90 6C100 10 99 24 96 38C94 48 101 60 100 74C99 90 94 97 80 98C58 100 30 101 13 96C2 93 0 80 1 60C2 38 -1 14 12 5Z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M12 5C38 -2 74 0 90 6C100 10 99 24 96 38C94 48 101 60 100 74C99 90 94 97 80 98C58 100 30 101 13 96C2 93 0 80 1 60C2 38 -1 14 12 5Z'/%3E%3C/svg%3E"); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+  .dir__rim { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .dir__daily > :not(.dir__rim) { position: relative; }
   .dir__kicker { margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-ink); }
   .dir__statement { margin: 0; max-width: 20ch; font: 500 clamp(1.5rem, 1.15rem + 1.1vw, 2.25rem)/1.22 var(--font-display); letter-spacing: -0.018em; color: var(--ink); text-wrap: balance; }
   .dir__body { margin: 0; max-width: 32rem; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.55; }
@@ -468,7 +475,7 @@ const caps = [
     .formula__item--start .formula__name { flex-direction: row; }
   }
   @media (max-width: 47.99rem) {
-    .dir__daily { margin-block-start: -3.5rem; margin-inline: var(--s-2); }
+    .dir__daily { margin-block-start: -3.5rem; margin-inline: var(--s-1); padding: 1.9rem 1.6rem 2.1rem; }
   }
   @media (max-width: 40rem) {
     .formula { grid-template-columns: 1fr; }
