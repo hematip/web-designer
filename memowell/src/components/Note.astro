@@ -39,7 +39,7 @@ const n = note.rows.length;
   /* Upright, portrait like the page it mirrors (client 2026-11-30): taller than wide, the parts spread down it. */
   .note {
     position: relative; display: flex; flex-direction: column; width: 21rem; max-width: 100%; aspect-ratio: 0.72; color: #fff; font-family: var(--font-body);
-    padding: 2rem 1.75rem 1.75rem; border-radius: 22px;
+    padding: 1.25rem 1.75rem 1.75rem; border-radius: 22px;
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 100%);
     backdrop-filter: blur(24px) saturate(1.2) brightness(1.12); -webkit-backdrop-filter: blur(24px) saturate(1.2) brightness(1.12);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 40px 80px -40px rgba(4, 8, 40, 0.6);
@@ -48,7 +48,8 @@ const n = note.rows.length;
   .note__top img { width: 6.25rem; height: auto; }
   .note__pdf { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.32rem 0.6rem 0.32rem 0.5rem; border-radius: 999px; background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4); font: 600 0.6875rem/1 var(--font-body); letter-spacing: 0.12em; color: #fff; }
   .note__pdf svg { width: 0.85rem; height: 0.85rem; color: #fff; opacity: 0.85; }
-  .note__title { margin: 1.75rem 0 1.25rem; font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -0.02em; color: #fff; }
+  /* The logo and tag sit high in the card; a wide gap parts them from the title and the list below. */
+  .note__title { margin: 2.75rem 0 1.25rem; font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -0.02em; color: #fff; }
   .note__rows { flex: 1; display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; border-block-start: 1px solid rgba(255, 255, 255, 0.16); }
   .note__row {
     flex: 1; display: grid; grid-template-columns: 1.75rem 1fr auto; align-items: center; column-gap: 0.6rem; min-height: 3.5rem;
