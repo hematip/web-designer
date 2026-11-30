@@ -13,6 +13,7 @@ import ProBand from '../components/ProBand.astro';
 import Icon from '../components/Icon.astro';
 import Capsule from '../components/Capsule.astro';
 import Photo from '../components/Photo.astro';
+import Sources from '../components/Sources.astro';
 import Blob from '../components/Blob.astro';
 import { getPage, getSite, section, md, mdInline, photoOf } from '../lib/content.js';
 
@@ -27,11 +28,11 @@ const directionsPhoto = photoOf(locale, 'memowell', 'directions');
 const glutenParts = (composition.gluten ?? '').split(/\n\s*\n/);
 const glutenHeading = glutenParts[0]?.replace(/^\*\*|\*\*$/g, '') ?? '';
 const glutenBody = glutenParts.slice(1).join('\n\n');
-// The gluten paragraph told in three beats: the first sentence (what gluten is), the next two (why it matters), the
+// The gluten paragraph told in three beats: the first sentence (what gluten is), the next three (why it matters), the
 // rest (what Kondor Pharma does). Sentences are kept whole and in order; a shorter text falls back to fewer beats.
 // One phrase per beat is set in the brand blue (design emphasis only; the words are the client's).
 const glutenSentences = mdInline(glutenBody).split(/(?<=[.?!])\s+(?=[A-Z])/).map((t) => t.trim()).filter(Boolean);
-const glutenGroups = [glutenSentences.slice(0, 1), glutenSentences.slice(1, 3), glutenSentences.slice(3)].filter((g) => g.length);
+const glutenGroups = [glutenSentences.slice(0, 1), glutenSentences.slice(1, 4), glutenSentences.slice(4)].filter((g) => g.length);
 const glutenKeys = ['wheat, barley and rye', 'gliadin has inflammatory properties', 'completely free of inflammatory compounds, including gluten'];
 const glutenBeats = glutenGroups.map((g, i) => {
   const text = g.join(' ');
@@ -158,6 +159,7 @@ const caps = [
               </li>
             ))}
           </ol>
+          <Sources dois={composition.gluten_sources ?? []} locale={locale} class="gluten__sources" />
         </section>
       )}
     </div>
@@ -407,6 +409,25 @@ const caps = [
   .p-detail__body { max-width: 44rem; }
   @media (max-width: 47.99rem) { .p-detail { grid-template-columns: 1fr; } }
 
+  /* Restored 2026-11-30 (dropped by mistake in df4a637). */
+  /* ---- Why gluten-free: the closing row of the composition, three beats on a cyan line ---- */
+  .gluten { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-4); padding-block-start: var(--s-5); border-block-start: 1px solid var(--line-strong); }
+  .gluten__head { align-self: start; position: sticky; top: calc(var(--header-h) + 2rem); }
+  .gluten__title { max-width: none; margin: 0; font: 700 clamp(1.625rem, 1.2rem + 1.1vw, 2.25rem)/1.12 var(--font-display); letter-spacing: -0.022em; color: var(--ink); text-wrap: balance; }
+  .gluten__beats { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  /* Each beat: its marker on the line, a small label, then the text. The line runs from this marker to the next one
+     (--draw scales it in as the beat is read; whole without motion). */
+  .gluten__beat { --dot: 1.6rem; position: relative; display: grid; grid-template-columns: var(--dot) minmax(0, 1fr); column-gap: 1rem; row-gap: 0.35rem; }
+  .gluten__beat:not(:last-child)::before { content: ''; position: absolute; inset-inline-start: calc(var(--dot) / 2 - 1px); top: calc(var(--dot) / 2); bottom: calc(-1 * var(--s-4) - var(--dot) / 2); width: 2px; border-radius: 2px; background: linear-gradient(var(--cyan), var(--cyan-stripe)); transform-origin: 50% 0; transform: scaleY(var(--draw, 1)); }
+  .gluten__dot { grid-column: 1; grid-row: 1; position: relative; z-index: 1; transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out); }
+  .gluten__label { grid-column: 2; grid-row: 1; align-self: center; margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-ink); }
+  .gluten__text { grid-column: 2; margin: 0; max-width: 44rem; font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem); line-height: 1.55; color: var(--ink); }
+  .gluten__text :global(.gluten__key) { color: var(--blue-bright); font-weight: 600; }
+  /* The source under the beats (client answers 2026-11-30), aligned with the beat text. */
+  .gluten :global(.gluten__sources) { grid-column: -2 / -1; margin: 0; padding-inline-start: calc(1.6rem + 1rem); }
+  /* With motion, markers wait unlit until the line reaches them. */
+  .gluten.is-staged .gluten__beat:not(.is-lit) .gluten__dot { opacity: 0.35; transform: scale(0.7); }
+
   /* ---- 4 · How to take it: the daily rhythm, the course, the close ---- */
   /* Its own chapter: a pale sky sheet across the full width, its top corners rounded, set apart from the white
      "Before you start" above and the dark summary panel below; rounded at both ends so it reads as one sheet. */
@@ -527,14 +548,14 @@ const caps = [
   .buy__bottle { position: relative; width: 44%; height: auto; rotate: -4deg; filter: drop-shadow(0 30px 28px rgba(27, 42, 90, 0.28)); }
   :global([dir='rtl']) .buy__bottle { rotate: 4deg; }
   .buy__floor { position: absolute; z-index: -1; left: 50%; bottom: 9%; width: 40%; height: 7%; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(27, 42, 90, 0.22), transparent); }
-  .buy__copy { grid-column: 7 / span 6; display: grid; gap: var(--s-3); justify-items: start; text-align: start; }
+  .buy__copy { grid-column: 7 / span 6; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); justify-items: start; text-align: start; }
   .buy__copy .ed-title { max-width: 14ch; }
   .buy__text { max-width: 34rem; margin: 0; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.55; }
   .buy__facts { list-style: none; margin: var(--s-1) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
   .buy__fact { display: inline-flex; align-items: center; gap: 0.55rem; font: 600 0.9375rem/1.3 var(--font-body); color: var(--ink); }
   .buy__dot { flex: none; width: 1.1rem; height: 1.1rem; }
   /* Two store tiles: the approved action label, the store's address under it, an external-link disc. */
-  .buy__stores { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); width: 100%; max-width: 36rem; }
+  .buy__stores { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr)); gap: var(--s-2); width: 100%; max-width: 44rem; }
   .buy__store { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-height: 4.5rem; padding: 0.9rem 0.9rem 0.9rem 1.25rem; border-radius: var(--r-m); background: #fff; color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px var(--line), 0 18px 36px -28px rgba(27, 42, 90, 0.45); transition: box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out); }
   :global([dir='rtl']) .buy__store { padding: 0.9rem 1.25rem 0.9rem 0.9rem; }
   .buy__store:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--blue), 0 24px 44px -26px rgba(27, 42, 90, 0.5); }

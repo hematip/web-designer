@@ -95,6 +95,8 @@ ui:
   breadcrumb: "Breadcrumb"
   home: "Home"
   form_closed: "This form will open soon."
+  form_mail_note: "Send opens your email app with your message addressed to {email}."
+  form_mail_opened: "Your email app should now open with the message ready to send. If it does not, write to {email}."
   file_pending: "This file will be available soon."
   locale_pending: "Coming soon"
   required: "required"

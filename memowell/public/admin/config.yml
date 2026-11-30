@@ -101,7 +101,7 @@ collections:
               widget: select
               required: false
               i18n: duplicate
-              options: [summary, catalogue, case-reports]
+              options: [summary, catalogue]
               hint: "summary / catalogue buttons use the files set in Settings → Downloads."
             - { label: "External link", name: external, widget: boolean, required: false, i18n: duplicate }
           - { label: "Inline link", name: inline_action, widget: object, required: false, i18n: true, fields: *action }
@@ -380,19 +380,37 @@ collections:
             widget: object
             hint: "A form stays closed ('This form will open soon.') until its endpoint is set."
             fields:
-              - { label: "General", name: general, widget: object, fields: [{ label: "Endpoint URL", name: endpoint, widget: string, required: false }] }
-              - { label: "Scientific question", name: scientific, widget: object, fields: [{ label: "Endpoint URL", name: endpoint, widget: string, required: false }] }
-              - { label: "Professional feedback", name: feedback, widget: object, fields: [{ label: "Endpoint URL", name: endpoint, widget: string, required: false }] }
-              - { label: "Partnership", name: partnership, widget: object, fields: [{ label: "Endpoint URL", name: endpoint, widget: string, required: false }] }
+              - { label: "General", name: general, widget: object, fields: [{ label: "Email address", name: email, widget: string, required: false }, { label: "Email subject", name: subject, widget: string, required: false }, { label: "Endpoint URL (form service; overrides email)", name: endpoint, widget: string, required: false }] }
+              - { label: "Scientific question", name: scientific, widget: object, fields: [{ label: "Email address", name: email, widget: string, required: false }, { label: "Email subject", name: subject, widget: string, required: false }, { label: "Endpoint URL (form service; overrides email)", name: endpoint, widget: string, required: false }] }
+              - { label: "Professional feedback", name: feedback, widget: object, fields: [{ label: "Email address", name: email, widget: string, required: false }, { label: "Email subject", name: subject, widget: string, required: false }, { label: "Endpoint URL (form service; overrides email)", name: endpoint, widget: string, required: false }] }
+              - { label: "Partnership", name: partnership, widget: object, fields: [{ label: "Email address", name: email, widget: string, required: false }, { label: "Email subject", name: subject, widget: string, required: false }, { label: "Endpoint URL (form service; overrides email)", name: endpoint, widget: string, required: false }] }
           - label: "Contact details"
             name: contact
             widget: object
             fields:
-              - { label: "Address", name: address, widget: string, required: false }
-              - { label: "Phone", name: phone, widget: string, required: false }
-              - { label: "Email", name: email, widget: string, required: false }
-              - { label: "Instagram URL", name: instagram, widget: string, required: false }
-              - { label: "LinkedIn URL", name: linkedin, widget: string, required: false }
+              - { label: "Footer email", name: email, widget: string, required: false }
+              - label: "Offices"
+                name: offices
+                widget: list
+                required: false
+                fields:
+                  - { label: "Label (country)", name: label, widget: string }
+                  - { label: "Company", name: company, widget: string }
+                  - { label: "Address lines", name: address, widget: list, field: { label: "Line", name: line, widget: string } }
+                  - label: "Contact lines"
+                    name: lines
+                    widget: list
+                    fields:
+                      - { label: "Label", name: label, widget: string }
+                      - { label: "Shown text", name: value, widget: string }
+                      - { label: "Link (mailto:, tel: or https:)", name: href, widget: string, required: false }
+              - label: "Social profiles"
+                name: social
+                widget: list
+                required: false
+                fields:
+                  - { label: "Label", name: label, widget: string }
+                  - { label: "URL", name: url, widget: string }
           - label: "Amazon listings"
             name: amazon_urls
             widget: list

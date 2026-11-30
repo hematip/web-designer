@@ -40,7 +40,7 @@ BOTTLE_BOX="x0,y0,x1,y1" node scripts/prepare-photo.mjs <src.png> <name>   # sam
 - **Publishing gate.** The production build shows only entries whose `status` is `approved`. Drafts appear only in the preview build. The client removed the global preview banner; local pending states and `noindex` remain.
 - **Languages.** EN is the default at `/`; FR is at `/fr/` and AR at `/ar/`, with a full RTL layout. In the production build they stay unpublished until `published_locales` in Settings includes them. Until a translation exists, the preview shows the English original inside the mirrored layout with English language semantics. Nothing is machine-translated for publication.
 - **Honest states.**
-  - Forms stay disabled with the notice "This form will open soon." until an endpoint is set in Settings.
+  - Forms open the visitor's email app addressed to the `email` set in Settings → forms (info@kondor.ae since 2026-11-30); a form-service `endpoint` overrides it; with neither, a form stays disabled with "This form will open soon."
   - The catalogue button shows "This file will be available soon." until a file is approved; the summary PDF is linked.
   - Unpublished pages are never linked.
 
@@ -105,25 +105,25 @@ Every item below is built around and never invented. Preview pages keep local pe
 
 | # | Item | Where it shows | What the site does now | Owner |
 |---|---|---|---|---|
-| 1 | Contact details (address, phone, email, social handles) | `/about#contact` details block, footer Contact column | Hidden in production; marked placeholders in preview | Client |
-| 2 | Scientific officer's email | Scientific-question form, feedback form (`/science`, `/about#contact`) | Forms built, disabled, "This form will open soon." | Client |
-| 3 | Recipient and response time for the general form | `/about#contact` general form; availability enquiry routes here | Same | Client |
-| 4 | Partnership form recipient | `/about#contact` (linked from `/about#partners`) | Same | Client |
-| 5 | Updated logo with ® | Every page (header, note, footer) | Supplied ™ artwork used as is (not edited); product name in text uses ® | Client |
-| 6 | Active ingredient amount per capsule | `/memowell` "What is in it", summary PDF | Field `per_capsule_amount` empty; marked placeholder in preview | Client |
+| 1 | Contact details | `/about#contact` offices block, footer Contact column | **Set 2026-11-30** from kondorpharma.com and kondor.ae (client direction): Canada and UAE offices, emails, phones, WhatsApp, four social profiles (Settings → contact). To confirm: UAE company name "Kondor Medical" (kondor.ae) vs "Kondor Medica Inc." (kondorpharma.com) | Client |
+| 2 | Scientific officer's email | Scientific-question and feedback forms | **Set 2026-11-30**: info@kondor.ae. Send opens the visitor's email app with the message composed (no form service); an endpoint in Settings → forms overrides it | Client |
+| 3 | Recipient and response time for the general form | `/about#contact` general form | Recipient **set 2026-11-30** (info@kondor.ae); response time not stated | Client |
+| 4 | Partnership form recipient | `/about#contact` | **Set 2026-11-30**: info@kondor.ae | Client |
+| 5 | Updated logo with ® | Every page (header, note, footer, PDF) | Ruled 2026-11-30 (® correct): the site's two logo PNGs now carry ® redrawn in place of ™; the client's master file with ® is still to come | Client |
+| 6 | Amounts per capsule | `/memowell`, home formulation, professionals, summary PDF | **Resolved**: 333 mg K-Vie™ (2026-11-08); 100 mg *Bacopa* and 8.32 mcg vitamin D3 (2026-11-30) | Client |
 | 7 | Mid-life dose (catalogue: 1 a day vs client: 3 a day) | `/who-its-for` "From mid-life onward" | Resolved 2026-11-08: one a day from about age 50 (client product document) | Client / scientific officer |
-| 8 | Approval of the four "needs approval" claims: use with medication, K-Vie™ formulation, eight weeks, mednet.ca | Home §3 and §6, `/memowell`, `/science`, summary PDF | Copy deck wording used; **mednet.ca not shown anywhere**. The site must not go live before sign-off | Scientific officer |
-| 9 | English text of the five case reports | `/science/case-reports` | **Published** from the client's product document, as written (2026-11-21), under the page's warning; awaits the scientific officer's sign-off | Scientific officer |
+| 8 | Approval of the four "needs approval" claims: use with medication, K-Vie™ formulation, eight weeks, mednet.ca | Home §3 and §6, `/memowell`, `/science`, summary PDF | Copy deck wording used; use with medication and eight weeks **approved 2026-11-30**; **mednet.ca not shown anywhere**. The site must not go live before sign-off | Scientific officer |
+| 9 | Case reports | — | **Removed 2026-11-30** at the client's direction; `/science/case-reports` redirects to `/science` | — |
 | 10 | Registration status in the UAE, GCC, MENA and Russia | `/about#availability`, Arabic version | Only the Canada block is written; the page is ready for per-country blocks | Client |
 | 11 | Is Iran / Persian in scope? (memowell.ir appears in the catalogue) | Project scope | Not built | Client |
 | 12 | Which language `memowell.ru` opens in | Domain setup | See Domains above | Client |
 | 13 | French and Arabic translations | `/fr/`, `/ar/` | Structure, switcher and RTL built; content falls back to English in preview only; unpublished in production | Client's translator + scientific officer |
 | 14 | One-page summary PDF | `/memowell` (summary section) | **Built and linked** (`public/downloads/`, from approved site copy); the file awaits the scientific officer's sign-off | Scientific officer |
 | 15 | Catalogue PDF for partners | `/about#partners` | Button disabled, "This file will be available soon." | Client |
-| 16 | Amazon listing URL(s) | `/about#availability`, home closing | **Set 2026-11-22** from the public listings (Amazon.ca ASIN B09FYCHR47, Amazon.com ASIN B08T21L6MT) in Settings → `amazon_urls`; the home closes on "Buy on Amazon.ca / .com" | Client confirms the listings are official |
+| 16 | Amazon listing URL(s) | `/about#availability`, home closing | **Set 2026-11-22** from the public listings (Amazon.ca ASIN B09FYCHR47, Amazon.com ASIN B08T21L6MT); Amazon.ae added 2026-11-30 from the client in Settings → `amazon_urls`; the home closes on "Buy on Amazon.ca / .com" | Client confirms the listings are official |
 | 17 | Terms of use text | `/terms` | Draft page, not generated in production; footer shows the label without a link | Client |
 | 18 | Analytics tool, if any | Privacy policy | None installed; no cookies set | Client |
-| 19 | Logo files for Health Canada, Alzheimer's Association, mednet.ca | Possible trust marks | None shown (not recreated). The Health Canada licence appears as text, NPN 80107357 | Client |
+| 19 | Logo files for Health Canada and mednet.ca | Possible trust marks | None shown. Client 2026-11-30: files to come from Ms Jahani; no Alzheimer's Association logo | Client |
 | 20 | "Essential content" question left unanswered | Possible extra section | Nothing added | Client |
 | 21 | Hosting provider | Deployment, CMS backend | Static `dist/` works on any host; Decap backend to be set | Client |
 
@@ -175,7 +175,7 @@ These are interface or structural words, and none of them is a claim. They are a
 | `researcher-lab` | Doctors & Specialists | `/memowell`, "Before you start" since 2026-11-29 (the consultation before the first capsule); unused 2026-11-22 to 2026-11-29 (its outpainted portrait is `doctor-office`); before that Home, "why" section — remade 2026-11-21 at the client's request (Seedream 5.0 Pro, 2k, 4:3, Kondor brand rules): the doctor character (element `dr`) and a colleague in his sixties going through a printed page as equals in a daylight consulting room; on the shelf behind, the generated bottle painted out and the official bottle cutout composited at ~10% of frame height, softened to the background's focus (`BOTTLE_BLUR=4.5`) |
 | `pro-reading` | Doctors & Specialists | Home, professional band — the doctor character (element `dr`) reading a printed results table in her consulting room, under the frosted panel (2026-10-27) |
 | `caregiver-planner` | Caregivers | Home, "Who it's for" gallery ("Brain fog and delirium"); no longer the "why" photo since 2026-10-27 — father writes on a wall calendar, his son beside him |
-| `wellness-lunch` | Wellness | `/memowell`, "How to take it" — terrace lunch (since 2026-11-30 a 4 : 3 frame on the start side of the section, focus 40% 12%, with the glass "Every day" card over its foot); official bottle composited at ~6% of frame height |
+| `wellness-lunch` | Wellness | Not shown since 2026-11-30 (client: the bottle was at the wrong scale and the image was weak); was `/memowell`, "How to take it" — terrace lunch, official bottle composited at ~6% of the frame |
 | `where-pharmacy` | Wellness | Home, audience gallery (fifth frame) only since 2026-11-22; was "Start the conversation with your doctor" (section 8, the wave) — pharmacist conversation, the pharmacist is the doctor character (element `dr`); official bottle composited on the counter (remade 2026-10-27) |
 | `doctor-office` | Doctors & Specialists | Home, "Start the conversation with your doctor" (section 8, the wave) — the consulting-room scene of `researcher-lab` (stethoscope removed) outpainted to 3:4 (Higgsfield outpaint, 1792×2400); official bottle cutout composited on the desk at a realistic size (`BOTTLE="1330,1960,210"`, tone 0.98/0.95, blur 0.6). Needs client approval |
 | `family-pause` | Wellness | Kept, not used (replaced the same day by `lab-inflammation` at the client's request) — a mother pauses mid-sentence over tea, her adult daughter waits |
@@ -183,7 +183,7 @@ These are interface or structural words, and none of them is a claim. They are a
 | `raw-materials` | Doctors & Specialists | Rejected by the client (2026-11-28: unrelated to gluten-free) and not used; the section showed the official bottle alone until `bottle-packshot` replaced it later the same day. Was made for `/memowell` "Why are Kondor Pharma's products gluten-free?" — the doctor character (element `dr`) as a quality specialist holding a sample jar of resin up to the window, a jar of powder on the bench; no grain in frame. Seedream 5.0 Pro, 2k, 3:4. Needs client approval |
 | `partners-counter` | Pharmacy / distribution | `/about#partners` — two pharmacists check a delivery, one is the doctor character (element `dr`); official bottle composited on the counter (remade 2026-10-27) |
 | `capsule-resin` | All | Kept in the CMS, not shown since 2026-11-29 (the composition section became the bottle-and-capsules stage); was `/memowell`, "What is in it" — one cream capsule beside frankincense resin tears |
-| `bottle-packshot` | All | Kept in the CMS, not shown since 2026-11-29 (the gluten note became a three-beat row without a photograph); was `/memowell`, "Why are Kondor Pharma's products gluten-free?", from 2026-11-28 — packshot: two bottles on a matte white surface in window light; the front one square to the camera carries the **official cutout composited over the generated bottle** (`BOTTLE_BOX="763,544,1416,1795"` — the box carries the cutout's own 0.5225 proportion, so the artwork is not distorted and the generated label is fully covered), the second turned to its back with an unreadable navy panel, nine cream capsules in front. Seedream 5.0 Pro, 2k, 3:4, reference element `memowell`. Generated directly at the client's direction, **not** through the Kondor Brain route. Two variants were made; variant 1 was chosen because in variant 2 capsules overlapped the bottle's base, where the cutout could not be seated without hand masking. Needs client approval |
+| `bottle-packshot` | All | `/memowell`, "How to take it" since 2026-11-30 (interim, until a new photograph is approved; focus 50% 44%, the glass "Every day" card over its foot) — packshot: two bottles on a sunlit sill, the official front cutout over the generated front bottle, capsules at true proportion. Was the gluten note's photo on 2026-11-28 |
 
 v6 (2026-10-13): all eight regenerated through the **Kondor Brain plugin** (approval packet `docs/kondor-brain/approval-packet-v1.md`, site review findings): broader casting for the UAE/GCC market, no white trousers, fewer table scenes, restrained blue, bottle composited at ≤6% of frame height with the official `memowell-front.png` (scene generated without it). GPT Image 2.5 (high, 2k) on Higgsfield. The plugin's capsule reference photo could not be passed to the generator (upload blocked in this environment), so the capsule is matched by description only.
 
@@ -226,4 +226,4 @@ v6 (2026-10-13): all eight regenerated through the **Kondor Brain plugin** (appr
 - Real-device frame rate and touch-scroll feel (Lenis is set with `syncTouch: false`).
 - Screen-reader output.
 - Decap login against the production backend.
-- Form submission (no endpoints exist).
+- Form delivery end to end (Send opens the email app; actual sending depends on the visitor's mail client).

@@ -7,7 +7,7 @@ import Sources from '../components/Sources.astro';
 import Action from '../components/Action.astro';
 import Pending from '../components/Pending.astro';
 import ProBand from '../components/ProBand.astro';
-import { getPage, getSite, section, href, md, getArticlesWithFallback, doiUrl } from '../lib/content.js';
+import { getPage, getSite, section, href, md, getArticlesWithFallback, doiUrl, refLabel } from '../lib/content.js';
 
 const { locale, routePath, slug } = Astro.props;
 const { data: blog } = getPage(locale, 'memory-health');
@@ -47,7 +47,7 @@ const title = `${a.title} | Memowell®`;
       {a.sources?.length > 0 && (
         <section class="article__sources" aria-labelledby="sources-title">
           <h2 id="sources-title" class="h3">{ui.sources_heading}</h2>
-          <ul>{a.sources.map((d: string) => <li><a href={doiUrl(d)} rel="noopener">DOI {d}</a></li>)}</ul>
+          <ul>{a.sources.map((d: string) => <li><a href={doiUrl(d)} rel="noopener">{refLabel(d)}</a></li>)}</ul>
         </section>
       )}
 

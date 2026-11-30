@@ -4,7 +4,6 @@ import Home from '../views/Home.astro';
 import Product from '../views/Product.astro';
 import WhoItsFor from '../views/WhoItsFor.astro';
 import Professionals from '../views/Professionals.astro';
-import CaseReports from '../views/CaseReports.astro';
 import BlogIndex from '../views/BlogIndex.astro';
 import Article from '../views/Article.astro';
 import About from '../views/About.astro';
@@ -14,7 +13,7 @@ export function getStaticPaths() {
   return buildRoutes();
 }
 
-const views = { Home, Product, WhoItsFor, Professionals, CaseReports, BlogIndex, Article, About, Legal };
+const views = { Home, Product, WhoItsFor, Professionals, BlogIndex, Article, About, Legal };
 const { view, ...props } = Astro.props;
 const View = views[view];
 ---

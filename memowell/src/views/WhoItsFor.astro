@@ -50,7 +50,7 @@ const photo = photoOf(locale, 'who-its-for', 'intro');
     </div>
   </div>
 
-  <ClosingCTA locale={locale} heading={closing.heading} body={closing.body} actions={closing.actions} tone={closing.tone} />
+  <ClosingCTA locale={locale} heading={closing.heading} body={closing.body} actions={closing.actions} tone={closing.tone}><Sources dois={closing.sources} locale={locale} /></ClosingCTA>
   <ProductDisclaimer locale={locale} />
   <ProBand locale={locale} />
 </Base>

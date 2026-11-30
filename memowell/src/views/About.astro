@@ -33,7 +33,9 @@ const contactIntro = section(contact, 'intro');
 const routes = ['general', 'scientific', 'partnership'].map((id) => section(contact, id));
 const details = section(contact, 'details');
 const c = settings.contact ?? {};
-const filled = [c.address, c.phone, c.email, c.instagram, c.linkedin].some(Boolean);
+const offices = c.offices ?? [];
+const social = c.social ?? [];
+const filled = offices.length > 0;
 const jumps = sections.length ? sections : [{ href: '#availability', label: 'Availability' }, { href: '#partners', label: 'Partners' }, { href: '#contact', label: 'Contact' }];
 const description = page.meta_description || contact?.meta_description || '';
 ---
@@ -140,13 +142,31 @@ const description = page.meta_description || contact?.meta_description || '';
             </article>
           ))}
         </div>
-        {(filled || IS_PREVIEW) && (
-          <p class="details__line">
-            <strong>{details.company}</strong>
-            {[c.address, c.phone, c.email && <a href={`mailto:${c.email}`}>{c.email}</a>, c.instagram && <a href={c.instagram} rel="noopener">Instagram</a>, c.linkedin && <a href={c.linkedin} rel="noopener">LinkedIn</a>]
-              .filter(Boolean).map((x) => <><span aria-hidden="true"> · </span>{x}</>)}
-            {!filled && <span class="pending" style="display:inline-block;margin-inline-start:.75rem">[address] · [phone] · [email] · [Instagram] · [LinkedIn] — not supplied</span>}
-          </p>
+        {filled && (
+          <div class="offices" data-reveal>
+            {offices.map((o: any) => (
+              <section class="office" aria-labelledby={`office-${o.label.toLowerCase().replace(/\W+/g, '-')}`}>
+                <p class="office__label" id={`office-${o.label.toLowerCase().replace(/\W+/g, '-')}`}>{o.label}</p>
+                <address>
+                  <strong class="office__company">{o.company}</strong>
+                  {(o.address ?? []).map((l: string) => <span class="office__addr">{l}</span>)}
+                </address>
+                <dl class="office__lines">
+                  {(o.lines ?? []).map((l: any) => (
+                    <div><dt>{l.label}</dt><dd>{l.href ? <a href={l.href} dir="ltr" {...(/^https?:/.test(l.href) ? { rel: 'noopener' } : {})}>{l.value}</a> : <span dir="ltr">{l.value}</span>}</dd></div>
+                  ))}
+                </dl>
+              </section>
+            ))}
+            {social.length > 0 && (
+              <ul class="office__social" aria-label={details.company}>
+                {social.map((s: any) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
+              </ul>
+            )}
+          </div>
+        )}
+        {!filled && IS_PREVIEW && (
+          <p class="details__line"><strong>{details.company}</strong> <span class="pending">[offices] — not supplied</span></p>
         )}
       </div>
     </section>
@@ -208,8 +228,24 @@ const description = page.meta_description || contact?.meta_description || '';
   .contact-route :global(.form) { max-width: 44rem; }
   .details__line { font-size: var(--fs-lead); padding-block-start: var(--s-4); border-block-start: 1px solid var(--line-strong); width: 100%; }
 
+  /* Offices (2026-11-30): Canada and the UAE side by side on a hairline, as the routes above; social row beneath. */
+  .offices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-4); width: 100%; }
+  .office { display: grid; gap: var(--s-3); align-content: start; padding-block-start: var(--s-4); border-block-start: 1px solid var(--line-strong); }
+  .office__label { font: 700 0.875rem/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+  :global([dir='rtl']) .office__label { letter-spacing: 0; text-transform: none; }
+  .office address { font-style: normal; display: grid; gap: 0.2rem; font-size: var(--fs-lead); line-height: 1.45; }
+  .office__company { font: 700 clamp(1.5rem, 1.2rem + 1vw, 2.125rem)/1.1 var(--font-display); letter-spacing: -0.02em; margin-block-end: 0.35rem; }
+  .office__lines { display: grid; gap: 0.4rem; margin: 0; }
+  .office__lines div { display: grid; grid-template-columns: 7rem 1fr; gap: var(--s-2); align-items: baseline; }
+  .office__lines dt { color: var(--ink-soft); font-size: 1rem; }
+  .office__lines dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  @media (max-width: 29.99rem) { .office__lines div { grid-template-columns: 5.25rem 1fr; } }
+  .office__lines a, .office__social a { color: var(--ink); text-decoration-color: var(--line-strong); text-underline-offset: 0.2em; }
+  .office__lines a:hover, .office__social a:hover { color: var(--blue); }
+  .office__social { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; margin: 0; padding: 0; font-weight: 700; }
+
   @media (max-width: 63.99rem) {
-    .markets, .products { grid-template-columns: 1fr; }
+    .markets, .products, .offices { grid-template-columns: 1fr; }
     .partner-photo { max-width: 30rem; }
   }
 </style>

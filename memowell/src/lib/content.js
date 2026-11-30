@@ -111,7 +111,22 @@ export function href(locale, path = '/') {
   return `/${locale}${path === '/' ? '/' : path}`;
 }
 
-export const doiUrl = (doi) => `https://doi.org/${doi}`;
+export const doiUrl = (doi) => refUrl(doi);
+// A source reference: a DOI (default), "PMC1234567" (PubMed Central) or "PMID:1234567" (PubMed).
+export const refUrl = (ref) => {
+  const r = String(ref).trim();
+  if (/^PMC\d+$/i.test(r)) return `https://pmc.ncbi.nlm.nih.gov/articles/${r.toUpperCase()}/`;
+  const pmid = r.match(/^PMID:?\s*(\d+)$/i);
+  if (pmid) return `https://pubmed.ncbi.nlm.nih.gov/${pmid[1]}/`;
+  return `https://doi.org/${r}`;
+};
+export const refLabel = (ref) => {
+  const r = String(ref).trim();
+  if (/^PMC\d+$/i.test(r)) return r.toUpperCase();
+  const pmid = r.match(/^PMID:?\s*(\d+)$/i);
+  if (pmid) return `PMID ${pmid[1]}`;
+  return `DOI ${r}`;
+};
 
 export function fill(template, vars) {
   return String(template).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');

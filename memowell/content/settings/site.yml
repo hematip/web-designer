@@ -15,22 +15,46 @@ downloads:
   # Partner catalogue PDF — not supplied.
   catalogue: { approved: false, file: "" }
 
-# Form destinations — unknown. A form stays visibly closed until its endpoint is set.
+# Form destinations (client answers 2026-11-30, item 17: all four forms to info@kondor.ae).
+# With only `email` set, sending opens the visitor's own email app with the message composed and addressed
+# (no third-party form service). An `endpoint` (a POST URL from a form service) takes precedence when set.
+# A form with neither stays visibly closed.
 forms:
-  general: { endpoint: "" }
-  scientific: { endpoint: "" }
-  feedback: { endpoint: "" }
-  partnership: { endpoint: "" }
+  general: { email: "info@kondor.ae", subject: "Memowell® website: general question", endpoint: "" }
+  scientific: { email: "info@kondor.ae", subject: "Memowell® website: scientific enquiry", endpoint: "" }
+  feedback: { email: "info@kondor.ae", subject: "Memowell® website: professional feedback", endpoint: "" }
+  partnership: { email: "info@kondor.ae", subject: "Memowell® website: distribution and partnership", endpoint: "" }
 
-# Contact details — not supplied. Shown only when filled in.
+# Contact details (client answers 2026-11-30, item 16: "the contact information on kondorpharma.com and
+# kondor.ae"). Transcribed from the "Contact Us" and "Contact Us (UAE)" blocks of kondorpharma.com and from
+# kondor.ae/contact on 2026-11-30. The UAE company name follows kondor.ae ("Kondor Medical"); kondorpharma.com
+# writes "Kondor Medica Inc." — to confirm with the client.
 contact:
-  address: ""
-  phone: ""
-  email: ""
-  instagram: ""
-  linkedin: ""
+  email: "info@kondor.ae"
+  offices:
+    - label: "Canada"
+      company: "Kondor Pharma Inc."
+      address: ["Suite 500, 7030 Woodbine Avenue", "Markham, ON", "Canada L3R 6G2"]
+      lines:
+        - { label: "Email", value: "info@kondorpharma.com", href: "mailto:info@kondorpharma.com" }
+        - { label: "Phone", value: "+1-800-892-6981", href: "tel:+18008926981" }
+    - label: "United Arab Emirates"
+      company: "Kondor Medical"
+      address: ["Office 54, Al Tayseer Business Center", "P floor, Al Gurg Tower 3", "Rigga Al Bateen, Dubai, UAE"]
+      lines:
+        - { label: "Email", value: "info@kondor.ae", href: "mailto:info@kondor.ae" }
+        - { label: "Sales", value: "sales@kondor.ae", href: "mailto:sales@kondor.ae" }
+        - { label: "Office", value: "+971 4 252 6101", href: "tel:+97142526101" }
+        - { label: "WhatsApp", value: "+971 50 132 1380", href: "https://wa.me/971501321380" }
+  social:
+    - { label: "Instagram", url: "https://www.instagram.com/kondorpharma/" }
+    - { label: "Facebook", url: "https://www.facebook.com/kondorpharma/" }
+    - { label: "LinkedIn", url: "https://www.linkedin.com/company/kondor-pharma-inc/" }
+    - { label: "X", url: "https://twitter.com/KondorPharma" }
 
 # Amazon listings (found 2026-11-22 from the public listings; the client confirms they are the official ones).
 amazon_urls:
   - { label: "Memowell® on Amazon.ca", url: "https://www.amazon.ca/dp/B09FYCHR47" }
   - { label: "Memowell® on Amazon.com", url: "https://www.amazon.com/dp/B08T21L6MT" }
+  # Client answers 2026-11-30, item 18.
+  - { label: "Memowell® on Amazon.ae", url: "https://www.amazon.ae/Memowell-Brain-Supplement-Advanced-Concentration/dp/B08T21L6MT" }

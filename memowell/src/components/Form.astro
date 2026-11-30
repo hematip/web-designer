@@ -1,6 +1,11 @@
 ---
-// Enquiry form. Stays visibly closed (disabled, honest notice) until its destination endpoint is
-// configured in Settings. Never fakes a success message. Collects no identifiable patient data.
+// Enquiry form. Three states, from Settings → forms:
+// - `endpoint` set: an ordinary POST to that form service.
+// - only `email` set (client answers 2026-11-30: all four forms to info@kondor.ae): Send checks the fields, then
+//   opens the visitor's own email app with the message composed and addressed (no third-party service). Without
+//   JavaScript the form falls back to a plain mailto: action. Never fakes a success message.
+// - neither: visibly closed (disabled, honest notice).
+// Collects no identifiable patient data.
 import Icon from './Icon.astro';
 import Pending from './Pending.astro';
 import { formDefs, settings, getSite } from '../lib/content.js';
@@ -8,28 +13,51 @@ import { formDefs, settings, getSite } from '../lib/content.js';
 interface Props { form: string; locale: string; labelledby?: string; beside?: string }
 const { form, locale, labelledby, beside } = Astro.props;
 const def = formDefs[form];
-const endpoint = settings.forms?.[form]?.endpoint ?? '';
-const open = !!endpoint;
+const dest = settings.forms?.[form] ?? {};
+const endpoint = dest.endpoint ?? '';
+const email = endpoint ? '' : (dest.email ?? '');
+const open = !!(endpoint || email);
 const ui = getSite(locale).data.ui;
 const uid = `${form}-form`;
+const fill = (t: string) => (t ?? '').replace('{email}', email);
 ---
-<form class="form" action={open ? endpoint : undefined} method="post" aria-labelledby={labelledby} id={uid} novalidate={!open || undefined}>
+<form class="form" action={endpoint || (email ? `mailto:${email}` : undefined)} method="post" enctype={email ? 'text/plain' : undefined}
+  aria-labelledby={labelledby} id={uid} novalidate={!open || undefined}
+  data-mailto={email || undefined} data-subject={email ? (dest.subject ?? '') : undefined}>
   {!open && (
     <p class="form__status" role="status"><Icon name="lock" /><span>{ui.form_closed}</span></p>
   )}
-  {!open && <Pending label={`destination address for the ${form} form`} detail="Not supplied (brief Part 9). The form activates when its endpoint is set in Settings → forms." />}
+  {!open && <Pending label={`destination address for the ${form} form`} detail="Not supplied (brief Part 9). The form activates when its email or endpoint is set in Settings → forms." />}
   <fieldset disabled={!open}>
     {def.fields.map((f: any) => (
       <div class="field">
         <label for={`${uid}-${f.name}`}>{f.label}{f.required && <span class="req"> ({ui.required})</span>}</label>
         {f.type === 'textarea'
-          ? <textarea id={`${uid}-${f.name}`} name={f.name} required={f.required} rows="5" />
-          : <input id={`${uid}-${f.name}`} name={f.name} type={f.type} autocomplete={f.autocomplete} required={f.required} />}
+          ? <textarea id={`${uid}-${f.name}`} name={f.name} required={f.required} rows="5" data-label={f.label} />
+          : <input id={`${uid}-${f.name}`} name={f.name} type={f.type} autocomplete={f.autocomplete} required={f.required} data-label={f.label} />}
       </div>
     ))}
     <div class="form__submit">
       <button class="btn" type="submit">{ui.submit}</button>
       {beside && <p class="form__beside">{beside}</p>}
     </div>
+    {email && <p class="form__via">{fill(ui.form_mail_note)}</p>}
+    {email && <p class="form__done" role="status" aria-live="polite" hidden>{fill(ui.form_mail_opened)}</p>}
   </fieldset>
 </form>
+
+<script>
+  // Mail-mode forms: compose the message and hand it to the visitor's email app.
+  document.querySelectorAll<HTMLFormElement>('form[data-mailto]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-label]')];
+      const body = fields.filter((f) => f.value.trim()).map((f) => `${f.dataset.label}:\n${f.value.trim()}`).join('\n\n');
+      const subject = form.dataset.subject || document.title;
+      window.location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const done = form.querySelector<HTMLElement>('.form__done');
+      if (done) done.hidden = false;
+    });
+  });
+</script>

@@ -9,7 +9,7 @@ import Form from '../components/Form.astro';
 import Pending from '../components/Pending.astro';
 import Photo from '../components/Photo.astro';
 import TrialChart from '../components/TrialChart.astro';
-import { getPage, getSite, section, md, mdInline, doiUrl, photoOf } from '../lib/content.js';
+import { getPage, getSite, section, md, mdInline, doiUrl, refLabel, photoOf } from '../lib/content.js';
 
 const { locale, routePath } = Astro.props;
 const { data: page, fallback } = getPage(locale, 'professionals');
@@ -17,7 +17,7 @@ const site = getSite(locale).data;
 const ui = site.ui;
 const navLabel = site.nav.find((n: any) => n.href === '/science')?.label;
 const s = (id: string) => section(page, id);
-const entrance = s('entrance'), evidenceIntro = s('evidence-intro'), studies = s('studies'), narrative = s('studies-narrative'), composition = s('composition'), monitoring = s('monitoring'), mechanism = s('mechanism'), withMeds = s('with-medicines'), cases = s('case-reports'), q = s('question-form'), fb = s('feedback-form');
+const entrance = s('entrance'), evidenceIntro = s('evidence-intro'), studies = s('studies'), narrative = s('studies-narrative'), composition = s('composition'), monitoring = s('monitoring'), mechanism = s('mechanism'), withMeds = s('with-medicines'), q = s('question-form'), fb = s('feedback-form');
 const photo = photoOf(locale, 'professionals', 'entrance');
 // The reading order; each entry is numbered on the page and in the index.
 const entries = [
@@ -28,7 +28,6 @@ const entries = [
   mechanism?.heading && { id: 'mechanism', title: mechanism.heading },
   { id: 'monitoring', title: monitoring.heading },
   withMeds?.heading && { id: 'with-medicines', title: withMeds.heading },
-  { id: 'case-reports', title: cases.heading },
 ].filter(Boolean) as { id: string; title: string }[];
 ---
 <Base locale={locale} routePath={routePath} title={page.meta_title} description={page.meta_description} fallback={fallback} status={page.status} bodyClass="page-pro">
@@ -66,7 +65,7 @@ const entries = [
                 <td data-label={studies.columns[3]}>{r.findings}</td>
                 <td data-label={studies.columns[4]}>
                   <ul class="doi-list" role="list">
-                    {r.sources.map((d: string) => <li><a href={doiUrl(d)} rel="noopener">DOI {d}</a></li>)}
+                    {r.sources.map((d: string) => <li><a href={doiUrl(d)} rel="noopener">{refLabel(d)}</a></li>)}
                   </ul>
                   {r.citation && <p class="cite">{r.citation}</p>}
                   {r.publisher_url && <p class="small"><a href={r.publisher_url} rel="noopener">Publisher</a></p>}
@@ -114,11 +113,6 @@ const entries = [
       </section>
     )}
 
-    <section class="ed-entry pro-entry" id="case-reports" aria-labelledby="cases-title" data-reveal>
-      <h2 id="cases-title">{cases.heading}</h2>
-      <div class="prose" set:html={md(cases.body)} />
-      <div class="btn-row">{cases.actions.map((a: any) => <Action action={a} locale={locale} variant="secondary" />)}</div>
-    </section>
   </div>
 
   <div class="wrap pro-forms">

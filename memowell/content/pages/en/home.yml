@@ -50,7 +50,7 @@ sections:
       - label: "Formed into tiny, even crystals"
         body: "The fine powder is then formed into tiny, even crystals. Together, the fine grinding and the crystal form let more of the boswellic acids reach the bloodstream."
       - label: "K-Vie™: 40% boswellic acids"
-        body: "The finished ingredient is K-Vie™, made so that 40% of it is boswellic acids. Each capsule contains 333 mg of K-Vie™, together with bacosides from *Bacopa* and vitamin D3."
+        body: "The finished ingredient is K-Vie™, made so that 40% of it is boswellic acids. Each capsule contains 333 mg of K-Vie™, together with 100 mg of *Bacopa* and 8.32 mcg of vitamin D3."
       - label: "A closer look: AKBA"
         body: "AKBA is one of the boswellic acids found in *Boswellia* resin. This is its molecule, the structure behind the anti-inflammatory activity that boswellic acids are studied for."
     actions:
@@ -149,3 +149,4 @@ sections:
     actions:
       - { label: "Buy on Amazon.ca", href: "https://www.amazon.ca/dp/B09FYCHR47", external: true }
       - { label: "Buy on Amazon.com", href: "https://www.amazon.com/dp/B08T21L6MT", external: true }
+      - { label: "Buy on Amazon.ae", href: "https://www.amazon.ae/Memowell-Brain-Supplement-Advanced-Concentration/dp/B08T21L6MT", external: true }

@@ -9,8 +9,7 @@ const site = siteStrings.data;
 const c = settings.contact ?? {};
 const contactLinks = [
   c.email && { label: c.email, href: `mailto:${c.email}` },
-  c.instagram && { label: 'Instagram', href: c.instagram },
-  c.linkedin && { label: 'LinkedIn', href: c.linkedin },
+  ...(c.social ?? []).map((s: any) => ({ label: s.label, href: s.url, external: true })),
 ].filter(Boolean);
 const isLive = (h: string) => /^(https?:|#|mailto:)/.test(h) || pathIsLive(locale, h);
 ---
@@ -35,7 +34,7 @@ const isLive = (h: string) => /^(https?:|#|mailto:)/.test(h) || pathIsLive(local
                   : <span>{l.label}{IS_PREVIEW ? ' (unpublished)' : ''}</span>}
               </li>
             ))}
-            {col.contact_slots && contactLinks.map((l: any) => <li><a href={l.href}>{l.label}</a></li>)}
+            {col.contact_slots && contactLinks.map((l: any) => <li><a href={l.href} {...(l.external ? { rel: 'noopener' } : {})}>{l.label}</a></li>)}
             {col.contact_slots && IS_PREVIEW && !contactLinks.length && (
               <li><span class="pending small">[email] · [social links] — not supplied</span></li>
             )}

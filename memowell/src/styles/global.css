@@ -336,6 +336,8 @@ a:hover { color: var(--royal-hover); text-decoration-thickness: 0.14em; }
 fieldset:disabled .field input, fieldset:disabled .field textarea { background: var(--ice); color: var(--ink-soft); cursor: not-allowed; }
 .form__submit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
 .form__beside { max-width: 26rem; font-size: 1rem; color: var(--ink); }
+.form__via { font-size: 1rem; color: var(--ink-soft); }
+.form__done { font-size: 1rem; font-weight: 700; color: var(--ink); background: var(--sky, #eaf4fb); border-radius: 16px; padding: 0.75rem 1.1rem; max-width: 42rem; }
 
 /* ---------- Reveal (JS adds motion; content is visible without it) ---------- */
 .section-head { display: grid; gap: var(--s-3); margin-block-end: var(--s-5); justify-items: start; }

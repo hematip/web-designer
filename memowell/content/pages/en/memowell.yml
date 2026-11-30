@@ -47,20 +47,22 @@ sections:
     gluten: |-
       **Why are Kondor Pharma's products gluten-free?**
 
-      Gluten is a combination of two proteins, gliadin and glutelin, and is found in wheat, barley and rye. Of the two proteins that make up gluten, gliadin has inflammatory properties, and about 1% of people are sensitive to the presence of this protein in their diet and in medicinal products; their digestive system shows an inflammatory reaction to it. One of the most important inflammatory diseases that arises for this reason is coeliac disease. Since Kondor Pharma's products are anti-inflammatory products, they must be completely free of inflammatory compounds, including gluten. With this in mind, Kondor Pharma's specialists source and process the raw materials used in Kondor Pharma's products while making sure they are gluten-free.
+      Gluten is a combination of two proteins, gliadin and glutelin, and is found in wheat, barley and rye. Of the two proteins that make up gluten, gliadin has inflammatory properties. About 1 in 10 people worldwide report symptoms they associate with eating gluten or wheat. One of the most important inflammatory diseases that arises for this reason is coeliac disease. Since Kondor Pharma's products are anti-inflammatory products, they must be completely free of inflammatory compounds, including gluten. With this in mind, Kondor Pharma's specialists source and process the raw materials used in Kondor Pharma's products while making sure they are gluten-free.
     gluten_labels: ["What gluten is", "Why it matters", "How Kondor Pharma keeps it out"]
+    # Source for "About 1 in 10 people worldwide report symptoms…" (client answer 2026-11-30, open questions #7).
+    gluten_sources: ["10.1136/gutjnl-2025-336304"]
     # Client product document, November 2026.
-    per_capsule_amount: "Each capsule contains 333 mg of K-Vie™."
+    per_capsule_amount: "Each capsule contains 333 mg of K-Vie™, 100 mg of *Bacopa* and 8.32 mcg of vitamin D3."
     # The composition stage (2026-11-29): one floating capsule per entry, the entry beside it — a title and one
     # line, nothing more (client). Names and notes are taken from the approved sentences above; nothing here adds a
-    # claim. Amounts of bacosides and vitamin D3 are an open gap (brief Part 9): leave them out until confirmed.
+    # claim. Amounts of Bacopa (100 mg) and vitamin D3 (8.32 mcg) per capsule: client answers 2026-11-30, item 15.
     ingredients:
       - name: "K-Vie™ boswellic acids"
         note: "From the resin of *Boswellia* trees. Each capsule contains 333 mg of K-Vie™."
       - name: "Bacosides from *Bacopa*"
-        note: "From the *Bacopa* plant, in every capsule."
+        note: "From the *Bacopa* plant. Each capsule contains 100 mg of *Bacopa*."
       - name: "Vitamin D3"
-        note: "In every capsule, alongside K-Vie™ and bacosides."
+        note: "Each capsule contains 8.32 mcg of vitamin D3, alongside K-Vie™ and bacosides."
       - name: "Vegetarian, gluten-free capsule"
         note: "The capsules are vegetarian and gluten-free."
     image_alt: "A single cream-coloured Memowell® capsule held between finger and thumb."
@@ -73,13 +75,16 @@ sections:
       - { title: "Keep taking it under supervision.", body: "For memory health, the supplement is intended for long-term, regular use with your doctor's oversight — not a short course. Kondor Pharma recommends a course of at least 24 weeks." }
     # The packaging note ("Follow the directions on the packaging approved in the country where you bought it. Where
     # they differ from this page, the packaging is correct.") was removed at the client's request on 2026-11-30.
-    # Illustrative photography (AI-generated, Kondor Brain + Higgsfield; official bottle cutout composited, not generated). Needs client approval: see README.
+    # 2026-11-30 (client: the terrace lunch was not a good image and the bottle was at the wrong scale): the packshot —
+    # official bottle at true size beside capsules at their real proportion — until a new photograph is approved.
+    # Illustrative photography (AI-generated, Seedream 5.0 Pro; official bottle cutout composited over the generated
+    # front bottle). Needs client approval: see README. The terrace lunch (`wellness-lunch`) stays in the media folder.
     photo:
-      src: "/img/photos/wellness-lunch"
-      width: 2000
-      height: 1063
-      widths: [640, 1024, 1600, 2000]
-      focus: "40% 12%"
+      src: "/img/photos/bottle-packshot"
+      width: 1600
+      height: 2138
+      widths: [640, 1024, 1600]
+      focus: "50% 44%"
       alt: ""
     # Redesign 2026-11-29 (client, bex-web-design): the first step as the daily rhythm (a glass card with an icon), the
     # other two as a course timeline, then the packaging note and storage. Structural labels only; the approved
@@ -156,6 +161,7 @@ sections:
     actions:
       - { label: "Buy on Amazon.ca", href: "https://www.amazon.ca/dp/B09FYCHR47", external: true }
       - { label: "Buy on Amazon.com", href: "https://www.amazon.com/dp/B08T21L6MT", external: true }
+      - { label: "Buy on Amazon.ae", href: "https://www.amazon.ae/Memowell-Brain-Supplement-Advanced-Concentration/dp/B08T21L6MT", external: true }
     # Three facts a buyer checks on a listing, from the approved product copy (intro: "One bottle holds 90 vegetarian
     # capsules. It is made by Kondor Pharma in Canada, where it is licensed under natural product number NPN 80107357.").
     facts: ["90 vegetarian capsules", "Made by Kondor Pharma in Canada", "NPN 80107357"]

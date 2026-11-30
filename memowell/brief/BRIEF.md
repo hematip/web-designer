@@ -327,7 +327,7 @@ Meta description: `Memowell® is a dietary supplement for memory and cognitive h
 >
 > **Formed into tiny, even crystals** — The fine powder is then formed into tiny, even crystals. Together, the fine grinding and the crystal form let more of the boswellic acids reach the bloodstream.
 >
-> **K-Vie™: 40% boswellic acids** — The finished ingredient is K-Vie™, made so that 40% of it is boswellic acids. Each capsule contains 333 mg of K-Vie™, together with bacosides from *Bacopa* and vitamin D3.
+> **K-Vie™: 40% boswellic acids** — The finished ingredient is K-Vie™, made so that 40% of it is boswellic acids. Each capsule contains 333 mg of K-Vie™, together with 100 mg of *Bacopa* and 8.32 mcg of vitamin D3.
 >
 > **A closer look: AKBA** — AKBA is one of the boswellic acids found in *Boswellia* resin. This is its molecule, the structure behind the anti-inflammatory activity that boswellic acids are studied for.
 >
@@ -451,7 +451,7 @@ Meta description: `Memowell® is a dietary supplement for memory and cognitive h
 >
 > Memowell® is sold on Amazon, in bottles of 90 capsules, made by Kondor Pharma in Canada under NPN 80107357. Order it there, and keep the bottle handy for your next conversation with your doctor.
 >
-> [Buy on Amazon.ca] [Buy on Amazon.com]
+> [Buy on Amazon.ca] [Buy on Amazon.com] [Buy on Amazon.ae]
 
 *Note (2026-11-30, redesign):* beside the line, three facts from the approved intro sentence ("90 vegetarian capsules", "Made by Kondor Pharma in Canada", "NPN 80107357"); the two actions are shown as store tiles with the store's address under each label. Structural microcopy, no claim, for agency approval.
 
@@ -485,7 +485,11 @@ Meta description: `Memowell® is a dietary supplement containing K-Vie™ boswel
 >
 > **Why are Kondor Pharma's products gluten-free?**
 >
-> Gluten is a combination of two proteins, gliadin and glutelin, and is found in wheat, barley and rye. Of the two proteins that make up gluten, gliadin has inflammatory properties, and about 1% of people are sensitive to the presence of this protein in their diet and in medicinal products; their digestive system shows an inflammatory reaction to it. One of the most important inflammatory diseases that arises for this reason is coeliac disease. Since Kondor Pharma's products are anti-inflammatory products, they must be completely free of inflammatory compounds, including gluten. With this in mind, Kondor Pharma's specialists source and process the raw materials used in Kondor Pharma's products while making sure they are gluten-free.
+> Gluten is a combination of two proteins, gliadin and glutelin, and is found in wheat, barley and rye. Of the two proteins that make up gluten, gliadin has inflammatory properties. About 1 in 10 people worldwide report symptoms they associate with eating gluten or wheat. One of the most important inflammatory diseases that arises for this reason is coeliac disease. Since Kondor Pharma's products are anti-inflammatory products, they must be completely free of inflammatory compounds, including gluten. With this in mind, Kondor Pharma's specialists source and process the raw materials used in Kondor Pharma's products while making sure they are gluten-free.
+>
+> Source: DOI 10.1136/gutjnl-2025-336304
+
+*Note (2026-11-30, client answers, item 7):* "about 1% of people are sensitive… their digestive system shows an inflammatory reaction to it" replaced by the client's sourced sentence "About 1 in 10 people worldwide report symptoms they associate with eating gluten or wheat." (source above, shown under the gluten row).
 
 *Note:* this section answers the client's own question about the difference from ordinary frankincense. Composition (K-Vie™ + *Bacopa* bacosides + vitamin D3), the amount ("Each capsule contains 333 mg of K-Vie™.") and the gluten explanation come from the client's product document of November 2026, which the client made the source of truth. Amounts of bacosides and vitamin D3 were not given.
 
@@ -576,7 +580,7 @@ The two ingredient texts are descriptive only — what the ingredient is and whe
 >
 > Memowell® is sold on Amazon, in bottles of 90 capsules, made by Kondor Pharma in Canada under NPN 80107357. Order it there, and keep the bottle handy for your next conversation with your doctor.
 >
-> [Buy on Amazon.ca] [Buy on Amazon.com]
+> [Buy on Amazon.ca] [Buy on Amazon.com] [Buy on Amazon.ae]
 
 The PDF is built from this copy by `scripts/build-summary-pdf.mjs` and linked from the site (client direction 2026-11-21); the file still goes to the scientific officer with the rest of the batch.
 
@@ -610,9 +614,9 @@ Meta description: `Who Memowell® is for, in the five groups from Kondor Pharma'
 >
 > With age, attention to memory and other cognitive abilities becomes more important. Age-related changes, together with inactivity, poor sleep, unbalanced nutrition, and vascular and metabolic risk factors, may affect brain health. Regulating inflammation is one of the biological pathways being studied in this area.
 >
-> Modern lifestyle, unhealthy diet and lack of exercise are major causes of inflammation in the nervous system. This inflammation runs chronically through the body and progresses as the unhealthy lifestyle continues. It carries on chronically into later adulthood and raises the risk of cognitive diseases. For example, from age 50 the risk of Alzheimer's disease rises by about 6% for every 5 years of life, and between 65 and 90 the rise is exponential, doubling with every 5 years of age. For this reason, from about age 50 and before old age, one Memowell® capsule a day is recommended. Taken this way, by controlling neuroinflammation or preventing its onset, Memowell® will reduce the risk of Alzheimer's disease.
+> Modern lifestyle, unhealthy diet and lack of exercise are major causes of inflammation in the nervous system. This inflammation runs chronically through the body and progresses as the unhealthy lifestyle continues. It carries on chronically into later adulthood and raises the risk of cognitive diseases. Age is a major risk factor for Alzheimer's dementia. After age 65, the rate of new cases rises sharply. Some population studies estimate that it roughly doubles with every five years of age. For this reason, from about age 50 and before old age, one Memowell® capsule a day is recommended. Clinical findings suggesting that Memowell® may help slow cognitive decline in early Alzheimer's disease raise the possibility that it could also help reduce memory decline before the onset of mild cognitive impairment (MCI).
 >
-> Sources: DOI 10.3233/JAD-179925 · DOI 10.1007/s12035-009-8066-z
+> Sources: DOI 10.3233/JAD-179925 · DOI 10.1007/s12035-009-8066-z · PMC10363282
 
 > ## People with a family history of Alzheimer's disease
 >
@@ -639,10 +643,14 @@ Meta description: `Who Memowell® is for, in the five groups from Kondor Pharma'
 **Closing: the document's question**
 > ## Does Memowell® strengthen memory in healthy people?
 >
-> The human brain has about 14 billion cells at birth, and this number does not increase. Unlike many other tissues of the body, the cells of brain tissue do not multiply, and after the age of 25, 100,000 of these cells are lost every day. From about the age of 35 this loss intensifies, and after 50 it becomes clearly visible on brain imaging. One of the signs of this loss is the onset of brain atrophy (shrinkage) in middle age. To strengthen memory and prevent forgetfulness, the rate at which the cells of the nervous system are lost must be controlled. The compounds in the resin of plants of the *Boswellia* family have long been used to strengthen memory.
+> The adult human brain contains about 86 billion neurons. Unlike many other tissues of the body, the cells of brain tissue do not multiply. One study estimated that the difference in neuron counts in the neocortex between ages 18 and 93 averaged about 85,000 neurons per day. From about the age of 35 this loss intensifies, and after 50 it becomes clearly visible on brain imaging. One of the signs of this loss is the onset of brain atrophy (shrinkage) in middle age. To strengthen memory and prevent forgetfulness, the rate at which the cells of the nervous system are lost must be controlled. The compounds in the resin of plants of the *Boswellia* family have long been used to strengthen memory.
 >
 > Memowell®, by slowing the progression of neuroinflammation, leads to stronger memory, and from middle age onward it helps to strengthen memory.
 >
+> Source: PMID 19226510
+
+*Note (2026-11-30, client answers to the open questions):* the age statistic, the risk sentence and the neuron figures above are the client's corrected, sourced wording (Memowell-questions answers, items 2–3); sources added: PMC10363282 (age and Alzheimer's incidence) and PMID 19226510 (neuron counts).
+
 *Note (2026-11-21, client direction):* the five groups are now the product document's five «موارد مصرف» groups, translated as written and in its order; the earlier "Brain fog and delirium" group is gone (its article stays in Memory health). Several sentences exceed the Part 5 ceiling ("will reduce the risk of Alzheimer's disease", "halting the progression", "without side effects", Parkinson's/MS, the six-symptom list, the age-risk figures without a source, "first stage of Alzheimer's disease"); they are published on the client's instruction and are flagged for the scientific officer. Anchors kept: `#approaching-65` for the mid-life group. The document's question "Does Memowell strengthen memory in healthy people?" closes the page in place of "Not sure which of these fits?", as written, with no download button (the client: people in this group do not need a doctor's visit to decide) (no study in healthy people; the 14-billion / 100,000-a-day figures have no source) — also flagged.
 
 *Note (2026-11-08):* the client's product document of November 2026 is the source of truth. The fourth group is retitled "From mid-life onward" (was "Approaching 65"), matching the document's mid-life group and its start at about age 50; the page anchor stays `#approaching-65`. It sets the mid-life dose (one capsule a day from about age 50), adds the fifth group "Living with Alzheimer's disease" (written within the evidence: no "no side effects", no symptom list, no Parkinson's/MS) and the note for caregivers.
@@ -730,7 +738,7 @@ Meta description: `Study designs, results, composition and cautions for Memowell
 >
 > Many of today's modern medicines, such as some anti-cancer, antimicrobial and antiviral, anticonvulsant, anti-cholera and other medicines, have their roots in the texts of ancient Eastern medicine and were derived from them. The uses recorded in those texts have been updated by the science of translational medicine, and their effects have been established through numerous clinical investigations.
 >
-> Since ancient times, and according to the texts of traditional medicine, the use of frankincense, the resin of plants of the *Boswellia* family, has been recommended for preventing forgetfulness and strengthening memory. In regions of the world such as some countries of the Middle East and North Africa and the Indian subcontinent, where frankincense resin is traditionally used from childhood, the incidence and prevalence of Alzheimer's disease are lower.
+> Since ancient times, and according to the texts of traditional medicine, the use of frankincense, the resin of plants of the *Boswellia* family, has been recommended for preventing forgetfulness and strengthening memory.
 >
 > To confirm the effect and performance of a medicine or product in a disease, preclinical research on animal models of the disease and clinical trials on patients must be carried out; one cannot be sure of a product's effectiveness merely by claiming it, without proof. Numerous preclinical and clinical investigations have established the anti-inflammatory and memory-strengthening effects of the active compounds in the Memowell® capsule.
 
@@ -768,7 +776,7 @@ DOIs link to `https://doi.org/<DOI>`. *Client ruling (2026-11-21):* the DOI is s
 **Composition and administration**
 > ## Composition and administration
 >
-> **Active:** K-Vie™ *Boswellia* extract, standardised to 40% boswellic acids, micronized and microcrystalline: 333 mg per capsule. With *Bacopa* bacosides and vitamin D3.
+> **Active:** K-Vie™ *Boswellia* extract, standardised to 40% boswellic acids, micronized and microcrystalline: 333 mg per capsule. With *Bacopa* (100 mg per capsule) and vitamin D3 (8.32 mcg per capsule).
 >
 > **Presentation:** 90 vegetarian capsules per bottle. Gluten-free.
 >
@@ -785,7 +793,7 @@ DOIs link to `https://doi.org/<DOI>`. *Client ruling (2026-11-21):* the DOI is s
 >
 > Inflammation, and its spread in the brain, plays a key role in the onset of many neurological diseases and is one of the important factors in forgetfulness and the decline of memory. In Alzheimer's disease, inflammatory agents cause the build-up of amyloid-beta and tau protein aggregates in the brain. These protein aggregates are among the most important signs of age-related memory diseases such as Alzheimer's disease. Enzymes such as beta-secretase and certain kinase enzymes, which are responsible for creating these aggregates, are specifically stimulated and activated by inflammatory molecules. Enzymes, in general, are proteins that speed up chemical reactions in cells. The compounds in the Memowell® capsule can, by inhibiting the activity of inflammatory enzymes such as lipoxygenase and cyclooxygenase in the brain, reduce the protein aggregates and reduce the symptoms of Alzheimer's disease.
 >
-> Strengthening the immune system has a marked effect on controlling inflammation; so taking the Memowell® capsule together with the medicines prescribed by the specialist, and alongside a healthy lifestyle and diet, will have notable effects in preventing forgetfulness and improving memory. Besides their anti-inflammatory effects, the compounds in the Memowell® capsule are also **modulators and regulators of the body's immune system**. To benefit from these advantages, it is recommended that Memowell® be taken over long periods. Besides its short-term anti-inflammatory effects, Memowell® is also effective in controlling inflammation in the long term. To benefit from these advantages, it is recommended that Memowell® capsules be taken for at least **24 weeks**. Taking it beyond this period is in no way harmful and, besides the short-term anti-inflammatory effects, also guards against the return of inflammation in the long term.
+> Strengthening the immune system has a marked effect on controlling inflammation; so taking the Memowell® capsule together with the medicines prescribed by the specialist, and alongside a healthy lifestyle and diet, will have notable effects in preventing forgetfulness and improving memory. Besides their anti-inflammatory effects, the compounds in the Memowell® capsule are also **modulators and regulators of the body's immune system**. To benefit from these advantages, it is recommended that Memowell® be taken over long periods. Besides its short-term anti-inflammatory effects, Memowell® is also effective in controlling inflammation in the long term. To benefit from these advantages, it is recommended that Memowell® capsules be taken for at least **24 weeks**. Taking it beyond this period is in no way harmful and, besides the short-term anti-inflammatory effects, also protects against the return of inflammation in the long term.
 >
 > Sources: DOI 10.1016/j.biopha.2021.112250 · DOI 10.1186/s12974-020-01820-6
 
@@ -807,24 +815,25 @@ DOIs link to `https://doi.org/<DOI>`. *Client ruling (2026-11-21):* the DOI is s
 
 *Note (2026-11-21, client direction):* published as written. Flagged for the scientific officer: "increase their effect" (synergy without a study), "help to control and prevent the progression of Alzheimer's disease", and the comparison with anti-inflammatory medicines ("irreversible side effects"). The claim-matrix row "Use with medication" (Part 5) still awaits sign-off.
 
-**Case reports** (the page `/science/case-reports`; client document, patent CA2207437A1, as written — 2026-11-21)
-> ## Case reports
->
-> Five published case reports describe patients aged 59 to 83 with Alzheimer's disease. Dosing in these reports varied and in some cases exceeded the label directions. They are individual observations, not controlled evidence.
->
-> [Read the five case reports]
->
-> In the most important research, described in patent CA2207437A1 (US patent), numerous patients took boswellic acids; the results for some of these patients are given below.
->
-> **Case 1.** An 83-year-old woman, two years after the onset of the clinical signs of Alzheimer's disease, which included memory loss, inability to find words, reduced cognitive function and aggression. For one month, this patient took three capsules a day containing beta-boswellic acid, orally. Only four weeks after the start of treatment, her cognitive impairment had decreased markedly and her mood had improved. She continued this treatment for several more months, which led to a notable and repeated improvement in all clinical aspects of the disease. Her close family members also confirmed this improvement.
->
-> **Case 2.** An 81-year-old man with Alzheimer's disease took, for three weeks, two capsules containing boswellic acids three times a day. Three weeks after the start of treatment, his inability to find words, his lack of orientation in time and place and his deficits in cognitive function improved. After that period the dose was halved, so that the patient took one capsule containing beta-boswellic compounds three times a day. With the dose reduced after the third week, for four weeks it seemed that no improvement was achieved; but with time, all the signs of the disease improved.
->
-> **Case 3.** A 79-year-old man with Alzheimer's disease, with signs such as lack of orientation in time and place, inability to recognise reality, and severe mood changes with aggression. This patient took one capsule containing beta-boswellic acid three times a day. Three weeks after starting, his disorientation in time and place had decreased markedly and he was mostly able to recognise those around him correctly. Besides this improvement, his mood became markedly more stable, his aggression decreased, and his speech also became more orderly.
->
-> **Case 4.** A 63-year-old woman with Alzheimer's disease, four years after diagnosis and in the advanced stages of the disease: she no longer recognised her children, and had no orientation in time or place and no control over regulatory functions such as eating and excretion. For this patient, capsules containing beta-boswellic compounds were prescribed three times a day. Three weeks after the start of treatment, the first signs of improvement appeared. For her, the improvement continued slowly but steadily.
->
-> **Case 5.** A 59-year-old woman with Alzheimer's disease, five years after diagnosis. She was not at all aware of time and place, did not recognise those around her and her acquaintances, and needed care. After four weeks of taking capsules containing beta-boswellic acid (two doses three times a day), her clinical condition improved.
+**Case reports** — *RETIRED 2026-11-30 (client answer, open questions #11: «این بخش کلا حذف شود»). The section on /science and the page /science/case-reports are removed; the old address redirects to /science. Former text kept below for the record, not published:*
+
+    ## Case reports
+    
+    Five published case reports describe patients aged 59 to 83 with Alzheimer's disease. Dosing in these reports varied and in some cases exceeded the label directions. They are individual observations, not controlled evidence.
+    
+    [Read the five case reports]
+    
+    In the most important research, described in patent CA2207437A1 (US patent), numerous patients took boswellic acids; the results for some of these patients are given below.
+    
+    **Case 1.** An 83-year-old woman, two years after the onset of the clinical signs of Alzheimer's disease, which included memory loss, inability to find words, reduced cognitive function and aggression. For one month, this patient took three capsules a day containing beta-boswellic acid, orally. Only four weeks after the start of treatment, her cognitive impairment had decreased markedly and her mood had improved. She continued this treatment for several more months, which led to a notable and repeated improvement in all clinical aspects of the disease. Her close family members also confirmed this improvement.
+    
+    **Case 2.** An 81-year-old man with Alzheimer's disease took, for three weeks, two capsules containing boswellic acids three times a day. Three weeks after the start of treatment, his inability to find words, his lack of orientation in time and place and his deficits in cognitive function improved. After that period the dose was halved, so that the patient took one capsule containing beta-boswellic compounds three times a day. With the dose reduced after the third week, for four weeks it seemed that no improvement was achieved; but with time, all the signs of the disease improved.
+    
+    **Case 3.** A 79-year-old man with Alzheimer's disease, with signs such as lack of orientation in time and place, inability to recognise reality, and severe mood changes with aggression. This patient took one capsule containing beta-boswellic acid three times a day. Three weeks after starting, his disorientation in time and place had decreased markedly and he was mostly able to recognise those around him correctly. Besides this improvement, his mood became markedly more stable, his aggression decreased, and his speech also became more orderly.
+    
+    **Case 4.** A 63-year-old woman with Alzheimer's disease, four years after diagnosis and in the advanced stages of the disease: she no longer recognised her children, and had no orientation in time or place and no control over regulatory functions such as eating and excretion. For this patient, capsules containing beta-boswellic compounds were prescribed three times a day. Three weeks after the start of treatment, the first signs of improvement appeared. For her, the improvement continued slowly but steadily.
+    
+    **Case 5.** A 59-year-old woman with Alzheimer's disease, five years after diagnosis. She was not at all aware of time and place, did not recognise those around her and her acquaintances, and needed care. After four weeks of taking capsules containing beta-boswellic acid (two doses three times a day), her clinical condition improved.
 
 *Note:*
 - The case reports appear only here, behind this button, with these two warning sentences.
@@ -1036,10 +1045,10 @@ This governs every sentence on the site, including blog posts, alt text, caption
 | Aβ marker | In the same study the Aβ42:Aβ40 ratio increased | DOI 10.3233/JAD-221026 | Allowed with source |
 | Brain injury | In a study of 80 patients with cognitive impairment after head injury, RAVLT scores improved | DOI 10.1080/02699052.2022.2059816 | Allowed with source |
 | Licence | Licensed by Health Canada, NPN 80107357 | Client brief | Allowed with source |
-| Use with medication | Can be taken alongside prescribed medicine, with a doctor's advice | Catalogue | **Needs scientific-officer approval** |
+| Use with medication | Can be taken alongside prescribed medicine, with a doctor's advice | Catalogue; client answers 2026-11-30 (item 6: approved) | Allowed with source |
 | K-Vie™ absorption | K-Vie™ formulation with 40% boswellic acids | Catalogue | **Needs scientific-officer approval** |
-| Time to effect | Effects are generally seen after eight weeks of regular use | Client ruling (kept 2026-11-08 although the November product document says two to three weeks) | **Needs scientific-officer approval** |
-| Composition | K-Vie™ boswellic acids with *Bacopa* bacosides and vitamin D3; 333 mg K-Vie™ per capsule | Client product document, November 2026 | Allowed with source |
+| Time to effect | Effects are generally seen after eight weeks of regular use | Client ruling; final approval in the client answers 2026-11-30 (item 12: eight weeks) | Allowed with source |
+| Composition | K-Vie™ boswellic acids with *Bacopa* bacosides and vitamin D3; per capsule 333 mg K-Vie™, 100 mg *Bacopa*, 8.32 mcg vitamin D3 | Client product document, November 2026; client answers 2026-11-30 (item 15) | Allowed with source |
 | Pregnancy and breastfeeding | Take under a doctor's supervision, with particular care | Client product document, November 2026 | Allowed with source |
 | Trial population | 85 people with mild to moderate Alzheimer's disease | Client product document, November 2026; DOI 10.1002/alz.063660 | Allowed with source |
 | mednet.ca | Covered in a mednet.ca report (with link) | mednet.ca | **Needs scientific-officer approval** |
@@ -1053,7 +1062,7 @@ Notes on the conditional and forbidden rows:
 - **FDA.** The client confirmed Health Canada. Both client documents still show "FDA approved", so no FDA mark or claim appears anywhere.
 - **"About 3× similar formulations"** (catalogue) is a comparison. It stays out until the scientific officer rules.
 - **mednet.ca.** The client says "recommended". That is itself a claim. Limit the wording to what the mednet.ca page actually says, and get it approved.
-- **Eight weeks vs two to three weeks.** The client ruled 8 weeks; older documents say 2 to 3 weeks. Final wording must match each country's approved label.
+- **Eight weeks vs two to three weeks.** Closed 2026-11-30: the client gave final approval to eight weeks. Final wording must match each country's approved label.
 - **Visuals count as claims.** Do not show, animate or imply:
   - a cure
   - a before/after recovery
@@ -1228,24 +1237,24 @@ Requirements:
 
 | Gap | Blocks | Owner |
 |---|---|---|
-| Contact details: phone, email, address, social handles | Contact page, footer | Client |
-| Scientific officer's email | Scientific-question and feedback forms | Client |
-| Who receives the general form, and the response time | General form | Client |
-| Updated logo with ® (current artwork shows ™) | Logo everywhere | Client |
+| ~~Contact details~~ (resolved 2026-11-30: taken from kondorpharma.com and kondor.ae at the client's direction; UAE company name "Kondor Medical" (kondor.ae) vs "Kondor Medica Inc." (kondorpharma.com) to confirm) | — | — |
+| ~~Scientific officer's email~~ (resolved 2026-11-30: all four forms to info@kondor.ae) | — | — |
+| ~~Who receives the general form~~ (resolved 2026-11-30: info@kondor.ae). Forms open the visitor's email app until a form service endpoint is set | — | — |
+| Updated logo with ® — ruled 2026-11-30 (® is correct); the site's logo PNGs now carry ® in place of ™ (redrawn on the supplied artwork); the master file with ® is still to come from the client | Logo master files | Client |
 | ~~Active ingredient amount per capsule~~ (resolved 2026-11-08: 333 mg K-Vie™ per capsule, client product document) | — | — |
-| Amounts of *Bacopa* bacosides and vitamin D3 per capsule | `/memowell`, `/science/professionals` composition | Client |
+| ~~Amounts of *Bacopa* and vitamin D3 per capsule~~ (resolved 2026-11-30: 100 mg *Bacopa*, 8.32 mcg vitamin D3) | — | — |
 | ~~Mid-life dose~~ (resolved 2026-11-08: one a day from about age 50, client product document) | — | — |
 | Approval of the four "needs approval" rows in Part 5 | Several pages | Scientific officer |
-| English text for the five case reports | `/science/professionals` | Scientific officer |
+| ~~English text for the five case reports~~ (2026-11-30: the client removed the case reports entirely) | — | — |
 | Registration status in the UAE, GCC, MENA and Russia | Arabic version, availability page | Client |
 | Is Iran in scope? Persian is not among the three languages, though Iran is a target market and memowell.ir appears in the catalogue | Project scope | Client |
 | Which language `memowell.ru` opens in | Domain setup | Client |
 | French and Arabic translations | FR / AR versions | Client's translator + scientific officer |
 | One-page summary PDF | Primary action | Built and linked (2026-11-21); file awaiting scientific sign-off |
 | Catalogue PDF for partners | `/about#partners` | Client |
-| Amazon listing URL(s) | Availability page, home closing | Set from the public listings 2026-11-22; client to confirm |
+| Amazon listing URL(s) | Availability page, home closing | .ca and .com set from the public listings 2026-11-22; Amazon.ae supplied by the client 2026-11-30 |
 | Terms of use text | `/terms` | Client |
 | Analytics tool, if any | Privacy policy | Client |
-| Logo files for Health Canada, Alzheimer's Association, mednet.ca | Any trust marks | Client |
+| Logo files for Health Canada and mednet.ca (client 2026-11-30: to come from Ms Jahani; no Alzheimer's Association logo) | Any trust marks | Client |
 | "Essential content" question left unanswered by the client | Possible extra section | Client |
 | Hosting provider | Deployment | Client |

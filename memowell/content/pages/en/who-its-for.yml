@@ -1,4 +1,5 @@
-# Who it's for — the five groups of the client's product document (section «موارد مصرف»), translated as written (client direction 2026-11-21). Brief Part 4, WHO IT'S FOR.
+# Who it's for (2026-11-30: the client's answers to the open questions applied — age statistic, risk sentence and neuron
+# figures replaced with the client's sourced wording). The five groups of the client's product document (section «موارد مصرف»), translated as written (client direction 2026-11-21). Brief Part 4, WHO IT'S FOR.
 status: approved
 meta_title: "Who can benefit from taking Memowell®? | Memowell®"
 meta_description: "Who Memowell® is for, in the five groups from Kondor Pharma's product document: people who value memory, people past mid-life, relatives of people with Alzheimer's disease, people with mild cognitive impairment, and people with Alzheimer's disease."
@@ -29,8 +30,8 @@ sections:
     body: |-
       With age, attention to memory and other cognitive abilities becomes more important. Age-related changes, together with inactivity, poor sleep, unbalanced nutrition, and vascular and metabolic risk factors, may affect brain health. Regulating inflammation is one of the biological pathways being studied in this area.
 
-      Modern lifestyle, unhealthy diet and lack of exercise are major causes of inflammation in the nervous system. This inflammation runs chronically through the body and progresses as the unhealthy lifestyle continues. It carries on chronically into later adulthood and raises the risk of cognitive diseases. For example, from age 50 the risk of Alzheimer's disease rises by about 6% for every 5 years of life, and between 65 and 90 the rise is exponential, doubling with every 5 years of age. For this reason, from about age 50 and before old age, one Memowell® capsule a day is recommended. Taken this way, by controlling neuroinflammation or preventing its onset, Memowell® will reduce the risk of Alzheimer's disease.
-    sources: ["10.3233/JAD-179925", "10.1007/s12035-009-8066-z"]
+      Modern lifestyle, unhealthy diet and lack of exercise are major causes of inflammation in the nervous system. This inflammation runs chronically through the body and progresses as the unhealthy lifestyle continues. It carries on chronically into later adulthood and raises the risk of cognitive diseases. Age is a major risk factor for Alzheimer's dementia. After age 65, the rate of new cases rises sharply. Some population studies estimate that it roughly doubles with every five years of age. For this reason, from about age 50 and before old age, one Memowell® capsule a day is recommended. Clinical findings suggesting that Memowell® may help slow cognitive decline in early Alzheimer's disease raise the possibility that it could also help reduce memory decline before the onset of mild cognitive impairment (MCI).
+    sources: ["10.3233/JAD-179925", "10.1007/s12035-009-8066-z", "PMC10363282"]
 
   - id: family-history
     heading: "People with a family history of Alzheimer's disease"
@@ -65,7 +66,8 @@ sections:
     heading: "Does Memowell® strengthen memory in healthy people?"
     tone: plain
     body: |-
-      The human brain has about 14 billion cells at birth, and this number does not increase. Unlike many other tissues of the body, the cells of brain tissue do not multiply, and after the age of 25, 100,000 of these cells are lost every day. From about the age of 35 this loss intensifies, and after 50 it becomes clearly visible on brain imaging. One of the signs of this loss is the onset of brain atrophy (shrinkage) in middle age. To strengthen memory and prevent forgetfulness, the rate at which the cells of the nervous system are lost must be controlled. The compounds in the resin of plants of the *Boswellia* family have long been used to strengthen memory.
+      The adult human brain contains about 86 billion neurons. Unlike many other tissues of the body, the cells of brain tissue do not multiply. One study estimated that the difference in neuron counts in the neocortex between ages 18 and 93 averaged about 85,000 neurons per day. From about the age of 35 this loss intensifies, and after 50 it becomes clearly visible on brain imaging. One of the signs of this loss is the onset of brain atrophy (shrinkage) in middle age. To strengthen memory and prevent forgetfulness, the rate at which the cells of the nervous system are lost must be controlled. The compounds in the resin of plants of the *Boswellia* family have long been used to strengthen memory.
 
       Memowell®, by slowing the progression of neuroinflammation, leads to stronger memory, and from middle age onward it helps to strengthen memory.
+    sources: ["PMID:19226510"]
     actions: []
