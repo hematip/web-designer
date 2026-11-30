@@ -1030,3 +1030,29 @@ The client asked for the composition section to follow the VitaBoost "Inside eve
 **Repair.** The gluten row's styles had been dropped by mistake in the How to take it redesign (commit df4a637), so the three beats rendered as a plain list; restored, with the source line aligned to the beat text.
 
 **Checked.** 1440, 1024, 390, reduced motion and the Arabic RTL preview of /memowell and /about; form Send with all fields filled shows the status line; no console errors; no horizontal overflow at 1024/768/390; both builds and both copy checks pass.
+
+## 2026-11-30 — Product page: the ingredient rows appear in order; "Why gluten-free" redesigned with a narrative handoff (client, bex-web-design)
+
+**Rows.** The four ingredient rows under the stage now rise in as each reaches the screen (opacity and 56px, `expo.out`), the body's paragraphs a beat after the title; rows arriving together come in order (0.18 s apart, `ScrollTrigger.batch`). Scrolling back above a row resets it. Marker lighting, the shared h3 word rise and the reading brightness are unchanged.
+
+**Visitor question.** The last row ends "gluten among them; the next section explains why." — the section has to feel like the answer to that sentence, not a new topic.
+
+**Signature transition — the travelling word.** As that row moves up, its word "gluten" lifts out of the sentence and, scrubbed with the scroll (from the word's centre at 62% of the viewport to the heading's top at 34%), flies on a slight arc and grows into the "gluten" of the heading, cross-fading from the row's blue body type to the heading's cyan display type. A slow start (cubic in-out) and a lift proportional to the distance keep it rising out of its line first. Both ends are measured live every frame while in flight, so it follows any layout or a row still settling. The heading's other words sit at 15% until the word arrives, then fade up. The flying copies are `aria-hidden`; the real words stay in the DOM.
+
+**The section.** A deep-navy sheet (brand diagonal gradient, a cyan glow in the top end corner) with the label's arched corner; the question set large (up to 4.75rem, white, "gluten" in the label's stripe cyan; it no longer uses the shared heading line rise). The three beats run across on wide screens: one cyan line with a marker per beat; the line draws with the reading and each marker fills when the line reaches it; labels in stripe cyan, text in soft white with the key phrases in white. Below 56.25rem the beats run down with a segment between markers. The source sits under a hairline. The sheet opens from its centre (scrubbed clip-path; nothing inside is transformed, so the word's target never moves). Reduced motion and no-JS: the resolved sheet, no flight.
+
+**How to take it.** The glass "Every day" card rises at 0.5 s (was 1.25 s), as the photograph opens.
+
+## 2026-11-30 — Who can benefit: redesigned as a path (client, bex-web-design)
+
+**Visitor question.** "Is any of this about me, or about my parent?" The five groups are, in the client's order, a progression: valuing memory → past mid-life → family history → mild cognitive impairment → Alzheimer's disease. The old page was one long column beside a numbered index (numbers the client removed elsewhere).
+
+**Premise.** The page is the path itself. A rail with five stops (structural stage labels: Memory health, Past mid-life, Family history, Mild cognitive impairment, Alzheimer's disease — CMS field `eyebrow`) sits after the hero and sticks under the header while the chapters are read: the stop being read is lit and named, earlier stops fill, and the line (cyan to deep navy) fills toward the reading with the scroll. Each stop is a link to its chapter. On phones the rail shows the five dots and only the current stop by name.
+
+**Chapters.** Each chapter: a small path of five pips with "you are here" enlarged in that stop's colour, the stage label, the heading large (sticky beside the text on wide screens), then the text with its opening paragraph set as a lead, and its sources. The ground deepens from chapter to chapter — white → the label's pale cyan → pale blues → deep navy for Alzheimer's disease, which opens with the label's arched corner; there the six listed difficulties become glass tiles, two across. Transformation: the page darkens as the reader moves along the path.
+
+**Closing.** "Does Memowell® strengthen memory in healthy people?" returns to the light, beside its own figure set large: "86 billion" with "neurons" (decorative, `aria-hidden`; the body carries the fact). The source now sits under the text (it had been squeezed into a 30px column).
+
+**Motion.** Each chapter arrives as a step: pips pop in, the "here" marker swells, the label and paragraphs rise, the tiles come in one by one; the figure counts up to 86. Replayed on entry, reset off screen. Reduced motion and no-JS: resolved; the rail still follows the reading when JS runs.
+
+**Checked.** 1440, 1024, 390, reduced motion and the Arabic RTL preview (rail and fill mirrored); rail stops jump to their chapters and the active stop follows; no console errors; no horizontal overflow; both builds and both copy checks pass.

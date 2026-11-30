@@ -18,6 +18,8 @@ sections:
       alt: ""
 
   - id: memory-health
+    # Stage label on the path rail and the chapter (structural label, 2026-11-30 redesign).
+    eyebrow: "Memory health"
     heading: "People who value better memory and the regulation of neuroinflammation"
     body: |-
       Keeping the ability to learn, concentrate and recall information is an important part of health and quality of life. Scientific research shows that modern lifestyle can lead to persistent inflammation in the nervous system and disrupt the communication between brain cells and the processes tied to learning and memory. Regulating inflammatory responses and helping to maintain the balance of the brain's immune function is therefore one of the main lines of research in cognitive health.
@@ -26,6 +28,7 @@ sections:
     sources: ["10.1186/s12974-020-01820-6"]
 
   - id: approaching-65
+    eyebrow: "Past mid-life"
     heading: "People past mid-life"
     body: |-
       With age, attention to memory and other cognitive abilities becomes more important. Age-related changes, together with inactivity, poor sleep, unbalanced nutrition, and vascular and metabolic risk factors, may affect brain health. Regulating inflammation is one of the biological pathways being studied in this area.
@@ -34,17 +37,20 @@ sections:
     sources: ["10.3233/JAD-179925", "10.1007/s12035-009-8066-z", "PMC10363282"]
 
   - id: family-history
+    eyebrow: "Family history"
     heading: "People with a family history of Alzheimer's disease"
     body: |-
       Experiencing Alzheimer's disease in a close relative often makes people pay more attention to their own memory health. For those whose parent, brother or sister is affected, family history can go together with a higher likelihood of developing the disease; even so, it does not mean the disease is certain. These people can decide on the place of Memowell® in their own care plan after counselling, an assessment of risk factors and planning for cognitive health. For spouses and other caregivers, attending to sleep, stress and general health also matters. For them, Memowell® can be considered as an option to support memory, alongside lifestyle changes and with their individual situation reviewed.
 
   - id: mci
+    eyebrow: "Mild cognitive impairment"
     heading: "People with mild cognitive impairment"
     body: |-
       Mild cognitive impairment, or MCI, is an impairment in memory or other thinking skills whose progression leads a person to Alzheimer's disease and memory loss. In other words, MCI is the first clinical and diagnostic stage in the onset of Alzheimer's disease. In this state, chronic inflammation in the nervous system is spreading, and controlling this inflammation plays a very important role in improving the user's memory. Clinically, the effect of this control on memory and on halting the progression of the disease is clearly evident; it is therefore strongly recommended that people who are at the MCI stage in clinical diagnosis, or who are suspected of MCI, start taking Memowell® under the supervision of a specialist.
     sources: ["10.1177/15500594211042708", "10.3390/ijms241310523"]
 
   - id: living-with-alzheimers
+    eyebrow: "Alzheimer's disease"
     heading: "People with Alzheimer's disease"
     body: |-
       Alzheimer's disease is one of the most common diseases in developed and developing societies. In this disease, the cells of the central nervous system gradually deteriorate and die, and as a result the patient's brain undergoes atrophy, or shrinkage. As the disease begins and spreads, the person's memory is gradually impaired and declines. Many studies have established the role of inflammation in the nervous system, and its progression, in causing forgetfulness and in the progression of Alzheimer's disease. The ingredients of Memowell® are able to cross the capillaries of the nervous system and, with their strong anti-inflammatory effects, play a part in controlling and reducing inflammation in nerve cells. Memowell® can also be used in neurodegenerative diseases such as Parkinson's disease and MS, where inflammation and forgetfulness are among the complications.
@@ -70,4 +76,7 @@ sections:
 
       Memowell®, by slowing the progression of neuroinflammation, leads to stronger memory, and from middle age onward it helps to strengthen memory.
     sources: ["PMID:19226510"]
+    # Display figure beside the closing (decorative, aria-hidden; the body carries the fact).
+    figure: "86 billion"
+    figure_label: "neurons"
     actions: []

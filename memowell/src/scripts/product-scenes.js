@@ -65,40 +65,148 @@ mm.add(MQ.motion, () => {
   };
 });
 
-// 1b · The ingredient rows under the stage (2026-11-29, client: they too come in, in order, with the scroll): each
-//     row's marker lights when the reading reaches it, its title's words rise (shared h3 motion) and its text
-//     brightens word by word as it is read (the shared [data-text-emphasis] effect), so the four rows and the gluten
-//     beats after them read as one sequence. Reduced motion and no-JS: every marker lit, every word at full strength.
+// 1b · The ingredient rows under the stage (2026-11-29; appear motion 2026-11-30, client: "the texts of this part
+//     appear, one after another"): each row rises in as it reaches the screen, its body's paragraphs a beat after
+//     its title, and rows arriving together come in order. Its marker lights, its title's words rise (shared h3
+//     motion) and its text brightens word by word as it is read (shared [data-text-emphasis]). Scrolling back above a
+//     row resets it, so it plays again. Reduced motion and no-JS: every row in place, every marker lit.
 mm.add(MQ.motion, () => {
   const list = one('[data-details]');
   if (!list) return;
   const rows = all('[data-detail]', list);
+  const parts = (row) => all('.p-detail__body > *', row);
   list.classList.add('is-staged');
-  const lit = rows.map((row) => ScrollTrigger.create({ trigger: row, start: 'top 85%', onEnter: () => row.classList.add('is-lit'), onLeaveBack: () => row.classList.remove('is-lit') }));
-  return () => { lit.forEach((t) => t.kill()); rows.forEach((r) => r.classList.remove('is-lit')); list.classList.remove('is-staged'); };
+  gsap.set(rows, { opacity: 0, y: 56 });
+  rows.forEach((row) => gsap.set(parts(row), { y: 24 }));
+  const batch = ScrollTrigger.batch(rows, {
+    start: 'top 88%',
+    onEnter: (els) => els.forEach((row, k) => {
+      const d = k * 0.18;
+      gsap.to(row, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', delay: d, overwrite: true, onStart: () => row.classList.add('is-lit') });
+      gsap.to(parts(row), { y: 0, duration: 1.1, ease: 'expo.out', delay: d + 0.12, stagger: 0.1, overwrite: true });
+    }),
+    onLeaveBack: (els) => els.forEach((row) => {
+      gsap.set(row, { opacity: 0, y: 56, overwrite: true }); gsap.set(parts(row), { y: 24, overwrite: true }); row.classList.remove('is-lit');
+    }),
+  });
+  return () => {
+    batch.forEach((t) => t.kill());
+    rows.forEach((r) => { r.classList.remove('is-lit'); gsap.killTweensOf([r, ...parts(r)]); });
+    gsap.set(rows.flatMap((r) => [r, ...parts(r)]), { clearProps: 'opacity,transform' });
+    list.classList.remove('is-staged');
+  };
 });
 
-// 2 · Why gluten-free (2026-11-29, client: told on from the composition, with text motion): the line between the
-//     beats draws as each beat is read, and a beat's marker lights when the reading reaches it, so the three beats
-//     read as one chain. The words brighten as they are read (the shared [data-text-emphasis] effect). Reduced motion
-//     and no-JS: the whole line, every marker lit.
+// 2 · Why gluten-free (redesign 2026-11-30, client: the transition from the row before it told with the scroll).
+//   a) The travelling word: as the row that ends "gluten among them; the next section explains why" moves up, its
+//      word "gluten" lifts out of the sentence and, scrubbed with the scroll, flies on a slight arc and grows into the
+//      "gluten" of the heading, cross-fading from the row's type into the heading's cyan display type. Both ends are
+//      measured live, so the flight follows any layout. The heading's other words fade in as the word arrives.
+//   b) The sheet opens from its centre (clip-path; nothing inside is transformed, so the target never moves).
+//   c) The beats: the cyan line draws as they are read and each marker lights when the line reaches it.
+//   Reduced motion and no-JS: no flight, the resolved sheet.
 mm.add(MQ.motion, () => {
   const g = one('[data-gluten]');
   if (!g) return;
+  const host = one('[data-inside]') ?? g.parentElement;
+  const sheet = one('[data-gluten-sheet]', g);
+  const title = one('[data-gluten-title]', g);
+  const src = one('[data-gluten-source]');
+  const dst = one('[data-gluten-target]', g);
+  const list = one('[data-gluten-beats]', g);
   const beats = all('[data-gluten-beat]', g);
-  g.classList.add('is-staged');
-  const triggers = beats.map((beat, i) => {
-    const lit = ScrollTrigger.create({ trigger: beat, start: 'top 72%', onEnter: () => beat.classList.add('is-lit'), onLeaveBack: () => beat.classList.remove('is-lit') });
-    const draw = i < beats.length - 1
-      ? gsap.fromTo(beat, { '--draw': 0 }, { '--draw': 1, ease: 'none', scrollTrigger: { trigger: beat, start: 'top 72%', end: () => `bottom+=${parseFloat(getComputedStyle(beats[i + 1].parentElement).rowGap) || 0} 72%`, scrub: 0.4 } })
-      : null;
-    return { lit, draw };
-  });
-  return () => {
-    triggers.forEach(({ lit, draw }) => { lit.kill(); draw?.scrollTrigger?.kill(); draw?.kill(); });
-    beats.forEach((b) => { b.classList.remove('is-lit'); b.style.removeProperty('--draw'); });
-    g.classList.remove('is-staged');
-  };
+  const made = [];
+
+  // a) the flight
+  if (src && dst && host) {
+    const layer = document.createElement('div');
+    layer.className = 'gluten-flight';
+    layer.setAttribute('aria-hidden', 'true');
+    const copy = (from, color) => {
+      const el = document.createElement('span');
+      const cs = getComputedStyle(from);
+      el.textContent = from.textContent;
+      Object.assign(el.style, { fontFamily: cs.fontFamily, fontSize: cs.fontSize, fontWeight: cs.fontWeight, fontStyle: cs.fontStyle, letterSpacing: cs.letterSpacing, color });
+      layer.appendChild(el);
+      return el;
+    };
+    host.appendChild(layer);
+    const a = copy(src, getComputedStyle(src).color);
+    const b = copy(dst, getComputedStyle(dst).color);
+    const rest = title ? [...title.childNodes].filter((n) => n !== dst) : [];
+    const wrapRest = rest.filter((n) => n.nodeType === 3 && n.textContent.trim()).map((n) => {
+      const s = document.createElement('span'); s.className = 'gluten__rest'; n.replaceWith(s); s.appendChild(n); return s;
+    });
+    const smooth = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+    // A slow start and a lift: the word first rises out of its line, then travels and settles into the heading.
+    const io = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+    const place = (p) => {
+      const flying = p > 0.001 && p < 0.999;
+      layer.style.visibility = flying ? 'visible' : 'hidden';
+      src.style.opacity = p > 0.001 ? '0' : '';
+      dst.style.opacity = p < 0.999 ? '0' : '';
+      wrapRest.forEach((s) => { s.style.opacity = String(0.15 + 0.85 * smooth(0.45, 1, p)); });
+      if (!flying) return;
+      const h = host.getBoundingClientRect(), r1 = src.getBoundingClientRect(), r2 = dst.getBoundingClientRect();
+      const e = io(p);
+      const x = (r1.left + (r2.left - r1.left) * e) - h.left;
+      const lift = Math.max(48, Math.abs(r2.top - r1.top) * 0.18);
+      const y = (r1.top + (r2.top - r1.top) * e) - h.top - Math.sin(Math.PI * Math.min(1, p * 1.15)) * lift;
+      const k = r2.height / Math.max(1, r1.height);
+      a.style.transform = `translate(${x}px, ${y}px) scale(${1 + (k - 1) * e})`;
+      b.style.transform = `translate(${x}px, ${y}px) scale(${1 / k + (1 - 1 / k) * e})`;
+      a.style.opacity = String(1 - smooth(0.3, 0.7, p));
+      b.style.opacity = String(smooth(0.3, 0.7, p));
+    };
+    place(0);
+    const st = ScrollTrigger.create({
+      trigger: src, start: 'center 62%', endTrigger: dst, end: 'top 34%',
+      onUpdate: (self) => place(self.progress), onRefresh: (self) => place(self.progress),
+    });
+    // While the copy is in flight, follow its ends every frame (the row may still be settling from its own entrance).
+    const tick = () => { if (layer.style.visibility === 'visible') place(st.progress); };
+    gsap.ticker.add(tick);
+    made.push(() => {
+      gsap.ticker.remove(tick); st.kill(); layer.remove(); src.style.opacity = ''; dst.style.opacity = '';
+      wrapRest.forEach((s) => { s.replaceWith(...s.childNodes); });
+    });
+  }
+
+  // b) the sheet opens from its centre
+  if (sheet) {
+    const t = gsap.fromTo(sheet, { clipPath: 'inset(7% 9% 7% 9% round 48px)' }, {
+      clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+      scrollTrigger: { trigger: sheet, start: 'top 95%', end: 'top 35%', scrub: 0.5 },
+    });
+    made.push(() => { t.scrollTrigger?.kill(); t.kill(); gsap.set(sheet, { clearProps: 'clipPath' }); });
+  }
+
+  // c) the beats
+  if (list && beats.length) {
+    g.classList.add('is-staged');
+    const across = () => getComputedStyle(list, '::after').content !== 'none';
+    const lit = beats.map((beat) => ScrollTrigger.create({ trigger: beat, start: 'top 72%', onEnter: () => beat.classList.add('is-lit'), onLeaveBack: () => beat.classList.remove('is-lit') }));
+    let draws = [];
+    if (across()) {
+      // One line across: it draws from the first marker to the last as the sheet is read; each marker lights as the
+      // line reaches it (its share of the width).
+      lit.forEach((t) => t.kill()); lit.length = 0;
+      const set = (p) => {
+        list.style.setProperty('--draw', p.toFixed(4));
+        beats.forEach((b, i) => b.classList.toggle('is-lit', p >= (i === 0 ? 0.001 : (i + 0.15) / beats.length)));
+      };
+      set(0);
+      draws.push(ScrollTrigger.create({ trigger: list, start: 'top 78%', end: 'bottom 50%', scrub: 0.4, onUpdate: (self) => set(self.progress), onRefresh: (self) => set(self.progress) }));
+    } else {
+      draws = beats.slice(0, -1).map((beat, i) => gsap.fromTo(beat, { '--draw': 0 }, { '--draw': 1, ease: 'none', scrollTrigger: { trigger: beat, start: 'top 72%', endTrigger: beats[i + 1], end: 'top 72%', scrub: 0.4 } }));
+    }
+    made.push(() => {
+      lit.forEach((t) => t.kill()); draws.forEach((d) => { d.scrollTrigger?.kill(); d.kill(); });
+      list.style.removeProperty('--draw'); beats.forEach((b) => { b.classList.remove('is-lit'); b.style.removeProperty('--draw'); });
+      g.classList.remove('is-staged');
+    });
+  }
+  return () => made.forEach((f) => f());
 });
 
 // 3 · Before you start (redesign 2026-11-29): the consulting-room photograph opens from its arched corner (clip-path,
@@ -161,8 +269,8 @@ mm.add(MQ.motion, () => {
     // A curtain from the centre (not the arched-corner opening of "Before you start"), then the card rises over it.
     tl.fromTo(photo, { clipPath: 'inset(0% 50% 0% 50% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1.3, ease: 'expo.inOut', clearProps: 'clipPath' }, 0);
     if (img) tl.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.9, ease: 'expo.out' }, 0);
-    // The glass card waits until the photograph has opened, then rises up over it (client 2026-11-30).
-    if (card) tl.from(card, { y: 120, opacity: 0, duration: 1.3, ease: 'expo.out' }, 1.25);
+    // The glass card rises over the photograph as it opens (client 2026-11-30: at 1.25 s it waited too long; now 0.5 s).
+    if (card) tl.from(card, { y: 120, opacity: 0, duration: 1.2, ease: 'expo.out' }, 0.5);
     made.push(tl); triggers.push(replay(tl, photo, 'top 80%'));
   }
 

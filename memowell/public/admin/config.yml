@@ -70,6 +70,8 @@ collections:
           - { label: "Highlighted phrase (must appear in Body)", name: highlight, widget: string, required: false, i18n: true }
           - { label: "Accent word (set in italic, must appear in Heading)", name: accent, widget: string, required: false, i18n: true }
           - { label: "Trust line (home hero)", name: trust, widget: string, required: false, i18n: true }
+          - { label: "Display figure (decorative)", name: figure, widget: string, required: false, i18n: true }
+          - { label: "Display figure label", name: figure_label, widget: string, required: false, i18n: true }
           - { label: "Fact marquee (decorative)", name: marquee, widget: list, required: false, i18n: true }
           - label: "Story chapters (home hero)"
             name: chapters
