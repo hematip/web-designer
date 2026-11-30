@@ -305,14 +305,6 @@ a:hover { color: var(--royal-hover); text-decoration-thickness: 0.14em; }
 .is-dark .sources a { color: var(--on-dark-soft); }
 
 /* ---------- Professional band (glass) ---------- */
-.pro-band { position: relative; padding-block: calc(var(--section) * 0.55); background: var(--paper); }
-.pro-band__card { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--r-xl); background: var(--brand-gradient); color: #fff; padding: clamp(2rem, 1.5rem + 3vw, 4rem); display: grid; grid-template-columns: 1fr auto; gap: var(--s-4); align-items: center; }
-.pro-band__card::before { content: none; }
-.pro-band__card p { font-size: var(--fs-lead); line-height: 1.5; color: var(--on-dark-soft); max-width: 44rem; }
-.pro-band__card strong { display: block; color: #fff; font: 700 var(--fs-h3)/1.2 var(--font-display); letter-spacing: -0.02em; margin-block-end: 0.4rem; }
-.pro-band__stripes { position: absolute; inset-block: 0; inset-inline-end: 0; width: 40%; opacity: 0.5; z-index: -1; }
-.pro-band__stripes svg { width: 100%; height: 100%; }
-@media (max-width: 47.99rem) { .pro-band__card { grid-template-columns: 1fr; } }
 
 /* ---------- Product disclaimer ---------- */
 .product-disclaimer { padding-block: var(--s-5) 0; background: var(--paper); }

@@ -1,8 +1,10 @@
 ---
-// Professional band. Default = short repeated version (end of every content page).
+// Professional band (redesign 2026-11-30, client, bex-web-design), at the end of the content pages. It follows the
+// consumer story, so it reads as a door to a different room rather than one more dark panel: a pale sky band with the
+// label's arched corner, a portrait of the doctor character reading a results table (the home page's professional
+// photograph, cropped to her and the page), the approved question and sentence, and the action as a solid button.
 // The homepage passes its own longer copy.
 import Action from './Action.astro';
-import Stripes from './Stripes.astro';
 import { getSite, mdInline } from '../lib/content.js';
 
 interface Props { locale: string; lead?: string; body?: string; action?: { label: string; href: string }; id?: string }
@@ -11,13 +13,48 @@ const band = getSite(locale).data.pro_band;
 const lead = Astro.props.lead ?? band.lead;
 const body = Astro.props.body ?? band.body;
 const action = Astro.props.action ?? band.action;
+const sid = `pb-${id ?? 'band'}`;
 ---
 <aside class="pro-band" id={id} aria-label={lead}>
   <div class="wrap">
-    <div class="pro-band__card on-dark" data-reveal>
-      <div class="pro-band__stripes" aria-hidden="true"><Stripes id={`pb-${id ?? 'band'}`} /></div>
-      <p><strong>{lead}</strong> <span set:html={mdInline(body)} /></p>
-      <Action action={action} locale={locale} variant="light" />
+    <div class="pro-band__card" data-reveal>
+      <div class="pro-band__media" aria-hidden="true">
+        <svg class="pro-band__pattern" viewBox="0 0 440 330" focusable="false"><defs><pattern id={`${sid}-s`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.2" height="9" fill="var(--cyan-stripe)" /></pattern></defs><path fill={`url(#${sid}-s)`} d="M152 64C210 22 318 14 372 58C426 102 412 182 372 236C332 290 258 318 184 296C110 274 60 230 54 178C48 126 94 106 152 64Z" /></svg>
+        <img class="pro-band__photo" src="/img/photos/pro-reading-640.webp" srcset="/img/photos/pro-reading-640.webp 640w, /img/photos/pro-reading-1024.webp 1024w" sizes="(min-width: 48rem) 220px, 160px" width="640" height="357" alt="" loading="lazy" decoding="async" />
+      </div>
+      <div class="pro-band__copy">
+        <p class="pro-band__lead">{lead}</p>
+        <p class="pro-band__body" set:html={mdInline(body)} />
+      </div>
+      <div class="pro-band__action"><Action action={action} locale={locale} /></div>
     </div>
   </div>
 </aside>
+
+<style>
+  .pro-band { position: relative; padding-block: calc(var(--section) * 0.55); background: var(--paper); }
+  .pro-band__card {
+    position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'media copy action'; align-items: center;
+    column-gap: clamp(1.5rem, 3.5vw, 3.5rem); row-gap: var(--s-3); padding: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.5rem, 3.5vw, 3.25rem) clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.5rem, 2.5vw, 2.25rem);
+    border-radius: var(--r-xl); border-start-start-radius: clamp(3rem, 6vw, 5rem);
+    background: linear-gradient(120deg, var(--sky) 0%, var(--paper-2) 70%); box-shadow: inset 0 0 0 1px rgba(36, 54, 119, 0.06);
+  }
+  /* The portrait: the doctor and her page in the label's arched frame, a faint stripe shape behind its corner. */
+  .pro-band__media { position: relative; isolation: isolate; width: clamp(8.5rem, 14vw, 13rem); aspect-ratio: 1; }
+  .pro-band__photo { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: 82% 40%; border-radius: var(--r-m); border-start-start-radius: 50%; }
+  .pro-band__pattern { position: absolute; z-index: -1; inset-inline-start: -28%; top: -26%; width: 95%; opacity: 0.55; }
+  :global([dir='rtl']) .pro-band__pattern { transform: scaleX(-1); }
+  .pro-band__media { grid-area: media; }
+  .pro-band__copy { grid-area: copy; display: grid; gap: 0.5rem; }
+  .pro-band__action { grid-area: action; }
+  .pro-band__lead { margin: 0; font: 700 clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem)/1.2 var(--font-display); letter-spacing: -0.018em; color: var(--ink); text-wrap: balance; }
+  .pro-band__body { margin: 0; max-width: 36rem; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.5; }
+  /* Phones: the portrait and the question side by side, the sentence and the button full width under them. */
+  @media (max-width: 47.99rem) {
+    .pro-band__card { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'media lead' 'body body' 'action action'; align-items: center; }
+    .pro-band__copy { display: contents; }
+    .pro-band__lead { grid-area: lead; }
+    .pro-band__body { grid-area: body; }
+    .pro-band__media { width: 5.5rem; }
+  }
+</style>

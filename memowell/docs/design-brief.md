@@ -1000,3 +1000,11 @@ The client asked for the composition section to follow the VitaBoost "Inside eve
 - **2026-11-30 (client).** Fainter still: the doctor panel's striped shape at opacity 0.07 (from 0.12), a trace of the stripes in the corner. Both builds and both copy checks pass.
 
 - **2026-11-30 (client).** The doctor panel's striped shape settles at opacity 0.09, the client's chosen value. Both builds and both copy checks pass.
+
+## 2026-11-30 — The professional band redesigned (client, bex-web-design)
+
+**Visitor question.** "I'm a doctor, pharmacist or dietitian — where is the material for me?" The band closes every content page (product, who it's for, about, memory health, articles). It was a second dark gradient card; on the product page it followed the dark doctor panel directly and read as more of the same.
+
+**Composition.** A door to a different room rather than another panel: a pale sky band (sky easing to paper-2) with the label's arched corner and a hairline edge. Start side: a square portrait of the doctor character reading a results table (`pro-reading`, the home page's professional photograph, cropped to her and the page), framed with the arched corner, the label's main shape in stripes faint behind its corner (clipped to the band). Middle: the approved question as the heading and the approved sentence. End side: the action as the solid primary button. Phones: portrait and question side by side, the sentence and the button full width under them. Mirrored in RTL. Copy, action and destination unchanged ("Go there" → /science, locale-prefixed). Styles moved from global.css into the component.
+
+**Checked.** /memowell, /who-its-for, /about (1024), /memory-health, /memowell at 390 and /ar/memowell: the band is present, the action resolves, no console errors, no overflow; both builds and both copy checks pass (the band's sentences are in the copy deck verbatim).
