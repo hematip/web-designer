@@ -464,7 +464,8 @@ const caps = [
   /* ---- 5 · Taking this to your doctor: the summary as a paper, the five questions large beside it ---- */
   .summary { padding-block: var(--section) 0; }
   .sum__panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
-  .sum__pattern { position: absolute; z-index: -1; inset-inline-end: -6%; top: -18%; width: 46%; opacity: 0.16; pointer-events: none; }
+  /* The label's striped shape, large, running behind the glass card so the frost blurs it (client 2026-11-30). */
+  .sum__pattern { position: absolute; z-index: -1; inset-inline-end: -14%; top: 4%; width: 68%; opacity: 0.2; pointer-events: none; }
   .sum__pattern svg { display: block; width: 100%; height: auto; }
   :global([dir='rtl']) .sum__pattern svg { transform: scaleX(-1); }
   .sum__copy { grid-column: 1 / span 6; grid-row: 1; display: grid; gap: var(--s-3); justify-items: start; }
@@ -508,6 +509,7 @@ const caps = [
     .buy__inner { grid-template-columns: auto minmax(0, 1fr); }
     .buy__actions { grid-column: 1 / -1; justify-content: flex-start; }
     .sum__copy, .sum__qs, .sum__note { grid-column: 1 / -1; grid-row: auto; }
+    .sum__pattern { top: 30%; width: 110%; inset-inline-end: -40%; }
   }
   @media (max-width: 56.24rem) {
     /* Narrow screens: the stage on its own, then the entries in two columns (one on phones), each led by its capsule. */
