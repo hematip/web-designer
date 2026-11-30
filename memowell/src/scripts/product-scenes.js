@@ -226,7 +226,11 @@ mm.add(MQ.motion, () => {
   }
   if (list && qs.length) {
     list.classList.add('is-staged');
-    qs.forEach((q) => made.push(ScrollTrigger.create({ trigger: q, start: 'top 78%', onEnter: () => q.classList.add('is-lit'), onLeaveBack: () => q.classList.remove('is-lit') })));
+    // One reading of the whole list (client 2026-11-30: with the panel fully on screen the last question was still dim):
+    // the questions light in order as the list comes on screen, and all are lit by the time
+    // its bottom is on screen.
+    const light = (p) => qs.forEach((q, i) => q.classList.toggle('is-lit', p >= (i + 0.5) / qs.length));
+    made.push(ScrollTrigger.create({ trigger: list, start: 'top bottom', end: 'bottom bottom', onUpdate: (self) => light(self.progress), onLeave: () => light(1), onLeaveBack: () => light(0), onRefresh: (self) => light(self.progress) }));
   }
   return () => {
     made.forEach((t) => t.kill());
