@@ -470,9 +470,8 @@ const caps = [
   .sum__copy { grid-column: 1 / span 6; grid-row: 1; display: grid; gap: var(--s-3); justify-items: start; }
   .sum__copy .ed-title { color: #fff; }
   .sum__copy .ed-lead { max-width: 32rem; }
-  /* The paper: the one-page summary, turned slightly, spanning both rows on the end side. */
-  .sum__note { grid-column: 8 / span 5; grid-row: 1 / span 2; align-self: center; display: flex; justify-content: center; rotate: 3deg; }
-  :global([dir='rtl']) .sum__note { rotate: -3deg; }
+  /* The paper: the one-page summary, upright, spanning both rows on the end side. */
+  .sum__note { grid-column: 8 / span 5; grid-row: 1 / span 2; align-self: center; display: flex; justify-content: center; }
   .sum__note :global(.note) { width: min(26rem, 100%); }
   .sum__qs { grid-column: 1 / span 6; grid-row: 2; display: grid; gap: var(--s-3); padding-block-start: var(--s-4); border-block-start: 1px solid rgba(255, 255, 255, 0.16); }
   .sum__qs-title { margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-stripe); }
@@ -509,7 +508,6 @@ const caps = [
     .buy__inner { grid-template-columns: auto minmax(0, 1fr); }
     .buy__actions { grid-column: 1 / -1; justify-content: flex-start; }
     .sum__copy, .sum__qs, .sum__note { grid-column: 1 / -1; grid-row: auto; }
-    .sum__note { rotate: 2deg; }
   }
   @media (max-width: 56.24rem) {
     /* Narrow screens: the stage on its own, then the entries in two columns (one on phones), each led by its capsule. */

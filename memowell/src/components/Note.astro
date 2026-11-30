@@ -1,55 +1,65 @@
 ---
-// "Taking this to your doctor" summary card (v2 glass/document card). Decorative mirror of the
-// one-page summary; always aria-hidden — the real content and actions are in the page.
+// "Taking this to your doctor" summary card (redesign 2026-11-30, client: a very modern, refined rectangular card).
+// A mirror of the one-page summary: the logo and a PDF tag, the title, the four parts as a clean list on hairlines
+// (cyan numeral, label, a check that fills when the part is ticked) and a thin bar that fills as they are ticked.
+// Always aria-hidden — the real content and actions are in the page. state="complete" shows every part ticked; the
+// motion layer sets data-state="blank" and ticks rows with .is-ticked.
 import { getSite } from '../lib/content.js';
 
 interface Props { locale: string; state?: 'blank' | 'complete'; class?: string }
 const { locale, state = 'complete', class: cls = '' } = Astro.props;
 const note = getSite(locale).data.summary_note;
+const n = note.rows.length;
 ---
-<div class:list={['note', cls]} data-note data-state={state} aria-hidden="true">
+<div class:list={['note', cls]} data-note data-state={state} aria-hidden="true" style={`--rows: ${n}`}>
   <div class="note__top">
     <img src="/brand/memowell-logo-colour-transparent.png" alt="" width="640" height="142" loading="lazy" decoding="async" />
-    <span class="note__pdf">PDF</span>
+    <span class="note__pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /></svg>PDF</span>
   </div>
   <p class="note__title">{note.title}</p>
-  <ul class="note__rows">
+  <ol class="note__rows">
     {note.rows.map((row: { label: string; section: string }, i: number) => (
       <li class="note__row" data-row={row.section}>
-        <span class="note__box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="note__tick" d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" /></svg>
-        </span>
-        <span class="note__label">{row.label}</span>
         <span class="note__num">{String(i + 1).padStart(2, '0')}</span>
+        <span class="note__label">{row.label}</span>
+        <span class="note__box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="note__tick" d="M6 12.5l4 4L18 8.5" pathLength="1" /></svg>
+        </span>
       </li>
     ))}
-  </ul>
+  </ol>
+  <div class="note__bar"><span></span></div>
 </div>
 
 <style>
   .note {
-    position: relative; width: 23rem; max-width: 100%; color: var(--ink);
-    background: linear-gradient(160deg, #ffffff 0%, var(--sky) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 28px;
-    box-shadow: 0 50px 90px -40px rgba(20, 30, 80, 0.6), 0 0 0 8px rgba(255, 255, 255, 0.08);
-    padding: 1.6rem 1.5rem 1.4rem; font-family: var(--font-body);
+    position: relative; width: 24rem; max-width: 100%; color: var(--ink); font-family: var(--font-body);
+    padding: 1.75rem 1.75rem 1.5rem; border-radius: 20px; background: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 2px 6px rgba(6, 12, 51, 0.08), 0 40px 80px -36px rgba(6, 12, 51, 0.55);
   }
+  /* A thin brand-gradient edge along the top, the one accent. */
+  .note::before { content: ''; position: absolute; inset: 0 1.75rem auto; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--blue-bright), var(--cyan)); }
   .note__top { display: flex; align-items: center; justify-content: space-between; }
-  .note__top img { width: 7rem; height: auto; }
-  .note__pdf { font: 800 0.8125rem/1 var(--font-body); letter-spacing: 0.08em; color: #fff; background: var(--blue); padding: 0.4rem 0.6rem; border-radius: 8px; }
-  .note__title { font: 700 1.5rem/1.15 var(--font-display); letter-spacing: -0.02em; margin: 1rem 0 1.1rem; }
-  .note__rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .note__top img { width: 6.25rem; height: auto; }
+  .note__pdf { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.55rem 0.3rem 0.45rem; border-radius: 999px; border: 1px solid var(--line); font: 700 0.6875rem/1 var(--font-body); letter-spacing: 0.1em; color: var(--ink-soft); }
+  .note__pdf svg { width: 0.85rem; height: 0.85rem; color: var(--blue); }
+  .note__title { margin: 1.35rem 0 0.9rem; font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--ink); }
+  .note__rows { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--line); }
   .note__row {
-    display: flex; align-items: center; gap: 0.75rem; min-height: 3.2rem; padding: 0.4rem 0.8rem;
-    border-radius: 14px; background: #fff; border: 1px solid var(--line);
-    font-weight: 700; font-size: 1.03rem; line-height: 1.25; color: var(--ink-soft);
-    transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
+    display: grid; grid-template-columns: 1.75rem 1fr auto; align-items: center; column-gap: 0.6rem; min-height: 3rem;
+    border-block-end: 1px solid var(--line); font-weight: 600; font-size: 0.9875rem; line-height: 1.3; color: var(--ink-soft);
+    transition: color 0.4s var(--ease);
   }
-  .note__box { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px solid var(--line-strong); color: #fff; transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease); }
-  .note__box svg { width: 1rem; height: 1rem; }
-  .note__tick { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.5s var(--ease) 0.1s; }
-  .note__num { margin-inline-start: auto; font: 700 0.875rem/1 var(--font-body); color: var(--line-strong); }
+  .note__num { font: 700 0.75rem/1 var(--font-body); letter-spacing: 0.04em; color: var(--cyan-ink); font-variant-numeric: tabular-nums; }
+  .note__box { display: grid; place-items: center; width: 1.375rem; height: 1.375rem; border-radius: 50%; border: 1.5px solid var(--line-strong); color: #fff; transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease); }
+  .note__box svg { width: 0.8rem; height: 0.8rem; }
+  .note__tick { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.45s var(--ease) 0.1s; }
   .note[data-state='complete'] .note__row, .note .note__row.is-ticked { color: var(--ink); }
-  .note[data-state='complete'] .note__box, .note .note__row.is-ticked .note__box { background: var(--blue); border-color: var(--blue); }
+  .note[data-state='complete'] .note__box, .note .note__row.is-ticked .note__box { background: var(--cyan-ink); border-color: var(--cyan-ink); }
   .note[data-state='complete'] .note__tick, .note .note__row.is-ticked .note__tick { stroke-dashoffset: 0; }
+  /* Progress: fills a quarter per ticked part (full when complete). */
+  .note__bar { margin-block-start: 1.1rem; height: 4px; border-radius: 4px; background: var(--paper-2); overflow: hidden; }
+  .note__bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue-bright), var(--cyan)); transform-origin: 0 50%; transform: scaleX(calc(var(--done, var(--rows)) / var(--rows))); transition: transform 0.5s var(--ease); }
+  :global([dir='rtl']) .note__bar span { transform-origin: 100% 50%; }
 </style>

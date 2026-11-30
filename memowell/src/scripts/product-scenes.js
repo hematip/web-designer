@@ -213,10 +213,11 @@ mm.add(MQ.motion, () => {
   const made = [];
   if (note) {
     note.dataset.state = 'blank';
+    note.style.setProperty('--done', '0');
     const tl = gsap.timeline({ paused: true });
     tl.from(holder, { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out' }, 0);
-    rows.forEach((row, i) => tl.call(() => row.classList.add('is-ticked'), null, 0.7 + i * 0.32));
-    const reset = () => { tl.pause(0); rows.forEach((r) => r.classList.remove('is-ticked')); };
+    rows.forEach((row, i) => tl.call(() => { row.classList.add('is-ticked'); note.style.setProperty('--done', String(i + 1)); }, null, 0.7 + i * 0.32));
+    const reset = () => { tl.pause(0); rows.forEach((r) => r.classList.remove('is-ticked')); note.style.setProperty('--done', '0'); };
     made.push(tl, ScrollTrigger.create({ trigger: holder, start: 'top 80%', end: 'bottom top', onEnter: () => { reset(); tl.restart(); }, onEnterBack: () => { reset(); tl.restart(); }, onLeave: reset, onLeaveBack: reset }));
   }
   if (list && qs.length) {
@@ -225,7 +226,7 @@ mm.add(MQ.motion, () => {
   }
   return () => {
     made.forEach((t) => t.kill());
-    if (note) { note.dataset.state = 'complete'; rows.forEach((r) => r.classList.remove('is-ticked')); }
+    if (note) { note.dataset.state = 'complete'; note.style.removeProperty('--done'); rows.forEach((r) => r.classList.remove('is-ticked')); }
     list?.classList.remove('is-staged'); qs.forEach((q) => q.classList.remove('is-lit'));
     gsap.set(holder, { clearProps: 'opacity,transform' });
   };
