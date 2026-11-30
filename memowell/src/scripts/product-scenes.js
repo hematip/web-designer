@@ -138,8 +138,7 @@ mm.add(MQ.motion, () => {
 });
 
 // 4 · How to take it (redesign 2026-11-29, reworked 2026-11-30): the meal photograph opens as a curtain from its centre
-//     and the "Every day" card rises over its edge; the dotted line between
-//     morning, noon and evening draws and a capsule drops into each disc in turn; the course timeline fills with the
+//     and the glass "Every day" card rises over its edge; the course timeline fills with the
 //     scroll and each mark (week 8, week 24) lights when the fill reaches it; the storage facts rise in turn. The
 //     entrances replay on every entry; the timeline follows the scroll both ways. Reduced motion and no-JS: resolved.
 mm.add(MQ.motion, () => {
@@ -164,17 +163,6 @@ mm.add(MQ.motion, () => {
     if (img) tl.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.9, ease: 'expo.out' }, 0);
     if (card) tl.from(card, { y: 70, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0.55);
     made.push(tl); triggers.push(replay(tl, photo, 'top 80%'));
-  }
-
-  const day = one('[data-dir-day]', section);
-  const caps = all('[data-dir-cap]', section);
-  if (day && caps.length) {
-    const inner = caps.map((c) => one('.capsule', c)).filter(Boolean);
-    const tl = gsap.timeline({ paused: true });
-    tl.fromTo(day, { '--line': 0 }, { '--line': 1, duration: 0.9, ease: 'power2.inOut' }, 0.6)
-      .from(caps, { scale: 0.6, opacity: 0, duration: 0.6, ease: 'back.out(1.8)', stagger: 0.22 }, 0.7)
-      .from(inner, { y: -26, rotation: 50, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.22 }, 0.85);
-    made.push(tl); triggers.push(replay(tl, day, 'top 88%'));
   }
 
   const course = one('[data-course]', section);
@@ -207,7 +195,7 @@ mm.add(MQ.motion, () => {
 
   return () => {
     triggers.forEach((t) => t.kill()); made.forEach((t) => t.kill());
-    gsap.set([photo, img, card, day, ...caps, ...caps.map((c) => one('.capsule', c)), ...facts].filter(Boolean), { clearProps: 'opacity,transform,clipPath,--line' });
+    gsap.set([photo, img, card, ...facts].filter(Boolean), { clearProps: 'opacity,transform,clipPath' });
   };
 });
 
