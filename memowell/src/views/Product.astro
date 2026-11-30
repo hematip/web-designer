@@ -494,7 +494,7 @@ const caps = [
   /* The label's main shape (the same outline as the bottle's large blob, Blob.astro MAIN) in the label's stripes, large,
      wrapping the panel's top end corner completely and running down behind the glass card, whose frost reduces it to a
      haze (client 2026-11-30). */
-  .sum__pattern { position: absolute; z-index: -1; inset-inline-end: -16%; top: -26%; width: 74%; opacity: 0.2; pointer-events: none; }
+  .sum__pattern { position: absolute; z-index: -1; inset-inline-end: -16%; top: -50%; width: 74%; opacity: 0.2; pointer-events: none; }
   .sum__pattern svg { display: block; width: 100%; height: auto; }
   :global([dir='rtl']) .sum__pattern svg { transform: scaleX(-1); }
   .sum__copy { grid-column: 1 / span 6; grid-row: 1; display: grid; gap: var(--s-3); justify-items: start; }
@@ -557,7 +557,7 @@ const caps = [
     .buy__shelf, .buy__copy { grid-column: 1 / -1; }
     .buy__shelf { width: min(22rem, 80%); justify-self: center; }
     .sum__copy, .sum__qs, .sum__note { grid-column: 1 / -1; grid-row: auto; }
-    .sum__pattern { top: -6%; width: 120%; inset-inline-end: -45%; }
+    .sum__pattern { top: -14%; width: 120%; inset-inline-end: -45%; }
   }
   @media (max-width: 56.24rem) {
     /* Narrow screens: the stage on its own, then the entries in two columns (one on phones), each led by its capsule. */
