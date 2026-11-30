@@ -240,6 +240,23 @@ mm.add(MQ.motion, () => {
   };
 });
 
+// 6 · Where to find it (redesign 2026-11-30): the bottle rises onto its shelf, then the facts and the two store tiles
+//     come in one after another; replayed on each entry, reset once off screen. Reduced motion and no-JS: resolved.
+mm.add(MQ.motion, () => {
+  const section = one('[data-buy]');
+  if (!section) return;
+  const bottle = one('[data-buy-bottle]', section);
+  const items = all('[data-buy-item]', section);
+  const tl = gsap.timeline({ paused: true });
+  if (bottle) tl.from(bottle, { y: 90, opacity: 0, duration: 1.2, ease: 'expo.out' }, 0);
+  if (items.length) tl.from(items, { y: 24, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.08 }, 0.35);
+  const st = ScrollTrigger.create({
+    trigger: section, start: 'top 75%', end: 'bottom top',
+    onEnter: () => tl.restart(), onEnterBack: () => tl.restart(), onLeave: () => tl.pause(0), onLeaveBack: () => tl.pause(0),
+  });
+  return () => { st.kill(); tl.kill(); gsap.set([bottle, ...items].filter(Boolean), { clearProps: 'opacity,transform' }); };
+});
+
 // (The capsule stage and its handoff, 2026-11-28 first pass, stay available for a page that marks [data-cap-stage].)
 mm.add({ motion: MQ.motion, desktop: MQ.desktop }, (ctx) => {
   if (!ctx.conditions.motion) return;

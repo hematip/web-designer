@@ -76,6 +76,8 @@ const dirMarks: string[] = directions.course_marks ?? [];
 // same list scripts/build-summary-pdf.mjs prints), and the summary card's own label for them.
 const questions: string[] = summary.questions ?? [];
 const questionsTitle: string = (site.summary_note?.rows ?? []).find((r: any) => r.section === 'closing')?.label ?? '';
+// Where to find it: three facts a buyer checks on a listing, from the approved product copy (intro section).
+const buyFacts: string[] = buy.facts ?? [];
 const storageFacts = String(storage.body ?? '').split(/(?<=[.?!])\s+/).map((t) => t.trim()).filter(Boolean);
 const storageIcons = ['thermometer', 'shade', 'lock', 'calendar'] as const;
 // Where each capsule floats around the bottle (its centre, per cent of the stage) and how it is turned; the side
@@ -292,17 +294,41 @@ const caps = [
     </div>
   </section>
 
-  <!-- 6 · Where to find it: the purchase step after the doctor summary (client 2026-11-29): talk it through, then buy.
-       The home's approved closing copy and its Amazon listings; the official bottle beside them. -->
+  <!-- 6 · Where to find it (redesign 2026-11-30, client, bex-web-design). The visitor question is "where do I buy it?",
+       so the section is the shelf: the official bottle standing on the label's pale shape with a soft floor, and beside it
+       the approved line, three facts a buyer checks on a listing (taken from the approved product copy) and the two
+       Amazon listings as large store tiles. With motion the bottle rises onto its shelf and the facts and tiles come in
+       one after another; replayed on each entry. Reduced motion and no-JS: the resolved row. -->
   {buy.heading && (
-    <section class="section p-sec buy" id="buy" aria-labelledby="buy-title">
-      <div class="wrap buy__inner" data-reveal>
-        <img class="buy__bottle" src="/img/bottle-360.webp" srcset="/img/bottle-360.webp 360w, /img/bottle-560.webp 560w" sizes="140px" width="895" height="1713" alt="" loading="lazy" decoding="async" />
+    <section class="section p-sec buy" id="buy" aria-labelledby="buy-title" data-buy>
+      <div class="wrap buy__inner">
+        <div class="buy__shelf" aria-hidden="true">
+          <div class="buy__shape"><Blob id="buy-blob" tone="light" stripes={false} /></div>
+          <img class="buy__bottle" data-buy-bottle src="/img/bottle-560.webp" srcset="/img/bottle-360.webp 360w, /img/bottle-560.webp 560w, /img/bottle-820.webp 820w" sizes="(min-width: 64rem) 240px, 40vw" width="895" height="1713" alt="" loading="lazy" decoding="async" />
+          <span class="buy__floor"></span>
+        </div>
         <div class="buy__copy">
           <h2 id="buy-title" class="ed-title" set:html={buy.accent ? buy.heading.replace(buy.accent, `<span class="accent">${buy.accent}</span>`) : buy.heading} />
           <p class="buy__text">{buy.body}</p>
+          {buyFacts.length > 0 && (
+            <ul class="buy__facts" role="list">
+              {buyFacts.map((f, i) => <li class="buy__fact" data-buy-item><span class="formula__dot buy__dot" aria-hidden="true"></span>{f}</li>)}
+            </ul>
+          )}
+          <ul class="buy__stores" role="list">
+            {(buy.actions ?? []).map((a: any) => (
+              <li data-buy-item>
+                <a class="buy__store" href={a.href} rel="noopener">
+                  <span class="buy__store-text">
+                    <span class="buy__store-label">{a.label}</span>
+                    <span class="buy__store-host">{(a.href ?? '').replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}</span>
+                  </span>
+                  <span class="buy__store-go" aria-hidden="true"><Icon name="external" /></span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div class="btn-row buy__actions">{(buy.actions ?? []).map((a: any) => <Action action={a} locale={locale} />)}</div>
       </div>
     </section>
   )}
@@ -486,15 +512,34 @@ const caps = [
   .sum__list.is-staged .sum__q:not(.is-lit) { opacity: 0.32; transform: translateX(-0.5rem); }
   :global([dir='rtl']) .sum__list.is-staged .sum__q:not(.is-lit) { transform: translateX(0.5rem); }
 
-  /* ---- 6 · Where to find it: the bottle, the line and the two listings in one row on a hairline ---- */
+  /* ---- 6 · Where to find it: the bottle on its shelf, the line, the facts and two store tiles ---- */
   .buy { padding-block: var(--section) 0; }
-  .buy__inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: clamp(1.5rem, 4vw, 4rem); row-gap: var(--s-4); padding-block-start: var(--s-5); border-block-start: 1px solid var(--line-strong); }
-  .buy__bottle { width: clamp(5.5rem, 8vw, 8.5rem); height: auto; rotate: 6deg; filter: drop-shadow(0 22px 22px rgba(27, 42, 90, 0.25)); }
-  :global([dir='rtl']) .buy__bottle { rotate: -6deg; }
-  .buy__copy { display: grid; gap: var(--s-2); }
-  .buy__copy .ed-title { max-width: none; font-size: clamp(2rem, 1.3rem + 2vw, 3.25rem); }
-  .buy__text { max-width: 40rem; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.55; }
-  .buy__actions { justify-content: flex-end; }
+  .buy__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-5); align-items: center; }
+  /* The shelf: the label's shape in its pale tint, the bottle standing on a soft floor shadow. */
+  .buy__shelf { grid-column: 1 / span 5; position: relative; isolation: isolate; display: grid; place-items: center; aspect-ratio: 1; }
+  .buy__shape { position: absolute; z-index: -1; inset: 4% 0 10%; display: grid; place-items: center; }
+  .buy__shape :global(.blob) { width: 100%; height: auto; }
+  .buy__bottle { position: relative; width: 44%; height: auto; rotate: -4deg; filter: drop-shadow(0 30px 28px rgba(27, 42, 90, 0.28)); }
+  :global([dir='rtl']) .buy__bottle { rotate: 4deg; }
+  .buy__floor { position: absolute; z-index: -1; left: 50%; bottom: 9%; width: 40%; height: 7%; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(27, 42, 90, 0.22), transparent); }
+  .buy__copy { grid-column: 7 / span 6; display: grid; gap: var(--s-3); justify-items: start; text-align: start; }
+  .buy__copy .ed-title { max-width: 14ch; }
+  .buy__text { max-width: 34rem; margin: 0; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.55; }
+  .buy__facts { list-style: none; margin: var(--s-1) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
+  .buy__fact { display: inline-flex; align-items: center; gap: 0.55rem; font: 600 0.9375rem/1.3 var(--font-body); color: var(--ink); }
+  .buy__dot { flex: none; width: 1.1rem; height: 1.1rem; }
+  /* Two store tiles: the approved action label, the store's address under it, an external-link disc. */
+  .buy__stores { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); width: 100%; max-width: 36rem; }
+  .buy__store { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-height: 4.5rem; padding: 0.9rem 0.9rem 0.9rem 1.25rem; border-radius: var(--r-m); background: #fff; color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px var(--line), 0 18px 36px -28px rgba(27, 42, 90, 0.45); transition: box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out); }
+  :global([dir='rtl']) .buy__store { padding: 0.9rem 1.25rem 0.9rem 0.9rem; }
+  .buy__store:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--blue), 0 24px 44px -26px rgba(27, 42, 90, 0.5); }
+  .buy__store:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .buy__store-text { display: grid; gap: 0.2rem; }
+  .buy__store-label { font: 700 1.0625rem/1.2 var(--font-display); color: var(--ink); }
+  .buy__store-host { font-size: 0.8125rem; color: var(--ink-soft); }
+  .buy__store-go { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; color: #fff; background: var(--blue); transition: background-color 0.3s var(--ease-out); }
+  .buy__store:hover .buy__store-go { background: var(--blue-bright); }
+  .buy__store-go :global(svg) { width: 1.1rem; height: 1.1rem; }
 
   @media (max-width: 63.99rem) {
     .gluten { grid-template-columns: 1fr; }
@@ -508,8 +553,8 @@ const caps = [
     .cautions__media { max-width: 40rem; }
     .cautions__pattern { top: -12%; inset-inline-start: -14%; width: 64%; }
     .cautions__points { grid-template-columns: 1fr; }
-    .buy__inner { grid-template-columns: auto minmax(0, 1fr); }
-    .buy__actions { grid-column: 1 / -1; justify-content: flex-start; }
+    .buy__shelf, .buy__copy { grid-column: 1 / -1; }
+    .buy__shelf { width: min(22rem, 80%); justify-self: center; }
     .sum__copy, .sum__qs, .sum__note { grid-column: 1 / -1; grid-row: auto; }
     .sum__pattern { top: -6%; width: 120%; inset-inline-end: -45%; }
   }
@@ -522,7 +567,7 @@ const caps = [
     .formula__mark { display: block; grid-column: 1; grid-row: 1 / span 4; width: 2.6rem; padding-block-start: 0.2rem; }
     .formula__mark :global(.capsule) { display: block; width: 100%; height: auto; rotate: -24deg; }
     .formula__dot { display: none; }
-    .gluten__dot, .dir__dot { display: block; }
+    .gluten__dot, .dir__dot, .buy__dot { display: block; }
     .formula__item--start .formula__name { flex-direction: row; }
   }
   @media (max-width: 47.99rem) {
@@ -532,5 +577,6 @@ const caps = [
   }
   @media (max-width: 40rem) {
     .formula { grid-template-columns: 1fr; }
+    .buy__stores { grid-template-columns: 1fr; }
   }
 </style>

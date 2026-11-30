@@ -156,3 +156,6 @@ sections:
     actions:
       - { label: "Buy on Amazon.ca", href: "https://www.amazon.ca/dp/B09FYCHR47", external: true }
       - { label: "Buy on Amazon.com", href: "https://www.amazon.com/dp/B08T21L6MT", external: true }
+    # Three facts a buyer checks on a listing, from the approved product copy (intro: "One bottle holds 90 vegetarian
+    # capsules. It is made by Kondor Pharma in Canada, where it is licensed under natural product number NPN 80107357.").
+    facts: ["90 vegetarian capsules", "Made by Kondor Pharma in Canada", "NPN 80107357"]
