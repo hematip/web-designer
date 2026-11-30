@@ -1,8 +1,7 @@
 ---
-// Professional band (redesign 2026-11-30, client, bex-web-design), at the end of the content pages. It follows the
-// consumer story, so it reads as a door to a different room rather than one more dark panel: a pale sky band with the
-// label's arched corner, a portrait of the doctor character reading a results table (the home page's professional
-// photograph, cropped to her and the page), the approved question and sentence, and the action as a solid button.
+// Professional band (redesign 2026-11-30, client, bex-web-design), at the end of the content pages: a full-bleed
+// photograph with the approved question, sentence and action on it (client, after a reference banner). The label's
+// arched corner frames it.
 // The homepage passes its own longer copy.
 import Action from './Action.astro';
 import { getSite, mdInline } from '../lib/content.js';
@@ -13,48 +12,41 @@ const band = getSite(locale).data.pro_band;
 const lead = Astro.props.lead ?? band.lead;
 const body = Astro.props.body ?? band.body;
 const action = Astro.props.action ?? band.action;
-const sid = `pb-${id ?? 'band'}`;
+// The band's photograph (a CMS field; the doctor character reading a results table until the generated band image
+// is approved). Its focus keeps her on the side the copy leaves free.
+const photo = { src: band.photo?.src ?? '/img/photos/pro-reading', focus: band.photo?.focus ?? '78% 40%' };
 ---
 <aside class="pro-band" id={id} aria-label={lead}>
   <div class="wrap">
     <div class="pro-band__card" data-reveal>
-      <div class="pro-band__media" aria-hidden="true">
-        <svg class="pro-band__pattern" viewBox="0 0 440 330" focusable="false"><defs><pattern id={`${sid}-s`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.2" height="9" fill="var(--cyan-stripe)" /></pattern></defs><path fill={`url(#${sid}-s)`} d="M152 64C210 22 318 14 372 58C426 102 412 182 372 236C332 290 258 318 184 296C110 274 60 230 54 178C48 126 94 106 152 64Z" /></svg>
-        <img class="pro-band__photo" src="/img/photos/pro-reading-640.webp" srcset="/img/photos/pro-reading-640.webp 640w, /img/photos/pro-reading-1024.webp 1024w" sizes="(min-width: 48rem) 220px, 160px" width="640" height="357" alt="" loading="lazy" decoding="async" />
-      </div>
+      <img class="pro-band__photo" src={photo.src + '-1600.webp'} srcset={`${photo.src}-1024.webp 1024w, ${photo.src}-1600.webp 1600w, ${photo.src}-2400.webp 2400w`} sizes="(min-width: 90rem) 1280px, 94vw" width="2400" height="1340" alt="" loading="lazy" decoding="async" style={`object-position: ${photo.focus}`} />
       <div class="pro-band__copy">
         <p class="pro-band__lead">{lead}</p>
         <p class="pro-band__body" set:html={mdInline(body)} />
+        <div class="pro-band__action"><Action action={action} locale={locale} variant="light" /></div>
       </div>
-      <div class="pro-band__action"><Action action={action} locale={locale} /></div>
     </div>
   </div>
 </aside>
 
 <style>
   .pro-band { position: relative; padding-block: calc(var(--section) * 0.55); background: var(--paper); }
-  .pro-band__card {
-    position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'media copy action'; align-items: center;
-    column-gap: clamp(1.5rem, 3.5vw, 3.5rem); row-gap: var(--s-3); padding: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.5rem, 3.5vw, 3.25rem) clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.5rem, 2.5vw, 2.25rem);
-    border-radius: var(--r-xl); border-start-start-radius: clamp(3rem, 6vw, 5rem);
-    background: linear-gradient(120deg, var(--sky) 0%, var(--paper-2) 70%); box-shadow: inset 0 0 0 1px rgba(36, 54, 119, 0.06);
-  }
-  /* The portrait: the doctor and her page in the label's arched frame, a faint stripe shape behind its corner. */
-  .pro-band__media { position: relative; isolation: isolate; width: clamp(8.5rem, 14vw, 13rem); aspect-ratio: 1; }
-  .pro-band__photo { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: 82% 40%; border-radius: var(--r-m); border-start-start-radius: 50%; }
-  .pro-band__pattern { position: absolute; z-index: -1; inset-inline-start: -28%; top: -26%; width: 95%; opacity: 0.55; }
-  :global([dir='rtl']) .pro-band__pattern { transform: scaleX(-1); }
-  .pro-band__media { grid-area: media; }
-  .pro-band__copy { grid-area: copy; display: grid; gap: 0.5rem; }
-  .pro-band__action { grid-area: action; }
-  .pro-band__lead { margin: 0; font: 700 clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem)/1.2 var(--font-display); letter-spacing: -0.018em; color: var(--ink); text-wrap: balance; }
-  .pro-band__body { margin: 0; max-width: 36rem; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.5; }
-  /* Phones: the portrait and the question side by side, the sentence and the button full width under them. */
+  /* The whole band is the photograph (client 2026-11-30, after a reference): the copy and the action sit on it, on the
+     side the photograph leaves calm, over a soft brand-navy shade that keeps the white type legible. */
+  .pro-band__card { position: relative; isolation: isolate; overflow: clip; display: grid; align-items: center; min-height: clamp(20rem, 30vw, 26rem); border-radius: var(--r-xl); border-start-start-radius: clamp(3rem, 6vw, 5rem); background: var(--navy); }
+  .pro-band__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .pro-band__card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20, 30, 80, 0.86) 0%, rgba(20, 30, 80, 0.62) 38%, rgba(20, 30, 80, 0) 66%); }
+  /* The copy stays on the photograph's calm side (its left) in every direction, so in RTL it sits at the end. */
+  :global([dir='rtl']) .pro-band__copy { justify-self: end; }
+  .pro-band__copy { display: grid; gap: var(--s-2); justify-items: start; max-width: 30rem; padding: clamp(2rem, 4vw, 3.75rem); }
+  .pro-band__lead { margin: 0; font: 700 clamp(1.625rem, 1.2rem + 1.4vw, 2.5rem)/1.12 var(--font-display); letter-spacing: -0.022em; color: #fff; text-wrap: balance; }
+  .pro-band__body { margin: 0; color: rgba(255, 255, 255, 0.85); font-size: var(--fs-lead); line-height: 1.5; }
+  .pro-band__action { margin-block-start: var(--s-2); }
+  /* Phones: the photograph above, the copy on the navy below it (no text over faces). */
   @media (max-width: 47.99rem) {
-    .pro-band__card { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'media lead' 'body body' 'action action'; align-items: center; }
-    .pro-band__copy { display: contents; }
-    .pro-band__lead { grid-area: lead; }
-    .pro-band__body { grid-area: body; }
-    .pro-band__media { width: 5.5rem; }
+    .pro-band__card { align-items: end; min-height: 0; padding-block-start: 14rem; }
+    .pro-band__photo { height: 15rem; }
+    .pro-band__card::after { background: linear-gradient(180deg, rgba(20, 30, 80, 0) 0rem, rgba(20, 30, 80, 0.4) 9rem, var(--navy) 15rem); }
+    .pro-band__copy { padding: var(--s-4) var(--s-3) var(--s-4); }
   }
 </style>
