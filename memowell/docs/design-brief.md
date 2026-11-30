@@ -998,3 +998,5 @@ The client asked for the composition section to follow the VitaBoost "Inside eve
 - **2026-11-30 (client).** The striped shape in the doctor panel is fainter: opacity 0.12 (from 0.2). Placement unchanged. Both builds and both copy checks pass.
 
 - **2026-11-30 (client).** Fainter still: the doctor panel's striped shape at opacity 0.07 (from 0.12), a trace of the stripes in the corner. Both builds and both copy checks pass.
+
+- **2026-11-30 (client).** The doctor panel's striped shape settles at opacity 0.09, the client's chosen value. Both builds and both copy checks pass.
