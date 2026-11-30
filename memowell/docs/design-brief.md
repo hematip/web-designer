@@ -944,3 +944,15 @@ The client asked for the composition section to follow the VitaBoost "Inside eve
 - **2026-11-30 (client).** The text in the glass card was set against the shape's curved edge. It is now inset into the body of the silhouette (padding 11% / 27% / 12% / 14% of the card, mirrored in RTL) and a step smaller to fit: the statement `clamp(1.0625rem, …, 1.4375rem)`, the sentence `clamp(0.875rem, …, 0.9375rem)`. Checked by close-up renders of the card at 1440, 2000, 1024, 390 and in the Arabic RTL preview: every line clears the outline. Both builds and both copy checks pass.
 
 - **2026-11-30 (client).** The glass card now rises over the photograph after a pause: it waits until the curtain has fully opened (1.25s into the entrance) and then rises 120px (from 70px) as it fades in, over 1.3s on `expo.out`. Sampled at 1440: curtain open by ~1.2s, card from 0 to 0.58 opacity between 1.2 and 1.37s, settled by ~2s. Replays on every entry as before; reduced motion shows the resolved card. Both builds and both copy checks pass.
+
+## 2026-11-30 — Product page: "Taking this to your doctor" redesigned (client, bex-web-design)
+
+**Visitor question.** "What do I bring to my doctor?" The section offered a download beside a decorative card; the answer itself — what the page is and what to ask — stayed inside the PDF. It now shows it.
+
+**Composition.** The page's one dark chapter stays (the brand gradient panel, its contrast marks the turn from reading to acting), with the label's striped shape faint in the far top corner. Start side: the heading, the approved sentence and the download; below a faint hairline, "Five questions worth asking" (the summary card's own row label) and the five questions printed in the PDF, large in the display face with small cyan numerals. End side, spanning both: the one-page summary as a paper (the existing card, enlarged to 26rem, turned 3°, mirrored in RTL). Narrow screens stack copy, paper and questions.
+
+**Motion.** As the panel arrives the paper rises into place and its four parts tick one after another (0.7s, then every 0.32s) — the summary being prepared; replayed on each entry. Each question waits dim (32%, nudged back half a rem) and brightens when the reading reaches it, both ways. Reduced motion and no-JS: every part ticked, every question at full strength.
+
+**Copy.** Heading, sentence and action unchanged. The five questions are the approved PDF questions (brief Part 4 note), now also on the page and in the CMS (`summary.questions`); keep them in step with the PDF.
+
+**Checked.** 1440 (before / paper ticking / ticked / questions lighting), 1024, 390, reduced motion and the Arabic RTL preview; no console errors, no horizontal overflow; both builds and both copy checks pass.

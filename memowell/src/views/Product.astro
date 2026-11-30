@@ -72,6 +72,10 @@ const cautionsPhoto = photoOf(locale, 'memowell', 'cautions');
 // How to take it (redesign 2026-11-29): step 1 is the daily rhythm, steps 2-3 the course; storage as four facts.
 const dirSteps: any[] = directions.items ?? [];
 const dirMarks: string[] = directions.course_marks ?? [];
+// Taking this to your doctor: the five questions printed in the one-page summary (brief Part 4, PRODUCT §6 note; the
+// same list scripts/build-summary-pdf.mjs prints), and the summary card's own label for them.
+const questions: string[] = summary.questions ?? [];
+const questionsTitle: string = (site.summary_note?.rows ?? []).find((r: any) => r.section === 'closing')?.label ?? '';
 const storageFacts = String(storage.body ?? '').split(/(?<=[.?!])\s+/).map((t) => t.trim()).filter(Boolean);
 const storageIcons = ['thermometer', 'shade', 'lock', 'calendar'] as const;
 // Where each capsule floats around the bottle (its centre, per cent of the stage) and how it is turned; the side
@@ -254,16 +258,36 @@ const caps = [
     </div>
   </section>
 
-  <!-- 5 · Taking this to your doctor: the one dark panel on the page, with the summary note. -->
-  <section class="summary" id="summary" aria-labelledby="summary-title">
+  <!-- 5 · Taking this to your doctor (redesign 2026-11-30, client, bex-web-design). The page's one dark chapter: the
+       brand gradient panel with the label's striped shape faint in its far corner. The visitor question is "what do I
+       bring to my doctor?", so the section shows it: the one-page summary as a paper on the end side, its four parts
+       ticking in turn as the panel arrives (the summary being prepared), and the five questions that are printed in it,
+       set large on the start side under the download, each brightening as it is read. Copy: the approved heading,
+       sentence and action; the five questions are the approved PDF questions (brief Part 4 note); the list heading is
+       the summary card's own row label. Reduced motion and no-JS: every part ticked, every question at full strength. -->
+  <section class="summary" id="summary" aria-labelledby="summary-title" data-summary>
     <div class="wrap">
-      <div class="ed-panel is-dark aurora summary__panel" data-pointer>
-        <div class="summary__copy">
+      <div class="ed-panel is-dark sum__panel">
+        <div class="sum__pattern" aria-hidden="true"><svg viewBox="0 0 440 330" focusable="false"><defs><pattern id="sum-stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.2" height="9" fill="var(--cyan-stripe)" /></pattern></defs><path fill="url(#sum-stripes)" d="M232 40C300 24 384 56 398 124C412 192 364 264 300 286C236 308 160 284 128 228C96 172 164 56 232 40Z" /></svg></div>
+        <div class="sum__copy">
           <h2 id="summary-title" class="ed-title" data-split>{summary.heading}</h2>
           <div class="ed-lead" set:html={md(summary.body)} />
           <div class="btn-row">{summary.actions.map((a: any) => <Action action={a} locale={locale} variant="light" />)}</div>
         </div>
-        <div class="summary__note" data-reveal><Note locale={locale} state="complete" /></div>
+        <div class="sum__note" data-sum-note><Note locale={locale} state="complete" /></div>
+        {questions.length > 0 && (
+          <div class="sum__qs">
+            {questionsTitle && <h3 class="sum__qs-title">{questionsTitle}</h3>}
+            <ol class="sum__list" role="list">
+              {questions.map((q, i) => (
+                <li class="sum__q" data-sum-q>
+                  <span class="sum__q-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="sum__q-text">{q}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </div>
     </div>
   </section>
@@ -437,12 +461,28 @@ const caps = [
   .cautions__label { margin: 0; font: 700 clamp(1.125rem, 1rem + 0.35vw, 1.3125rem)/1.25 var(--font-display); letter-spacing: -0.012em; color: var(--ink); }
   .cautions__text :global(p) { margin: 0; color: var(--ink-soft); line-height: 1.55; }
 
-  /* ---- 5 · To the doctor ---- */
+  /* ---- 5 · Taking this to your doctor: the summary as a paper, the five questions large beside it ---- */
   .summary { padding-block: var(--section) 0; }
-  .summary__panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); align-items: center; }
-  .summary__copy { grid-column: 1 / span 6; display: grid; gap: var(--s-3); justify-items: start; }
-  .summary__copy .ed-title { color: #fff; }
-  .summary__note { grid-column: 8 / span 5; display: flex; justify-content: center; rotate: 3deg; }
+  .sum__panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
+  .sum__pattern { position: absolute; z-index: -1; inset-inline-end: -6%; top: -18%; width: 46%; opacity: 0.16; pointer-events: none; }
+  .sum__pattern svg { display: block; width: 100%; height: auto; }
+  :global([dir='rtl']) .sum__pattern svg { transform: scaleX(-1); }
+  .sum__copy { grid-column: 1 / span 6; grid-row: 1; display: grid; gap: var(--s-3); justify-items: start; }
+  .sum__copy .ed-title { color: #fff; }
+  .sum__copy .ed-lead { max-width: 32rem; }
+  /* The paper: the one-page summary, turned slightly, spanning both rows on the end side. */
+  .sum__note { grid-column: 8 / span 5; grid-row: 1 / span 2; align-self: center; display: flex; justify-content: center; rotate: 3deg; }
+  :global([dir='rtl']) .sum__note { rotate: -3deg; }
+  .sum__note :global(.note) { width: min(26rem, 100%); }
+  .sum__qs { grid-column: 1 / span 6; grid-row: 2; display: grid; gap: var(--s-3); padding-block-start: var(--s-4); border-block-start: 1px solid rgba(255, 255, 255, 0.16); }
+  .sum__qs-title { margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-stripe); }
+  .sum__list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(0.9rem, 1.6vw, 1.25rem); counter-reset: none; }
+  .sum__q { display: grid; grid-template-columns: 2.25rem 1fr; column-gap: var(--s-2); align-items: baseline; transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+  .sum__q-num { font: 700 0.875rem/1 var(--font-body); color: var(--cyan-stripe); font-variant-numeric: tabular-nums; }
+  .sum__q-text { font: 500 clamp(1.1875rem, 0.95rem + 0.7vw, 1.625rem)/1.3 var(--font-display); letter-spacing: -0.012em; color: #fff; }
+  /* With motion, a question waits dim until the reading reaches it. */
+  .sum__list.is-staged .sum__q:not(.is-lit) { opacity: 0.32; transform: translateX(-0.5rem); }
+  :global([dir='rtl']) .sum__list.is-staged .sum__q:not(.is-lit) { transform: translateX(0.5rem); }
 
   /* ---- 6 · Where to find it: the bottle, the line and the two listings in one row on a hairline ---- */
   .buy { padding-block: var(--section) 0; }
@@ -468,8 +508,8 @@ const caps = [
     .cautions__points { grid-template-columns: 1fr; }
     .buy__inner { grid-template-columns: auto minmax(0, 1fr); }
     .buy__actions { grid-column: 1 / -1; justify-content: flex-start; }
-    .summary__copy, .summary__note { grid-column: 1 / -1; }
-    .summary__note { margin-block-start: var(--s-4); }
+    .sum__copy, .sum__qs, .sum__note { grid-column: 1 / -1; grid-row: auto; }
+    .sum__note { rotate: 2deg; }
   }
   @media (max-width: 56.24rem) {
     /* Narrow screens: the stage on its own, then the entries in two columns (one on phones), each led by its capsule. */

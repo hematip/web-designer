@@ -137,6 +137,14 @@ sections:
       One page, with what is in Memowell®, how it is taken, the published studies, and five questions worth asking.
     actions:
       - { label: "Download the summary (PDF)", kind: summary }
+    # The five questions printed in the one-page summary (brief Part 4, PRODUCT §6 note), shown on the page since
+    # 2026-11-30 (redesign).
+    questions:
+      - "Is this suitable alongside what I already take?"
+      - "Is there a reason in my history not to take it?"
+      - "What should I watch for in the first weeks?"
+      - "How would we tell whether it is doing anything?"
+      - "How long before we review it together?"
 
   # Where to buy, after the doctor summary (client direction 2026-11-29: the product page had no purchase path). The
   # same approved copy and Amazon listings as the home's closing (home.yml, id: closing).

@@ -199,6 +199,38 @@ mm.add(MQ.motion, () => {
   };
 });
 
+// 5 · Taking this to your doctor (redesign 2026-11-30): as the panel arrives, the paper rises into place and its four
+//     parts tick one after another (the summary being prepared); then each of the five questions brightens when the
+//     reading reaches it, both ways. Reduced motion and no-JS: every part ticked, every question at full strength.
+mm.add(MQ.motion, () => {
+  const section = one('[data-summary]');
+  if (!section) return;
+  const holder = one('[data-sum-note]', section);
+  const note = holder && one('[data-note]', holder);
+  const rows = note ? all('.note__row', note) : [];
+  const list = one('.sum__list', section);
+  const qs = all('[data-sum-q]', section);
+  const made = [];
+  if (note) {
+    note.dataset.state = 'blank';
+    const tl = gsap.timeline({ paused: true });
+    tl.from(holder, { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out' }, 0);
+    rows.forEach((row, i) => tl.call(() => row.classList.add('is-ticked'), null, 0.7 + i * 0.32));
+    const reset = () => { tl.pause(0); rows.forEach((r) => r.classList.remove('is-ticked')); };
+    made.push(tl, ScrollTrigger.create({ trigger: holder, start: 'top 80%', end: 'bottom top', onEnter: () => { reset(); tl.restart(); }, onEnterBack: () => { reset(); tl.restart(); }, onLeave: reset, onLeaveBack: reset }));
+  }
+  if (list && qs.length) {
+    list.classList.add('is-staged');
+    qs.forEach((q) => made.push(ScrollTrigger.create({ trigger: q, start: 'top 78%', onEnter: () => q.classList.add('is-lit'), onLeaveBack: () => q.classList.remove('is-lit') })));
+  }
+  return () => {
+    made.forEach((t) => t.kill());
+    if (note) { note.dataset.state = 'complete'; rows.forEach((r) => r.classList.remove('is-ticked')); }
+    list?.classList.remove('is-staged'); qs.forEach((q) => q.classList.remove('is-lit'));
+    gsap.set(holder, { clearProps: 'opacity,transform' });
+  };
+});
+
 // (The capsule stage and its handoff, 2026-11-28 first pass, stay available for a page that marks [data-cap-stage].)
 mm.add({ motion: MQ.motion, desktop: MQ.desktop }, (ctx) => {
   if (!ctx.conditions.motion) return;

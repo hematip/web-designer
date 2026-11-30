@@ -567,6 +567,8 @@ The two ingredient texts are descriptive only — what the ingredient is and whe
 4. How would we tell whether it is doing anything?
 5. How long before we review it together?
 
+*Note (2026-11-30, redesign):* the five questions now also appear on the page, under the download, headed by the summary card's own label "Five questions worth asking"; the same list as the PDF, editable in the CMS (`summary.questions`).
+
 **7. Where to find Memowell®** (added 2026-11-29, client direction: the product page had no purchase path; the same approved copy and listings as the home's closing)
 > ## Where to find Memowell®
 >
