@@ -1056,3 +1056,5 @@ The client asked for the composition section to follow the VitaBoost "Inside eve
 **Motion.** Each chapter arrives as a step: pips pop in, the "here" marker swells, the label and paragraphs rise, the tiles come in one by one; the figure counts up to 86. Replayed on entry, reset off screen. Reduced motion and no-JS: resolved; the rail still follows the reading when JS runs.
 
 **Checked.** 1440, 1024, 390, reduced motion and the Arabic RTL preview (rail and fill mirrored); rail stops jump to their chapters and the active stop follows; no console errors; no horizontal overflow; both builds and both copy checks pass.
+
+- **2026-11-30 (client).** "Before you start": the striped shape behind the photograph is now exactly the bottle label's main shape (Blob.astro MAIN, as in the doctor panel), larger (112% of the photograph's width, 108% on narrow screens), and set almost wholly behind the photograph, so only an edge shows past its top and start sides and through the arched corner; stripes kept at the same on-screen density, opacity 0.3. Mirrored in RTL. Checked at 1440, 1024, 390 and the Arabic preview; no overflow; both builds and both copy checks pass.

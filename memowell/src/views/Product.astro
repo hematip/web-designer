@@ -192,9 +192,10 @@ const caps = [
         </div>
         {cautionsPhoto && (
           <div class="cautions__media">
-            <!-- The label's striped shape behind the photograph's arched corner (client 2026-11-29: a quiet trace of
-                 the Memowell identity). -->
-            <div class="cautions__pattern" aria-hidden="true"><svg viewBox="0 0 440 330" focusable="false"><defs><pattern id="cautions-stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.2" height="9" fill="var(--cyan-stripe)" /></pattern></defs><path fill="url(#cautions-stripes)" d="M232 40C300 24 384 56 398 124C412 192 364 264 300 286C236 308 160 284 128 228C96 172 164 56 232 40Z" /></svg></div>
+            <!-- The label's striped shape behind the photograph (client 2026-11-29: a quiet trace of the Memowell
+                 identity; 2026-11-30: larger, exactly the bottle label's main shape — Blob.astro MAIN — and almost
+                 wholly behind the photograph, only an edge showing past it and through the arched corner). -->
+            <div class="cautions__pattern" aria-hidden="true"><svg viewBox="0 0 440 330" focusable="false"><defs><pattern id="cautions-stripes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="2.2" height="6" fill="var(--cyan-stripe)" /></pattern></defs><path fill="url(#cautions-stripes)" d="M152 64C210 22 318 14 372 58C426 102 412 182 372 236C332 290 258 318 184 296C110 274 60 230 54 178C48 126 94 106 152 64Z" /></svg></div>
             <div class="cautions__photo" data-cautions-photo><Photo photo={cautionsPhoto} variant="card" sizes="(min-width: 64rem) 640px, 92vw" /></div>
           </div>
         )}
@@ -529,8 +530,9 @@ const caps = [
   .cautions__why :global(.prose) { max-width: 34rem; font-size: 0.9875rem; }
   .cautions-wrap { overflow-x: clip; }
   .cautions__media { grid-column: 7 / span 6; position: relative; isolation: isolate; }
-  /* The striped shape sits behind the photograph's arched corner (client 2026-11-29), faint; the arch reveals it. */
-  .cautions__pattern { position: absolute; z-index: -1; inset-inline-start: -30%; top: -20%; width: 72%; opacity: 0.24; pointer-events: none; }
+  /* The label's main shape in its stripes (client 2026-11-30): larger than the photograph's half and set almost wholly
+     behind it, so only about a tenth of it shows past the top and start edges and through the arched corner. */
+  .cautions__pattern { position: absolute; z-index: -1; inset-inline-start: -21%; top: -15%; width: 112%; opacity: 0.3; pointer-events: none; }
   .cautions__pattern svg { display: block; width: 100%; height: auto; overflow: visible; }
   :global([dir='rtl']) .cautions__pattern svg { transform: scaleX(-1); }
   .cautions__photo :global(.photo) { aspect-ratio: 4 / 3; border-radius: var(--r-m); border-start-start-radius: clamp(4rem, 9vw, 9rem); box-shadow: none; }
@@ -608,7 +610,7 @@ const caps = [
     .dir__hero { max-width: 40rem; }
     .cautions__copy, .cautions__media { grid-column: 1 / -1; }
     .cautions__media { max-width: 40rem; }
-    .cautions__pattern { top: -12%; inset-inline-start: -14%; width: 64%; }
+    .cautions__pattern { top: -11%; inset-inline-start: -16%; width: 108%; }
     .cautions__points { grid-template-columns: 1fr; }
     .buy__shelf, .buy__copy { grid-column: 1 / -1; }
     .buy__shelf { width: min(22rem, 80%); justify-self: center; }
