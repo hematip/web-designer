@@ -486,10 +486,11 @@ Meta description: `Memowell® is a dietary supplement containing K-Vie™ boswel
 > **Why are Kondor Pharma's products gluten-free?**
 >
 > Gluten is a combination of two proteins, gliadin and glutelin, and is found in wheat, barley and rye. Of the two proteins that make up gluten, gliadin has inflammatory properties. About 1 in 10 people worldwide report symptoms they associate with eating gluten or wheat. One of the most important inflammatory diseases that arises for this reason is coeliac disease. Since Kondor Pharma's products are anti-inflammatory products, they must be completely free of inflammatory compounds, including gluten. With this in mind, Kondor Pharma's specialists source and process the raw materials used in Kondor Pharma's products while making sure they are gluten-free.
->
-> Source: DOI 10.1136/gutjnl-2025-336304
 
-*Note (2026-11-30, client answers, item 7):* "about 1% of people are sensitive… their digestive system shows an inflammatory reaction to it" replaced by the client's sourced sentence "About 1 in 10 people worldwide report symptoms they associate with eating gluten or wheat." (source above, shown under the gluten row).
+
+*Note (2026-11-30, client):* the gluten source (DOI 10.1136/gutjnl-2025-336304) is not shown on the page; it stays on record here and in the CMS comment.
+
+*Note (2026-11-30, client answers, item 7):* "about 1% of people are sensitive… their digestive system shows an inflammatory reaction to it" replaced by the client's sourced sentence "About 1 in 10 people worldwide report symptoms they associate with eating gluten or wheat." (source above; on record, not shown).
 
 *Note:* this section answers the client's own question about the difference from ordinary frankincense. Composition (K-Vie™ + *Bacopa* bacosides + vitamin D3), the amount ("Each capsule contains 333 mg of K-Vie™.") and the gluten explanation come from the client's product document of November 2026, which the client made the source of truth. Amounts of bacosides and vitamin D3 were not given.
 

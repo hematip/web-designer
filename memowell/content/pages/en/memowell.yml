@@ -49,8 +49,9 @@ sections:
 
       Gluten is a combination of two proteins, gliadin and glutelin, and is found in wheat, barley and rye. Of the two proteins that make up gluten, gliadin has inflammatory properties. About 1 in 10 people worldwide report symptoms they associate with eating gluten or wheat. One of the most important inflammatory diseases that arises for this reason is coeliac disease. Since Kondor Pharma's products are anti-inflammatory products, they must be completely free of inflammatory compounds, including gluten. With this in mind, Kondor Pharma's specialists source and process the raw materials used in Kondor Pharma's products while making sure they are gluten-free.
     gluten_labels: ["What gluten is", "Why it matters", "How Kondor Pharma keeps it out"]
-    # Source for "About 1 in 10 people worldwide report symptoms…" (client answer 2026-11-30, open questions #7).
-    gluten_sources: ["10.1136/gutjnl-2025-336304"]
+    # Source for "About 1 in 10 people worldwide report symptoms…" (client answer 2026-11-30, open questions #7):
+    # DOI 10.1136/gutjnl-2025-336304. Not shown on the page at the client's request (2026-11-30); kept here on record.
+    gluten_sources: []
     # Client product document, November 2026.
     per_capsule_amount: "Each capsule contains 333 mg of K-Vie™, 100 mg of *Bacopa* and 8.32 mcg of vitamin D3."
     # The composition stage (2026-11-29): one floating capsule per entry, the entry beside it — a title and one
