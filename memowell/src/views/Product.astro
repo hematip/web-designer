@@ -205,7 +205,7 @@ const caps = [
   <!-- 4 · How to take it (redesign 2026-11-29, client, bex-web-design; reworked 2026-11-30: it read as part of the
        previous section). Its own chapter: a full-width pale sky sheet with large rounded top corners, so the change of
        section is seen at once, and a grammar of its own — no arched photo corner or stripe shape here. The meal
-       photograph as a wide band with a glass "Every day" card overlapping its lower edge (an icon and the first step); the course timeline that fills with the scroll and lights week 8 and
+       photograph as a wide band with a glass "Every day" card overlapping its lower edge (the first step); the course timeline that fills with the scroll and lights week 8 and
        week 24; then the packaging note and storage on a white card. Approved sentences unchanged. Reduced motion and
        no-JS: the resolved section, the timeline full. -->
   <section class="section p-sec directions" id="directions" aria-labelledby="directions-title" data-directions>
@@ -217,8 +217,6 @@ const caps = [
         {directionsPhoto && <div class="dir__photo" data-dir-photo><Photo photo={directionsPhoto} variant="wide" sizes="(min-width: 90rem) 1280px, 94vw" /></div>}
         {dirSteps[0] && (
           <div class="dir__daily" data-dir-card>
-            <svg class="dir__rim" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="dir-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1" /><stop offset=".35" stop-color="#fff" stop-opacity=".55" /><stop offset="1" stop-color="#fff" stop-opacity=".3" /></linearGradient></defs><path d="M8 14C14 2 34 0 50 5C66 10 86 4 95 16C103 28 92 42 94 54C96 68 102 84 88 94C74 104 50 96 32 98C14 100 0 90 2 72C4 56 0 42 3 30C5 22 4 18 8 14Z" fill="none" stroke="url(#dir-rim)" stroke-width="3" vector-effect="non-scaling-stroke" /></svg>
-            <span class="dir__icon" aria-hidden="true"><Icon name="meal" /></span>
             {dirPhases[0] && <p class="dir__kicker">{dirPhases[0]}</p>}
             <h3 class="dir__statement">{dirSteps[0].title}</h3>
             <p class="dir__body" data-text-emphasis>{dirSteps[0].body}</p>
@@ -377,18 +375,11 @@ const caps = [
   /* The packaging note sits beside the card, under the photograph. */
   .dir__hero .label-note { grid-column: 8 / span 5; grid-row: 2; align-self: start; margin-block-start: clamp(2rem, 4vw, 3rem); }
   .dir__photo :global(.photo) { aspect-ratio: 21 / 9; border-radius: var(--r-m); box-shadow: none; }
-  /* The card is a brand glass panel (client 2026-11-30, after the brand graphic designer's Higgsfield panels): a
-     freeform organic silhouette, never a rectangle; white frost at 30% (OWNER-20261019-GLASS); a thin soft white rim,
-     brightest along the upper-left edge; no drop shadow. The silhouette is an SVG mask stretched to the card, the rim
-     the same path drawn on top with a non-scaling stroke. Generous inner padding keeps the text clear of the curves. */
-  .dir__daily { grid-column: 1 / span 6; grid-row: 2; position: relative; z-index: 1; display: grid; gap: var(--s-2); justify-items: start; width: auto; max-width: 36rem; margin-block-start: clamp(-12rem, -15vw, -6.5rem); margin-inline-start: clamp(0.5rem, 2vw, 2rem); padding: clamp(2.75rem, 5vw, 4.25rem) clamp(2.5rem, 5vw, 4.5rem) clamp(3rem, 5.5vw, 4.75rem);
+  /* The card: a plain rectangle of frosted glass (client 2026-11-30: the organic silhouette was too wavy; no icon).
+     Brand rule OWNER-20261019-GLASS: neutral white at 30% over a real frost, a slight luminance lift, a soft light rim. */
+  .dir__daily { grid-column: 1 / span 6; grid-row: 2; position: relative; z-index: 1; display: grid; gap: var(--s-2); justify-items: start; width: auto; max-width: 34rem; margin-block-start: clamp(-11rem, -14vw, -6rem); margin-inline-start: clamp(1.5rem, 4vw, 3.5rem); padding: clamp(1.75rem, 3vw, 2.5rem); border-radius: var(--r-m);
     background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(22px) saturate(1.15) brightness(1.08); -webkit-backdrop-filter: blur(22px) saturate(1.15) brightness(1.08);
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M8 14C14 2 34 0 50 5C66 10 86 4 95 16C103 28 92 42 94 54C96 68 102 84 88 94C74 104 50 96 32 98C14 100 0 90 2 72C4 56 0 42 3 30C5 22 4 18 8 14Z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M8 14C14 2 34 0 50 5C66 10 86 4 95 16C103 28 92 42 94 54C96 68 102 84 88 94C74 104 50 96 32 98C14 100 0 90 2 72C4 56 0 42 3 30C5 22 4 18 8 14Z'/%3E%3C/svg%3E"); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-  .dir__rim { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .dir__daily > :not(.dir__rim) { position: relative; }
-  /* One icon on the glass: a plate with a fork, in a translucent white disc with a light rim. */
-  .dir__icon { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-block-end: var(--s-1); border-radius: 50%; color: var(--cyan-ink); background: rgba(255, 255, 255, 0.65); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.6), 0 10px 20px -12px rgba(27, 42, 90, 0.35); }
-  .dir__icon :global(svg) { width: 1.6rem; height: 1.6rem; }
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 30px 60px -34px rgba(27, 42, 90, 0.35); }
   .dir__kicker { margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-ink); }
   .dir__statement { margin: 0; max-width: 20ch; font: 500 clamp(1.5rem, 1.15rem + 1.1vw, 2.25rem)/1.22 var(--font-display); letter-spacing: -0.018em; color: var(--ink); text-wrap: balance; }
   .dir__body { margin: 0; max-width: 32rem; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.55; }
@@ -497,7 +488,7 @@ const caps = [
   }
   @media (max-width: 47.99rem) {
     .dir__photo :global(.photo) { aspect-ratio: 4 / 3; }
-    .dir__daily { grid-column: 1 / -1; margin-inline: 0; margin-block-start: -3.5rem; padding: 3rem 2.25rem 3.5rem; }
+    .dir__daily { grid-column: 1 / -1; margin-inline: var(--s-2); margin-block-start: -3.5rem; }
     /* Narrow screens: the course becomes a vertical line on the start side, each mark's dot on it (as the gluten
        beats); the horizontal track is not shown. */
     .dir__track { display: none; }
