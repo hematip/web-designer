@@ -494,7 +494,11 @@ const caps = [
   /* The label's main shape (the same outline as the bottle's large blob, Blob.astro MAIN) in the label's stripes, large,
      wrapping the panel's top end corner completely and running down behind the glass card, whose frost reduces it to a
      haze (client 2026-11-30). */
-  .sum__pattern { position: absolute; z-index: -1; inset-inline-end: -16%; top: -50%; width: 74%; opacity: 0.2; pointer-events: none; }
+  /* Placed to the client's sketch (2026-11-30): only the shape's lower-start lobe shows, in the top end corner — its edge
+     falls from the panel's top about three quarters across, passes behind the glass card's end half and meets the end
+     edge a little above mid-height. Sized and placed in container units so the curve keeps that line at every width. */
+  .sum__panel { container-type: inline-size; }
+  .sum__pattern { position: absolute; z-index: -1; inset-inline-end: -54.5cqw; top: -25.5cqw; width: 92cqw; opacity: 0.2; pointer-events: none; }
   .sum__pattern svg { display: block; width: 100%; height: auto; }
   :global([dir='rtl']) .sum__pattern svg { transform: scaleX(-1); }
   .sum__copy { grid-column: 1 / span 6; grid-row: 1; display: grid; gap: var(--s-3); justify-items: start; }
