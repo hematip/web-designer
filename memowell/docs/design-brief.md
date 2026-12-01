@@ -1218,3 +1218,17 @@ Both builds and both copy checks pass.
 **UAE company name (resolved, client: "take it from the Kondor studio").** The Kondor brand guidebook (G33-R03, p851: "Write names and trademarks exactly. Kondor Pharma; Kondor Medical (Dubai distributor)") fixes **Kondor Medical**, as the site already has it; the presentation's "Kondor Medica Inc." is not the controlled form. The same naming control (p873) writes **Strowell®** and **Genuwell®** with the symbol on first mention per page: the family panels now carry it (the copy deck's item titles stay as supplied; the view adds the mark).
 - **2026-12-01 (fix).** The packshots stayed at their entrance pose (36 px low, tilted 4°, clipped by the stage): the hover lift and the entrance motion both wrote `transform`. The hover now uses the separate `translate`/`rotate` properties (one writer each); the bottles settle upright inside the stage. Product names set with a small raised ®; the stage a little taller now that the masters allow it.
 
+## 2026-12-01 — About: the family as a shelf on the wave; hero text-only; lines and route removed (client, bex-web-design)
+
+**Client feedback.** "The product cards are very ugly" (redesign with bex-web-design; of three directions the client chose **A, the shelf on the wave**). "The buttons don't belong in the hero." "The aimless lines on both sides, and the route between Canada and the UAE, are not a good idea at all."
+
+**Why the cards failed.** A frame inside a frame (tinted box in a white frosted card on blue), muddy translucent blobs fighting Kondor blue, a small bottle in a big generic shop card, and the product name repeated in large type beside the same name on the pack.
+
+**Now.**
+- **The family — a shelf on the wave.** No cards. Kondor's Blue Wave ends in one straight leaf-green line (fading at both ends) and the three brand-master bottles stand on it at one fixed height (`--pack-h`; real proportions, the layout adapts around them). Behind them the white wave crest; below the line a light green wave. Under each bottle its name (Prompt, small raised ®) and an arrow (Memowell® page) or external mark (kondorpharma.com); bottle and name are one link. Hover/focus: the bottle lifts off the line in a halo of its own colour, the name underlines, the other two step back by tone only (packaging stays opaque; never transparency). Motion: the wave's lines draw and its hills fade up with the scroll; the bottles then rise one by one out of the line (each well ends on the line) and their names follow. Phones: the three bottles stay side by side on the line, smaller; the wave below is shorter. Measured: every bottle's base sits exactly on the line (1440, 820, 390, Arabic, reduced motion).
+- **Hero text-only**, like every other inner page: "Visit kondorpharma.com" and the Availability · Partners · Contact pills removed from it.
+- **The maker's sign** (between hero and offices): the Kondor Pharma mark with "Visit kondorpharma.com" under it (the approved action, moved here); the mark rises, the leaf settles, the link follows. The side lines are gone.
+- **The offices**: the arc and pins are gone; Canada and the UAE are two cards side by side under their country names, rising in turn.
+
+**Engineering note.** Two "stuck" states (bottles at their entrance pose, names invisible) had one cause: a CSS transition and GSAP writing the same property. Hover now uses separate properties (`translate`, `filter`, `color`); GSAP owns `transform` and `opacity`.
+

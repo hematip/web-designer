@@ -2,9 +2,8 @@
 // - Always (any motion setting): the contact desk becomes tabs — one route shown at a time, arrow keys move between
 //   tabs, and any link to #general, #scientific or #partnership (anywhere on the page or arriving with the URL) opens
 //   that tab and brings the desk into view. Without JavaScript all three forms stand in order.
-// - With motion: the maker's signature — Kondor Pharma's blue and green lines draw in from either edge with the scroll and
-//   meet in its mark, which rises in as they arrive (the leaf last); the route's two lines with the scroll and each office end rises in as the line reaches it; section
-//   heads and the availability row rise; the family marks step up; the partners photograph opens from its corner;
+// - With motion: the Kondor Pharma mark rises (the leaf last) with its link; the two office cards rise in turn; section
+//   heads and the availability row rise; on the shelf the wave draws in and the bottles rise out of its line one by one; the partners photograph opens from its corner;
 //   switching tabs fades the new form in.
 import { gsap, ScrollTrigger, mm, MQ, getLenis } from './motion.js';
 const $ = (s, r = document) => r.querySelector(s);
@@ -98,63 +97,42 @@ mm.add(MQ.motion, () => {
     made.push([tl, replay(tl, el, 'top 85%'), [...el.children]]);
   });
 
-  // The route: the arc draws with the scroll; each end rises as the line reaches it.
-  const route = $('[data-route]');
-  if (route) {
-    const line = $('[data-route-line]', route);
-    const ends = $$('[data-route-end]', route);
-    gsap.set(ends, { opacity: 0, y: 40 });
-    const shown = ends.map(() => false);
-    const show = (i, on) => {
-      if (shown[i] === on) return;
-      shown[i] = on;
-      gsap.to(ends[i], { opacity: on ? 1 : 0, y: on ? 0 : 40, duration: on ? 0.9 : 0.4, ease: on ? 'expo.out' : 'power2.in', overwrite: true });
-    };
-    const set = (p) => {
-      line?.style.setProperty('--draw', p.toFixed(4));
-      line?.style.setProperty('--draw2', Math.max(0, (p - 0.1) / 0.9).toFixed(4));
-      show(0, p > 0.02);
-      show(1, p > 0.92);
-    };
-    set(0);
-    const st = ScrollTrigger.create({ trigger: route, start: 'top 80%', end: 'top 30%', scrub: 0.6, onUpdate: (self) => set(self.progress), onRefresh: (self) => set(self.progress) });
-    made.push([{ kill() {} }, st, ends, () => { line?.style.removeProperty('--draw'); line?.style.removeProperty('--draw2'); }]);
+  // The offices: the two cards rise one after the other.
+  const ends = $$('[data-route-end]');
+  if (ends.length) {
+    const tl = gsap.timeline({ paused: true }).from(ends, { opacity: 0, y: 40, duration: 1, ease: 'expo.out', stagger: 0.14 });
+    made.push([tl, replay(tl, ends[0].parentElement, 'top 82%'), ends]);
   }
 
-  // The maker's signature: the two lines draw with the scroll; the mark rises as they meet, the leaf settles last.
+  // The maker's sign: the mark rises, the leaf settles, the link follows.
   const maker = $('[data-maker]');
   if (maker) {
-    const lines = $$('[data-maker-lines]', maker);
     const mark = $('[data-maker-mark]', maker);
     const leaf = $('.k-leaf', mark);
-    const markTl = gsap.timeline({ paused: true })
-      .fromTo(mark, { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'expo.out' })
-      .fromTo(leaf, { scale: 0.2, rotate: -40, opacity: 0, transformOrigin: '0% 100%' }, { scale: 1, rotate: 0, opacity: 1, duration: 0.9, ease: 'back.out(2)' }, 0.25);
-    markTl.progress(0).pause();
-    let on = false;
-    const set = (p) => {
-      lines.forEach((l) => l.style.setProperty('--draw', p.toFixed(4)));
-      const want = p > 0.55;
-      if (want !== on) { on = want; if (want) markTl.play(); else markTl.reverse(); }
-    };
-    set(0);
-    const st = ScrollTrigger.create({ trigger: maker, start: 'top 90%', end: 'center 45%', scrub: 0.6, onUpdate: (self) => set(self.progress), onRefresh: (self) => set(self.progress) });
-    made.push([markTl, st, [mark, leaf], () => lines.forEach((l) => l.style.removeProperty('--draw'))]);
+    const visit = $('[data-maker-visit]', maker);
+    const tl = gsap.timeline({ paused: true })
+      .fromTo(mark, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out' })
+      .fromTo(leaf, { scale: 0.2, rotate: -40, opacity: 0, transformOrigin: '0% 100%' }, { scale: 1, rotate: 0, opacity: 1, duration: 0.9, ease: 'back.out(2)' }, 0.25)
+      .fromTo(visit, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.45);
+    made.push([tl, replay(tl, maker, 'top 88%'), [mark, leaf, visit].filter(Boolean)]);
   }
 
-  const fam = $$('[data-family]');
-  if (fam.length) {
-    const packs = $$('[data-family-pack]');
+  // The shelf: the wave's lines draw and its hills fade up with the scroll; then the bottles rise one by one out of the
+  // shelf line (each well ends on the line and hides what is below it) and their names follow.
+  const shelf = $('[data-shelf]');
+  if (shelf) {
+    const svg = $('.shelf__wave', shelf);
+    const hills = $$('[data-shelf-hill]', shelf);
+    const packs = $$('[data-shelf-pack]', shelf);
+    const labels = $$('[data-shelf-label]', shelf);
+    const setDraw = (p) => svg?.style.setProperty('--draw', p.toFixed(4));
+    setDraw(0);
+    const ht = gsap.fromTo(hills, { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: shelf, start: 'top 95%', end: 'top 45%', scrub: 0.6, onUpdate: (self) => setDraw(self.progress), onRefresh: (self) => setDraw(self.progress) } });
+    made.push([ht, ht.scrollTrigger, hills, () => svg?.style.removeProperty('--draw')]);
     const tl = gsap.timeline({ paused: true })
-      .from(fam, { opacity: 0, y: 40, scale: 0.96, duration: 1, ease: 'expo.out', stagger: 0.12 })
-      .from(packs, { opacity: 0, y: 36, rotate: 4, duration: 1, ease: 'expo.out', stagger: 0.12 }, 0.2);
-    made.push([tl, replay(tl, fam[0].parentElement, 'top 82%'), [...fam, ...packs]]);
-    // The Blue Wave rises behind the panels with the scroll.
-    const waves = $('[data-family-waves]');
-    if (waves) {
-      const wt = gsap.fromTo(waves, { yPercent: 35 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: waves.parentElement, start: 'top 85%', end: 'bottom bottom', scrub: 0.8 } });
-      made.push([wt, wt.scrollTrigger, [waves]]);
-    }
+      .fromTo(packs, { yPercent: 104 }, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.14 })
+      .fromTo(labels, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.14 }, 0.35);
+    made.push([tl, replay(tl, shelf, 'top 62%'), [...packs, ...labels]]);
   }
 
   const photo = $('[data-ab-photo]');
