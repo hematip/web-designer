@@ -1232,3 +1232,7 @@ Both builds and both copy checks pass.
 
 **Engineering note.** Two "stuck" states (bottles at their entrance pose, names invisible) had one cause: a CSS transition and GSAP writing the same property. Hover now uses separate properties (`translate`, `filter`, `color`); GSAP owns `transform` and `opacity`.
 
+## 2026-12-01 — No drop shadows under photographs (client)
+
+**Client.** The partners photograph's heavy shadow looked generic, "AI-like". **Now.** The shared Photo component has no shadow in any variant (portrait: About partners and two on the home page; card: two on /memowell; wide: unused). A photograph sits flat on the page, defined by its own edge and corner radius.
+

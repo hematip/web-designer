@@ -24,12 +24,12 @@ const srcset = widths.map((w) => `${photo.src}-${w}.webp ${w}w`).join(', ');
 <style>
   .photo { position: relative; margin: 0; overflow: hidden; border-radius: var(--r-xl); background: var(--sky, #e3eef8); isolation: isolate; }
   .photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
-  .photo--wide { aspect-ratio: 21 / 9; box-shadow: 0 40px 80px -40px rgba(6, 12, 51, 0.45); }
+  .photo--wide { aspect-ratio: 21 / 9; }
   .photo--band { aspect-ratio: 16 / 7; }
   .photo--landscape { aspect-ratio: 16 / 9; }
   .photo--fill { height: 100%; min-height: inherit; }
-  .photo--card { aspect-ratio: 4 / 3; box-shadow: var(--shadow-soft); }
-  .photo--portrait { aspect-ratio: 4 / 5; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55); }
+  .photo--card { aspect-ratio: 4 / 3; }
+  .photo--portrait { aspect-ratio: 4 / 5; }
   .photo__note {
     position: absolute; inset-inline-start: 0.85rem; bottom: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 999px;
     font: 600 0.75rem/1.2 var(--font-body); letter-spacing: 0.02em; color: #fff;
