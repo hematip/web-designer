@@ -1,15 +1,15 @@
 ---
-// The professional section, in the home page's language (2026-11-25): an index row under the photograph, then the
-// sections as open entries parted by hairlines; the studies table and chart keep their own forms. Copy unchanged.
+// The professional section (redesign 2026-12-01, client, bex-web-design; in line with Who it's for): the shared
+// text-only hero, then each section as a framed white card at the header bar's width that rises in on scroll — title
+// on the start side, text on the end side; long sections show their first paragraph and open the rest under "Read
+// more"; the studies table and the trial chart span the card. The two forms close the page in a deep-navy band as two
+// white cards. Copy unchanged.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Sources from '../components/Sources.astro';
-import Action from '../components/Action.astro';
 import Form from '../components/Form.astro';
-import Pending from '../components/Pending.astro';
-import Photo from '../components/Photo.astro';
 import TrialChart from '../components/TrialChart.astro';
-import { getPage, getSite, section, md, mdInline, doiUrl, refLabel, photoOf } from '../lib/content.js';
+import { getPage, getSite, section, md, mdInline, doiUrl, refLabel } from '../lib/content.js';
 
 const { locale, routePath } = Astro.props;
 const { data: page, fallback } = getPage(locale, 'professionals');
@@ -18,162 +18,227 @@ const ui = site.ui;
 const navLabel = site.nav.find((n: any) => n.href === '/science')?.label;
 const s = (id: string) => section(page, id);
 const entrance = s('entrance'), evidenceIntro = s('evidence-intro'), studies = s('studies'), narrative = s('studies-narrative'), composition = s('composition'), monitoring = s('monitoring'), mechanism = s('mechanism'), withMeds = s('with-medicines'), q = s('question-form'), fb = s('feedback-form');
-const photo = photoOf(locale, 'professionals', 'entrance');
-// The reading order; each entry is numbered on the page and in the index.
-const entries = [
-  evidenceIntro?.heading && { id: 'evidence', title: evidenceIntro.heading },
-  { id: 'studies', title: studies.heading },
-  narrative?.heading && { id: 'studies-narrative', title: narrative.heading },
-  { id: 'composition', title: composition.heading },
-  mechanism?.heading && { id: 'mechanism', title: mechanism.heading },
-  { id: 'monitoring', title: monitoring.heading },
-  withMeds?.heading && { id: 'with-medicines', title: withMeds.heading },
-].filter(Boolean) as { id: string; title: string }[];
+// First paragraph shown, the rest under "Read more" (as on Who it's for).
+const splitFirst = (body: string) => {
+  const html = md(body ?? '');
+  const end = html.indexOf('</p>');
+  if (end < 0) return { first: html, rest: '' };
+  return { first: html.slice(0, end + 4), rest: html.slice(end + 4).trim() };
+};
+// A section reads in full when short; from about 180 words its later paragraphs fold.
+const fold = (body: string) => (String(body ?? '').split(/\s+/).length > 180 ? splitFirst(body) : { first: md(body ?? ''), rest: '' });
+const ev = fold(evidenceIntro?.body), nar = fold(narrative?.body), mech = fold(mechanism?.body), mon = fold(monitoring?.body), meds = fold(withMeds?.body);
 ---
 <Base locale={locale} routePath={routePath} title={page.meta_title} description={page.meta_description} fallback={fallback} status={page.status} bodyClass="page-pro">
-  <!-- 2026-12-01 (client): no notice above the title and no photograph under the head. -->
-  <PageHead locale={locale} title={entrance.heading} body={entrance.body} accent="Memowell®" kicker={navLabel} wide />
+  <PageHead locale={locale} title={entrance.heading} body={entrance.body} accent="Memowell®" wide />
 
-  <nav class="wrap pro-index ed-index" aria-labelledby="otp-title">
-    <p id="otp-title" class="ed-index__title">{ui.on_this_page}</p>
-    <ol role="list">{entries.map((e, i) => <li><a href={`#${e.id}`}><span class="idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{e.title}</a></li>)}</ol>
-  </nav>
-
-  <div class="wrap pro-entries ed-entries">
+  <div class="pc-list">
     {evidenceIntro?.heading && (
-      <section class="ed-entry pro-entry" id="evidence" aria-labelledby="evidence-title" data-reveal>
-        <h2 id="evidence-title">{evidenceIntro.heading}</h2>
-        <div class="prose" set:html={md(evidenceIntro.body)} />
+      <section class="pc" id="evidence" aria-labelledby="evidence-title">
+        <div class="pc__wrap"><div class="pc__frame" data-pc-frame data-text-motion="off">
+          <h2 id="evidence-title" class="pc__title">{evidenceIntro.heading}</h2>
+          <div class="pc__body">
+            <div class="prose pc__prose" set:html={ev.first} />
+            {ev.rest && <details class="pc-more" data-pc-more><summary><span class="pc-more__open">{ui.read_more ?? 'Read more'}</span><span class="pc-more__close">{ui.read_less ?? 'Show less'}</span><span class="pc-more__chev" aria-hidden="true"></span></summary><div class="prose pc__prose pc-more__rest" set:html={ev.rest} /></details>}
+          </div>
+        </div></div>
       </section>
     )}
 
-    <section class="ed-entry pro-entry pro-entry--wide" id="studies" aria-labelledby="studies-title">
-      <h2 id="studies-title" data-reveal>{studies.heading}</h2>
-      <div class="table-wrap" data-reveal>
-        <table class="studies-table">
-          <caption id="studies-caption" class="visually-hidden">{studies.columns.join(', ')}</caption>
-          <colgroup><col class="c-study" /><col class="c-pop" /><col class="c-design" /><col class="c-find" /><col class="c-src" /></colgroup>
-          <thead>
-            <tr>{studies.columns.map((c: string) => <th scope="col">{c}</th>)}</tr>
-          </thead>
-          <tbody>
-            {studies.rows.map((r: any) => (
-              <tr>
-                <th scope="row" data-label={studies.columns[0]} set:html={mdInline(r.study)} />
-                <td data-label={studies.columns[1]}>{r.population}</td>
-                <td data-label={studies.columns[2]}>{r.design}</td>
-                <td data-label={studies.columns[3]}>{r.findings}</td>
-                <td data-label={studies.columns[4]}>
-                  <ul class="doi-list" role="list">
-                    {r.sources.map((d: string) => <li><a href={doiUrl(d)} rel="noopener">{refLabel(d)}</a></li>)}
-                  </ul>
-                  {r.citation && <p class="cite">{r.citation}</p>}
-                  {r.publisher_url && <p class="small"><a href={r.publisher_url} rel="noopener">Publisher</a></p>}
-                  {r.free_full_text_url && <p class="small"><a href={r.free_full_text_url} rel="noopener">Full text</a></p>}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+    <section class="pc pc--wide" id="studies" aria-labelledby="studies-title">
+      <div class="pc__wrap"><div class="pc__frame" data-pc-frame data-text-motion="off">
+        <h2 id="studies-title" class="pc__title">{studies.heading}</h2>
+        <div class="pc__full table-wrap">
+          <table class="studies-table">
+            <caption id="studies-caption" class="visually-hidden">{studies.columns.join(', ')}</caption>
+            <colgroup><col class="c-study" /><col class="c-pop" /><col class="c-design" /><col class="c-find" /><col class="c-src" /></colgroup>
+            <thead>
+              <tr>{studies.columns.map((c: string) => <th scope="col">{c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {studies.rows.map((r: any) => (
+                <tr>
+                  <th scope="row" data-label={studies.columns[0]} set:html={mdInline(r.study)} />
+                  <td data-label={studies.columns[1]}>{r.population}</td>
+                  <td data-label={studies.columns[2]}>{r.design}</td>
+                  <td data-label={studies.columns[3]}>{r.findings}</td>
+                  <td data-label={studies.columns[4]}>
+                    <ul class="doi-list" role="list">
+                      {r.sources.map((d: string) => <li><a href={doiUrl(d)} rel="noopener">{refLabel(d)}</a></li>)}
+                    </ul>
+                    {r.citation && <p class="cite">{r.citation}</p>}
+                    {r.publisher_url && <p class="small"><a href={r.publisher_url} rel="noopener">Publisher</a></p>}
+                    {r.free_full_text_url && <p class="small"><a href={r.free_full_text_url} rel="noopener">Full text</a></p>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div></div>
     </section>
 
     {narrative?.heading && (
-      <section class="ed-entry pro-entry pro-entry--wide" id="studies-narrative" aria-labelledby="narrative-title" data-reveal>
-        <h2 id="narrative-title">{narrative.heading}</h2>
-        <div class="prose" set:html={md(narrative.body)} />
-        {narrative.chart_caption && <div class="pro-chart"><TrialChart caption={narrative.chart_caption} /></div>}
-        <Sources dois={narrative.sources} locale={locale} />
+      <section class="pc" id="studies-narrative" aria-labelledby="narrative-title">
+        <div class="pc__wrap"><div class="pc__frame" data-pc-frame data-text-motion="off">
+          <h2 id="narrative-title" class="pc__title">{narrative.heading}</h2>
+          <div class="pc__body">
+            <div class="prose pc__prose" set:html={nar.first} />
+            {nar.rest && <details class="pc-more" data-pc-more><summary><span class="pc-more__open">{ui.read_more ?? 'Read more'}</span><span class="pc-more__close">{ui.read_less ?? 'Show less'}</span><span class="pc-more__chev" aria-hidden="true"></span></summary><div class="prose pc__prose pc-more__rest" set:html={nar.rest} /></details>}
+          </div>
+          {narrative.chart_caption && <div class="pc__full pc__chart"><TrialChart caption={narrative.chart_caption} /></div>}
+          <Sources dois={narrative.sources} locale={locale} class="pc__sources" />
+        </div></div>
       </section>
     )}
 
-    <section class="ed-entry pro-entry" id="composition" aria-labelledby="comp-title" data-reveal>
-      <h2 id="comp-title">{composition.heading}</h2>
-      <div class="prose spec" set:html={md(composition.body)} />
+    <section class="pc" id="composition" aria-labelledby="comp-title">
+      <div class="pc__wrap"><div class="pc__frame" data-pc-frame data-text-motion="off">
+        <h2 id="comp-title" class="pc__title">{composition.heading}</h2>
+        <div class="pc__body"><div class="prose pc__prose spec" set:html={md(composition.body)} /></div>
+      </div></div>
     </section>
 
     {mechanism?.heading && (
-      <section class="ed-entry pro-entry" id="mechanism" aria-labelledby="mech-title" data-reveal>
-        <h2 id="mech-title">{mechanism.heading}</h2>
-        <div class="prose" set:html={md(mechanism.body)} />
-        <Sources dois={mechanism.sources} locale={locale} />
+      <section class="pc" id="mechanism" aria-labelledby="mech-title">
+        <div class="pc__wrap"><div class="pc__frame" data-pc-frame data-text-motion="off">
+          <h2 id="mech-title" class="pc__title">{mechanism.heading}</h2>
+          <div class="pc__body">
+            <div class="prose pc__prose" set:html={mech.first} />
+            {mech.rest && <details class="pc-more" data-pc-more><summary><span class="pc-more__open">{ui.read_more ?? 'Read more'}</span><span class="pc-more__close">{ui.read_less ?? 'Show less'}</span><span class="pc-more__chev" aria-hidden="true"></span></summary><div class="prose pc__prose pc-more__rest" set:html={mech.rest} /></details>}
+          </div>
+          <Sources dois={mechanism.sources} locale={locale} class="pc__sources" />
+        </div></div>
       </section>
     )}
 
-    <section class="ed-entry pro-entry" id="monitoring" aria-labelledby="mon-title" data-reveal>
-      <h2 id="mon-title">{monitoring.heading}</h2>
-      <div class="prose" set:html={md(monitoring.body)} />
-      <Sources dois={monitoring.sources} locale={locale} />
+    <section class="pc" id="monitoring" aria-labelledby="mon-title">
+      <div class="pc__wrap"><div class="pc__frame" data-pc-frame data-text-motion="off">
+        <h2 id="mon-title" class="pc__title">{monitoring.heading}</h2>
+        <div class="pc__body">
+          <div class="prose pc__prose" set:html={mon.first} />
+          {mon.rest && <details class="pc-more" data-pc-more><summary><span class="pc-more__open">{ui.read_more ?? 'Read more'}</span><span class="pc-more__close">{ui.read_less ?? 'Show less'}</span><span class="pc-more__chev" aria-hidden="true"></span></summary><div class="prose pc__prose pc-more__rest" set:html={mon.rest} /></details>}
+        </div>
+        <Sources dois={monitoring.sources} locale={locale} class="pc__sources" />
+      </div></div>
     </section>
 
     {withMeds?.heading && (
-      <section class="ed-entry pro-entry" id="with-medicines" aria-labelledby="meds-title" data-reveal>
-        <h2 id="meds-title">{withMeds.heading}</h2>
-        <div class="prose" set:html={md(withMeds.body)} />
+      <section class="pc" id="with-medicines" aria-labelledby="meds-title">
+        <div class="pc__wrap"><div class="pc__frame" data-pc-frame data-text-motion="off">
+          <h2 id="meds-title" class="pc__title">{withMeds.heading}</h2>
+          <div class="pc__body">
+            <div class="prose pc__prose" set:html={meds.first} />
+            {meds.rest && <details class="pc-more" data-pc-more><summary><span class="pc-more__open">{ui.read_more ?? 'Read more'}</span><span class="pc-more__close">{ui.read_less ?? 'Show less'}</span><span class="pc-more__chev" aria-hidden="true"></span></summary><div class="prose pc__prose pc-more__rest" set:html={meds.rest} /></details>}
+          </div>
+        </div></div>
       </section>
     )}
-
   </div>
 
-  <div class="wrap pro-forms">
-    <div class="pro-form" id="scientific-question" data-reveal>
-      <h2 id="q-title">{q.heading}</h2>
-      <div class="prose" set:html={md(q.body)} />
-      <Form form={q.form} locale={locale} labelledby="q-title" />
+  <!-- The forms close the page in a deep-navy band, two white cards side by side (stacked on narrower screens). -->
+  <section class="pc-forms is-dark" aria-label={`${q.heading} · ${fb.heading}`} data-text-motion="off">
+    <div class="pc__wrap pc-forms__inner">
+      <div class="pc-form" id="scientific-question" data-pc-form>
+        <h2 id="q-title" class="pc-form__title">{q.heading}</h2>
+        <div class="prose pc-form__intro" set:html={md(q.body)} />
+        <Form form={q.form} locale={locale} labelledby="q-title" />
+      </div>
+      <div class="pc-form" id="report-observation" data-pc-form>
+        <h2 id="fb-title" class="pc-form__title">{fb.heading}</h2>
+        <div class="prose pc-form__intro" set:html={md(fb.body)} />
+        <Form form={fb.form} locale={locale} labelledby="fb-title" />
+      </div>
     </div>
-    <div class="pro-form" id="report-observation" data-reveal>
-      <h2 id="fb-title">{fb.heading}</h2>
-      <div class="prose" set:html={md(fb.body)} />
-      <Form form={fb.form} locale={locale} labelledby="fb-title" />
-    </div>
-  </div>
+  </section>
 </Base>
 
-<style>
-  .pro-photo { position: relative; z-index: 2; margin-block: calc(-1 * clamp(2.5rem, 2rem + 2.5vw, 4.5rem)) clamp(2rem, 1.5rem + 2vw, 3.5rem); }
-  .pro-photo :global(.photo) { border-start-end-radius: var(--r-m); border-end-end-radius: clamp(3rem, 6vw, 6rem); }
-  /* The index: equal pills in a grid (the headings are long questions), two to a row on wide screens, one on phones. */
-  .pro-index { padding-block: var(--s-4) 0; }
-  .pro-index ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; max-width: 60rem; }
-  .pro-index li { min-width: 0; }
-  .pro-index a { align-items: center; min-height: 3.75rem; padding-block: 0.7rem; font-size: 1rem; line-height: 1.25; text-wrap: pretty; }
-  .pro-entries { padding-block: var(--s-5) 0; }
-  .pro-entry { padding-block: var(--s-6); }
-  .pro-entry > h2 { max-width: 22ch; }
-  .pro-entry > :global(.prose) { max-width: 52rem; }
-  .pro-entry--wide { width: 100%; }
-  .pro-chart { width: 100%; max-width: 60rem; }
+<script>
+  import '../scripts/pro-scenes.js';
+</script>
 
-  .table-wrap { width: 100%; border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; background: #fff; }
-  .studies-table { width: 100%; border-collapse: collapse; font-size: 1.0625rem; line-height: 1.5; table-layout: fixed; }
+<style>
+  /* ---- Cards: a white frame at the header bar's width; title on the start side, text on the end side ---- */
+  .pc-list { display: grid; gap: clamp(1.5rem, 3.5vw, 3rem); padding-block: clamp(3.5rem, 7vw, 6rem) clamp(4rem, 8vw, 7rem); overflow-x: clip; }
+  .pc { scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .pc__wrap { width: calc(100% - 2 * var(--gutter)); max-width: calc(var(--max) + 2 * var(--gutter) - 2rem); margin-inline: auto; }
+  .pc__frame {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(1.5rem, 4vw, 5rem); row-gap: var(--s-4); align-items: start;
+    padding: clamp(1.75rem, 1.2rem + 2.8vw, 4rem); border-radius: var(--r-l); border-start-start-radius: clamp(3rem, 7vw, 6rem);
+    background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 40px 80px -56px rgba(27, 42, 90, 0.5); transform-origin: 50% 100%;
+  }
+  .pc:nth-child(even) .pc__frame { border-start-start-radius: var(--r-l); border-start-end-radius: clamp(3rem, 7vw, 6rem); }
+  .pc__title { margin: 0; max-width: 18ch; font: 700 clamp(1.625rem, 1.15rem + 1.6vw, 2.5rem)/1.12 var(--font-display); letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+  .pc--wide .pc__title { grid-column: 1 / -1; max-width: none; }
+  .pc__body { display: grid; gap: var(--s-3); min-width: 0; }
+  .pc__full { grid-column: 1 / -1; min-width: 0; }
+  .pc__prose { max-width: 42rem; font-size: 1.0625rem; line-height: 1.7; color: var(--ink-soft); }
+  .pc__prose :global(p) { margin: 0; }
+  .pc__prose :global(p + p), .pc__prose :global(ul + p), .pc__prose :global(p + ul) { margin-block-start: 1.1em; }
+  .pc__prose :global(strong) { color: var(--ink); }
+  .pc__frame :global(.pc__sources) { grid-column: 1 / -1; margin: 0; padding-block-start: var(--s-2); border-block-start: 1px solid var(--line); font-size: 0.875rem; }
+  .pc__chart { max-width: 64rem; }
+
+  /* "Read more" (as on Who it's for). */
+  .pc-more { display: grid; gap: var(--s-3); }
+  .pc-more summary { display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start; cursor: pointer; list-style: none; min-height: 2.75rem; padding: 0.4rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--line-strong); color: var(--ink); font: 700 0.9375rem/1.2 var(--font-body); transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out); }
+  .pc-more summary::-webkit-details-marker { display: none; }
+  .pc-more summary:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .pc-more summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .pc-more__chev { width: 0.5rem; height: 0.5rem; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; rotate: 45deg; translate: 0 -0.15rem; transition: rotate 0.3s var(--ease-out), translate 0.3s var(--ease-out); }
+  .pc-more[open] .pc-more__chev { rotate: 225deg; translate: 0 0.1rem; }
+  .pc-more__close { display: none; }
+  .pc-more[open] .pc-more__open { display: none; }
+  .pc-more[open] .pc-more__close { display: inline; }
+  .pc-more[open] summary { order: 2; }
+  .pc-more[open] .pc-more__rest { animation: pc-more-in 0.5s var(--ease-out) both; }
+  @keyframes pc-more-in { from { opacity: 0; transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .pc-more[open] .pc-more__rest { animation: none; } }
+
+  /* Composition: a specification list on hairlines. */
+  .spec :global(p) { padding-block: 0.9rem; border-bottom: 1px solid var(--line); margin: 0 !important; }
+  .spec :global(p:first-child) { padding-block-start: 0; }
+  .spec :global(p:last-child) { border-bottom: 0; color: var(--ink-soft); }
+
+  /* The studies table, inside its card. */
+  .table-wrap { width: 100%; border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; background: #fff; }
+  .studies-table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; table-layout: fixed; }
   .studies-table col.c-study { width: 15%; } .studies-table col.c-pop { width: 16%; } .studies-table col.c-design { width: 19%; }
   .studies-table col.c-find { width: 25%; } .studies-table col.c-src { width: 25%; }
-  .studies-table th, .studies-table td { text-align: start; vertical-align: top; padding: 1.25rem 1.2rem; border-bottom: 1px solid var(--line); }
-  .studies-table thead th { background: var(--navy); color: #fff; font: 700 0.9375rem/1.3 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; }
-  .studies-table tbody th { font-weight: 700; font-family: var(--font-display); font-size: 1.125rem; }
+  .studies-table th, .studies-table td { text-align: start; vertical-align: top; padding: 1.1rem 1.1rem; border-bottom: 1px solid var(--line); }
+  .studies-table thead th { background: var(--navy); color: #fff; font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; }
+  .studies-table tbody th { font-weight: 700; font-family: var(--font-display); font-size: 1.0625rem; color: var(--ink); }
+  .studies-table td { color: var(--ink-soft); }
   .studies-table tbody tr:last-child > * { border-bottom: 0; }
   .studies-table tbody tr:hover { background: var(--paper-2); }
   .doi-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
-  .doi-list a { overflow-wrap: anywhere; font-size: 1rem; font-variant-numeric: tabular-nums; }
-  .cite { margin-block-start: 0.5rem; color: var(--ink-soft); font-size: 1rem; }
+  .doi-list a { overflow-wrap: anywhere; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .cite { margin-block-start: 0.5rem; color: var(--ink-soft); font-size: 0.9375rem; }
 
-  .spec :global(p) { padding-block: 0.9rem; border-bottom: 1px solid var(--line); margin: 0; }
-  .spec :global(p:last-child) { border-bottom: 0; color: var(--ink-soft); }
-
-  .pro-forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); padding-block: var(--s-5) var(--section); }
-  .pro-form { display: grid; gap: var(--s-3); align-content: start; justify-items: start; padding-block-start: var(--s-5); border-block-start: 1px solid var(--line-strong); }
-  .pro-form h2 { max-width: 16ch; font-size: clamp(1.875rem, 1.3rem + 1.8vw, 3rem); line-height: 1.1; letter-spacing: -0.022em; }
+  /* ---- Closing: the forms in a deep-navy band, two white cards ---- */
+  .pc-forms { padding-block: clamp(4rem, 8vw, 7rem); border-radius: clamp(3rem, 8vw, 7rem) clamp(3rem, 8vw, 7rem) 0 0; background: radial-gradient(70% 90% at 10% 20%, rgba(6, 178, 200, 0.16), transparent 60%), var(--brand-gradient-diag); }
+  .pc-forms__inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); align-items: start; }
+  .pc-form { display: grid; gap: var(--s-3); align-content: start; padding: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem); border-radius: var(--r-l); background: #fff; color: var(--ink); box-shadow: 0 40px 80px -48px rgba(6, 12, 51, 0.6); }
+  .pc-form:first-child { border-start-start-radius: clamp(3rem, 6vw, 5rem); }
+  .pc-form:last-child { border-start-end-radius: clamp(3rem, 6vw, 5rem); }
+  .pc-form__title { margin: 0; max-width: 16ch; font: 700 clamp(1.625rem, 1.15rem + 1.6vw, 2.5rem)/1.12 var(--font-display); letter-spacing: -0.025em; color: var(--ink); }
+  /* On a white card inside the dark band: dark text again (`.is-dark .prose` would make it pale). */
+  .pc-forms .pc-form .pc-form__intro { color: var(--ink-soft); font-size: 1rem; }
+  .pc-forms .pc-form :global(.prose strong) { color: var(--ink); }
+  .pc-form :global(.form) { max-width: none; }
+  .pc-form :global(a:not(.btn)) { color: var(--blue); }
+  .pc-form :global(:focus-visible) { outline-color: var(--focus); }
 
   @media (max-width: 63.99rem) {
-    .pro-forms { grid-template-columns: 1fr; }
-    .pro-index ol { grid-template-columns: minmax(0, 1fr); }
+    .pc__frame { grid-template-columns: 1fr; }
+    .pc-forms__inner { grid-template-columns: 1fr; }
   }
   @media (max-width: 52rem) {
     .table-wrap { border: 0; background: none; border-radius: 0; }
     .studies-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .studies-table, .studies-table tbody, .studies-table tr, .studies-table th, .studies-table td { display: block; width: auto !important; }
-    .studies-table tr { background: #fff !important; border: 1px solid var(--line); border-radius: var(--r-l); margin-block-end: var(--s-2); padding: 0.5rem 0; }
-    .studies-table tbody th, .studies-table td { border-bottom: 1px solid var(--line); padding: 0.75rem 1.2rem; }
-    .studies-table tbody th::before, .studies-table td::before { content: attr(data-label); display: block; font: 700 0.875rem/1.3 var(--font-body); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); margin-block-end: 0.2rem; }
+    .studies-table tr { background: #fff !important; border: 1px solid var(--line); border-radius: var(--r-m); margin-block-end: var(--s-2); padding: 0.5rem 0; }
+    .studies-table tbody th, .studies-table td { border-bottom: 1px solid var(--line); padding: 0.75rem 1.1rem; }
+    .studies-table tbody th::before, .studies-table td::before { content: attr(data-label); display: block; font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); margin-block-end: 0.2rem; }
   }
 </style>
