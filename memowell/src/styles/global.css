@@ -173,11 +173,11 @@ a:hover { color: var(--royal-hover); text-decoration-thickness: 0.14em; }
   min-height: 3.5rem; padding: 0.8rem 1.65rem; border-radius: 999px; border: 1.5px solid var(--btn-border);
   background: var(--btn-bg); color: var(--btn-fg); font: 700 1.0625rem/1.2 var(--font-body); letter-spacing: 0.005em;
   text-align: center; text-decoration: none; cursor: pointer; isolation: isolate; overflow: hidden;
-  transition: transform 0.35s var(--ease-out), background-color 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.35s var(--ease);
-  box-shadow: 0 14px 30px -14px rgba(26, 66, 138, 0.6);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
 }
 .btn::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%); transform: translateX(-120%); transition: transform 0.6s var(--ease-out); }
-.btn:hover { --btn-bg: var(--royal-hover); color: var(--btn-fg); text-decoration: none; transform: translateY(-2px); }
+/* Flat buttons (client 2026-12-01): no drop shadow, no lift; hover changes colour only. */
+.btn:hover { --btn-bg: var(--royal-hover); color: var(--btn-fg); text-decoration: none; }
 .btn:hover::after { transform: translateX(120%); }
 .btn .arrow { width: 1.1em; height: 1.1em; flex: none; transition: transform 0.35s var(--ease-out); }
 .btn:hover .arrow { transform: translateX(3px); }
@@ -198,7 +198,7 @@ a:hover { color: var(--royal-hover); text-decoration-thickness: 0.14em; }
 }
 .btn--secondary { --btn-bg: transparent; --btn-fg: var(--ink); --btn-border: var(--line-strong); box-shadow: none; }
 .btn--secondary:hover { --btn-bg: var(--ink); --btn-fg: #fff; --btn-border: var(--ink); }
-.btn--light { --btn-bg: #fff; --btn-fg: var(--midnight); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.5); }
+.btn--light { --btn-bg: #fff; --btn-fg: var(--midnight); }
 .btn--light:hover { --btn-bg: var(--cyan-soft); --btn-fg: var(--navy); }
 .is-dark .btn--secondary { --btn-fg: #fff; --btn-border: rgba(255, 255, 255, 0.35); }
 .is-dark .btn--secondary:hover { --btn-bg: #fff; --btn-fg: var(--midnight); --btn-border: #fff; }
