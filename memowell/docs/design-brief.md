@@ -1183,3 +1183,5 @@ Both builds and both copy checks pass.
 **Content.** New structural fields in professionals.yml (eyebrow, key_line, rail, figures, figure_note, pathway, timeline, markers, markers_label). Key lines are verbatim sentences of each section; figures, pathway, timeline and marker labels are taken from the approved text and the studies table. No claim added; still for client / scientific-officer review.
 
 **Checked.** 1440, 390 and the Arabic RTL preview: figures mid-count and final (+3.11, 1.65, 85), pathway stages (steps light 1→4, then blocked), monitoring resolved; reduced-motion full page; no console errors, no overflow; both builds and both copy checks pass.
+
+- **2026-12-01 (client: the heavy rule above the first section is a divider with nothing above it).** The first dossier section (Background) has no rule; it follows the hero directly, with less top space. The rule now only divides sections. Both builds and both copy checks pass.
