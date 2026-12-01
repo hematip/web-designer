@@ -23,7 +23,7 @@ const fallback = String(settings.default_market ?? '').trim().toUpperCase();
 const main = (fallback && list.find((s) => s.code === fallback)) || list.find((s) => s.code === 'US') || list[0];
 ---
 {main && (
-  <div class:list={['store-pick', `store-pick--${tone}`, { 'is-dark': tone === 'dark' }]} data-store-pick>
+  <div class:list={['store-pick', `store-pick--${tone}`]} data-store-pick>
     <a class:list={['btn', { 'btn--light': tone === 'dark' }, 'store-pick__main']} href={main.href} rel="noopener" data-store-main>
       <span class="btn__roll"><span data-store-label>{main.label}</span></span>
       <Icon name="external" class="arrow" />
@@ -93,4 +93,8 @@ const main = (fallback && list.find((s) => s.code === fallback)) || list.find((s
   .store-pick--dark .store-pick__more summary { color: var(--on-dark-soft); text-decoration-color: rgba(255, 255, 255, 0.4); }
   .store-pick--dark .store-pick__more summary:hover { color: #fff; }
   .store-pick--dark .store-pick__more summary:focus-visible { outline-color: var(--focus-on-dark); }
+  /* The other stores on a dark ground: outlined white (as .is-dark .btn--secondary, without painting a ground). */
+  .store-pick--dark :global(.btn--secondary) { --btn-fg: #fff; --btn-border: rgba(255, 255, 255, 0.35); }
+  .store-pick--dark :global(.btn--secondary:hover) { --btn-bg: #fff; --btn-fg: var(--midnight); --btn-border: #fff; }
+  .store-pick--dark :global(.btn:focus-visible) { outline-color: var(--focus-on-dark); }
 </style>

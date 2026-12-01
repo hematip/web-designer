@@ -424,7 +424,7 @@ mm.add('(min-width: 64rem) and (min-height: 48rem) and (prefers-reduced-motion: 
   let starts = [];
   const select = (next, animate) => {
     if (active === next) return;
-    Flip.killFlipsOf(frames);
+    Flip.killFlipsOf(frames, true); // complete, so an interrupted flip never leaves a frame frozen mid-size (2026-12-01)
     const state = animate ? Flip.getState(frames) : null;
     gallery.classList.toggle('is-focused', next >= 0);
     frames.forEach((frame, i) => frame.classList.toggle('is-active', i === next));
@@ -439,7 +439,7 @@ mm.add('(min-width: 64rem) and (min-height: 48rem) and (prefers-reduced-motion: 
   const story = ScrollTrigger.create({
     trigger: section, start: 'top bottom', end: 'bottom top',
     onRefreshInit: () => {
-      Flip.killFlipsOf(frames);
+      Flip.killFlipsOf(frames, true); // complete, so an interrupted flip never leaves a frame frozen mid-size (2026-12-01)
       // Measure the featured-photo layout, excluding the introduction and thumbnail strip.
       select(0, false);
       const photo = frames[0];
@@ -468,7 +468,7 @@ mm.add('(min-width: 64rem) and (min-height: 48rem) and (prefers-reduced-motion: 
   ScrollTrigger.refresh();
   return () => {
     story.kill();
-    Flip.killFlipsOf(frames);
+    Flip.killFlipsOf(frames, true); // complete, so an interrupted flip never leaves a frame frozen mid-size (2026-12-01)
     gsap.set(frames, { clearProps: 'all' });
     section.classList.remove('is-story');
     gallery.classList.remove('is-focused');

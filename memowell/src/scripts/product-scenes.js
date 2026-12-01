@@ -31,9 +31,12 @@ mm.add(MQ.motion, () => {
 
   // Replays on every entry, from either direction; back to the start only once fully off screen, so it never
   // resets in view.
+  // The entrance waits until the bottle image is ready (2026-12-01: on a first, uncached visit the lazily loaded bottle
+  // arrived after its rise had already played, so the motion seemed not to run).
+  const ready = bottle && !bottle.complete ? (bottle.decode?.() ?? Promise.resolve()).catch(() => {}) : Promise.resolve();
   const replay = (tl, trigger, start, end) => ScrollTrigger.create({
     trigger, start, end,
-    onEnter: () => tl.restart(), onEnterBack: () => tl.restart(),
+    onEnter: () => ready.then(() => tl.restart()), onEnterBack: () => ready.then(() => tl.restart()),
     onLeave: () => tl.pause(0), onLeaveBack: () => tl.pause(0),
   });
 

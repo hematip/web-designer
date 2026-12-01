@@ -49,7 +49,9 @@ const wherePhoto = photoOf(locale, 'home', 'doctor');
 // walk (past mid-life), the planner at home (relatives and carers), the follow-up appointment (MCI), the pharmacy
 // conversation (living with Alzheimer's).
 const whoPhotos = [
-  photoOf(locale, 'memowell', 'directions'),
+  // 2026-12-01: the terrace lunch by name (the product page's "How to take it" photo is now the packshot, which put a
+  // bottle in the "people who value memory" frame).
+  { src: '/img/photos/wellness-lunch', width: 2000, height: 1328, widths: [640, 1024, 1600, 2000], alt: '' },
   photoOf(locale, 'memory-health', 'intro'),
   { src: '/img/photos/caregiver-planner', width: 1600, height: 2000, widths: [640, 1024, 1600], alt: '' },
   photoOf(locale, 'who-its-for', 'intro'),

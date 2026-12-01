@@ -122,7 +122,7 @@ const caps = [
               <span class="formula__cap-float" data-formula-float><Capsule id={`formula-cap-${i}`} look="round" /></span>
             </span>
           ))}
-          <img class="formula__bottle" data-formula-bottle src="/img/bottle-560.webp" srcset="/img/bottle-360.webp 360w, /img/bottle-560.webp 560w, /img/bottle-820.webp 820w" sizes="(min-width: 56.25rem) 220px, 40vw" width="895" height="1713" alt="" loading="lazy" decoding="async" />
+          <img class="formula__bottle" data-formula-bottle src="/img/bottle-560.webp" srcset="/img/bottle-360.webp 360w, /img/bottle-560.webp 560w, /img/bottle-820.webp 820w" sizes="(min-width: 56.25rem) 220px, 40vw" width="895" height="1713" alt="" loading="eager" decoding="async" />
         </div>
         <ul class="formula__list" role="list">
           {ingredients.map((it: any, i: number) => (
