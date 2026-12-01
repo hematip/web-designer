@@ -55,20 +55,23 @@ const stageOf = (g: any) => g.eyebrow || g.heading;
   </div>
 
   {closing && (
-    <section class="wf-close" id={closing.id} aria-labelledby="wf-close-title">
-      <div class="wrap">
-        <div class="wf-close__panel" data-wf-frame data-text-motion="off">
-          {closing.figure && (
-            <p class="wf-close__figure" aria-hidden="true">
-              <span class="wf-close__num">{closing.figure}</span>
-              {closing.figure_label && <span class="wf-close__unit">{closing.figure_label}</span>}
-            </p>
-          )}
-          <div class="wf-close__copy">
-            <h2 id="wf-close-title" class="wf-close__title">{closing.heading}</h2>
-            <div class="prose wf-close__prose" set:html={md(closing.body)} />
-            <Sources dois={closing.sources} locale={locale} />
-          </div>
+    <!-- The closing (redesign 2026-12-01, client: different from the cards above, and "86 billion" in motion): a full
+         deep-navy band, not a card. A quiet field of small points (the neurons) fills it; "86 billion" counts up from
+         zero and "billion" rises after it when the band arrives. The figure and the field are decorative (aria-hidden):
+         the approved text carries the fact. Reduced motion and no-JS: the resolved figure and a still field. -->
+    <section class="wf-close is-dark" id={closing.id} aria-labelledby="wf-close-title" data-wf-close data-text-motion="off">
+      <canvas class="wf-close__field" aria-hidden="true" data-wf-field></canvas>
+      <div class="wrap wf-close__inner">
+        {closing.figure && (
+          <p class="wf-close__figure" aria-hidden="true">
+            <span class="wf-close__num"><span class="wf-close__count" data-wf-count>{closing.figure.split(' ')[0]}</span>{' '}<span class="wf-close__word-mask"><span class="wf-close__word" data-wf-word>{closing.figure.split(' ').slice(1).join(' ')}</span></span></span>
+            {closing.figure_label && <span class="wf-close__unit" data-wf-unit>{closing.figure_label}</span>}
+          </p>
+        )}
+        <div class="wf-close__copy" data-wf-close-copy>
+          <h2 id="wf-close-title" class="wf-close__title">{closing.heading}</h2>
+          <div class="prose wf-close__prose" set:html={md(closing.body)} />
+          <Sources dois={closing.sources} locale={locale} class="wf-close__sources" />
         </div>
       </div>
     </section>
@@ -111,22 +114,31 @@ const stageOf = (g: any) => g.eyebrow || g.heading;
   :global([dir='rtl']) .wf-card__prose :global(ul li) { padding: 0.8rem 2.25rem 0.8rem 1rem; }
   .wf-card :global(.wf-card__sources) { margin: 0; padding-block-start: var(--s-2); border-block-start: 1px solid var(--line); font-size: 0.875rem; }
 
-  /* ---- Closing: a pale panel, the figure beside the question ---- */
-  .wf-close { padding-block: clamp(3.5rem, 7vw, 6rem) 0; }
-  .wf-close__panel {
-    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-3); align-items: start;
-    padding: clamp(2rem, 1.5rem + 3vw, 4rem); border-radius: var(--r-l); border-start-start-radius: clamp(3rem, 7vw, 6rem);
-    background: linear-gradient(150deg, var(--sky) 0%, var(--paper-2) 70%);
+  /* ---- Closing: a full deep-navy band with a field of points, the figure large on the start side ---- */
+  .wf-close {
+    position: relative; isolation: isolate; overflow: hidden; margin-block-start: clamp(4rem, 8vw, 7rem);
+    padding-block: clamp(5rem, 10vw, 9rem); color: var(--on-dark-soft);
+    background: radial-gradient(70% 90% at 12% 40%, rgba(6, 178, 200, 0.18), transparent 60%), var(--brand-gradient-diag);
+    border-radius: clamp(3rem, 8vw, 7rem) clamp(3rem, 8vw, 7rem) 0 0;
   }
-  .wf-close__figure { grid-column: 1 / span 5; margin: 0; display: grid; gap: 0.35rem; }
-  .wf-close__num { font: 700 clamp(3rem, 1.6rem + 4.5vw, 6rem)/0.95 var(--font-display); letter-spacing: -0.045em; color: var(--blue); white-space: nowrap; }
-  .wf-close__unit { font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan-ink); }
+  .wf-close__field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+  .wf-close__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-5); align-items: center; }
+  .wf-close__figure { grid-column: 1 / span 6; margin: 0; display: grid; gap: 0.75rem; }
+  .wf-close__num { display: block; font: 700 clamp(4rem, 1.5rem + 8.5vw, 10.5rem)/0.88 var(--font-display); letter-spacing: -0.05em; color: #fff; white-space: nowrap; }
+  .wf-close__count { display: inline-block; min-width: 1.15em; color: var(--cyan); font-variant-numeric: tabular-nums; }
+  .wf-close__word-mask { display: inline-block; overflow: clip; vertical-align: bottom; padding-block-end: 0.06em; }
+  .wf-close__word { display: inline-block; }
+  .wf-close__unit { font: 700 0.875rem/1.3 var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--cyan-stripe); }
   :global([dir='rtl']) .wf-close__unit { letter-spacing: 0; text-transform: none; }
-  .wf-close__copy { grid-column: 7 / span 6; display: grid; gap: var(--s-3); justify-items: start; min-width: 0; }
-  .wf-close__title { margin: 0; max-width: 20ch; font: 700 clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
-  .wf-close__prose { max-width: 38rem; font-size: 1.0625rem; line-height: 1.7; color: var(--ink-soft); }
+  :global([dir='rtl']) .wf-close__num { direction: ltr; text-align: right; }
+  :global([dir='rtl']) .wf-close__figure { justify-items: end; }
+  .wf-close__copy { grid-column: 8 / span 5; display: grid; gap: var(--s-3); justify-items: start; min-width: 0; }
+  .wf-close__title { margin: 0; max-width: 20ch; font: 700 clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -0.025em; color: #fff; text-wrap: balance; }
+  .wf-close__prose { font-size: 1.0625rem; line-height: 1.7; color: var(--on-dark-soft); }
   .wf-close__prose :global(p) { margin: 0; }
   .wf-close__prose :global(p + p) { margin-block-start: 1.1em; }
+  .wf-close__prose :global(em) { color: #fff; }
+  .wf-close :global(.wf-close__sources) { margin: 0; padding-block-start: var(--s-2); border-block-start: 1px solid rgba(255, 255, 255, 0.16); font-size: 0.875rem; }
 
   /* ---- Narrower screens: photograph above the text ---- */
   @media (max-width: 63.99rem) {
@@ -134,6 +146,7 @@ const stageOf = (g: any) => g.eyebrow || g.heading;
     .wf-card--flip .wf-card__media { order: 0; }
     .wf-card__media { min-height: 0; aspect-ratio: 16 / 10; }
     .wf-close__figure, .wf-close__copy { grid-column: 1 / -1; }
+    .wf-close__num { white-space: normal; }
   }
   @media (max-width: 47.99rem) {
     .wf-card__media { aspect-ratio: 4 / 3; }
