@@ -7,7 +7,7 @@ sections:
   - id: intro
     heading: "Who can benefit from taking Memowell®?"
     body: |-
-      Five situations come up repeatedly in research on memory. Reading your own situation into one of them is not a diagnosis — that conversation belongs with a doctor.
+      Five groups of people for whom the research on Memowell® is relevant, from those who simply value their memory to people living with Alzheimer's disease. Find yours, then talk it over with your doctor.
     # Illustrative photography (AI-generated, Kondor Brain + Higgsfield). Needs client approval: see README.
     photo:
       src: "/img/photos/patient-routine"

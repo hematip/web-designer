@@ -1138,3 +1138,15 @@ Both builds and both copy checks pass.
 - **2026-12-01 (client: the /memowell hero intro is too long).** The intro keeps two approved sentences: "Memowell® is a dietary supplement for memory and cognitive health." and "It is a supplement, not a medicine, and it is not a substitute for anything your doctor has prescribed." The bottle and licence sentences are dropped from the hero, since "Where to find Memowell®" gives both (90 vegetarian capsules, NPN 80107357). The "not a medicine" sentence stays: it appears nowhere else on the page. Client to confirm. Both builds and both copy checks pass.
 
 - **2026-12-01 (client: shorten the other heroes too).** Hero intros cut to their first approved sentence(s), no new wording: Who it's for keeps "Five situations… — that conversation belongs with a doctor." (drops "But it will tell you whether the research is relevant to you at all."); About keeps "Kondor Pharma is a Canadian company working on boswellic acid formulations." (K-Vie™ and NPN are given lower on the page); Science keeps the composition sentence (drops "Licensed in Canada under NPN 80107357.", given in the composition and summary); Memory health keeps "Articles on memory, cognition and the research behind them." (drops the review and sourcing sentence; each article shows its review and sources). Recorded in the brief; client to confirm. Both builds and both copy checks pass.
+
+## 2026-12-01 — Hero descriptions rewritten (client: review as a UX copywriter)
+
+Each hero now answers the visitor's first question — what this page is, for whom, and what they will find — in one or two sentences, from facts already approved on the site; safety messages are kept; no banned words. Needs client / scientific-officer approval (recorded in the brief).
+
+- **/memowell:** "Memowell® is a dietary supplement for memory and cognitive health, not a medicine. See what is inside each capsule, how to take it and what to check before you start." (keeps the "not a medicine" message; names the page's three sections)
+- **/who-its-for:** "Five groups of people for whom the research on Memowell® is relevant, from those who simply value their memory to people living with Alzheimer's disease. Find yours, then talk it over with your doctor." (the range of the five groups; the doctor step replaces "not a diagnosis")
+- **/science:** "Study designs, results, composition and administration of Memowell®, with their published sources. Written for doctors, pharmacists and dietitians." (says who it is for, now that the notice is gone)
+- **/memory-health:** "Plain-language articles on memory, Alzheimer's disease, inflammation and caring for someone with memory loss, each with its sources." (the four categories)
+- **/about:** "Kondor Pharma is the Canadian company that developed K-Vie™ and makes Memowell®. Find where Memowell® is sold, how to become a partner and how to get in touch." (the page's three sections)
+
+Both builds and both copy checks pass.

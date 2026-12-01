@@ -7,7 +7,7 @@ sections:
   - id: intro
     heading: "The company behind Memowell®"
     body: |-
-      Kondor Pharma is a Canadian company working on boswellic acid formulations.
+      Kondor Pharma is the Canadian company that developed K-Vie™ and makes Memowell®. Find where Memowell® is sold, how to become a partner and how to get in touch.
     actions:
       - { label: "Visit kondorpharma.com", href: "https://kondorpharma.com", external: true }
   - id: products

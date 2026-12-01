@@ -6,7 +6,7 @@ sections:
   - id: intro
     heading: "Memory health"
     body: |-
-      Articles on memory, cognition and the research behind them.
+      Plain-language articles on memory, Alzheimer's disease, inflammation and caring for someone with memory loss, each with its sources.
     categories_label: "Categories"
     # Illustrative photography (AI-generated, Kondor Brain + Higgsfield). Needs client approval: see README.
     photo:

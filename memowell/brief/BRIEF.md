@@ -470,9 +470,9 @@ Meta description: `Memowell® is a dietary supplement containing K-Vie™ boswel
 **1. Introduction**
 > # What Memowell® is
 >
-> Memowell® is a dietary supplement for memory and cognitive health.
->
-> It is a supplement, not a medicine, and it is not a substitute for anything your doctor has prescribed.
+> Memowell® is a dietary supplement for memory and cognitive health, not a medicine. See what is inside each capsule, how to take it and what to check before you start.
+
+*Note (2026-12-01, UX copy review):* new hero description, written from approved facts on the site (replaces the earlier intro). Needs client / scientific-officer approval.
 
 *Note (2026-12-01, client):* the hero intro is shortened to this sentence and the next; the former sentences "One bottle holds 90 vegetarian capsules. It is made by Kondor Pharma in Canada, where it is licensed under natural product number NPN 80107357." are dropped here, as "Where to find Memowell®" gives both facts. Client to confirm.
 
@@ -604,7 +604,9 @@ Meta description: `Who Memowell® is for, in the five groups from Kondor Pharma'
 **Introduction**
 > # Who can benefit from taking Memowell®?
 >
-> Five situations come up repeatedly in research on memory. Reading your own situation into one of them is not a diagnosis — that conversation belongs with a doctor.
+> Five groups of people for whom the research on Memowell® is relevant, from those who simply value their memory to people living with Alzheimer's disease. Find yours, then talk it over with your doctor.
+
+*Note (2026-12-01, UX copy review):* new hero description, written from approved facts on the site (replaces the earlier intro). Needs client / scientific-officer approval.
 
 *Note (2026-12-01, client):* hero intro shortened; dropped here: "But it will tell you whether the research is relevant to you at all." Client to confirm.
 
@@ -741,7 +743,9 @@ Meta description: `Study designs, results, composition and cautions for Memowell
 *Note (2026-12-01, client):* the entrance notice ("This section is written for healthcare professionals. It assumes clinical vocabulary and reports findings at the level of the published papers.") and the photograph under the head are removed.
 > # Memowell® for healthcare professionals
 >
-> Memowell® is a dietary supplement containing K-Vie™, a micronized microcrystalline *Boswellia* extract standardised to 40% boswellic acids.
+> Study designs, results, composition and administration of Memowell®, with their published sources. Written for doctors, pharmacists and dietitians.
+
+*Note (2026-12-01, UX copy review):* new hero description, written from approved facts on the site (replaces the earlier intro). Needs client / scientific-officer approval.
 
 *Note (2026-12-01, client):* hero intro shortened; dropped here: "Licensed in Canada under NPN 80107357." Client to confirm.
 
@@ -878,7 +882,9 @@ Meta description: `Plain-language articles on memory, mild cognitive impairment,
 **Index page**
 > # Memory health
 >
-> Articles on memory, cognition and the research behind them.
+> Plain-language articles on memory, Alzheimer's disease, inflammation and caring for someone with memory loss, each with its sources.
+
+*Note (2026-12-01, UX copy review):* new hero description, written from approved facts on the site (replaces the earlier intro). Needs client / scientific-officer approval.
 
 *Note (2026-12-01, client):* hero intro shortened; dropped here: "Written in plain language, reviewed by Kondor Pharma scientific affairs before publication, and sourced." Client to confirm.
 >
@@ -915,7 +921,9 @@ The index has pagination.
 Meta title: `Kondor Pharma, the company behind Memowell®`
 > # The company behind Memowell®
 >
-> Kondor Pharma is a Canadian company working on boswellic acid formulations.
+> Kondor Pharma is the Canadian company that developed K-Vie™ and makes Memowell®. Find where Memowell® is sold, how to become a partner and how to get in touch.
+
+*Note (2026-12-01, UX copy review):* new hero description, written from approved facts on the site (replaces the earlier intro). Needs client / scientific-officer approval.
 
 *Note (2026-12-01, client):* hero intro shortened; dropped here: "It developed K-Vie™, the micronized microcrystalline extract used in Memowell®, and manufactures Memowell® in Canada under NPN 80107357." Client to confirm.
 >
