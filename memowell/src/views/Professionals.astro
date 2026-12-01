@@ -24,7 +24,7 @@ const entrance = s('entrance'), evidenceIntro = s('evidence-intro'), studies = s
 // Composition as a sheet: each "**Label:** value" paragraph becomes a row; the closing paragraph stays a note.
 const sheet = String(composition.body ?? '').split(/\n\s*\n/).map((p: string) => {
   const m = p.match(/^\*\*(.+?)\*\*:?\s*([\s\S]*)$/);
-  return m ? { label: m[1].replace(/:$/, ''), value: m[2] } : { label: '', value: p };
+  return m ? { label: m[1].replace(/:$/, ''), colon: /:$/.test(m[1]), value: m[2] } : { label: '', colon: false, value: p };
 });
 const rows = sheet.filter((r: any) => r.label);
 const sheetNote = sheet.filter((r: any) => !r.label).map((r: any) => r.value).join(' ');
@@ -116,7 +116,7 @@ const pw = mechanism?.pathway ?? null;
         <div class="dx-main">
           <h2 id="comp-title" class="dx-title">{composition.heading}</h2>
           <dl class="dx-sheet">
-            {rows.map((r: any) => (<div class="dx-sheet__row" data-dx-row><dt set:html={mdInline(r.label)} /><dd set:html={mdInline(r.value)} /></div>))}
+            {rows.map((r: any) => (<div class="dx-sheet__row" data-dx-row><dt><span set:html={mdInline(r.label)} />{r.colon && <span class="dx-sheet__colon">:</span>}</dt><dd set:html={mdInline(r.value)} /></div>))}
           </dl>
           {sheetNote && <p class="dx-sheet__note" set:html={mdInline(sheetNote)} />}
         </div>
@@ -270,6 +270,8 @@ const pw = mechanism?.pathway ?? null;
   .dx-sheet__row:first-child { border-block-start: 0; }
   .dx-sheet dt { font: 700 0.8125rem/1.5 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
   :global([dir='rtl']) .dx-sheet dt { letter-spacing: 0; text-transform: none; }
+  /* The approved text keeps its colon ("Active: …"), hidden in the sheet layout. */
+  .dx-sheet__colon { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .dx-sheet dd { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--ink-soft); }
   .dx-sheet__note { margin: 0; font-size: 0.9375rem; color: var(--ink-soft); font-style: italic; }
 
