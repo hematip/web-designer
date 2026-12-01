@@ -58,9 +58,9 @@ contact:
 # without JavaScript, get this market's listing. The others stay under "Buying from another country?".
 default_market: "AE"
 
-# Amazon listings (found 2026-11-22 from the public listings; the client confirms they are the official ones).
+# Amazon listings (labels "Buy on Amazon.…" as on the product page and the home, client 2026-12-01; found 2026-11-22 from the public listings; the client confirms they are the official ones).
 amazon_urls:
-  - { label: "Memowell® on Amazon.ca", url: "https://www.amazon.ca/dp/B09FYCHR47" }
-  - { label: "Memowell® on Amazon.com", url: "https://www.amazon.com/dp/B08T21L6MT" }
+  - { label: "Buy on Amazon.ca", url: "https://www.amazon.ca/dp/B09FYCHR47" }
+  - { label: "Buy on Amazon.com", url: "https://www.amazon.com/dp/B08T21L6MT" }
   # Client answers 2026-11-30, item 18.
-  - { label: "Memowell® on Amazon.ae", url: "https://www.amazon.ae/Memowell-Brain-Supplement-Advanced-Concentration/dp/B08T21L6MT" }
+  - { label: "Buy on Amazon.ae", url: "https://www.amazon.ae/Memowell-Brain-Supplement-Advanced-Concentration/dp/B08T21L6MT" }
