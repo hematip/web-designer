@@ -1236,4 +1236,5 @@ Both builds and both copy checks pass.
 
 **Client.** The partners photograph's heavy shadow looked generic, "AI-like". **Now.** The shared Photo component has no shadow in any variant (portrait: About partners and two on the home page; card: two on /memowell; wide: unused). A photograph sits flat on the page, defined by its own edge and corner radius.
 - **2026-12-01 (client: "fix them").** Buttons are flat across the site: no drop shadow and no hover lift; hover changes colour only (the rolling label and arrow nudge stay). On About the office cards, the contact desk and its tab ink lose their shadows too; the cards keep their 1px line. The floating header bar and its menu keep their shadow (it separates them from the page beneath).
+- **2026-12-01 (client).** The preview-only "market registration status" pending note removed from the availability row; the gap stays in brief Part 9.
 
