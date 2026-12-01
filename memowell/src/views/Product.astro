@@ -152,7 +152,7 @@ const caps = [
            reaches it and the words brighten as they are read. Reduced motion and no-JS: the resolved sheet. -->
       {composition.gluten && (
         <section class="gluten" id="gluten-free" aria-labelledby="gluten-title" data-gluten>
-          <div class="gluten__sheet" data-gluten-sheet>
+          <div class="gluten__sheet to-bar" data-gluten-sheet>
             <h2 id="gluten-title" class="gluten__title" data-text-motion="off" data-gluten-title set:html={glutenTitleHtml} />
             <ol class="gluten__beats" role="list" data-gluten-beats>
               {glutenBeats.map((beat, i) => (
@@ -277,7 +277,7 @@ const caps = [
        the summary card's own row label. Reduced motion and no-JS: every part ticked, every question at full strength. -->
   <section class="summary" id="summary" aria-labelledby="summary-title" data-summary>
     <div class="wrap">
-      <div class="ed-panel is-dark sum__panel">
+      <div class="ed-panel is-dark sum__panel to-bar">
         <div class="sum__pattern" aria-hidden="true"><svg viewBox="0 0 440 330" focusable="false"><defs><pattern id="sum-stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.2" height="9" fill="var(--cyan-stripe)" /></pattern></defs><path fill="url(#sum-stripes)" d="M152 64C210 22 318 14 372 58C426 102 412 182 372 236C332 290 258 318 184 296C110 274 60 230 54 178C48 126 94 106 152 64Z" /></svg></div>
         <div class="sum__copy">
           <h2 id="summary-title" class="ed-title" data-split>{summary.heading}</h2>

@@ -18,7 +18,7 @@ const photo = { src: band.photo?.src ?? '/img/photos/pro-reading', focus: band.p
 ---
 <aside class="pro-band" id={id} aria-label={lead}>
   <div class="wrap">
-    <div class="pro-band__card" data-reveal>
+    <div class="pro-band__card to-bar" data-reveal>
       <img class="pro-band__photo" src={photo.src + '-1600.webp'} srcset={`${photo.src}-1024.webp 1024w, ${photo.src}-1600.webp 1600w, ${photo.src}-2400.webp 2400w`} sizes="(min-width: 90rem) 1280px, 94vw" width="2400" height="1340" alt="" loading="lazy" decoding="async" style={`object-position: ${photo.focus}`} />
       <div class="pro-band__copy">
         <p class="pro-band__lead">{lead}</p>
