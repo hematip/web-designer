@@ -8,7 +8,7 @@ sections:
     # clinical vocabulary and reports findings at the level of the published papers."
     heading: "Memowell® for healthcare professionals"
     body: |-
-      Memowell® is a dietary supplement containing K-Vie™, a micronized microcrystalline *Boswellia* extract standardised to 40% boswellic acids. Licensed in Canada under NPN 80107357.
+      Memowell® is a dietary supplement containing K-Vie™, a micronized microcrystalline *Boswellia* extract standardised to 40% boswellic acids.
     # Illustrative photography (AI-generated, Kondor Brain + Higgsfield). Needs client approval: see README.
     photo:
       src: "/img/photos/hcp-evidence"

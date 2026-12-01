@@ -6,7 +6,7 @@ sections:
   - id: intro
     heading: "Memory health"
     body: |-
-      Articles on memory, cognition and the research behind them. Written in plain language, reviewed by Kondor Pharma scientific affairs before publication, and sourced.
+      Articles on memory, cognition and the research behind them.
     categories_label: "Categories"
     # Illustrative photography (AI-generated, Kondor Brain + Higgsfield). Needs client approval: see README.
     photo:

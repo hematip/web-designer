@@ -604,7 +604,9 @@ Meta description: `Who Memowell® is for, in the five groups from Kondor Pharma'
 **Introduction**
 > # Who can benefit from taking Memowell®?
 >
-> Five situations come up repeatedly in research on memory. Reading your own situation into one of them is not a diagnosis — that conversation belongs with a doctor. But it will tell you whether the research is relevant to you at all.
+> Five situations come up repeatedly in research on memory. Reading your own situation into one of them is not a diagnosis — that conversation belongs with a doctor.
+
+*Note (2026-12-01, client):* hero intro shortened; dropped here: "But it will tell you whether the research is relevant to you at all." Client to confirm.
 
 **Five groups, in the order of the client's product document**
 > ## People who value better memory and the regulation of neuroinflammation
@@ -739,7 +741,9 @@ Meta description: `Study designs, results, composition and cautions for Memowell
 *Note (2026-12-01, client):* the entrance notice ("This section is written for healthcare professionals. It assumes clinical vocabulary and reports findings at the level of the published papers.") and the photograph under the head are removed.
 > # Memowell® for healthcare professionals
 >
-> Memowell® is a dietary supplement containing K-Vie™, a micronized microcrystalline *Boswellia* extract standardised to 40% boswellic acids. Licensed in Canada under NPN 80107357.
+> Memowell® is a dietary supplement containing K-Vie™, a micronized microcrystalline *Boswellia* extract standardised to 40% boswellic acids.
+
+*Note (2026-12-01, client):* hero intro shortened; dropped here: "Licensed in Canada under NPN 80107357." Client to confirm.
 
 **Evidence introduction** (client document, section «شواهد علمی», as written — 2026-11-21)
 > ## Is there reliable scientific evidence for the performance and effect of Memowell®?
@@ -874,7 +878,9 @@ Meta description: `Plain-language articles on memory, mild cognitive impairment,
 **Index page**
 > # Memory health
 >
-> Articles on memory, cognition and the research behind them. Written in plain language, reviewed by Kondor Pharma scientific affairs before publication, and sourced.
+> Articles on memory, cognition and the research behind them.
+
+*Note (2026-12-01, client):* hero intro shortened; dropped here: "Written in plain language, reviewed by Kondor Pharma scientific affairs before publication, and sourced." Client to confirm.
 >
 > Categories: Memory health · Alzheimer's disease and MCI · Inflammation and the nervous system · For caregivers
 
@@ -909,7 +915,9 @@ The index has pagination.
 Meta title: `Kondor Pharma, the company behind Memowell®`
 > # The company behind Memowell®
 >
-> Kondor Pharma is a Canadian company working on boswellic acid formulations. It developed K-Vie™, the micronized microcrystalline extract used in Memowell®, and manufactures Memowell® in Canada under NPN 80107357.
+> Kondor Pharma is a Canadian company working on boswellic acid formulations.
+
+*Note (2026-12-01, client):* hero intro shortened; dropped here: "It developed K-Vie™, the micronized microcrystalline extract used in Memowell®, and manufactures Memowell® in Canada under NPN 80107357." Client to confirm.
 >
 > [Visit kondorpharma.com]
 >
