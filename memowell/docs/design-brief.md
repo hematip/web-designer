@@ -1094,3 +1094,5 @@ The client asked for the composition section to follow the VitaBoost "Inside eve
 - **2026-12-01 (client).** "What's inside": the bottle rises a little sooner after the stage enters (0.3 s, was 0.6 s); the capsules slide out 0.4 s later as before (0.7 s, was 1.0 s). Both builds and both copy checks pass.
 
 - **2026-12-01 (client: "the other pages' heads like this one").** The quieter stripe field of the /memowell head is now the shared value for every page head (Who benefits, Science, Memory health, About, legal pages and article heads): `.aurora::before` at opacity 0.2 (was 0.32) with `saturate(0.35)`. The product-only override is removed. The home hero keeps no stripe field, as before. Both builds and both copy checks pass.
+
+- **2026-12-01 (client: "why does the Science head have a bubble? remove it").** The faint white label shape that the shared page head drew on its far side when there was no photograph (Science, Privacy, Terms) is removed from `PageHead`; those heads now carry only the stripe field, like the others. Both builds and both copy checks pass.
