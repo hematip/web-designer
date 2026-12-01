@@ -48,8 +48,9 @@ mm.add(MQ.motion, () => {
   // The entries lead; the bottle follows a beat later, once the stage is well on screen (client 2026-11-29: the
   // bottle appears with more delay), and the capsules come out from behind it as it settles.
   rows.forEach((row, r) => tl.from(row, { opacity: 0, y: 50, duration: 1.1, ease, stagger: 0.06 }, r * 0.16));
-  tl.from(bottle, { opacity: 0, y: wide ? 300 : 160, duration: 1.5, ease }, 0.6)
-    .from(caps, { opacity: 0, x: (i, el) => inward(el), duration: 1.3, ease, stagger: 0.07 }, 1.0);
+  // 2026-12-01 (client): the bottle comes up a little sooner (0.3 s, was 0.6 s); the capsules follow it as before.
+  tl.from(bottle, { opacity: 0, y: wide ? 300 : 160, duration: 1.5, ease }, 0.3)
+    .from(caps, { opacity: 0, x: (i, el) => inward(el), duration: 1.3, ease, stagger: 0.07 }, 0.7);
   const formulaST = replay(tl, formula, wide ? 'top 75%' : 'top 85%', 'bottom top');
 
   const float = floats.map((el, i) => gsap.to(el, { y: i % 2 ? 7 : -7, rotation: i % 2 ? -2 : 2, duration: 3.2 + i * 0.45, ease: 'sine.inOut', yoyo: true, repeat: -1 }));

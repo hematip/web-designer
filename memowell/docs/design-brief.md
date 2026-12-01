@@ -1090,3 +1090,5 @@ The client asked for the composition section to follow the VitaBoost "Inside eve
 - **2026-12-01 (client: "remove the gradients behind the product").** The two soft lights inside the /memowell head's glass frame (the label's white and cyan shapes, blurred and blended as light) are removed; the clear glass frame and the official bottle with its shadow stay. Checked at 1440; both builds and both copy checks pass.
 
 - **2026-12-01 (client, after reviewing a trial).** /memowell head: the glass frame behind the bottle is removed (the bottle stands on the head's gradient with its own shadow, a little larger: 52% of the stage, from 46%), and the stripe field is quieter on this head — opacity 0.2 (shared value 0.32) and desaturated (`saturate(0.35)`), so the stripes read as a pale blue-grey rather than cyan. Other heads unchanged. Both builds and both copy checks pass.
+
+- **2026-12-01 (client).** "What's inside": the bottle rises a little sooner after the stage enters (0.3 s, was 0.6 s); the capsules slide out 0.4 s later as before (0.7 s, was 1.0 s). Both builds and both copy checks pass.
