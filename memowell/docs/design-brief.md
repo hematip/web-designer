@@ -1199,3 +1199,21 @@ Both builds and both copy checks pass.
 4. **The contact desk.** One card with three tabs (General questions · Scientific enquiries — healthcare professionals · Distribution and partnership) and a navy ink that slides to the chosen tab; the form changes in place and fades in. Arrow keys move between tabs (mirrored in RTL), Home/End jump; any link to #general, #scientific or #partnership (and arriving with that hash) opens the tab and brings the desk into view. Without JavaScript all three forms stand in order. The social profiles sit under the intro.
 
 **Checked.** 1440, 390 and the Arabic RTL preview: route drawing (0 → 1 with the scroll), tabs by click, keyboard and deep links (partners button → partnership; /about#scientific), no console errors, no overflow. Fixed in review: in RTL "Kondor Pharma Inc." rendered ".Kondor Pharma Inc" (English names now keep their own direction); the Canada email wrapped mid-address (wider card). Both builds and both copy checks pass.
+
+## 2026-12-01 — About: the company chapters in Kondor Pharma's own identity; product packshots in the family (client)
+
+**Source.** The client's Kondor Pharma stationery presentation (kondor-stationery-presentation-V2.html, 33 steps): palette #134F94 blue and #55B947 leaf green, Prompt, the leaf-and-line signature ("Leaf and organic shapes merge into one flowing line — the line becomes the signature of the letterhead"), the Blue Wave, the frosted panel. Endorsed-brand rule: the company speaks in its own identity only where the page is about the company; the header, footer, buttons, partners sheet and contact desk stay on the Memowell® system.
+
+**Now.**
+- **The maker's signature (new, between the hero and the route; no new copy).** The Kondor Pharma mark (vector, taken from the presentation; `src/assets/brand/kondor-pharma-logo.svg`, also in `public/brand/`) between two line pairs, blue and green; each pair runs in from its edge and ends at the mark's side. With the scroll the lines draw in, the mark rises as they meet and the leaf settles last. Links to kondorpharma.com.
+- **The route.** Two lines, Kondor blue and leaf green (the green a beat behind), instead of one cyan line; Canada pin blue, UAE pin green; the heading in Prompt, Kondor blue; country labels in Prompt.
+- **The family (client: "put the product images in the buttons").** A Kondor-blue chapter with the Blue Wave at its foot (two translucent hills, white and green, with their crest lines; it rises with the scroll). Memowell®, Strowell and Genuwell are frosted panels, each with its packshot standing on its own tint and blob, the name in Prompt in the product colour, and a round arrow (external for kondorpharma.com). Hover: the bottle lifts and tilts, the blob turns, the arrow fills. On a phone each panel is a row (bottle beside the name).
+- **Packshots.** From the client's Memowell catalogue (pages 43–45, "Live well, stay well"), same render and angle for all three: `public/img/products/{memowell,strowell,genuwell}-pack.webp`. They are small (about 105 × 195 px), so they are shown near natural size; sharper masters are a gap (Part 9). Inflawell (page 46) is not shown: the client removed it on 2026-11-22.
+- **Prompt.** The SemiBold TTF embedded in the presentation (OFL 1.1; `public/fonts/prompt-600.ttf` with `PROMPT-LICENSE.txt`), declared only on the About page and used only for the company-chapter headings and product names; the Arabic page keeps IBM Plex Sans Arabic.
+
+**Not used (deliberately).** The Vertical Bar (clashes with the framed panels); the "Care you can trust, every day." sign line (not approved copy).
+
+**Checked.** 1440, 820, 390, reduced motion and the Arabic RTL preview: lines meeting the mark, route, family resolved and hover; Prompt loaded; no console errors, no overflow. Both builds and both copy checks pass.
+
+**Open.** The presentation names the UAE company "Kondor Medica Inc." (letterhead, envelope, business card), the site says "Kondor Medical" (kondor.ae): to confirm with the client.
+

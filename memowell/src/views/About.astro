@@ -1,8 +1,13 @@
 ---
 // About (redesign 2026-12-01, client: the combined direction). Four chapters, each in its own form:
+// 0. the maker's signature (Kondor Pharma identity, 2026-12-01) — the letterhead's two lines, blue and green, run in from
+//    either edge and meet in the Kondor Pharma mark. The company chapters (signature, route, family) speak in Kondor's
+//    own identity — its blue and leaf green, the Prompt typeface, the line and Blue Wave motifs; partners and the desk
+//    stay on the Memowell® system;
 // 1. the route — Kondor Pharma's two offices, Canada (made and licensed) and the UAE, joined by an arc that draws with the
 //    scroll, each end opening its office card; availability (other markets, Amazon) closes it;
-// 2. the family — Memowell®, Strowell and Genuwell as three marks, each in its colour family;
+// 2. the family — Memowell®, Strowell and Genuwell, each card carrying its own packshot (from the Kondor catalogue), as
+//    frosted panels over Kondor's Blue Wave;
 // 3. partners — the product as a short specification sheet beside the photograph, the catalogue, a way into the desk;
 // 4. the contact desk — one card, three routes as tabs; the form changes in place (all three stand without JS).
 // Copy unchanged; the office and market details come from Settings → contact and the availability page.
@@ -15,6 +20,7 @@ import Photo from '../components/Photo.astro';
 import Pending from '../components/Pending.astro';
 import ProBand from '../components/ProBand.astro';
 import Icon from '../components/Icon.astro';
+import kondorLogo from '../assets/brand/kondor-pharma-logo.svg?raw';
 import { getPage, getSite, section, md, mdInline, href, settings, photoOf, IS_PREVIEW } from '../lib/content.js';
 
 const { locale, routePath } = Astro.props;
@@ -42,6 +48,13 @@ const offices = c.offices ?? [];
 const social = c.social ?? [];
 const filled = offices.length > 0;
 const jumps = sections.length ? sections : [{ href: '#availability', label: 'Availability' }, { href: '#partners', label: 'Partners' }, { href: '#contact', label: 'Contact' }];
+// The family: Memowell® first (its own page), then the other Kondor Pharma products (kondorpharma.com). Packshots come
+// from the Kondor catalogue; a product without one shows its name alone.
+const packs: Record<string, { w: number; h: number }> = { memowell: { w: 106, h: 197 }, strowell: { w: 105, h: 194 }, genuwell: { w: 104, h: 193 } };
+const family = [
+  { id: 'memowell', name: 'Memowell®', href: href(locale, '/memowell'), external: false },
+  ...(products?.items ?? []).map((p: any) => ({ id: p.title.toLowerCase(), name: p.title, href: settings.kondor_url, external: true })),
+].map((f) => ({ ...f, pack: packs[f.id] ? { src: `/img/products/${f.id}-pack.webp`, ...packs[f.id] } : null }));
 const description = page.meta_description || contact?.meta_description || '';
 // Partners as a sheet: each "**Label:** value" paragraph becomes a row (the colon kept for the approved text).
 const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string) => {
@@ -57,21 +70,35 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
     </nav>
   </PageHead>
 
+  <!-- 0 · The maker's signature: Kondor Pharma's two letterhead lines run in from either edge and meet in its mark. -->
+  <div class="ab-maker k-chapter" data-maker>
+    <svg class="ab-maker__lines" viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-maker-lines>
+      <path class="k-line k-line--blue" d="M 0 292 C 210 300, 380 168, 600 160" pathLength="1" />
+      <path class="k-line k-line--green" d="M 0 46 C 230 26, 390 164, 600 160" pathLength="1" />
+    </svg>
+    <a class="ab-maker__mark" href={settings.kondor_url} rel="noopener" data-maker-mark set:html={kondorLogo} />
+    <svg class="ab-maker__lines" viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-maker-lines>
+      <path class="k-line k-line--blue" d="M 600 40 C 400 22, 230 154, 0 160" pathLength="1" />
+      <path class="k-line k-line--green" d="M 600 276 C 390 300, 220 166, 0 160" pathLength="1" />
+    </svg>
+  </div>
+
   {avail && (
     <!-- 1 · The route: the company's two offices, Canada (made and licensed) and the UAE, joined by an arc that draws with
          the scroll; each end opens its office card. Availability (other markets, Amazon) closes the section. -->
-    <section class="ab-route" id="availability" aria-labelledby="availability-title" data-text-motion="off">
+    <section class="ab-route k-chapter" id="availability" aria-labelledby="availability-title" data-text-motion="off">
       <div class="wrap">
         <div class="ab-head" data-ab-rise>
-          <h2 id="availability-title" class="ab-title" set:html={availIntro.heading.replace('Memowell®', '<span class="accent">Memowell®</span>')} />
+          <h2 id="availability-title" class="ab-title k-type" set:html={availIntro.heading.replace('Memowell®', '<span class="accent">Memowell®</span>')} />
           <div class="ab-lead" set:html={md(availIntro.body)} />
         </div>
 
         {filled && (
           <div class="route" data-route>
-            <svg class="route__arc" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <svg class="route__arc" data-route-line viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <path class="route__track" d="M 0 214 C 220 -60, 780 -60, 1000 214" />
-              <path class="route__line" d="M 0 214 C 220 -60, 780 -60, 1000 214" pathLength="1" data-route-line />
+              <path class="route__line route__line--green" d="M 0 214 C 300 -10, 700 -110, 1000 214" pathLength="1" />
+              <path class="route__line" d="M 0 214 C 220 -60, 780 -60, 1000 214" pathLength="1" />
             </svg>
             <div class="route__ends">
               {offices.slice(0, 2).map((o: any, i: number) => {
@@ -121,25 +148,34 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
     </section>
   )}
 
-  <!-- 2 · The family: Kondor Pharma's three products as three marks, each in its own colour family. -->
-  <section class="ab-family" id="products" aria-labelledby="other-title" data-text-motion="off">
+  <!-- 2 · The family: Kondor Pharma's products as frosted panels over its Blue Wave, each with its packshot. -->
+  <section class="ab-family k-chapter" id="products" aria-labelledby="other-title" data-text-motion="off">
+    <svg class="ab-family__waves" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-family-waves>
+      <defs>
+        <linearGradient id="kw-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+        <linearGradient id="kw-leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55B947" stop-opacity=".42" /><stop offset="1" stop-color="#55B947" stop-opacity="0" /></linearGradient>
+      </defs>
+      <path d="M 0 170 C 220 70, 430 60, 640 140 S 1060 250, 1440 110 V 280 H 0 Z" fill="url(#kw-sky)" />
+      <path d="M 0 230 C 300 220, 520 90, 820 120 S 1220 230, 1440 170 V 280 H 0 Z" fill="url(#kw-leaf)" />
+      <path class="ab-family__crest" d="M 0 170 C 220 70, 430 60, 640 140 S 1060 250, 1440 110" />
+      <path class="ab-family__crest ab-family__crest--leaf" d="M 0 230 C 300 220, 520 90, 820 120 S 1220 230, 1440 170" />
+    </svg>
     <div class="wrap">
       <div class="ab-head" data-ab-rise>
-        <h2 id="other-title" class="ab-title">{products.heading}</h2>
+        <h2 id="other-title" class="ab-title k-type">{products.heading}</h2>
         <div class="ab-lead" set:html={md(products.body)} />
       </div>
       <ul class="family" role="list">
-        <li class="family__item family__item--memowell" data-family>
-          <a class="family__link" href={href(locale, '/memowell')}>
-            <img class="family__logo" src="/brand/memowell-logo-colour-transparent.png" width="640" height="142" alt="Memowell®" />
-            <Icon name="arrow" class="family__go" />
-          </a>
-        </li>
-        {products.items.map((p: any) => (
-          <li class:list={['family__item', `family__item--${p.title.toLowerCase()}`]} data-family>
-            <a class="family__link" href={settings.kondor_url} rel="noopener">
-              <span class="family__name">{p.title}</span>
-              <Icon name="external" class="family__go" />
+        {family.map((f) => (
+          <li class:list={['family__item', `family__item--${f.id}`]} data-family>
+            <a class="family__link" href={f.href} {...(f.external ? { rel: 'noopener' } : {})}>
+              <span class="family__stage" aria-hidden="true">
+                {f.pack && <img class="family__pack" src={f.pack.src} width={f.pack.w} height={f.pack.h} alt="" loading="lazy" decoding="async" data-family-pack />}
+              </span>
+              <span class="family__foot">
+                <span class="family__name k-type">{f.name}</span>
+                <span class="family__go"><Icon name={f.external ? 'external' : 'arrow'} /></span>
+              </span>
             </a>
           </li>
         ))}
@@ -220,6 +256,25 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   .ab-lead { max-width: 40rem; font-size: var(--fs-lead); line-height: 1.55; color: var(--ink-soft); }
   .ab-lead :global(p) { margin: 0; }
 
+  /* ---- Kondor Pharma identity (company chapters only): its blue and leaf green, Prompt for headings ---- */
+  @font-face { font-family: 'Prompt'; src: url('/fonts/prompt-600.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+  .k-chapter { --k-blue: #134f94; --k-green: #55b947; --k-ink: #28303c; --font-k: 'Prompt', var(--font-display); }
+  .ab-title.k-type, .k-type { font-family: var(--font-k); font-weight: 600; letter-spacing: -0.015em; }
+  :global([lang='ar']) .k-type, :global([lang='ar']) .route__country { font-family: var(--font-arabic); letter-spacing: 0; }
+  .ab-route .ab-title { color: var(--k-blue); }
+
+  /* ---- 0 · The maker's signature ---- */
+  /* Two line pairs, one each side of the mark: each pair runs in from its edge and ends at the mark's side. */
+  .ab-maker { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: clamp(11rem, 7rem + 14vw, 20rem); overflow: hidden; background: var(--paper); }
+  .ab-maker__lines { display: block; width: 100%; height: 100%; overflow: visible; }
+  :global([dir='rtl']) .ab-maker__lines { transform: scaleX(-1); }
+  .k-line { fill: none; stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--draw, 1)); }
+  .k-line--blue { stroke: var(--k-blue); }
+  .k-line--green { stroke: var(--k-green); stroke-width: 2; }
+  .ab-maker__mark { position: relative; display: block; width: clamp(9.5rem, 6rem + 11vw, 17rem); padding-inline: clamp(0.75rem, 0.4rem + 1.2vw, 1.75rem); }
+  .ab-maker__mark :global(svg) { display: block; width: 100%; height: auto; overflow: visible; }
+  .ab-maker__mark:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
   /* ---- 1 · The route ---- */
   .ab-route { padding-block: clamp(4rem, 8vw, 7rem); scroll-margin-top: calc(var(--header-h) + 1rem); }
   .route { position: relative; }
@@ -228,13 +283,15 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   .route__arc { display: block; width: calc(50% + var(--route-gap) / 2); height: clamp(7rem, 14vw, 12rem); margin-inline: auto; overflow: visible; }
   :global([dir='rtl']) .route__arc { transform: scaleX(-1); }
   .route__track { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-  .route__line { fill: none; stroke: url(#none); stroke: var(--cyan); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--draw, 1)); }
+  .route__line { fill: none; stroke: var(--k-blue); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--draw, 1)); }
+  .route__line--green { stroke: var(--k-green); stroke-width: 2; stroke-dashoffset: calc(1 - var(--draw2, 1)); }
   .route__ends { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--route-gap); margin-block-start: -1.3rem; }
   .route__end { display: grid; justify-items: center; gap: 0.75rem; text-align: center; }
-  .route__pin { position: relative; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.5rem rgba(6, 178, 200, 0.14), inset 0 0 0 3px var(--cyan); }
-  .route__pin span { width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--navy); }
-  .route__end--b .route__pin span { background: var(--cyan); }
-  .route__country { margin: 0; font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan-ink); }
+  .route__pin { position: relative; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.5rem rgba(19, 79, 148, 0.1), inset 0 0 0 3px var(--k-blue); }
+  .route__pin span { width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--k-blue); }
+  .route__end--b .route__pin { box-shadow: 0 0 0 0.5rem rgba(85, 185, 71, 0.14), inset 0 0 0 3px var(--k-green); }
+  .route__end--b .route__pin span { background: var(--k-green); }
+  .route__country { margin: 0; font: 600 0.875rem/1.3 var(--font-k); letter-spacing: 0.16em; text-transform: uppercase; color: var(--k-blue); }
   :global([dir='rtl']) .route__country { letter-spacing: 0; text-transform: none; }
   .route__card { width: min(100%, 30rem); display: grid; gap: var(--s-3); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: var(--r-l); background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 40px 80px -56px rgba(27, 42, 90, 0.5); text-align: start; }
   .route__end--a .route__card { border-start-start-radius: clamp(2.5rem, 5vw, 4rem); }
@@ -256,21 +313,33 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   .ab-where__title { margin: 0; font: 700 1.375rem/1.2 var(--font-display); color: var(--ink); }
   .ab-where__lead { font: 600 clamp(1.125rem, 1rem + 0.5vw, 1.375rem)/1.4 var(--font-display) !important; color: var(--ink) !important; }
 
-  /* ---- 2 · The family ---- */
-  .ab-family { padding-block: clamp(4rem, 8vw, 7rem); background: var(--paper-2); }
+  /* ---- 2 · The family: frosted panels over the Blue Wave ---- */
+  .ab-family { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(4rem, 8vw, 7rem) clamp(7rem, 14vw, 12rem); background: var(--k-blue); color: #fff; }
+  .ab-family .ab-title { color: #fff; }
+  .ab-family .ab-lead { color: rgba(255, 255, 255, 0.8); }
+  .ab-family .ab-lead :global(a) { color: #fff; }
+  .ab-family__waves { position: absolute; z-index: -1; inset-inline: 0; bottom: 0; width: 100%; height: clamp(9rem, 22vw, 19rem); }
+  .ab-family__crest { fill: none; stroke: rgba(255, 255, 255, 0.4); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .ab-family__crest--leaf { stroke: var(--k-green); stroke-width: 2; }
   .family { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
-  .family__item { --c: var(--blue); --tint: var(--sky); }
-  .family__item--strowell { --c: #7a2fb3; --tint: #f1e8f8; }
-  .family__item--genuwell { --c: #1f7a44; --tint: #e5f3ea; }
-  .family__link { position: relative; display: grid; place-items: center; min-height: clamp(9rem, 14vw, 12rem); padding: var(--s-4); border-radius: var(--r-l); background: #fff; box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; overflow: hidden; isolation: isolate; transition: box-shadow 0.4s var(--ease-out), transform 0.4s var(--ease-out); }
-  .family__link::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--tint); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 0.5s var(--ease-out); }
-  .family__link:hover::before, .family__link:focus-visible::before { transform: scaleY(1); }
-  .family__link:hover, .family__link:focus-visible { box-shadow: inset 0 0 0 2px var(--c); transform: translateY(-3px); }
-  .family__link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  .family__logo { width: min(80%, 14rem); height: auto; }
-  .family__name { font: 700 clamp(2rem, 1.4rem + 2vw, 3rem)/1 var(--font-display); letter-spacing: -0.03em; color: var(--c); }
-  .family__link :global(.family__go) { position: absolute; inset-inline-end: 1rem; top: 1rem; width: 1.15rem; height: 1.15rem; color: var(--c); transition: transform 0.35s var(--ease-out); }
-  .family__link:hover :global(.family__go) { transform: translate(2px, -2px); }
+  .family__item { --c: #1c3f8f; --tint: #e4ecf8; }
+  .family__item--strowell { --c: #8c2a96; --tint: #f5e6f4; }
+  .family__item--genuwell { --c: #2d7f34; --tint: #e6f3e1; }
+  .family__link { display: grid; gap: var(--s-3); padding: clamp(0.75rem, 0.5rem + 0.8vw, 1.15rem); border-radius: var(--r-l); background: rgba(255, 255, 255, 0.9); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 34px 60px -40px rgba(6, 22, 60, 0.8); color: var(--k-ink); text-decoration: none; transition: box-shadow 0.4s var(--ease-out), transform 0.4s var(--ease-out), background-color 0.4s var(--ease-out); }
+  .family__link:hover, .family__link:focus-visible { background: #fff; box-shadow: inset 0 0 0 2px var(--c), 0 40px 70px -40px rgba(6, 22, 60, 0.9); transform: translateY(-4px); }
+  .family__link:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  /* The stage: the product's own tint, an organic blob in its colour behind the bottle, a soft floor shadow below it. */
+  .family__stage { --stage-h: clamp(11rem, 6rem + 9vw, 14.5rem); position: relative; isolation: isolate; display: grid; place-items: end center; height: var(--stage-h); padding-block-end: calc(var(--stage-h) * 0.1); border-radius: calc(var(--r-l) - 0.5rem); background: var(--tint); overflow: hidden; }
+  .family__stage::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 52%; width: 62%; aspect-ratio: 1.1; translate: -50% -50%; border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%; background: var(--c); opacity: 0.12; transition: scale 0.6s var(--ease-out), rotate 0.6s var(--ease-out); }
+  .family__stage::after { content: ''; position: absolute; z-index: -1; left: 50%; bottom: 10%; width: 42%; height: 7%; translate: -50% 50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(10, 25, 60, 0.28), transparent); }
+  .family__pack { position: relative; height: calc(var(--stage-h) * 0.8); width: auto; transform-origin: 50% 100%; transition: transform 0.55s var(--ease-out); }
+  .family__link:hover .family__pack, .family__link:focus-visible .family__pack { transform: translateY(-8px) rotate(-3deg); }
+  .family__link:hover .family__stage::before { scale: 1.12; rotate: 12deg; }
+  .family__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-width: 0; padding-inline: 0.35rem; }
+  .family__name { font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); line-height: 1; letter-spacing: -0.01em; color: var(--c); }
+  .family__go { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--c); color: var(--c); transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+  .family__go :global(svg) { width: 1.15rem; height: 1.15rem; }
+  .family__link:hover .family__go, .family__link:focus-visible .family__go { background: var(--c); color: #fff; }
 
   /* ---- 3 · Partners ---- */
   .ab-partners { padding-block: clamp(4rem, 8vw, 7rem); scroll-margin-top: calc(var(--header-h) + 1rem); }
@@ -315,9 +384,12 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
     .ab-partners__grid, .ab-desk__grid { grid-template-columns: 1fr; }
     .ab-desk__intro { position: static; }
     .ab-partners__photo { max-width: 30rem; }
-    .family { grid-template-columns: 1fr; }
   }
   @media (max-width: 47.99rem) {
+    .family { grid-template-columns: 1fr; }
+    .family__link { grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; }
+    .family__stage { --stage-h: 8.5rem; }
+    .family__name { font-size: 1.375rem; }
     .route__arc { display: none; }
     .route__ends { grid-template-columns: 1fr; margin-block-start: 0; row-gap: var(--s-5); }
     .ab-where { grid-template-columns: 1fr; }

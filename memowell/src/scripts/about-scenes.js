@@ -2,7 +2,8 @@
 // - Always (any motion setting): the contact desk becomes tabs — one route shown at a time, arrow keys move between
 //   tabs, and any link to #general, #scientific or #partnership (anywhere on the page or arriving with the URL) opens
 //   that tab and brings the desk into view. Without JavaScript all three forms stand in order.
-// - With motion: the route's arc draws with the scroll and each office end rises in as the line reaches it; section
+// - With motion: the maker's signature — Kondor Pharma's blue and green lines draw in from either edge with the scroll and
+//   meet in its mark, which rises in as they arrive (the leaf last); the route's two lines with the scroll and each office end rises in as the line reaches it; section
 //   heads and the availability row rise; the family marks step up; the partners photograph opens from its corner;
 //   switching tabs fades the new form in.
 import { gsap, ScrollTrigger, mm, MQ, getLenis } from './motion.js';
@@ -111,18 +112,49 @@ mm.add(MQ.motion, () => {
     };
     const set = (p) => {
       line?.style.setProperty('--draw', p.toFixed(4));
+      line?.style.setProperty('--draw2', Math.max(0, (p - 0.1) / 0.9).toFixed(4));
       show(0, p > 0.02);
       show(1, p > 0.92);
     };
     set(0);
     const st = ScrollTrigger.create({ trigger: route, start: 'top 80%', end: 'top 30%', scrub: 0.6, onUpdate: (self) => set(self.progress), onRefresh: (self) => set(self.progress) });
-    made.push([{ kill() {} }, st, ends, () => line?.style.removeProperty('--draw')]);
+    made.push([{ kill() {} }, st, ends, () => { line?.style.removeProperty('--draw'); line?.style.removeProperty('--draw2'); }]);
+  }
+
+  // The maker's signature: the two lines draw with the scroll; the mark rises as they meet, the leaf settles last.
+  const maker = $('[data-maker]');
+  if (maker) {
+    const lines = $$('[data-maker-lines]', maker);
+    const mark = $('[data-maker-mark]', maker);
+    const leaf = $('.k-leaf', mark);
+    const markTl = gsap.timeline({ paused: true })
+      .fromTo(mark, { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'expo.out' })
+      .fromTo(leaf, { scale: 0.2, rotate: -40, opacity: 0, transformOrigin: '0% 100%' }, { scale: 1, rotate: 0, opacity: 1, duration: 0.9, ease: 'back.out(2)' }, 0.25);
+    markTl.progress(0).pause();
+    let on = false;
+    const set = (p) => {
+      lines.forEach((l) => l.style.setProperty('--draw', p.toFixed(4)));
+      const want = p > 0.55;
+      if (want !== on) { on = want; if (want) markTl.play(); else markTl.reverse(); }
+    };
+    set(0);
+    const st = ScrollTrigger.create({ trigger: maker, start: 'top 90%', end: 'center 45%', scrub: 0.6, onUpdate: (self) => set(self.progress), onRefresh: (self) => set(self.progress) });
+    made.push([markTl, st, [mark, leaf], () => lines.forEach((l) => l.style.removeProperty('--draw'))]);
   }
 
   const fam = $$('[data-family]');
   if (fam.length) {
-    const tl = gsap.timeline({ paused: true }).from(fam, { opacity: 0, y: 40, scale: 0.96, duration: 1, ease: 'expo.out', stagger: 0.12 });
-    made.push([tl, replay(tl, fam[0].parentElement, 'top 82%'), fam]);
+    const packs = $$('[data-family-pack]');
+    const tl = gsap.timeline({ paused: true })
+      .from(fam, { opacity: 0, y: 40, scale: 0.96, duration: 1, ease: 'expo.out', stagger: 0.12 })
+      .from(packs, { opacity: 0, y: 36, rotate: 4, duration: 1, ease: 'expo.out', stagger: 0.12 }, 0.2);
+    made.push([tl, replay(tl, fam[0].parentElement, 'top 82%'), [...fam, ...packs]]);
+    // The Blue Wave rises behind the panels with the scroll.
+    const waves = $('[data-family-waves]');
+    if (waves) {
+      const wt = gsap.fromTo(waves, { yPercent: 35 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: waves.parentElement, start: 'top 85%', end: 'bottom bottom', scrub: 0.8 } });
+      made.push([wt, wt.scrollTrigger, [waves]]);
+    }
   }
 
   const photo = $('[data-ab-photo]');

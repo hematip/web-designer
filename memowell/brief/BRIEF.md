@@ -1261,7 +1261,7 @@ Requirements:
 
 | Gap | Blocks | Owner |
 |---|---|---|
-| ~~Contact details~~ (resolved 2026-11-30: taken from kondorpharma.com and kondor.ae at the client's direction; UAE company name "Kondor Medical" (kondor.ae) vs "Kondor Medica Inc." (kondorpharma.com) to confirm) | — | — |
+| ~~Contact details~~ (resolved 2026-11-30: taken from kondorpharma.com and kondor.ae at the client's direction; UAE company name "Kondor Medical" (kondor.ae) vs "Kondor Medica Inc." (kondorpharma.com; also the Kondor stationery presentation, 2026-12-01) to confirm) | — | — |
 | ~~Scientific officer's email~~ (resolved 2026-11-30: all four forms to info@kondor.ae) | — | — |
 | ~~Who receives the general form~~ (resolved 2026-11-30: info@kondor.ae). Forms open the visitor's email app until a form service endpoint is set | — | — |
 | Updated logo with ® — ruled 2026-11-30 (® is correct); the site's logo PNGs now carry ® in place of ™ (redrawn on the supplied artwork); the master file with ® is still to come from the client | Logo master files | Client |
@@ -1276,6 +1276,7 @@ Requirements:
 | French and Arabic translations | FR / AR versions | Client's translator + scientific officer |
 | One-page summary PDF | Primary action | Built and linked (2026-11-21); file awaiting scientific sign-off |
 | Catalogue PDF for partners | `/about#partners` | Client |
+| Sharper packshots of Memowell®, Strowell and Genuwell (the catalogue renders are about 105 × 195 px) | `/about#products` product panels | Client |
 | Amazon listing URL(s) | Availability page, home closing | .ca and .com set from the public listings 2026-11-22; Amazon.ae supplied by the client 2026-11-30 |
 | Terms of use text | `/terms` | Client |
 | Analytics tool, if any | Privacy policy | Client |
