@@ -1,9 +1,12 @@
 ---
-// The professional section (redesign 2026-12-01, client, bex-web-design; in line with Who it's for): the shared
-// text-only hero, then each section as a framed white card at the header bar's width that rises in on scroll — title
-// on the start side, text on the end side; long sections show their first paragraph and open the rest under "Read
-// more"; the studies table and the trial chart span the card. The two forms close the page in a deep-navy band as two
-// white cards. Copy unchanged.
+// The professional section (redesign 2026-12-01, client: "the combined direction"). Read as a clinical dossier: each
+// section opens on a heavy rule with its dossier label and margin notes in a narrow rail, then the heading, one
+// sentence of its own text set large as the key line, and the full approved text. Three signature moments carry the
+// argument in form rather than prose: the Results figures (count up) with the trial chart; the Mechanism pathway
+// (built step by step with the scroll, then the Memowell® compounds block the inflammatory enzymes and the steps after
+// them fade); the Monitoring follow-up (a timeline and the CBC markers moving up or down). Composition reads as a
+// product-information sheet; the forms close on a quiet desk. Copy unchanged; dossier labels, key lines (verbatim
+// sentences, aria-hidden), figures, diagram and timeline labels come from the approved text (professionals.yml).
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Sources from '../components/Sources.astro';
@@ -18,139 +21,205 @@ const ui = site.ui;
 const navLabel = site.nav.find((n: any) => n.href === '/science')?.label;
 const s = (id: string) => section(page, id);
 const entrance = s('entrance'), evidenceIntro = s('evidence-intro'), studies = s('studies'), narrative = s('studies-narrative'), composition = s('composition'), monitoring = s('monitoring'), mechanism = s('mechanism'), withMeds = s('with-medicines'), q = s('question-form'), fb = s('feedback-form');
-// First paragraph shown, the rest under "Read more" (as on Who it's for).
-const splitFirst = (body: string) => {
-  const html = md(body ?? '');
-  const end = html.indexOf('</p>');
-  if (end < 0) return { first: html, rest: '' };
-  return { first: html.slice(0, end + 4), rest: html.slice(end + 4).trim() };
-};
-// A section reads in full when short; from about 180 words its later paragraphs fold.
-const fold = (body: string) => (String(body ?? '').split(/\s+/).length > 180 ? splitFirst(body) : { first: md(body ?? ''), rest: '' });
-const ev = fold(evidenceIntro?.body), nar = fold(narrative?.body), mech = fold(mechanism?.body), mon = fold(monitoring?.body), meds = fold(withMeds?.body);
+// Composition as a sheet: each "**Label:** value" paragraph becomes a row; the closing paragraph stays a note.
+const sheet = String(composition.body ?? '').split(/\n\s*\n/).map((p: string) => {
+  const m = p.match(/^\*\*(.+?)\*\*:?\s*([\s\S]*)$/);
+  return m ? { label: m[1].replace(/:$/, ''), value: m[2] } : { label: '', value: p };
+});
+const rows = sheet.filter((r: any) => r.label);
+const sheetNote = sheet.filter((r: any) => !r.label).map((r: any) => r.value).join(' ');
+const pw = mechanism?.pathway ?? null;
 ---
 <Base locale={locale} routePath={routePath} title={page.meta_title} description={page.meta_description} fallback={fallback} status={page.status} bodyClass="page-pro">
   <PageHead locale={locale} title={entrance.heading} body={entrance.body} accent="Memowell®" wide />
 
-  <div class="pc-list">
+  <div class="dx" data-text-motion="off">
     {evidenceIntro?.heading && (
-      <section class="pc" id="evidence" aria-labelledby="evidence-title">
-        <div class="pc__wrap"><div class="pc__frame" data-pc-frame data-text-motion="off">
-          <h2 id="evidence-title" class="pc__title">{evidenceIntro.heading}</h2>
-          <div class="pc__body">
-            <div class="prose pc__prose" set:html={ev.first} />
-            {ev.rest && <details class="pc-more" data-pc-more><summary><span class="pc-more__open">{ui.read_more ?? 'Read more'}</span><span class="pc-more__close">{ui.read_less ?? 'Show less'}</span><span class="pc-more__chev" aria-hidden="true"></span></summary><div class="prose pc__prose pc-more__rest" set:html={ev.rest} /></details>}
+      <section class="dx-sec" id="evidence" aria-labelledby="evidence-title" data-dx>
+        <div class="wrap dx-sec__grid">
+          <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{evidenceIntro.eyebrow}</p></aside>
+          <div class="dx-main">
+            <h2 id="evidence-title" class="dx-title">{evidenceIntro.heading}</h2>
+            {evidenceIntro.key_line && <p class="dx-key" aria-hidden="true" data-dx-key>{evidenceIntro.key_line}</p>}
+            <div class="prose dx-prose" set:html={md(evidenceIntro.body)} />
           </div>
-        </div></div>
+        </div>
       </section>
     )}
 
-    <section class="pc pc--wide" id="studies" aria-labelledby="studies-title">
-      <div class="pc__wrap"><div class="pc__frame" data-pc-frame data-text-motion="off">
-        <h2 id="studies-title" class="pc__title">{studies.heading}</h2>
-        <div class="pc__full table-wrap">
-          <table class="studies-table">
-            <caption id="studies-caption" class="visually-hidden">{studies.columns.join(', ')}</caption>
-            <colgroup><col class="c-study" /><col class="c-pop" /><col class="c-design" /><col class="c-find" /><col class="c-src" /></colgroup>
-            <thead>
-              <tr>{studies.columns.map((c: string) => <th scope="col">{c}</th>)}</tr>
-            </thead>
-            <tbody>
-              {studies.rows.map((r: any) => (
-                <tr>
-                  <th scope="row" data-label={studies.columns[0]} set:html={mdInline(r.study)} />
-                  <td data-label={studies.columns[1]}>{r.population}</td>
-                  <td data-label={studies.columns[2]}>{r.design}</td>
-                  <td data-label={studies.columns[3]}>{r.findings}</td>
-                  <td data-label={studies.columns[4]}>
-                    <ul class="doi-list" role="list">
-                      {r.sources.map((d: string) => <li><a href={doiUrl(d)} rel="noopener">{refLabel(d)}</a></li>)}
-                    </ul>
-                    {r.citation && <p class="cite">{r.citation}</p>}
-                    {r.publisher_url && <p class="small"><a href={r.publisher_url} rel="noopener">Publisher</a></p>}
-                    {r.free_full_text_url && <p class="small"><a href={r.free_full_text_url} rel="noopener">Full text</a></p>}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+    <section class="dx-sec" id="studies" aria-labelledby="studies-title" data-dx>
+      <div class="wrap dx-sec__grid">
+        <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{studies.eyebrow}</p></aside>
+        <div class="dx-main dx-main--wide">
+          <h2 id="studies-title" class="dx-title">{studies.heading}</h2>
+          <div class="table-wrap">
+            <table class="studies-table">
+              <caption id="studies-caption" class="visually-hidden">{studies.columns.join(', ')}</caption>
+              <colgroup><col class="c-study" /><col class="c-pop" /><col class="c-design" /><col class="c-find" /><col class="c-src" /></colgroup>
+              <thead><tr>{studies.columns.map((c: string) => <th scope="col">{c}</th>)}</tr></thead>
+              <tbody>
+                {studies.rows.map((r: any) => (
+                  <tr data-dx-row>
+                    <th scope="row" data-label={studies.columns[0]} set:html={mdInline(r.study)} />
+                    <td data-label={studies.columns[1]}>{r.population}</td>
+                    <td data-label={studies.columns[2]}>{r.design}</td>
+                    <td data-label={studies.columns[3]}>{r.findings}</td>
+                    <td data-label={studies.columns[4]}>
+                      <ul class="doi-list" role="list">{r.sources.map((d: string) => <li><a href={doiUrl(d)} rel="noopener">{refLabel(d)}</a></li>)}</ul>
+                      {r.citation && <p class="cite">{r.citation}</p>}
+                      {r.publisher_url && <p class="small"><a href={r.publisher_url} rel="noopener">Publisher</a></p>}
+                      {r.free_full_text_url && <p class="small"><a href={r.free_full_text_url} rel="noopener">Full text</a></p>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div></div>
+      </div>
     </section>
 
     {narrative?.heading && (
-      <section class="pc" id="studies-narrative" aria-labelledby="narrative-title">
-        <div class="pc__wrap"><div class="pc__frame" data-pc-frame data-text-motion="off">
-          <h2 id="narrative-title" class="pc__title">{narrative.heading}</h2>
-          <div class="pc__body">
-            <div class="prose pc__prose" set:html={nar.first} />
-            {nar.rest && <details class="pc-more" data-pc-more><summary><span class="pc-more__open">{ui.read_more ?? 'Read more'}</span><span class="pc-more__close">{ui.read_less ?? 'Show less'}</span><span class="pc-more__chev" aria-hidden="true"></span></summary><div class="prose pc__prose pc-more__rest" set:html={nar.rest} /></details>}
+      <section class="dx-sec dx-sec--results" id="studies-narrative" aria-labelledby="narrative-title" data-dx>
+        <div class="wrap dx-sec__grid">
+          <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{narrative.eyebrow}</p></aside>
+          <div class="dx-main dx-main--wide">
+            <h2 id="narrative-title" class="dx-title">{narrative.heading}</h2>
+            {narrative.figures?.length > 0 && (
+              <div class="dx-figs" data-dx-figs>
+                <ul class="dx-figs__list" role="list">
+                  {narrative.figures.map((f: any) => (
+                    <li class="dx-fig">
+                      <span class="dx-fig__value" data-dx-count>{f.value}</span>
+                      <span class="dx-fig__unit">{f.unit}</span>
+                      <span class="dx-fig__label">{f.label}</span>
+                    </li>
+                  ))}
+                </ul>
+                {narrative.figure_note && <p class="dx-figs__note">{narrative.figure_note}</p>}
+              </div>
+            )}
+            {narrative.chart_caption && <div class="dx-chart"><TrialChart caption={narrative.chart_caption} /></div>}
+            <div class="prose dx-prose dx-prose--cols" set:html={md(narrative.body)} />
+            <Sources dois={narrative.sources} locale={locale} class="dx-sources" />
           </div>
-          {narrative.chart_caption && <div class="pc__full pc__chart"><TrialChart caption={narrative.chart_caption} /></div>}
-          <Sources dois={narrative.sources} locale={locale} class="pc__sources" />
-        </div></div>
+        </div>
       </section>
     )}
 
-    <section class="pc" id="composition" aria-labelledby="comp-title">
-      <div class="pc__wrap"><div class="pc__frame" data-pc-frame data-text-motion="off">
-        <h2 id="comp-title" class="pc__title">{composition.heading}</h2>
-        <div class="pc__body"><div class="prose pc__prose spec" set:html={md(composition.body)} /></div>
-      </div></div>
+    <section class="dx-sec" id="composition" aria-labelledby="comp-title" data-dx>
+      <div class="wrap dx-sec__grid">
+        <aside class="dx-rail" aria-hidden="true">
+          <p class="dx-rail__label">{composition.eyebrow}</p>
+          {composition.rail?.length > 0 && <ul class="dx-rail__notes" role="list">{composition.rail.map((n: string) => <li>{n}</li>)}</ul>}
+        </aside>
+        <div class="dx-main">
+          <h2 id="comp-title" class="dx-title">{composition.heading}</h2>
+          <dl class="dx-sheet">
+            {rows.map((r: any) => (<div class="dx-sheet__row" data-dx-row><dt set:html={mdInline(r.label)} /><dd set:html={mdInline(r.value)} /></div>))}
+          </dl>
+          {sheetNote && <p class="dx-sheet__note" set:html={mdInline(sheetNote)} />}
+        </div>
+      </div>
     </section>
 
     {mechanism?.heading && (
-      <section class="pc" id="mechanism" aria-labelledby="mech-title">
-        <div class="pc__wrap"><div class="pc__frame" data-pc-frame data-text-motion="off">
-          <h2 id="mech-title" class="pc__title">{mechanism.heading}</h2>
-          <div class="pc__body">
-            <div class="prose pc__prose" set:html={mech.first} />
-            {mech.rest && <details class="pc-more" data-pc-more><summary><span class="pc-more__open">{ui.read_more ?? 'Read more'}</span><span class="pc-more__close">{ui.read_less ?? 'Show less'}</span><span class="pc-more__chev" aria-hidden="true"></span></summary><div class="prose pc__prose pc-more__rest" set:html={mech.rest} /></details>}
+      <section class="dx-sec dx-sec--mech" id="mechanism" aria-labelledby="mech-title" data-dx>
+        <div class="wrap dx-sec__grid">
+          <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{mechanism.eyebrow}</p></aside>
+          <div class="dx-main dx-main--wide">
+            <h2 id="mech-title" class="dx-title">{mechanism.heading}</h2>
+            {mechanism.key_line && <p class="dx-key" aria-hidden="true" data-dx-key>{mechanism.key_line}</p>}
+            {pw && (
+              <figure class="pw is-done" data-pw aria-labelledby="pw-cap">
+                <div class="pw__blocker" data-pw-blocker>
+                  <span class="pw__blocker-name">{pw.blocker}</span>
+                  <span class="pw__blocker-note">{pw.blocker_note}</span>
+                  <span class="pw__bar" aria-hidden="true"></span>
+                </div>
+                <ol class="pw__steps" role="list">
+                  {pw.steps.map((st: string, i: number) => (
+                    <li class:list={['pw__step', { 'pw__step--after': i >= 2 }]} data-pw-step>
+                      <span class="pw__dot" aria-hidden="true"></span>
+                      <span class="pw__name">{st}</span>
+                      {i === 1 && pw.enzymes && <span class="pw__detail">{pw.enzymes}</span>}
+                    </li>
+                  ))}
+                </ol>
+                <figcaption id="pw-cap" class="visually-hidden">{[...pw.steps].join(' → ')}. {pw.blocker}: {pw.blocker_note}.</figcaption>
+              </figure>
+            )}
+            <div class="prose dx-prose dx-prose--cols" set:html={md(mechanism.body)} />
+            <Sources dois={mechanism.sources} locale={locale} class="dx-sources" />
           </div>
-          <Sources dois={mechanism.sources} locale={locale} class="pc__sources" />
-        </div></div>
+        </div>
       </section>
     )}
 
-    <section class="pc" id="monitoring" aria-labelledby="mon-title">
-      <div class="pc__wrap"><div class="pc__frame" data-pc-frame data-text-motion="off">
-        <h2 id="mon-title" class="pc__title">{monitoring.heading}</h2>
-        <div class="pc__body">
-          <div class="prose pc__prose" set:html={mon.first} />
-          {mon.rest && <details class="pc-more" data-pc-more><summary><span class="pc-more__open">{ui.read_more ?? 'Read more'}</span><span class="pc-more__close">{ui.read_less ?? 'Show less'}</span><span class="pc-more__chev" aria-hidden="true"></span></summary><div class="prose pc__prose pc-more__rest" set:html={mon.rest} /></details>}
+    <section class="dx-sec dx-sec--mon" id="monitoring" aria-labelledby="mon-title" data-dx>
+      <div class="wrap dx-sec__grid">
+        <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{monitoring.eyebrow}</p></aside>
+        <div class="dx-main dx-main--wide">
+          <h2 id="mon-title" class="dx-title">{monitoring.heading}</h2>
+          {monitoring.key_line && <p class="dx-key" aria-hidden="true" data-dx-key>{monitoring.key_line}</p>}
+          <div class="fu" data-fu>
+            {monitoring.timeline?.length > 0 && (
+              <ol class="fu__line" role="list">
+                {monitoring.timeline.map((t: any) => (<li class="fu__stop" data-fu-stop><span class="fu__dot" aria-hidden="true"></span><span class="fu__when">{t.when}</span><span class="fu__what">{t.what}</span></li>))}
+              </ol>
+            )}
+            {monitoring.markers?.length > 0 && (
+              <div class="fu__panel">
+                <p class="fu__panel-label">{monitoring.markers_label}</p>
+                <ul class="fu__markers" role="list">
+                  {monitoring.markers.map((m: any) => (
+                    <li class:list={['fu__marker', `fu__marker--${m.dir}`]} data-fu-marker>
+                      <span class="fu__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V5M6 11l6-6 6 6" /></svg></span>
+                      <span class="fu__name">{m.name}</span>
+                      <span class="visually-hidden">{m.dir === 'up' ? 'rises' : 'falls'}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+          <div class="prose dx-prose dx-prose--cols" set:html={md(monitoring.body)} />
+          <Sources dois={monitoring.sources} locale={locale} class="dx-sources" />
         </div>
-        <Sources dois={monitoring.sources} locale={locale} class="pc__sources" />
-      </div></div>
+      </div>
     </section>
 
     {withMeds?.heading && (
-      <section class="pc" id="with-medicines" aria-labelledby="meds-title">
-        <div class="pc__wrap"><div class="pc__frame" data-pc-frame data-text-motion="off">
-          <h2 id="meds-title" class="pc__title">{withMeds.heading}</h2>
-          <div class="pc__body">
-            <div class="prose pc__prose" set:html={meds.first} />
-            {meds.rest && <details class="pc-more" data-pc-more><summary><span class="pc-more__open">{ui.read_more ?? 'Read more'}</span><span class="pc-more__close">{ui.read_less ?? 'Show less'}</span><span class="pc-more__chev" aria-hidden="true"></span></summary><div class="prose pc__prose pc-more__rest" set:html={meds.rest} /></details>}
+      <section class="dx-sec" id="with-medicines" aria-labelledby="meds-title" data-dx>
+        <div class="wrap dx-sec__grid">
+          <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{withMeds.eyebrow}</p></aside>
+          <div class="dx-main">
+            <h2 id="meds-title" class="dx-title">{withMeds.heading}</h2>
+            {withMeds.key_line && <p class="dx-key" aria-hidden="true" data-dx-key>{withMeds.key_line}</p>}
+            <div class="prose dx-prose" set:html={md(withMeds.body)} />
           </div>
-        </div></div>
+        </div>
       </section>
     )}
-  </div>
 
-  <!-- The forms close the page in a deep-navy band, two white cards side by side (stacked on narrower screens). -->
-  <section class="pc-forms is-dark" aria-label={`${q.heading} · ${fb.heading}`} data-text-motion="off">
-    <div class="pc__wrap pc-forms__inner">
-      <div class="pc-form" id="scientific-question" data-pc-form>
-        <h2 id="q-title" class="pc-form__title">{q.heading}</h2>
-        <div class="prose pc-form__intro" set:html={md(q.body)} />
-        <Form form={q.form} locale={locale} labelledby="q-title" />
+    <section class="dx-desk" aria-label={`${q.heading} · ${fb.heading}`} data-dx>
+      <div class="wrap dx-sec__grid">
+        <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{q.eyebrow}</p></aside>
+        <div class="dx-main dx-main--wide dx-desk__forms">
+          <div class="dx-form" id="scientific-question">
+            <h2 id="q-title" class="dx-title dx-title--s">{q.heading}</h2>
+            <div class="prose dx-form__intro" set:html={md(q.body)} />
+            <Form form={q.form} locale={locale} labelledby="q-title" />
+          </div>
+          <div class="dx-form" id="report-observation">
+            <h2 id="fb-title" class="dx-title dx-title--s">{fb.heading}</h2>
+            <div class="prose dx-form__intro" set:html={md(fb.body)} />
+            <Form form={fb.form} locale={locale} labelledby="fb-title" />
+          </div>
+        </div>
       </div>
-      <div class="pc-form" id="report-observation" data-pc-form>
-        <h2 id="fb-title" class="pc-form__title">{fb.heading}</h2>
-        <div class="prose pc-form__intro" set:html={md(fb.body)} />
-        <Form form={fb.form} locale={locale} labelledby="fb-title" />
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>
 
 <script>
@@ -158,87 +227,142 @@ const ev = fold(evidenceIntro?.body), nar = fold(narrative?.body), mech = fold(m
 </script>
 
 <style>
-  /* ---- Cards: a white frame at the header bar's width; title on the start side, text on the end side ---- */
-  .pc-list { display: grid; gap: clamp(1.5rem, 3.5vw, 3rem); padding-block: clamp(3.5rem, 7vw, 6rem) clamp(4rem, 8vw, 7rem); overflow-x: clip; }
-  .pc { scroll-margin-top: calc(var(--header-h) + 1rem); }
-  .pc__wrap { width: calc(100% - 2 * var(--gutter)); max-width: calc(var(--max) + 2 * var(--gutter) - 2rem); margin-inline: auto; }
-  .pc__frame {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(1.5rem, 4vw, 5rem); row-gap: var(--s-4); align-items: start;
-    padding: clamp(1.75rem, 1.2rem + 2.8vw, 4rem); border-radius: var(--r-l); border-start-start-radius: clamp(3rem, 7vw, 6rem);
-    background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 40px 80px -56px rgba(27, 42, 90, 0.5); transform-origin: 50% 100%;
-  }
-  .pc:nth-child(even) .pc__frame { border-start-start-radius: var(--r-l); border-start-end-radius: clamp(3rem, 7vw, 6rem); }
-  .pc__title { margin: 0; max-width: 18ch; font: 700 clamp(1.625rem, 1.15rem + 1.6vw, 2.5rem)/1.12 var(--font-display); letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
-  .pc--wide .pc__title { grid-column: 1 / -1; max-width: none; }
-  .pc__body { display: grid; gap: var(--s-3); min-width: 0; }
-  .pc__full { grid-column: 1 / -1; min-width: 0; }
-  .pc__prose { max-width: 42rem; font-size: 1.0625rem; line-height: 1.7; color: var(--ink-soft); }
-  .pc__prose :global(p) { margin: 0; }
-  .pc__prose :global(p + p), .pc__prose :global(ul + p), .pc__prose :global(p + ul) { margin-block-start: 1.1em; }
-  .pc__prose :global(strong) { color: var(--ink); }
-  .pc__frame :global(.pc__sources) { grid-column: 1 / -1; margin: 0; padding-block-start: var(--s-2); border-block-start: 1px solid var(--line); font-size: 0.875rem; }
-  .pc__chart { max-width: 64rem; }
+  /* ---- Dossier grammar: a heavy rule, a narrow rail (label, margin notes), the main column ---- */
+  .dx { padding-block: clamp(2.5rem, 5vw, 4.5rem) 0; }
+  .dx-sec { padding-block: clamp(3rem, 6vw, 5.5rem); scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .dx-sec__grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-3); }
+  .dx-sec__grid::before { content: ''; grid-column: 1 / -1; height: 3px; margin-block-end: clamp(1.25rem, 2.5vw, 2rem); background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--rule, 1)); }
+  :global([dir='rtl']) .dx-sec__grid::before { transform-origin: 100% 50%; }
+  .dx-rail { grid-column: 1 / span 3; display: grid; align-content: start; gap: var(--s-3); }
+  .dx-rail__label { margin: 0; font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan-ink); }
+  :global([dir='rtl']) .dx-rail__label { letter-spacing: 0; text-transform: none; }
+  .dx-rail__notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .dx-rail__notes li { padding-inline-start: 0.8rem; border-inline-start: 2px solid var(--cyan); font: 600 0.9375rem/1.35 var(--font-body); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dx-main { grid-column: 4 / span 7; display: grid; gap: var(--s-4); min-width: 0; }
+  .dx-main--wide { grid-column: 4 / -1; }
+  .dx-title { margin: 0; max-width: 24ch; font: 700 clamp(1.75rem, 1.2rem + 1.9vw, 3rem)/1.08 var(--font-display); letter-spacing: -0.028em; color: var(--ink); text-wrap: balance; }
+  .dx-title--s { font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.125rem); }
+  /* The key line: one sentence of the section, set large, on a cyan rule. */
+  .dx-key { margin: 0; max-width: 40ch; padding-inline-start: clamp(1rem, 2vw, 1.5rem); border-inline-start: 4px solid var(--cyan); font: 500 clamp(1.25rem, 1.05rem + 0.75vw, 1.75rem)/1.35 var(--font-display); letter-spacing: -0.012em; color: var(--ink); text-wrap: pretty; }
+  .dx-prose { max-width: 42rem; font-size: 1.0625rem; line-height: 1.7; color: var(--ink-soft); }
+  .dx-prose :global(p) { margin: 0; }
+  .dx-prose :global(p + p) { margin-block-start: 1.1em; }
+  .dx-prose :global(strong) { color: var(--ink); }
+  /* Long text in two columns on wide screens (a dossier page, not a wall). */
+  .dx-prose--cols { max-width: none; columns: 2 22rem; column-gap: clamp(1.5rem, 3vw, 3rem); }
+  .dx-prose--cols :global(p) { orphans: 3; widows: 3; }
+  .dx-main :global(.dx-sources) { margin: 0; padding-block-start: var(--s-2); border-block-start: 1px solid var(--line); font-size: 0.875rem; }
 
-  /* "Read more" (as on Who it's for). */
-  .pc-more { display: grid; gap: var(--s-3); }
-  .pc-more summary { display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start; cursor: pointer; list-style: none; min-height: 2.75rem; padding: 0.4rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--line-strong); color: var(--ink); font: 700 0.9375rem/1.2 var(--font-body); transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out); }
-  .pc-more summary::-webkit-details-marker { display: none; }
-  .pc-more summary:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .pc-more summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  .pc-more__chev { width: 0.5rem; height: 0.5rem; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; rotate: 45deg; translate: 0 -0.15rem; transition: rotate 0.3s var(--ease-out), translate 0.3s var(--ease-out); }
-  .pc-more[open] .pc-more__chev { rotate: 225deg; translate: 0 0.1rem; }
-  .pc-more__close { display: none; }
-  .pc-more[open] .pc-more__open { display: none; }
-  .pc-more[open] .pc-more__close { display: inline; }
-  .pc-more[open] summary { order: 2; }
-  .pc-more[open] .pc-more__rest { animation: pc-more-in 0.5s var(--ease-out) both; }
-  @keyframes pc-more-in { from { opacity: 0; transform: translateY(-8px); } }
-  @media (prefers-reduced-motion: reduce) { .pc-more[open] .pc-more__rest { animation: none; } }
+  /* ---- Results: the headline figures, then the chart ---- */
+  .dx-figs { display: grid; gap: var(--s-2); }
+  .dx-figs__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: clamp(1rem, 2.5vw, 2.5rem); }
+  .dx-fig { display: grid; align-content: start; gap: 0.35rem; padding-block-start: var(--s-3); border-block-start: 1px solid var(--line-strong); }
+  .dx-fig__value { font: 700 clamp(3rem, 1.6rem + 4.8vw, 6.5rem)/0.9 var(--font-display); letter-spacing: -0.05em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dx-fig:first-child .dx-fig__value { color: var(--blue-bright); background: linear-gradient(120deg, var(--blue-bright), var(--cyan) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: clamp(3.75rem, 1.8rem + 6.5vw, 8.5rem); }
+  .dx-fig__unit { font: 700 1rem/1.3 var(--font-display); color: var(--ink); }
+  .dx-fig__label { font-size: 0.9375rem; line-height: 1.45; color: var(--ink-soft); }
+  .dx-figs__note { margin: 0; font-size: 0.875rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .dx-chart { max-width: 62rem; }
 
-  /* Composition: a specification list on hairlines. */
-  .spec :global(p) { padding-block: 0.9rem; border-bottom: 1px solid var(--line); margin: 0 !important; }
-  .spec :global(p:first-child) { padding-block-start: 0; }
-  .spec :global(p:last-child) { border-bottom: 0; color: var(--ink-soft); }
+  /* ---- Composition: a product-information sheet ---- */
+  .dx-sheet { margin: 0; display: grid; border-block: 2px solid var(--ink); }
+  .dx-sheet__row { display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); gap: var(--s-3); padding-block: 1rem; border-block-start: 1px solid var(--line); }
+  .dx-sheet__row:first-child { border-block-start: 0; }
+  .dx-sheet dt { font: 700 0.8125rem/1.5 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+  :global([dir='rtl']) .dx-sheet dt { letter-spacing: 0; text-transform: none; }
+  .dx-sheet dd { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--ink-soft); }
+  .dx-sheet__note { margin: 0; font-size: 0.9375rem; color: var(--ink-soft); font-style: italic; }
 
-  /* The studies table, inside its card. */
-  .table-wrap { width: 100%; border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; background: #fff; }
+  /* ---- Mechanism: the pathway ---- */
+  .pw { margin: var(--s-2) 0; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); border-radius: var(--r-l); background: linear-gradient(160deg, var(--paper-2), var(--sky)); display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); --pw-gap: clamp(0.75rem, 2vw, 1.75rem); }
+  .pw__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--pw-gap); counter-reset: pw; }
+  .pw__step { position: relative; display: grid; align-content: start; gap: 0.5rem; padding: 1.1rem 1.1rem 1.2rem; border-radius: var(--r-m); background: #fff; box-shadow: inset 0 0 0 1px var(--line); transition: opacity 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+  .pw__step:not(:last-child)::after { content: ''; position: absolute; top: 1.7rem; inset-inline-end: calc(-1 * var(--pw-gap)); width: var(--pw-gap); height: 2px; background: var(--ink); }
+  .pw__step:not(:last-child)::before { content: ''; position: absolute; z-index: 1; top: calc(1.7rem - 4px); inset-inline-end: calc(-1 * var(--pw-gap) - 1px); width: 0; height: 0; border-block: 5px solid transparent; border-inline-start: 7px solid var(--ink); }
+  .pw__dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 0.3rem rgba(36, 54, 119, 0.12); }
+  .pw__name { font: 700 1.0625rem/1.25 var(--font-display); color: var(--ink); }
+  .pw__detail { font-size: 0.8125rem; line-height: 1.45; color: var(--ink-soft); }
+  /* The blocker: above the enzymes step, a T-bar down onto it. */
+  .pw__blocker { position: relative; justify-self: start; margin-inline-start: calc((100% - 3 * var(--pw-gap)) / 4 + var(--pw-gap)); width: calc((100% - 3 * var(--pw-gap)) / 4 * 2 + var(--pw-gap)); display: grid; gap: 0.2rem; padding: 0.9rem 1.1rem; border-radius: var(--r-m); background: var(--navy); color: #fff; margin-block-end: 1.25rem; transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+  .pw__blocker-name { font: 700 1rem/1.25 var(--font-display); }
+  .pw__blocker-note { font-size: 0.875rem; color: var(--cyan-soft); }
+  .pw__bar { position: absolute; inset-inline-start: 1.5rem; top: 100%; width: 2px; height: calc(1.25rem + var(--pw-gap) * 0); background: var(--cyan); }
+  .pw__bar::after { content: ''; position: absolute; bottom: -1px; inset-inline-start: -0.6rem; width: 1.3rem; height: 3px; border-radius: 2px; background: var(--cyan); }
+  /* Done: the enzymes step is blocked (cyan ring), the steps after it fade, their arrows turn to dashes. */
+  .pw.is-done .pw__step:nth-child(2) { box-shadow: inset 0 0 0 2px var(--cyan); }
+  .pw.is-done .pw__step--after { opacity: 0.38; }
+  .pw.is-done .pw__step:nth-child(2)::after, .pw.is-done .pw__step:nth-child(3)::after { background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 8px); }
+  /* Building (motion): steps wait unlit; the blocker waits above. */
+  .pw.is-staged .pw__step:not(.is-on) { opacity: 0.18; transform: translateY(12px); }
+  .pw.is-staged:not(.is-done) .pw__blocker { opacity: 0; transform: translateY(-16px); }
+
+  /* ---- Monitoring: the follow-up timeline and the CBC markers ---- */
+  .fu { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
+  .fu__line { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem; }
+  .fu__line::before { content: ''; position: absolute; inset-inline-start: 0.55rem; top: 0.6rem; bottom: 0.6rem; width: 2px; background: linear-gradient(var(--cyan), var(--navy)); transform-origin: 50% 0; transform: scaleY(var(--fu, 1)); }
+  .fu__stop { position: relative; display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.15rem; }
+  .fu__dot { grid-row: 1 / span 2; width: 1.1rem; height: 1.1rem; margin-top: 0.15rem; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 3px var(--cyan); transition: background-color 0.4s var(--ease-out); }
+  .fu__stop.is-on .fu__dot, .fu:not(.is-staged) .fu__dot { background: var(--cyan); }
+  .fu__when { font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-ink); }
+  :global([dir='rtl']) .fu__when { letter-spacing: 0; text-transform: none; }
+  .fu__what { font: 700 1.125rem/1.3 var(--font-display); color: var(--ink); }
+  .fu__panel { display: grid; gap: var(--s-2); padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); border-radius: var(--r-l); background: var(--navy); color: #fff; }
+  .fu__panel-label { margin: 0; font-size: 0.875rem; color: var(--on-dark-soft); }
+  .fu__markers { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .fu__marker { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem 0.55rem 0.55rem; border-radius: 14px; background: rgba(255, 255, 255, 0.07); }
+  :global([dir='rtl']) .fu__marker { padding: 0.55rem 0.55rem 0.55rem 0.8rem; }
+  .fu__arrow { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: rgba(255, 255, 255, 0.1); }
+  .fu__arrow svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .fu__marker--up .fu__arrow { color: var(--cyan-stripe); }
+  .fu__marker--down .fu__arrow { color: #ffd34d; }
+  .fu__marker--down .fu__arrow svg { transform: rotate(180deg); }
+  .fu__name { font: 700 1rem/1.25 var(--font-display); }
+
+  /* ---- The desk: the two forms, quiet, side by side ---- */
+  .dx-desk { padding-block: clamp(3rem, 6vw, 5.5rem) var(--section); background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 40%); }
+  .dx-desk__forms { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 3rem); }
+  .dx-form { display: grid; gap: var(--s-3); align-content: start; }
+  .dx-form__intro { color: var(--ink-soft); font-size: 1rem; max-width: 30rem; }
+  .dx-form :global(.form) { max-width: none; }
+
+  /* ---- The studies table, as a journal table: heavy rules top and bottom ---- */
+  .table-wrap { width: 100%; border-block: 2px solid var(--ink); }
   .studies-table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; table-layout: fixed; }
   .studies-table col.c-study { width: 15%; } .studies-table col.c-pop { width: 16%; } .studies-table col.c-design { width: 19%; }
   .studies-table col.c-find { width: 25%; } .studies-table col.c-src { width: 25%; }
-  .studies-table th, .studies-table td { text-align: start; vertical-align: top; padding: 1.1rem 1.1rem; border-bottom: 1px solid var(--line); }
-  .studies-table thead th { background: var(--navy); color: #fff; font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; }
+  .studies-table th, .studies-table td { text-align: start; vertical-align: top; padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--line); }
+  :global([dir='rtl']) .studies-table th, :global([dir='rtl']) .studies-table td { padding: 1rem 0 1rem 1rem; }
+  .studies-table thead th { font: 700 0.75rem/1.3 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1px solid var(--ink); }
   .studies-table tbody th { font-weight: 700; font-family: var(--font-display); font-size: 1.0625rem; color: var(--ink); }
   .studies-table td { color: var(--ink-soft); }
   .studies-table tbody tr:last-child > * { border-bottom: 0; }
-  .studies-table tbody tr:hover { background: var(--paper-2); }
   .doi-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
   .doi-list a { overflow-wrap: anywhere; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
   .cite { margin-block-start: 0.5rem; color: var(--ink-soft); font-size: 0.9375rem; }
 
-  /* ---- Closing: the forms in a deep-navy band, two white cards ---- */
-  .pc-forms { padding-block: clamp(4rem, 8vw, 7rem); border-radius: clamp(3rem, 8vw, 7rem) clamp(3rem, 8vw, 7rem) 0 0; background: radial-gradient(70% 90% at 10% 20%, rgba(6, 178, 200, 0.16), transparent 60%), var(--brand-gradient-diag); }
-  .pc-forms__inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); align-items: start; }
-  .pc-form { display: grid; gap: var(--s-3); align-content: start; padding: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem); border-radius: var(--r-l); background: #fff; color: var(--ink); box-shadow: 0 40px 80px -48px rgba(6, 12, 51, 0.6); }
-  .pc-form:first-child { border-start-start-radius: clamp(3rem, 6vw, 5rem); }
-  .pc-form:last-child { border-start-end-radius: clamp(3rem, 6vw, 5rem); }
-  .pc-form__title { margin: 0; max-width: 16ch; font: 700 clamp(1.625rem, 1.15rem + 1.6vw, 2.5rem)/1.12 var(--font-display); letter-spacing: -0.025em; color: var(--ink); }
-  /* On a white card inside the dark band: dark text again (`.is-dark .prose` would make it pale). */
-  .pc-forms .pc-form .pc-form__intro { color: var(--ink-soft); font-size: 1rem; }
-  .pc-forms .pc-form :global(.prose strong) { color: var(--ink); }
-  .pc-form :global(.form) { max-width: none; }
-  .pc-form :global(a:not(.btn)) { color: var(--blue); }
-  .pc-form :global(:focus-visible) { outline-color: var(--focus); }
-
   @media (max-width: 63.99rem) {
-    .pc__frame { grid-template-columns: 1fr; }
-    .pc-forms__inner { grid-template-columns: 1fr; }
+    .dx-rail, .dx-main, .dx-main--wide { grid-column: 1 / -1; }
+    .dx-rail { grid-auto-flow: row; }
+    .dx-figs__list { grid-template-columns: 1fr 1fr; }
+    .dx-fig:first-child { grid-column: 1 / -1; }
+    .fu { grid-template-columns: 1fr; }
+    .dx-desk__forms { grid-template-columns: 1fr; row-gap: var(--s-5); }
+  }
+  @media (max-width: 47.99rem) {
+    .pw__steps { grid-template-columns: 1fr; }
+    .pw__step:not(:last-child)::after { top: auto; bottom: calc(-1 * var(--pw-gap)); inset-inline-end: auto; inset-inline-start: 1.45rem; width: 2px; height: var(--pw-gap); }
+    .pw__step:not(:last-child)::before { top: auto; bottom: calc(-1 * var(--pw-gap) - 1px); inset-inline-end: auto; inset-inline-start: calc(1.45rem - 4px); border-inline: 5px solid transparent; border-block-start: 7px solid var(--ink); border-block-end: 0; }
+    .pw.is-done .pw__step:nth-child(2)::after, .pw.is-done .pw__step:nth-child(3)::after { background: repeating-linear-gradient(180deg, var(--ink) 0 4px, transparent 4px 8px); }
+    .pw__blocker { margin-inline-start: 0; width: auto; justify-self: stretch; }
+    .dx-sheet__row { grid-template-columns: 1fr; gap: 0.25rem; }
+    .dx-figs__list { grid-template-columns: 1fr; }
   }
   @media (max-width: 52rem) {
-    .table-wrap { border: 0; background: none; border-radius: 0; }
+    .table-wrap { border: 0; }
     .studies-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .studies-table, .studies-table tbody, .studies-table tr, .studies-table th, .studies-table td { display: block; width: auto !important; }
-    .studies-table tr { background: #fff !important; border: 1px solid var(--line); border-radius: var(--r-m); margin-block-end: var(--s-2); padding: 0.5rem 0; }
-    .studies-table tbody th, .studies-table td { border-bottom: 1px solid var(--line); padding: 0.75rem 1.1rem; }
-    .studies-table tbody th::before, .studies-table td::before { content: attr(data-label); display: block; font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); margin-block-end: 0.2rem; }
+    .studies-table tr { border-block: 2px solid var(--ink); margin-block-end: var(--s-3); padding-block: 0.25rem; }
+    .studies-table tbody th, .studies-table td { border-bottom: 1px solid var(--line); padding: 0.75rem 0; }
+    .studies-table tbody th::before, .studies-table td::before { content: attr(data-label); display: block; font: 700 0.75rem/1.3 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-block-end: 0.2rem; }
   }
 </style>

@@ -23,6 +23,10 @@ sections:
   # not the document's "about fifty, JAD" (client direction; 85 confirmed 2026-11-30). The sentence on regions where
   # frankincense is used from childhood was removed at the client's direction (2026-11-30).
   - id: evidence-intro
+    # Dossier redesign (2026-12-01): eyebrow = the dossier's section label; key_line = one sentence of the body, set
+    # large beside it (aria-hidden; the body carries it); rail = facts from the studies table / body, as margin notes.
+    eyebrow: "Background"
+    key_line: "Numerous preclinical and clinical investigations have established the anti-inflammatory and memory-strengthening effects of the active compounds in the Memowell® capsule."
     heading: "Is there reliable scientific evidence for the performance and effect of Memowell®?"
     body: |-
       Many of today's modern medicines, such as some anti-cancer, antimicrobial and antiviral, anticonvulsant, anti-cholera and other medicines, have their roots in the texts of ancient Eastern medicine and were derived from them. The uses recorded in those texts have been updated by the science of translational medicine, and their effects have been established through numerous clinical investigations.
@@ -32,6 +36,7 @@ sections:
       To confirm the effect and performance of a medicine or product in a disease, preclinical research on animal models of the disease and clinical trials on patients must be carried out; one cannot be sure of a product's effectiveness merely by claiming it, without proof. Numerous preclinical and clinical investigations have established the anti-inflammatory and memory-strengthening effects of the active compounds in the Memowell® capsule.
 
   - id: studies
+    eyebrow: "Evidence"
     heading: "Published studies"
     columns: ["Study", "Population", "Design", "Primary findings", "Source"]
     rows:
@@ -70,6 +75,13 @@ sections:
         free_full_text_url: ""
 
   - id: studies-narrative
+    eyebrow: "Results"
+    # Headline figures, as stated in the studies table (DOI 10.1002/alz.063660). Labels are structural.
+    figures:
+      - { value: "+3.11", unit: "MMSE points", label: "vs placebo at six months" }
+      - { value: "1.65", unit: "CDR-SOB", label: "difference vs placebo" }
+      - { value: "85", unit: "patients", label: "mild to moderate Alzheimer's disease" }
+    figure_note: "Randomised, placebo-controlled, 6 months, alongside standard care · p < 0.0001"
     heading: "What the studies showed"
     body: |-
       In research published in 2023 in *Alzheimer's & Dementia*, the effect of Memowell® was established in a study with 85 patients with mild to moderate Alzheimer's disease. In this study, the mean MMSE score of patients who had taken Memowell® for six months was far higher than that of patients who had taken placebo. The rise in MMSE score in these patients came from an improvement in their memory and concentration.
@@ -84,6 +96,8 @@ sections:
     sources: ["10.1002/alz.063660", "10.3233/JAD-221026", "10.1080/02699052.2022.2059816"]
 
   - id: composition
+    eyebrow: "Composition"
+    rail: ["333 mg K-Vie™ per capsule", "40% boswellic acids", "90 vegetarian capsules"]
     heading: "Composition and administration"
     body: |-
       **Active:** K-Vie™ *Boswellia* extract, standardised to 40% boswellic acids, micronized and microcrystalline: 333 mg per capsule. With *Bacopa* (100 mg per capsule) and vitamin D3 (8.32 mcg per capsule).
@@ -103,6 +117,14 @@ sections:
   # inflammation" → "protects against the return of inflammation" (client 2026-11-30: "protects", not "guards"). The document's "Alzheimer's disease / memory science magazine"
   # is the Memory health section of this site.
   - id: mechanism
+    eyebrow: "Mechanism"
+    key_line: "The compounds in the Memowell® capsule can, by inhibiting the activity of inflammatory enzymes such as lipoxygenase and cyclooxygenase in the brain, reduce the protein aggregates and reduce the symptoms of Alzheimer's disease."
+    # The pathway diagram: each label is wording from the body above.
+    pathway:
+      steps: ["Inflammatory molecules", "Inflammatory enzymes", "Amyloid-beta and tau protein aggregates", "Forgetfulness and decline of memory"]
+      enzymes: "Lipoxygenase · cyclooxygenase · beta-secretase · kinase enzymes"
+      blocker: "Compounds in the Memowell® capsule"
+      blocker_note: "inhibit the activity of inflammatory enzymes"
     heading: "How does Memowell® improve memory and prevent the progression of, and control, forgetfulness?"
     body: |-
       Inflammation, and its spread in the brain, plays a key role in the onset of many neurological diseases and is one of the important factors in forgetfulness and the decline of memory. In Alzheimer's disease, inflammatory agents cause the build-up of amyloid-beta and tau protein aggregates in the brain. These protein aggregates are among the most important signs of age-related memory diseases such as Alzheimer's disease. Enzymes such as beta-secretase and certain kinase enzymes, which are responsible for creating these aggregates, are specifically stimulated and activated by inflammatory molecules. Enzymes, in general, are proteins that speed up chemical reactions in cells. The compounds in the Memowell® capsule can, by inhibiting the activity of inflammatory enzymes such as lipoxygenase and cyclooxygenase in the brain, reduce the protein aggregates and reduce the symptoms of Alzheimer's disease.
@@ -111,6 +133,20 @@ sections:
     sources: ["10.1016/j.biopha.2021.112250", "10.1186/s12974-020-01820-6"]
 
   - id: monitoring
+    eyebrow: "Monitoring"
+    key_line: "Clinical studies in patients with Alzheimer's disease have shown that taking Memowell® reduces the inflammatory markers CRP and ESR."
+    # The follow-up timeline and the CBC panel: wording and directions from the body above.
+    timeline:
+      - { when: "Before starting", what: "Blood test (CBC)" }
+      - { when: "Every 6 months", what: "MMSE, scores compared period to period" }
+      - { when: "After about six months", what: "Repeat the blood test" }
+    markers:
+      - { name: "CRP", dir: "down" }
+      - { name: "ESR", dir: "down" }
+      - { name: "Neutrophils", dir: "down" }
+      - { name: "Lymphocytes", dir: "up" }
+      - { name: "Neutrophil : lymphocyte ratio", dir: "down" }
+    markers_label: "On the CBC after about six months of regular use"
     heading: "How can the effect of Memowell® be assessed?"
     body: |-
       Specialists detect the onset and progression of diseases of the central nervous system, including Alzheimer's disease, from abnormal changes in cognitive tests and clinical examinations.
@@ -120,6 +156,8 @@ sections:
 
   # Section «مزیت مصرف» of the client's product document, translated as written (client direction 2026-11-21).
   - id: with-medicines
+    eyebrow: "With standard care"
+    key_line: "The results of much research in recent years have shown that inflammation of the nervous system is one of the main and decisive factors in the progression of Alzheimer's disease and forgetfulness."
     heading: "Does taking Memowell® alongside the common Alzheimer's disease and memory-loss medicines have an advantage?"
     body: |-
       The aim of many medicines used to control Alzheimer's disease is to strengthen nerve endings and increase the release of neurotransmitters in the central nervous system. Almost none of the conventional medicines used to control Alzheimer's disease are anti-inflammatory, and in principle anti-inflammatory treatments are not used to control or reduce inflammation in Alzheimer's disease, because these medicines do not enter nerve cells and because of the irreversible side effects of their long-term use. The results of much research in recent years have shown that inflammation of the nervous system is one of the main and decisive factors in the progression of Alzheimer's disease and forgetfulness. Therefore the Memowell® capsule, with its anti-inflammatory effects in the nervous system, can, alongside the conventional medicines prescribed by the treating physician, increase their effect and help to control and prevent the progression of Alzheimer's disease. On the other hand, clinical studies have shown that the active compounds in frankincense resin, apart from inducing anti-inflammatory effects, are also regulators of the immune system. With its immune-modulating and immune-regulating properties, Memowell® can strengthen the function of the immune system in patients with Alzheimer's disease.
@@ -127,6 +165,7 @@ sections:
   # The case-reports section was removed at the client's direction (2026-11-30).
 
   - id: question-form
+    eyebrow: "Scientific affairs"
     heading: "Ask a scientific question"
     body: |-
       Questions go to Kondor Pharma scientific affairs in Canada. Answers come by email within three to five working days, with sources.
