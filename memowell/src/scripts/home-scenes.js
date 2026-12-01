@@ -321,13 +321,17 @@ if (form) {
   const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 200));
   const near = new IntersectionObserver((entries) => {
     if (entries.some((e) => e.isIntersecting)) start();
-  }, { rootMargin: '60% 0px' });
+  }, { rootMargin: '150% 0px' });
   const start = () => {
     window.removeEventListener('scroll', onScroll);
     near.disconnect();
     loadScene();
   };
-  const whenQuiet = () => idle(() => (performance.now() - lastScroll < 600 ? setTimeout(whenQuiet, 300) : start()), { timeout: 2000 });
+  // 2026-12-01 (client: on a first visit the scene did not run): waiting for the visitor to pause scrolling meant a
+  // reader who kept scrolling reached the section before it was built, so the opening chapter played without it. The
+  // build now starts as soon as the hero entrance has settled (in idle time, at most 400 ms later), and in any case
+  // once the section is within one and a half screens.
+  const whenQuiet = () => idle(start, { timeout: 400 });
   window.addEventListener('scroll', onScroll, { passive: true });
   near.observe(form);
   heroDone.then(whenQuiet);
