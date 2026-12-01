@@ -148,16 +148,20 @@ mm.add(MQ.motion, () => {
     const sloganLines = slogan ? [...slogan.querySelectorAll(':scope > span')] : [];
     const disc = footer.querySelector('.site-footer__disclaimer p');
     const units = { slogan: sloganLines.map(() => []), disc: [] };
-    let master = null, inView = false, played = false;
+    let master = null, inView = false, played = false, sloganTl = null, sloganPlayed = false;
     const build = () => {
       const progress = master ? master.progress() : 0;
       master?.revert();
       const tl = gsap.timeline({ paused: true });
-      units.slogan.forEach((words, i) => { if (words.length) tl.fromTo(words, { yPercent: 115 }, { yPercent: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06, immediateRender: true }, i * 0.12); });
+      // The slogan sits low in the footer (redesign 2026-12-01): it has its own timeline and trigger (below).
+      sloganTl?.revert();
+      sloganTl = gsap.timeline({ paused: true });
+      units.slogan.forEach((words, i) => { if (words.length) sloganTl.fromTo(words, { yPercent: 115 }, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.07, immediateRender: true }, i * 0.14); });
+      if (sloganPlayed) sloganTl.progress(1);
       const home = footer.querySelector('.site-footer__home');
       if (home) tl.from(home, { opacity: 0, x: rtl ? 32 : -32, duration: 1, ease: 'power3.out', immediateRender: true }, 0.1);
       footer.querySelectorAll('.site-footer__column').forEach((col, c) => {
-        const items = [col.querySelector('h2'), ...col.querySelectorAll('li'), col.querySelector('.site-footer__products')].filter(Boolean);
+        const items = [col.querySelector('h2'), col.querySelector('.site-footer__email'), ...col.querySelectorAll('li'), col.querySelector('.site-footer__products')].filter(Boolean);
         tl.from(items, { opacity: 0, y: 18, duration: 0.7, ease: 'power3.out', stagger: 0.04, immediateRender: true }, 0.15 + c * 0.06);
       });
       const maker = footer.querySelector('.site-footer__maker');
@@ -181,7 +185,12 @@ mm.add(MQ.motion, () => {
       onEnter: () => { inView = true; play(); },
       onLeaveBack: () => { inView = false; played = false; master?.pause(0); },
     });
-    cleanups.push(() => { st.kill(); master?.revert(); });
+    const sloganST = slogan ? ScrollTrigger.create({
+      trigger: slogan, start: 'top 92%',
+      onEnter: () => { sloganPlayed = true; sloganTl?.restart(); },
+      onLeaveBack: () => { sloganPlayed = false; sloganTl?.pause(0); },
+    }) : null;
+    cleanups.push(() => { st.kill(); sloganST?.kill(); master?.revert(); sloganTl?.revert(); });
   }
 
   // ---- Intro blocks [data-intro]: a heading and its copy enter as one staged sequence once the block is in view
