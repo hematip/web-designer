@@ -18,13 +18,10 @@ const navLabel = site.nav.find((n: any) => n.href === '/who-its-for')?.label;
 const intro = section(page, 'intro');
 const closing = section(page, 'closing');
 const groups = page.sections.filter((x: any) => !['intro', 'closing'].includes(x.id));
-const photo = photoOf(locale, 'who-its-for', 'intro');
 const stageOf = (g: any) => g.eyebrow || g.heading;
 ---
 <Base locale={locale} routePath={routePath} title={page.meta_title} description={page.meta_description} fallback={fallback} status={page.status}>
-  <PageHead locale={locale} title={intro.heading} body={intro.body} accent="Memowell®" kicker={navLabel}>
-    {photo && <Photo slot="media" photo={photo} variant="portrait" sizes="(min-width: 64rem) 34vw, 92vw" eager />}
-  </PageHead>
+  <PageHead locale={locale} title={intro.heading} body={intro.body} accent="Memowell®" kicker={navLabel} />
 
 
   <div class="wf-groups" data-wf-groups>

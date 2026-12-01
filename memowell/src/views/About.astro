@@ -46,9 +46,6 @@ const description = page.meta_description || contact?.meta_description || '';
     <nav class="ed-index ed-index--row about-jumps" aria-label={ui.on_this_page}>
       <ul>{jumps.map((j) => <li><a href={j.href}>{j.label}</a></li>)}</ul>
     </nav>
-    <div slot="media" class="kondor-mark">
-      <img src="/brand/kondor-pharma-logo.png" width="420" height="185" alt="Kondor Pharma" />
-    </div>
   </PageHead>
 
   {avail && (
@@ -177,8 +174,8 @@ const description = page.meta_description || contact?.meta_description || '';
 </Base>
 
 <style>
-  .about-actions { margin-block-start: var(--s-4); }
-  .about-jumps { margin-block-start: var(--s-4); }
+  .about-actions { margin-block-start: 0; }
+  .about-jumps { margin-block-start: 0; }
   .about-jumps :global(a) { background: var(--glass); border-color: var(--glass-line); color: #fff; min-height: 3rem; padding: 0.5rem 1.15rem; }
   .about-jumps :global(a:hover) { background: #fff; color: var(--navy); border-color: #fff; transform: none; }
   /* Parent logo: the exact master, straight, on a white plane that takes the label's corner. */

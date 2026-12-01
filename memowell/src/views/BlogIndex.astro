@@ -28,7 +28,6 @@ const title = category ? `${catLabel(category)} — ${page.meta_title}` : pageNu
 ---
 <Base locale={locale} routePath={routePath} title={title} description={page.meta_description} fallback={fallback} status={page.status}>
   <PageHead locale={locale} title={intro.heading} body={intro.body} kicker={navLabel}>
-    {photo && <Photo slot="media" photo={photo} variant="portrait" sizes="(min-width: 64rem) 34vw, 92vw" eager />}
     <nav class="cats" aria-label={intro.categories_label}>
       <p class="ed-kicker cats__label">{intro.categories_label}</p>
       <ul role="list">
@@ -71,7 +70,7 @@ const title = category ? `${catLabel(category)} — ${page.meta_title}` : pageNu
 </Base>
 
 <style>
-  .cats { margin-block-start: var(--s-4); }
+  .cats { margin-block-start: 0; }
   .cats__label { color: var(--cyan-stripe); margin-block-end: var(--s-2); }
   .cats ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .cats a { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.5rem 1.15rem; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-line); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.0625rem; }
