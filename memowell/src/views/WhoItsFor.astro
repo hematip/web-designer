@@ -1,70 +1,64 @@
 ---
-// Who can benefit (redesign 2026-11-30, client, bex-web-design). The five groups are a path, in the client's order:
-// people who value memory → past mid-life → family history → mild cognitive impairment → Alzheimer's disease. The page
-// is built as that path: a rail with five stops sticks under the header while the chapters are read (the stop being
-// read is lit and the line fills towards it), and the chapters' ground deepens from white through the label's pale
-// blues to deep navy at Alzheimer's disease. The closing question ("in healthy people?") comes back to the light, with
-// the closing's own figure (86 billion) set large beside it. Every sentence is the approved copy; the stage labels
-// (eyebrow) are structural. Reduced motion and no-JS: the same page, resolved; the rail still marks the stop in view.
+// Who can benefit (redesign 2026-12-01, client: the previous "path" version read as broken — a sticky rail and sticky
+// titles slid over the text, sizes and grounds kept changing). Calm and orderly now, nothing sticky:
+// 1. the page head with its photograph (unchanged);
+// 2. "At a glance": the five groups in the client's order as five quiet tiles, each a link to its section;
+// 3. the five sections, one layout throughout: stage label and title on the start side, the approved text on the end
+//    side in one reading size, sources under it; sections alternate white and pale grounds and are parted by space;
+// 4. the closing question in a pale panel beside its own figure (86 billion neurons).
+// Copy is the approved copy, unchanged; stage labels (eyebrow) are structural. Motion (who-scenes.js): each block rises
+// in once as it reaches the screen; reduced motion and no-JS show the page as is.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Sources from '../components/Sources.astro';
 import ProductDisclaimer from '../components/ProductDisclaimer.astro';
 import ProBand from '../components/ProBand.astro';
 import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
 import { getPage, getSite, section, md, photoOf } from '../lib/content.js';
 
 const { locale, routePath } = Astro.props;
 const { data: page, fallback } = getPage(locale, 'who-its-for');
 const site = getSite(locale).data;
-const ui = site.ui;
 const navLabel = site.nav.find((n: any) => n.href === '/who-its-for')?.label;
 const intro = section(page, 'intro');
 const closing = section(page, 'closing');
 const groups = page.sections.filter((x: any) => !['intro', 'closing'].includes(x.id));
 const photo = photoOf(locale, 'who-its-for', 'intro');
-// One colour per stop, from the label's cyan to its deep navy.
-const tones = ['#06b2c8', '#1b8fc0', '#1d6aa8', '#1a428a', '#282764'];
-const toneOf = (i: number) => tones[Math.round((i / Math.max(1, groups.length - 1)) * (tones.length - 1))];
 const stageOf = (g: any) => g.eyebrow || g.heading;
-const last = groups.length - 1;
 ---
 <Base locale={locale} routePath={routePath} title={page.meta_title} description={page.meta_description} fallback={fallback} status={page.status}>
   <PageHead locale={locale} title={intro.heading} body={intro.body} accent="Memowell®" kicker={navLabel}>
     {photo && <Photo slot="media" photo={photo} variant="portrait" sizes="(min-width: 64rem) 34vw, 92vw" eager />}
   </PageHead>
 
-  <div class="wf" data-wf>
-    <nav class="wf-rail" aria-label={ui.on_this_page} data-wf-rail>
-      <div class="wrap">
-        <div class="wf-rail__bar">
-          <ol class="wf-rail__stops" role="list" style={`--n: ${groups.length}`}>
-            {groups.map((g: any, i: number) => (
-              <li class="wf-rail__stop" style={`--c: ${toneOf(i)}`}>
-                <a href={`#${g.id}`} data-wf-stop aria-current={i === 0 ? 'step' : undefined} class:list={[{ 'is-active': i === 0 }]}>
-                  <span class="wf-rail__dot" aria-hidden="true"></span>
-                  <span class="wf-rail__label">{stageOf(g)}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-          <span class="wf-rail__line" aria-hidden="true"><span class="wf-rail__fill" data-wf-fill></span></span>
-        </div>
-      </div>
-    </nav>
+  <nav class="wf-glance" aria-labelledby="wf-glance-title" data-wf-reveal>
+    <div class="wrap">
+      <h2 id="wf-glance-title" class="wf-glance__title">{site.ui.on_this_page}</h2>
+      <ul class="wf-glance__list" role="list">
+        {groups.map((g: any) => (
+          <li>
+            <a class="wf-glance__tile" href={`#${g.id}`}>
+              <span class="wf-glance__stage">{stageOf(g)}</span>
+              <span class="wf-glance__heading">{g.heading}</span>
+              <span class="wf-glance__go" aria-hidden="true"><Icon name="arrow" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
 
-    {groups.map((g: any, i: number) => (
-      <section class:list={['wf-ch', { 'wf-ch--dark is-dark': i === last }]} id={g.id} aria-labelledby={`${g.id}-title`} data-wf-chapter style={`--c: ${toneOf(i)}; --i: ${i}`}>
+  <div class="wf-groups">
+    {groups.map((g: any) => (
+      <section class="wf-ch" id={g.id} aria-labelledby={`${g.id}-title`}>
         <div class="wrap wf-ch__inner">
-          <header class="wf-ch__head">
-            <div class="wf-ch__path" aria-hidden="true" data-wf-path>
-              {groups.map((_: any, k: number) => <span class:list={['wf-ch__pip', { 'is-here': k === i, 'is-past': k < i }]} style={`--c: ${toneOf(k)}`}></span>)}
-            </div>
-            <p class="wf-ch__stage" data-wf-stage>{stageOf(g)}</p>
+          <header class="wf-ch__head" data-wf-reveal>
+            <p class="wf-ch__stage"><span class="wf-ch__dot" aria-hidden="true"></span>{stageOf(g)}</p>
             <h2 id={`${g.id}-title`} class="wf-ch__title">{g.heading}</h2>
           </header>
-          <div class="wf-ch__body">
-            <div class="prose wf-ch__prose" data-wf-prose set:html={md(g.body)} />
+          <div class="wf-ch__body" data-wf-reveal>
+            <div class="prose wf-ch__prose" set:html={md(g.body)} />
             <Sources dois={g.sources} locale={locale} class="wf-ch__sources" />
           </div>
         </div>
@@ -73,18 +67,20 @@ const last = groups.length - 1;
   </div>
 
   {closing && (
-    <section class="wf-close" id={closing.id} aria-labelledby="wf-close-title" data-wf-close>
-      <div class="wrap wf-close__inner">
-        {closing.figure && (
-          <p class="wf-close__figure" aria-hidden="true">
-            <span class="wf-close__num" data-wf-figure>{closing.figure}</span>
-            {closing.figure_label && <span class="wf-close__unit">{closing.figure_label}</span>}
-          </p>
-        )}
-        <div class="wf-close__copy">
-          <h2 id="wf-close-title" class="wf-close__title">{closing.heading}</h2>
-          <div class="prose wf-close__prose" set:html={md(closing.body)} />
-          <Sources dois={closing.sources} locale={locale} />
+    <section class="wf-close" id={closing.id} aria-labelledby="wf-close-title">
+      <div class="wrap">
+        <div class="wf-close__panel" data-wf-reveal>
+          {closing.figure && (
+            <p class="wf-close__figure" aria-hidden="true">
+              <span class="wf-close__num">{closing.figure}</span>
+              {closing.figure_label && <span class="wf-close__unit">{closing.figure_label}</span>}
+            </p>
+          )}
+          <div class="wf-close__copy">
+            <h2 id="wf-close-title" class="wf-close__title">{closing.heading}</h2>
+            <div class="prose wf-close__prose" set:html={md(closing.body)} />
+            <Sources dois={closing.sources} locale={locale} />
+          </div>
         </div>
       </div>
     </section>
@@ -99,91 +95,78 @@ const last = groups.length - 1;
 </script>
 
 <style>
-  /* ---- The path rail: sticks under the header while the chapters are read ---- */
-  .wf { position: relative; }
-  .wf-rail { position: sticky; z-index: 20; top: calc(var(--header-h) + 0.25rem); padding-block: var(--s-3) 0; pointer-events: none; margin-block-end: calc(-1 * var(--s-2)); }
-  .wf-rail__bar {
-    pointer-events: auto; position: relative; padding: 0.85rem clamp(1rem, 2.5vw, 2rem) 0.9rem;
-    border-radius: 999px; background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    box-shadow: inset 0 0 0 1px rgba(179, 195, 218, 0.55), 0 18px 40px -28px rgba(27, 42, 90, 0.45);
+  /* ---- At a glance: five quiet tiles in the client's order, each a link to its section ---- */
+  .wf-glance { padding-block: clamp(3rem, 6vw, 5rem) 0; }
+  .wf-glance__title { margin: 0 0 var(--s-3); font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+  :global([dir='rtl']) .wf-glance__title { letter-spacing: 0; text-transform: none; }
+  .wf-glance__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(0.75rem, 1.4vw, 1.25rem); }
+  .wf-glance__list li { display: grid; }
+  .wf-glance__tile {
+    display: grid; grid-template-rows: auto 1fr auto; gap: 0.5rem; min-height: 100%; padding: 1.1rem 1.15rem 1rem;
+    border-radius: var(--r-m); background: var(--paper-2); color: var(--ink); text-decoration: none;
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: background-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), transform 0.35s var(--ease-out);
   }
-  .wf-rail__stops { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
-  .wf-rail__stop a { display: grid; justify-items: center; gap: 0.45rem; text-decoration: none; color: var(--ink-soft); font: 600 0.875rem/1.2 var(--font-body); text-align: center; padding-inline: 0.25rem; }
-  .wf-rail__dot { width: 0.9rem; height: 0.9rem; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--c); transition: transform 0.45s var(--ease-out), background-color 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out); }
-  .wf-rail__stop a:hover { color: var(--ink); }
-  .wf-rail__stop a.is-past .wf-rail__dot { background: var(--c); }
-  .wf-rail__stop a.is-active { color: var(--ink); font-weight: 700; }
-  .wf-rail__stop a.is-active .wf-rail__dot { background: var(--c); transform: scale(1.45); box-shadow: 0 0 0 0.3rem color-mix(in srgb, var(--c) 22%, transparent); }
-  .wf-rail__stop a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 8px; }
-  /* The line runs from the first stop's dot to the last one's; the fill (--fill 0..1) reaches the stop being read. */
-  .wf-rail__line { position: absolute; z-index: 0; top: calc(0.85rem + 0.45rem - 1px); inset-inline: calc(clamp(1rem, 2.5vw, 2rem) + (100% - 2 * clamp(1rem, 2.5vw, 2rem)) / 10); height: 2px; border-radius: 2px; background: rgba(36, 54, 119, 0.14); }
-  .wf-rail__fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #06b2c8, #1d6aa8 50%, #282764); transform-origin: 0 50%; transform: scaleX(var(--fill, 0)); }
-  :global([dir='rtl']) .wf-rail__fill { transform-origin: 100% 50%; background: linear-gradient(270deg, #06b2c8, #1d6aa8 50%, #282764); }
+  .wf-glance__stage { font: 700 1rem/1.25 var(--font-display); color: var(--ink); }
+  .wf-glance__heading { font-size: 0.875rem; line-height: 1.45; color: var(--ink-soft); }
+  .wf-glance__go { display: grid; place-items: center; justify-self: start; width: 2rem; height: 2rem; border-radius: 50%; background: #fff; color: var(--blue); box-shadow: inset 0 0 0 1px var(--line); transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+  .wf-glance__go :global(svg) { width: 1rem; height: 1rem; rotate: 90deg; }
+  .wf-glance__tile:hover { background: #fff; box-shadow: inset 0 0 0 1px var(--blue), 0 18px 36px -26px rgba(27, 42, 90, 0.45); transform: translateY(-2px); }
+  .wf-glance__tile:hover .wf-glance__go { background: var(--navy); color: #fff; box-shadow: none; }
+  .wf-glance__tile:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
-  /* ---- Chapters: the ground deepens from stop to stop ---- */
-  .wf-ch { scroll-margin-top: calc(var(--header-h) + 6rem); padding-block: clamp(5rem, 9vw, 8.5rem); }
-  .wf-ch:nth-of-type(1) { background: linear-gradient(180deg, #fff, #f1f9fb); }
-  .wf-ch:nth-of-type(2) { background: linear-gradient(180deg, #f1f9fb, #edf4fa); }
-  .wf-ch:nth-of-type(3) { background: linear-gradient(180deg, #edf4fa, #e6eef8); }
-  .wf-ch:nth-of-type(4) { background: linear-gradient(180deg, #e6eef8, #dce7f4); }
-  .wf-ch--dark { background: var(--brand-gradient-diag); color: var(--on-dark); border-start-start-radius: clamp(3rem, 8vw, 8rem); margin-block-start: calc(-1 * clamp(3rem, 8vw, 8rem)); position: relative; padding-block-start: calc(clamp(5rem, 9vw, 8.5rem) + clamp(3rem, 8vw, 8rem) * 0.5); }
-  /* The dark chapter's arched corner sits on the fourth chapter's ground. */
-  .wf-ch:nth-of-type(4) { padding-block-end: calc(clamp(5rem, 9vw, 8.5rem) + clamp(3rem, 8vw, 8rem)); }
-
-  .wf-ch__inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(1.5rem, 4vw, 5rem); align-items: start; }
-  .wf-ch__head { position: sticky; top: calc(var(--header-h) + 7rem); display: grid; gap: var(--s-3); justify-items: start; }
-  .wf-ch__path { display: flex; align-items: center; gap: 0.45rem; }
-  .wf-ch__pip { width: 0.55rem; height: 0.55rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--c); }
-  .wf-ch__pip.is-past { background: var(--c); }
-  .wf-ch__pip.is-here { width: 2.6rem; height: 2.6rem; background: var(--c); box-shadow: 0 0 0 0.45rem color-mix(in srgb, var(--c) 18%, transparent), 0 0 0 0.95rem color-mix(in srgb, var(--c) 7%, transparent); margin-inline: 0.75rem; }
-  .wf-ch--dark .wf-ch__pip { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55); }
-  .wf-ch--dark .wf-ch__pip.is-past { background: rgba(255, 255, 255, 0.55); }
-  .wf-ch--dark .wf-ch__pip.is-here { background: var(--cyan); box-shadow: 0 0 0 0.45rem rgba(6, 178, 200, 0.25), 0 0 0 0.95rem rgba(6, 178, 200, 0.1); }
-  .wf-ch__stage { margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--c); filter: brightness(0.85); }
+  /* ---- The five sections: one layout, alternating grounds, nothing sticky ---- */
+  .wf-groups { margin-block-start: clamp(0.5rem, 1.5vw, 1.5rem); }
+  .wf-ch { padding-block: clamp(3.5rem, 7vw, 6rem); }
+  .wf-ch:nth-child(even) { background: var(--paper-2); }
+  .wf-ch__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-4); align-items: start; }
+  .wf-ch__head { grid-column: 1 / span 5; display: grid; gap: var(--s-2); justify-items: start; }
+  .wf-ch__body { grid-column: 7 / span 6; display: grid; gap: var(--s-3); min-width: 0; }
+  .wf-ch__stage { display: inline-flex; align-items: center; gap: 0.55rem; margin: 0; font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan-ink); }
   :global([dir='rtl']) .wf-ch__stage { letter-spacing: 0; text-transform: none; }
-  .wf-ch--dark .wf-ch__stage { color: var(--cyan-stripe); filter: none; }
-  .wf-ch__title { margin: 0; max-width: 16ch; font: 700 clamp(2rem, 1.25rem + 2.4vw, 3.5rem)/1.05 var(--font-display); letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
-  .wf-ch--dark .wf-ch__title { color: #fff; }
+  .wf-ch__dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 0.25rem rgba(6, 178, 200, 0.16); }
+  .wf-ch__title { margin: 0; max-width: 18ch; font: 700 clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+  .wf-ch__prose { max-width: 38rem; font-size: 1.0625rem; line-height: 1.7; color: var(--ink-soft); }
+  .wf-ch__prose :global(p) { margin: 0; }
+  .wf-ch__prose :global(p + p), .wf-ch__prose :global(ul + p), .wf-ch__prose :global(p + ul) { margin-block-start: 1.1em; }
+  /* The six difficulties (Alzheimer's section): small tiles, two across. */
+  .wf-ch__prose :global(ul) { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .wf-ch__prose :global(ul li) { position: relative; margin: 0; padding: 0.8rem 1rem 0.8rem 2.25rem; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
+  .wf-ch__prose :global(ul li::before) { content: ''; position: absolute; inset-inline-start: 1rem; top: 1.2rem; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--cyan); }
+  :global([dir='rtl']) .wf-ch__prose :global(ul li) { padding: 0.8rem 2.25rem 0.8rem 1rem; }
+  .wf-ch:nth-child(even) .wf-ch__prose :global(ul li) { background: #fff; }
+  .wf-ch :global(.wf-ch__sources) { margin: 0; padding-block-start: var(--s-2); border-block-start: 1px solid var(--line); font-size: 0.875rem; }
 
-  .wf-ch__body { display: grid; gap: var(--s-4); }
-  .wf-ch__prose { max-width: 40rem; font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); }
-  .wf-ch__prose :global(p:first-child) { font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem); line-height: 1.5; color: var(--ink); }
-  .wf-ch--dark .wf-ch__prose { color: var(--on-dark-soft); }
-  .wf-ch--dark .wf-ch__prose :global(p:first-child) { color: #fff; }
-  .wf-ch--dark .wf-ch__prose :global(strong) { color: #fff; }
-  /* The list of six in the Alzheimer's chapter: glass tiles, two across. */
-  .wf-ch__prose :global(ul) { list-style: none; padding: 0; margin-block: var(--s-3); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-  .wf-ch__prose :global(ul li) { position: relative; margin: 0; padding: 1rem 1.1rem 1rem 2.6rem; border-radius: 18px; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); color: #fff; font-weight: 600; line-height: 1.4; }
-  .wf-ch__prose :global(ul li::before) { content: ''; position: absolute; inset-inline-start: 1.05rem; top: 1.3rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 0.25rem rgba(6, 178, 200, 0.22); }
-  :global([dir='rtl']) .wf-ch__prose :global(ul li) { padding: 1rem 2.6rem 1rem 1.1rem; }
-  .wf-ch:not(.wf-ch--dark) .wf-ch__prose :global(ul li) { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-
-  /* ---- Closing: back to the light ---- */
-  .wf-close { padding-block: clamp(5rem, 10vw, 9rem); background: linear-gradient(180deg, #fff, var(--paper-2)); }
-  .wf-close__inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(1.5rem, 4vw, 5rem); align-items: start; }
-  .wf-close__figure { margin: 0; display: grid; gap: 0.5rem; position: sticky; top: calc(var(--header-h) + 3rem); }
-  .wf-close__num { font: 700 clamp(4rem, 2rem + 7vw, 9.5rem)/0.9 var(--font-display); letter-spacing: -0.05em; background: linear-gradient(120deg, #06b2c8, #1a428a 70%); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .wf-close__unit { font: 700 0.875rem/1.2 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
-  :global([dir='rtl']) .wf-close__unit { letter-spacing: 0; text-transform: none; }
-  .wf-close__copy { display: grid; gap: var(--s-3); justify-items: start; }
-  .wf-close__title { margin: 0; max-width: 18ch; font: 700 clamp(2rem, 1.25rem + 2.4vw, 3.5rem)/1.05 var(--font-display); letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
-  .wf-close__prose { max-width: 40rem; }
-
-  /* ---- Narrow screens ---- */
-  @media (max-width: 63.99rem) {
-    .wf-ch__inner, .wf-close__inner { grid-template-columns: 1fr; row-gap: var(--s-4); }
-    .wf-ch__head, .wf-close__figure { position: static; }
+  /* ---- Closing: a pale panel, the figure beside the question ---- */
+  .wf-close { padding-block: clamp(3.5rem, 7vw, 6rem) 0; }
+  .wf-close__panel {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-3); align-items: start;
+    padding: clamp(2rem, 1.5rem + 3vw, 4rem); border-radius: var(--r-l); border-start-start-radius: clamp(3rem, 7vw, 6rem);
+    background: linear-gradient(150deg, var(--sky) 0%, var(--paper-2) 70%);
   }
-  /* Phones and small tablets: the rail shows the dots and only the stop being read, by name. */
+  .wf-close__figure { grid-column: 1 / span 5; margin: 0; display: grid; gap: 0.35rem; }
+  .wf-close__num { font: 700 clamp(3rem, 1.6rem + 4.5vw, 6rem)/0.95 var(--font-display); letter-spacing: -0.045em; color: var(--blue); white-space: nowrap; }
+  .wf-close__unit { font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan-ink); }
+  :global([dir='rtl']) .wf-close__unit { letter-spacing: 0; text-transform: none; }
+  .wf-close__copy { grid-column: 7 / span 6; display: grid; gap: var(--s-3); justify-items: start; min-width: 0; }
+  .wf-close__title { margin: 0; max-width: 20ch; font: 700 clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+  .wf-close__prose { max-width: 38rem; font-size: 1.0625rem; line-height: 1.7; color: var(--ink-soft); }
+  .wf-close__prose :global(p) { margin: 0; }
+  .wf-close__prose :global(p + p) { margin-block-start: 1.1em; }
+
+  /* ---- Narrower screens ---- */
+  @media (max-width: 71.99rem) {
+    .wf-glance__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 63.99rem) {
+    .wf-ch__head, .wf-ch__body, .wf-close__figure, .wf-close__copy { grid-column: 1 / -1; }
+  }
   @media (max-width: 47.99rem) {
-    .wf-rail__bar { padding: 0.7rem 1rem; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 0.9rem; }
-    .wf-rail__stops { display: flex; gap: 0.55rem; }
-    .wf-rail__stop a { gap: 0; }
-    .wf-rail__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .wf-rail__line { display: none; }
-    .wf-rail__bar::after { content: attr(data-current); font: 700 0.9375rem/1.2 var(--font-body); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .wf-rail__stop a { padding: 0.2rem; }
+    .wf-glance__list { grid-template-columns: 1fr; gap: 0.5rem; }
+    .wf-glance__tile { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; column-gap: 0.75rem; padding: 0.85rem 1rem; }
+    .wf-glance__stage { grid-column: 1; }
+    .wf-glance__heading { grid-column: 1; grid-row: 2; }
+    .wf-glance__go { grid-column: 2; grid-row: 1 / span 2; }
     .wf-ch__prose :global(ul) { grid-template-columns: 1fr; }
-    .wf-ch__pip.is-here { width: 2.1rem; height: 2.1rem; }
   }
 </style>

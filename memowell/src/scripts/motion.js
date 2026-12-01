@@ -13,7 +13,7 @@ const tick = (time) => lenis?.raf(time * 1000);
 
 function startLenis() {
   if (lenis || reduce.matches) return;
-  lenis = new Lenis({ autoRaf: false, lerp: 0.11, wheelMultiplier: 0.95, syncTouch: false, anchors: { offset: -110 } });
+  lenis = new Lenis({ autoRaf: false, lerp: 0.11, wheelMultiplier: 0.95, syncTouch: false, anchors: true }); // the offset comes from html's scroll-padding-top (2026-12-01: -110 here doubled it)
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
