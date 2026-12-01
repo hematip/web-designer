@@ -1083,12 +1083,4 @@ The client asked for the composition section to follow the VitaBoost "Inside eve
 
 - **2026-12-01 (client: one wording everywhere).** The About page's Amazon labels follow the product page and the home: "Buy on Amazon.ca / .com / .ae" (Settings → amazon_urls labels; were "Memowell® on Amazon.…"). Both builds and both copy checks pass.
 
-## 2026-12-01 — Site footer redesigned (client, bex-web-design)
-
-**Visitor question.** "How do I reach them, and where else can I go?" — and, as the last thing on every page, the brand's own sign-off. The old footer was a pale panel with a wide empty gap between the wordmark and the slogan, five equal link lists (contact buried as the fourth), then a separate navy strip.
-
-**Composition.** The label closes the page: one deep-navy sheet (brand diagonal gradient, a cyan glow at the bottom end) with the label's arched top-start corner, on the paper. Top: the white wordmark and the Contact column as the lead block — the email set large in the display face, "Contact us" as a white pill and the four social profiles as outlined pills — beside the other four columns (Memowell®, Learn, Kondor Pharma, Legal) in cyan-stripe labels and white links. Then the catalogue slogan as the page's last word at display size (up to 10rem; "LIVE WELL," white, "STAY WELL" cyan and indented), with the label's main shape in its stripes faint (0.1) behind its end. Then the base on a hairline: Kondor Pharma's logo beside the general disclaimer, and the last line. Contents are the brief's footer structure, unchanged. Below 72rem the lead block sits above the four columns; below 48rem everything stacks and the columns run two across. RTL: mirrored layout; the slogan stays a left-set Latin lockup.
-
-**Motion.** As before (motion.js §5), the columns, logo and base step up when the footer arrives; the slogan, now low in the footer, has its own trigger and rises word by word from a mask when it reaches the screen; the large email joins the cascade.
-
-**Checked.** /memowell 1440, /about 1024, /who-its-for 390, the home page and the Arabic preview: no console errors, no overflow; both builds and both copy checks pass (footer texts and the last line verified by the checker).
+- **2026-12-01 (client: "it did not work — bring back the previous footer").** The footer redesign of 2026-12-01 (b9f1844: navy sheet, contact lead, display slogan) is reverted; the footer is exactly the previous one (pale panel with the wordmark and slogan, five columns, the navy base), and the shared footer motion is back to its previous form. Both builds and both copy checks pass.

@@ -1,83 +1,57 @@
 ---
-// Site footer (redesign 2026-12-01, client, bex-web-design). The label closes the page: one deep-navy sheet with the
-// label's arched corner. Top: the white wordmark and the Contact column set as the lead block (the email large, the
-// social profiles as pills), beside the other four columns. Then the catalogue slogan at display size, the label's
-// main shape in its stripes behind its end. Then the trust base (Kondor Pharma, the general disclaimer) and the last
-// line. Contents are the brief's footer structure, unchanged (brief Part 4, FOOTER AND REPEATED TEXT §5). Motion
-// (motion.js §5): the slogan rises word by word, the logo slides in, the columns and base step up.
 import { getSite, href, settings, IS_PREVIEW } from '../lib/content.js';
 import { pathIsLive } from '../lib/routes.js';
 
 interface Props { locale: string; routePath: string }
-const { locale } = Astro.props;
+const { locale, routePath } = Astro.props;
 const siteStrings = getSite(locale);
 const site = siteStrings.data;
 const c = settings.contact ?? {};
-const social = (c.social ?? []).filter((s: any) => s?.url);
+const contactLinks = [
+  c.email && { label: c.email, href: `mailto:${c.email}` },
+  ...(c.social ?? []).map((s: any) => ({ label: s.label, href: s.url, external: true })),
+].filter(Boolean);
 const isLive = (h: string) => /^(https?:|#|mailto:)/.test(h) || pathIsLive(locale, h);
-const columns: any[] = site.footer_columns ?? [];
-const contactCol = columns.find((col) => col.contact_slots);
-const linkCols = columns.filter((col) => !col.contact_slots);
-const linkOf = (l: any) => isLive(l.href)
-  ? { href: href(locale, l.href), external: !!l.external }
-  : null;
 ---
-<footer class="site-footer on-dark" lang={siteStrings.fallback ? 'en' : undefined}>
-  <div class="site-footer__sheet">
-    <div class="site-footer__shape" aria-hidden="true"><svg viewBox="0 0 440 330" focusable="false"><defs><pattern id="footer-stripes" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="2.6" height="7" fill="var(--cyan-stripe)" /></pattern></defs><path fill="url(#footer-stripes)" d="M152 64C210 22 318 14 372 58C426 102 412 182 372 236C332 290 258 318 184 296C110 274 60 230 54 178C48 126 94 106 152 64Z" /></svg></div>
+<footer class="site-footer" lang={siteStrings.fallback ? 'en' : undefined}>
+  <div class="wrap site-footer__main">
+    <div class="site-footer__masthead">
+      <a class="site-footer__home" href={href(locale, '/')}>
+        <img src="/brand/memowell-logo-colour-transparent.png" width="640" height="142" alt={`Memowell® — ${site.ui.home}`} loading="lazy" />
+      </a>
+      <p class="site-footer__slogan" aria-hidden="true"><span>LIVE WELL,</span>{' '}<span>STAY WELL</span></p>
+    </div>
 
-    <div class="wrap site-footer__main">
-      <div class="site-footer__lead">
-        <a class="site-footer__home" href={href(locale, '/')}>
-          <img src="/brand/memowell-logo-white-transparent.png" width="640" height="142" alt={`Memowell® — ${site.ui.home}`} loading="lazy" />
-        </a>
-        {contactCol && (
-          <div class="site-footer__column site-footer__contact">
-            <h2>{contactCol.title}</h2>
-            {c.email && <a class="site-footer__email" href={`mailto:${c.email}`}>{c.email}</a>}
-            <ul class="site-footer__contact-links">
-              {contactCol.links.map((l: any) => {
-                const t = linkOf(l);
-                return <li>{t ? <a class="site-footer__pill site-footer__pill--solid" href={t.href}>{l.label}</a> : <span>{l.label}{IS_PREVIEW ? ' (unpublished)' : ''}</span>}</li>;
-              })}
-              {social.map((s: any) => <li><a class="site-footer__pill" href={s.url} rel="noopener">{s.label}</a></li>)}
-            </ul>
-            {IS_PREVIEW && !c.email && !social.length && <p class="pending small">[email] · [social links] — not supplied</p>}
-          </div>
-        )}
-      </div>
-
-      <nav class="site-footer__cols" aria-label="Footer">
-        {linkCols.map((col: any) => (
-          <div class:list={['site-footer__column', { 'site-footer__column--company': col.products }]}>
-            <h2>{col.title}</h2>
-            <ul>
-              {col.links.map((l: any) => {
-                const t = linkOf(l);
-                return (
-                  <li>
-                    {t
-                      ? <a href={t.href} {...(t.external ? { rel: 'noopener' } : {})}>{l.label}</a>
-                      : <span>{l.label}{IS_PREVIEW ? ' (unpublished)' : ''}</span>}
-                  </li>
-                );
-              })}
-            </ul>
-            {col.products && (
-              <p class="site-footer__products">
-                {col.products.map((p: string, i: number) => (<>{i > 0 && ', '}<a href={settings.kondor_url} rel="noopener">{p}</a></>))}
-              </p>
+    <div class="site-footer__cols">
+      {site.footer_columns.map((col: any) => (
+        <div class:list={['site-footer__column', { 'site-footer__column--company': col.products }]}>
+          <h2>{col.title}</h2>
+          <ul>
+            {col.links.map((l: any) => (
+              <li>
+                {isLive(l.href)
+                  ? <a href={href(locale, l.href)} {...(l.external ? { rel: 'noopener' } : {})}>{l.label}</a>
+                  : <span>{l.label}{IS_PREVIEW ? ' (unpublished)' : ''}</span>}
+              </li>
+            ))}
+            {col.contact_slots && contactLinks.map((l: any) => <li><a href={l.href} {...(l.external ? { rel: 'noopener' } : {})}>{l.label}</a></li>)}
+            {col.contact_slots && IS_PREVIEW && !contactLinks.length && (
+              <li><span class="pending small">[email] · [social links] — not supplied</span></li>
             )}
-          </div>
-        ))}
-      </nav>
+          </ul>
+          {col.products && (
+            <p class="site-footer__products">
+              {col.products.map((p: string, i: number) => (<>{i > 0 && ', '}<a href={settings.kondor_url} rel="noopener">{p}</a></>))}
+            </p>
+          )}
+        </div>
+      ))}
     </div>
 
+  </div>
+
+  <div class="site-footer__base on-dark">
     <div class="wrap">
-      <p class="site-footer__slogan" aria-hidden="true" dir="ltr"><span>LIVE WELL,</span>{' '}<span>STAY WELL</span></p>
-    </div>
-
-    <div class="wrap site-footer__base">
       <div class="site-footer__trust">
         <a class="site-footer__maker" href={settings.kondor_url} rel="noopener"><img src="/brand/kondor-pharma-logo-mono-white.png" width="640" height="281" alt="Kondor Pharma" loading="lazy" /></a>
         <div class="site-footer__disclaimer" id="disclaimer" tabindex="-1">
@@ -92,73 +66,50 @@ const linkOf = (l: any) => isLive(l.href)
 </footer>
 
 <style>
-  .site-footer { padding-block-start: clamp(3rem, 6vw, 6rem); background: var(--paper); color: var(--on-dark-soft); }
-  .site-footer__sheet {
-    position: relative; isolation: isolate; overflow: hidden;
-    padding-block: clamp(3.5rem, 7vw, 7rem) var(--s-4);
-    background: radial-gradient(90% 70% at 100% 100%, rgba(6, 178, 200, 0.16), transparent 60%), var(--brand-gradient-diag);
-    border-start-start-radius: clamp(4rem, 10vw, 10rem);
-  }
-  /* The label's main shape in its stripes, faint, behind the slogan's end. */
-  .site-footer__shape { position: absolute; z-index: -1; inset-inline-end: -8%; bottom: 4%; width: min(62rem, 70%); opacity: 0.1; pointer-events: none; }
-  .site-footer__shape svg { display: block; width: 100%; height: auto; }
-  :global([dir='rtl']) .site-footer__shape svg { transform: scaleX(-1); }
-
-  /* Top: the lead block (wordmark, contact) beside four link columns. */
-  .site-footer__main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 5vw, 6rem); row-gap: var(--s-5); align-items: start; }
-  .site-footer__lead { display: grid; gap: clamp(2rem, 4vw, 3rem); justify-items: start; }
-  .site-footer__home { display: inline-flex; }
-  .site-footer__home img { width: clamp(10rem, 15vw, 13.5rem); height: auto; }
-  .site-footer h2 { display: flex; align-items: center; gap: var(--s-1); margin: 0 0 var(--s-2); font: 700 0.8125rem/1.4 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-stripe); }
-  .site-footer h2::before { content: ''; width: 0.4rem; height: 0.4rem; flex: none; border-radius: 50%; background: var(--cyan); }
-  :global([dir='rtl']) .site-footer h2, .site-footer h2:lang(ar) { letter-spacing: 0; text-transform: none; }
-  .site-footer__contact { display: grid; justify-items: start; }
-  .site-footer__email { display: inline-block; margin-block-end: var(--s-3); font: 700 clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem)/1.15 var(--font-display); letter-spacing: -0.02em; color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.3); text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; overflow-wrap: anywhere; transition: text-decoration-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
-  .site-footer__email:hover { color: var(--cyan-soft); text-decoration-color: var(--cyan); }
-  .site-footer .site-footer__contact-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .site-footer__pill { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.4rem 1rem; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.3); color: #fff; font: 600 0.9375rem/1.2 var(--font-body); text-decoration: none; transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), color 0.25s var(--ease-out); }
-  .site-footer__pill:hover { background: #fff; border-color: #fff; color: var(--midnight); }
-  .site-footer__pill--solid { background: #fff; border-color: #fff; color: var(--midnight); }
-  .site-footer__pill--solid:hover { background: var(--cyan-soft); border-color: var(--cyan-soft); }
-
-  .site-footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4) clamp(1rem, 2.5vw, 2rem); padding-block-start: 0.35rem; }
-  .site-footer__column { min-width: 0; }
-  .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.1rem; }
-  .site-footer__cols li a, .site-footer__cols li > span { display: inline-flex; align-items: center; min-height: 2.5rem; font-size: 0.9875rem; line-height: 1.4; font-weight: 500; overflow-wrap: anywhere; }
-  .site-footer__cols li a { color: #fff; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.25em; transition: color 0.25s var(--ease-out), text-decoration-color 0.25s var(--ease-out); }
-  .site-footer__cols li a:hover { color: var(--cyan-soft); text-decoration-color: var(--cyan); }
-  .site-footer__products { margin: var(--s-1) 0 0; color: var(--on-dark-mute); font-size: 0.9375rem; line-height: 1.7; }
-  .site-footer__products a { color: var(--on-dark-soft); }
-  .site-footer__products a:hover { color: #fff; }
-
-  /* The slogan: the page's last word, at display size. */
-  .site-footer__slogan { margin: clamp(4rem, 9vw, 8rem) 0 clamp(2.5rem, 5vw, 4.5rem); font: 700 clamp(3.25rem, 1rem + 9vw, 10rem)/0.9 var(--font-display); letter-spacing: -0.04em; color: #fff; user-select: none; }
+  .site-footer { background: var(--paper-2); color: var(--ink); border-block-start: 1px solid var(--line); }
+  .site-footer__main { padding-block-start: clamp(3rem, 6vw, 6rem); }
+  .site-footer__masthead { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); padding-block-end: clamp(3rem, 5vw, 5rem); }
+  .site-footer__home { display: inline-flex; align-items: center; flex: none; padding-block: var(--s-2); }
+  .site-footer__home img { width: clamp(10rem, 15vw, 14rem); height: auto; }
+  .site-footer__slogan { font: 700 clamp(2.75rem, 5vw, 5.5rem)/0.98 var(--font-display); letter-spacing: -0.028em; user-select: none; }
   .site-footer__slogan span { display: block; }
-  .site-footer__slogan span:last-child { color: var(--cyan); padding-left: 0.62em; }
-  :global([dir='rtl']) .site-footer__slogan { text-align: left; }
+  .site-footer__slogan span:last-child { color: var(--cyan); }
 
-  /* Base: Kondor Pharma and the general disclaimer, then the last line. */
-  .site-footer__base { display: grid; }
-  .site-footer__trust { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 3.5fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-block: var(--s-4); border-block-start: 1px solid rgba(255, 255, 255, 0.16); }
-  .site-footer__maker { display: block; width: 8.5rem; }
+  .site-footer__cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-4); padding-block: var(--s-5); border-block-start: 1px solid var(--line-strong); }
+  .site-footer__column { min-width: 0; }
+  .site-footer h2 { display: flex; align-items: center; gap: var(--s-1); margin-block-end: var(--s-2); font: 700 0.875rem/1.4 var(--font-body); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); }
+  .site-footer h2::before { content: ''; width: 0.4rem; height: 0.4rem; flex: none; border-radius: 50%; background: var(--cyan); }
+  .site-footer h2:lang(ar) { font-family: var(--font-arabic); letter-spacing: 0; text-transform: none; }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+  .site-footer li a, .site-footer li > span { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--fs-small); line-height: 1.5; font-weight: 500; overflow-wrap: anywhere; }
+  .site-footer li a { color: var(--ink); text-decoration: none; }
+  .site-footer li a:hover { color: var(--blue); text-decoration: underline; }
+  .site-footer__products { margin-block-start: var(--s-2); color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.7; }
+  .site-footer__products a { display: inline-block; min-height: 1.5rem; color: inherit; }
+  .site-footer__column :global(.pending) { margin-block-start: var(--s-1); font-size: 0.9375rem; }
+
+
+  .site-footer__base { padding-block: var(--s-5) var(--s-4); background: var(--brand-gradient); color: var(--on-dark-soft); }
+  .site-footer__trust { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 3.5fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-block-end: var(--s-5); }
+  /* Reversed logo on the midnight base: white wordmark, the official green leaf and PHARMA unchanged; no frame. */
+  .site-footer__maker { display: block; width: 9rem; }
   .site-footer__maker img { width: 100%; height: auto; }
   .site-footer__disclaimer { min-width: 0; }
-  .site-footer__disclaimer p { margin: 0; max-width: 84ch; font-size: 0.9375rem; line-height: 1.7; color: var(--on-dark-soft); }
-  .site-footer__last { padding-block-start: var(--s-3); border-block-start: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.875rem; line-height: 1.6; color: var(--on-dark-mute); }
-  .site-footer__last p { margin: 0; }
+  .site-footer__disclaimer p { max-width: 84ch; font-size: var(--fs-small); line-height: 1.75; }
+  .site-footer__last { padding-block-start: var(--s-3); border-block-start: 1px solid var(--glass-line); font-size: 0.9375rem; line-height: 1.7; }
 
-  /* Below 72rem the lead block sits above the columns (four across, then two below 48rem). */
-  @media (max-width: 71.99rem) {
-    .site-footer__main { grid-template-columns: 1fr; }
-    .site-footer__lead { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(2rem, 6vw, 5rem); align-items: start; width: 100%; }
+  @media (max-width: 74.99rem) {
+    .site-footer__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
   }
   @media (max-width: 47.99rem) {
-    .site-footer__lead { grid-template-columns: 1fr; }
+    .site-footer__masthead { align-items: flex-start; flex-direction: column; gap: var(--s-4); }
     .site-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .site-footer__column--company { grid-column: 1 / -1; }
+    .site-footer__column--company ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); }
+    .site-footer__column--company li:last-child { grid-column: 1 / -1; }
+    .site-footer__trust { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
   }
-  @media (max-width: 47.99rem) {
-    .site-footer__sheet { border-start-start-radius: 4rem; }
-    .site-footer__trust { grid-template-columns: 1fr; gap: var(--s-3); }
-    .site-footer__shape { width: 110%; inset-inline-end: -40%; bottom: 10%; }
+  @media (max-width: 23.99rem) {
+    .site-footer__cols { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
