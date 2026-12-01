@@ -83,7 +83,8 @@ for (const p of pages) {
   const rel = path.relative(dist, p.f);
   if (needsBand.some((k) => rel.startsWith(k)) && !p.text.includes(band)) fail(`professional band missing in ${rel}`);
 }
-for (const k of ['memowell/index.html', 'who-its-for/index.html']) {
+// /who-its-for dropped 2026-12-01 at the client's request (no product disclaimer on that page).
+for (const k of ['memowell/index.html']) {
   const p = pages.find((x) => path.relative(dist, x.f) === k);
   if (p && !p.text.includes('Take Memowell® according to the directions on the packaging')) fail(`product disclaimer missing in ${k}`);
 }

@@ -662,7 +662,7 @@ Meta description: `Who Memowell® is for, in the five groups from Kondor Pharma'
 
 *Note (2026-11-08):* the client's product document of November 2026 is the source of truth. The fourth group is retitled "From mid-life onward" (was "Approaching 65"), matching the document's mid-life group and its start at about age 50; the page anchor stays `#approaching-65`. It sets the mid-life dose (one capsule a day from about age 50), adds the fifth group "Living with Alzheimer's disease" (written within the evidence: no "no side effects", no symptom list, no Parkinson's/MS) and the note for caregivers.
 
-**End of page:** product disclaimer (the professional band is not shown here since 2026-12-01, client).
+**End of page:** the closing "86 billion" band. Since 2026-12-01 (client) neither the product disclaimer nor the professional band is shown here; the general disclaimer stays in the footer.
 
 ---
 
@@ -999,7 +999,7 @@ Text 1 and text 2 were written by the client and are fixed. Do not change them w
 **1. General disclaimer** (footer of every page)
 > This website exists to introduce Memowell® and to provide scientific and educational information about memory health and cognitive function. It does not replace diagnosis, advice or treatment from your own doctor. Talk to a doctor or pharmacist about which product suits your situation and how to use it.
 
-**2. Product disclaimer** (end of `/memowell` and `/who-its-for`)
+**2. Product disclaimer** (end of `/memowell`; removed from `/who-its-for` on 2026-12-01 at the client's request)
 > Take Memowell® according to the directions on the packaging approved in the country where you bought it. If you take medicines or other supplements, have an underlying condition, or are pregnant or breastfeeding, speak to a doctor or pharmacist before starting. Do not change prescribed medicines without consulting your doctor. Keep out of reach of children.
 
 **3. Professional band** (end of every content page)
