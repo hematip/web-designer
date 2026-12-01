@@ -14,12 +14,7 @@ const { alt = '', id } = Astro.props;
      (client 2026-11-29: the glass must read colourless, not milky), so the panel has no cast of its own: it only
      blurs and lifts what is behind it. Brand rule OWNER-20261019-GLASS asks for 25-32% white over a photograph;
      over this dark gradient that read as a cream veil, so the film is lighter and the frost carries the panel. */
-  .bottle-stage {
-    position: relative; isolation: isolate; display: grid; place-items: center; max-width: 30rem; margin-inline: auto;
-    aspect-ratio: 0.9; overflow: hidden; border-radius: var(--r-l);
-    background: rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(18px) brightness(1.04); -webkit-backdrop-filter: blur(18px) brightness(1.04);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 40px 70px -40px rgba(6, 12, 51, 0.5);
-  }
-  .bottle-stage img { position: relative; z-index: 1; width: 46%; filter: drop-shadow(0 30px 34px rgba(20, 30, 80, 0.45)); }
+  /* Trial 2026-12-01 (client): no glass frame — the bottle stands on the head's gradient. */
+  .bottle-stage { position: relative; display: grid; place-items: center; max-width: 30rem; margin-inline: auto; aspect-ratio: 0.9; }
+  .bottle-stage img { position: relative; z-index: 1; width: 52%; filter: drop-shadow(0 30px 34px rgba(20, 30, 80, 0.45)); }
 </style>
