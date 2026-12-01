@@ -652,6 +652,8 @@ Meta description: `Who Memowell® is for, in the five groups from Kondor Pharma'
 >
 > Source: PMID 19226510
 
+*Note (2026-12-01, client):* the professional band ("Are you a doctor, pharmacist or dietitian?") is no longer shown at the end of this page; the product disclaimer stays.
+
 *Note (2026-11-30, redesign):* the page is built as a path of the five groups. Each group carries a structural stage label (CMS `eyebrow`): "Memory health", "Past mid-life", "Family history", "Mild cognitive impairment", "Alzheimer's disease". The closing shows "86 billion" / "neurons" as a decorative figure (aria-hidden) taken from its own first sentence. Approved sentences unchanged.
 
 *Note (2026-11-30, client answers to the open questions):* the age statistic, the risk sentence and the neuron figures above are the client's corrected, sourced wording (Memowell-questions answers, items 2–3); sources added: PMC10363282 (age and Alzheimer's incidence) and PMID 19226510 (neuron counts).
@@ -660,7 +662,7 @@ Meta description: `Who Memowell® is for, in the five groups from Kondor Pharma'
 
 *Note (2026-11-08):* the client's product document of November 2026 is the source of truth. The fourth group is retitled "From mid-life onward" (was "Approaching 65"), matching the document's mid-life group and its start at about age 50; the page anchor stays `#approaching-65`. It sets the mid-life dose (one capsule a day from about age 50), adds the fifth group "Living with Alzheimer's disease" (written within the evidence: no "no side effects", no symptom list, no Parkinson's/MS) and the note for caregivers.
 
-**End of page:** product disclaimer, then the professional band.
+**End of page:** product disclaimer (the professional band is not shown here since 2026-12-01, client).
 
 ---
 

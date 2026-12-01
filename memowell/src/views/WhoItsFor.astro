@@ -9,7 +9,6 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Sources from '../components/Sources.astro';
 import ProductDisclaimer from '../components/ProductDisclaimer.astro';
-import ProBand from '../components/ProBand.astro';
 import Photo from '../components/Photo.astro';
 import { getPage, getSite, section, md, photoOf } from '../lib/content.js';
 
@@ -78,7 +77,6 @@ const stageOf = (g: any) => g.eyebrow || g.heading;
   )}
 
   <ProductDisclaimer locale={locale} />
-  <ProBand locale={locale} />
 </Base>
 
 <script>
