@@ -1,12 +1,13 @@
 ---
-// Where to buy, by market (2026-11-30, client: "the visitor should see the Amazon of their own region, not three").
+// Where to buy, by market. Since 2026-12-01 the UAE launch fixes the main button to Amazon.ae (Settings →
+// launch_market); the regional choice below applies only when that setting is empty. (2026-11-30, client: "the visitor should see the Amazon of their own region, not three").
 // One main button: the listing for the visitor's market, chosen in the browser from the device's time zone and
 // language region (Canada → Amazon.ca, the UAE → Amazon.ae, anywhere else → Amazon.com). Nothing is stored and no
 // location is requested or sent. The other listings stay one tap away under "Other Amazon stores" (a native
 // disclosure). Without JavaScript the main button is Amazon.com and the rest are under the disclosure. Every listing
 // and its approved label stay in the page.
 import Icon from './Icon.astro';
-import { getSite } from '../lib/content.js';
+import { getSite, settings } from '../lib/content.js';
 
 interface Props { stores: { label: string; href: string }[]; locale: string; tone?: 'light' | 'dark' }
 const { stores = [], locale, tone = 'light' } = Astro.props;
@@ -17,10 +18,14 @@ const marketOf = (href: string) => {
   return ({ ca: 'CA', com: 'US', ae: 'AE', 'co.uk': 'UK', de: 'DE', fr: 'FR', sa: 'SA' } as Record<string, string>)[tld] ?? tld.toUpperCase();
 };
 const list = stores.map((s) => ({ ...s, code: marketOf(s.href) }));
-const main = list.find((s) => s.code === 'US') ?? list[0];
+// A launch market in Settings fixes the main button for everyone (client 2026-12-01: the UAE); otherwise Amazon.com
+// until the browser picks the visitor's market.
+const fixed = String(settings.launch_market ?? '').trim().toUpperCase();
+const main = (fixed && list.find((s) => s.code === fixed)) || list.find((s) => s.code === 'US') || list[0];
+const pickByRegion = !fixed || main.code !== fixed;
 ---
 {main && (
-  <div class:list={['store-pick', `store-pick--${tone}`]} data-store-pick>
+  <div class:list={['store-pick', `store-pick--${tone}`]} data-store-pick data-store-auto={pickByRegion ? '' : undefined}>
     <a class="store-pick__main" href={main.href} rel="noopener" data-store-main>
       <span class="store-pick__code" aria-hidden="true" data-store-code>{main.code}</span>
       <span class="store-pick__label" data-store-label>{main.label}</span>
@@ -55,7 +60,7 @@ const main = list.find((s) => s.code === 'US') ?? list[0];
     return 'US';
   };
   const code = market();
-  document.querySelectorAll<HTMLElement>('[data-store-pick]').forEach((pick) => {
+  document.querySelectorAll<HTMLElement>('[data-store-pick][data-store-auto]').forEach((pick) => {
     const items = [...pick.querySelectorAll<HTMLElement>('[data-store]')];
     const hit = items.find((li) => li.dataset.store === code);
     if (!hit) return;
