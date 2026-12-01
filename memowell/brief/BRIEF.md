@@ -470,9 +470,11 @@ Meta description: `Memowell® is a dietary supplement containing K-Vie™ boswel
 **1. Introduction**
 > # What Memowell® is
 >
-> Memowell® is a dietary supplement for memory and cognitive health. One bottle holds 90 vegetarian capsules. It is made by Kondor Pharma in Canada, where it is licensed under natural product number NPN 80107357.
+> Memowell® is a dietary supplement for memory and cognitive health.
 >
 > It is a supplement, not a medicine, and it is not a substitute for anything your doctor has prescribed.
+
+*Note (2026-12-01, client):* the hero intro is shortened to this sentence and the next; the former sentences "One bottle holds 90 vegetarian capsules. It is made by Kondor Pharma in Canada, where it is licensed under natural product number NPN 80107357." are dropped here, as "Where to find Memowell®" gives both facts. Client to confirm.
 
 **2. Composition**
 > ## What's inside Memowell®

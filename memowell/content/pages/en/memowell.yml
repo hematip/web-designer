@@ -4,9 +4,11 @@ meta_title: "What Memowell® is, and how to take it | Memowell®"
 meta_description: "Memowell® is a dietary supplement containing K-Vie™ boswellic acids, Bacopa bacosides and vitamin D3. Composition, directions, cautions and storage — and what to ask your doctor."
 sections:
   - id: intro
+    # 2026-12-01 (client): shortened to two of the approved sentences; the bottle (90 vegetarian capsules) and the licence
+    # (NPN 80107357) sentences are dropped here because "Where to find Memowell®" gives both. Client to confirm.
     heading: "What Memowell® is"
     body: |-
-      Memowell® is a dietary supplement for memory and cognitive health. One bottle holds 90 vegetarian capsules. It is made by Kondor Pharma in Canada, where it is licensed under natural product number NPN 80107357.
+      Memowell® is a dietary supplement for memory and cognitive health.
 
       It is a supplement, not a medicine, and it is not a substitute for anything your doctor has prescribed.
     image_alt: "The Memowell® bottle, front view: a white bottle of 90 vegetarian capsules with a blue label."
