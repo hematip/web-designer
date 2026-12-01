@@ -6,7 +6,7 @@
 //    stay on the Memowell® system;
 // 1. the route — Kondor Pharma's two offices, Canada (made and licensed) and the UAE, joined by an arc that draws with the
 //    scroll, each end opening its office card; availability (other markets, Amazon) closes it;
-// 2. the family — Memowell®, Strowell and Genuwell, each card carrying its own packshot (from the Kondor catalogue), as
+// 2. the family — Memowell®, Strowell and Genuwell, each card carrying its own packshot (Kondor brand masters), as
 //    frosted panels over Kondor's Blue Wave;
 // 3. partners — the product as a short specification sheet beside the photograph, the catalogue, a way into the desk;
 // 4. the contact desk — one card, three routes as tabs; the form changes in place (all three stand without JS).
@@ -48,12 +48,13 @@ const offices = c.offices ?? [];
 const social = c.social ?? [];
 const filled = offices.length > 0;
 const jumps = sections.length ? sections : [{ href: '#availability', label: 'Availability' }, { href: '#partners', label: 'Partners' }, { href: '#contact', label: 'Contact' }];
-// The family: Memowell® first (its own page), then the other Kondor Pharma products (kondorpharma.com). Packshots come
-// from the Kondor catalogue; a product without one shows its name alone.
-const packs: Record<string, { w: number; h: number }> = { memowell: { w: 106, h: 197 }, strowell: { w: 105, h: 194 }, genuwell: { w: 104, h: 193 } };
+// The family: Memowell® first (its own page), then the other Kondor Pharma products (kondorpharma.com). Packshots are the
+// Kondor brand masters (front cutouts); a product without one shows its name alone.
+const packs: Record<string, { w: number; h: number }> = { memowell: { w: 337, h: 640 }, strowell: { w: 342, h: 640 }, genuwell: { w: 323, h: 640 } };
 const family = [
   { id: 'memowell', name: 'Memowell®', href: href(locale, '/memowell'), external: false },
-  ...(products?.items ?? []).map((p: any) => ({ id: p.title.toLowerCase(), name: p.title, href: settings.kondor_url, external: true })),
+  // Kondor guidebook naming control (p873, G33-R03): Strowell® and Genuwell® carry the symbol on first mention per page.
+  ...(products?.items ?? []).map((p: any) => ({ id: p.title.toLowerCase(), name: /®$/.test(p.title) ? p.title : `${p.title}®`, href: settings.kondor_url, external: true })),
 ].map((f) => ({ ...f, pack: packs[f.id] ? { src: `/img/products/${f.id}-pack.webp`, ...packs[f.id] } : null }));
 const description = page.meta_description || contact?.meta_description || '';
 // Partners as a sheet: each "**Label:** value" paragraph becomes a row (the colon kept for the approved text).
@@ -173,7 +174,7 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
                 {f.pack && <img class="family__pack" src={f.pack.src} width={f.pack.w} height={f.pack.h} alt="" loading="lazy" decoding="async" data-family-pack />}
               </span>
               <span class="family__foot">
-                <span class="family__name k-type">{f.name}</span>
+                <span class="family__name k-type">{f.name.replace(/®$/, '')}{/®$/.test(f.name) && <span class="family__reg">®</span>}</span>
                 <span class="family__go"><Icon name={f.external ? 'external' : 'arrow'} /></span>
               </span>
             </a>
@@ -329,14 +330,16 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   .family__link:hover, .family__link:focus-visible { background: #fff; box-shadow: inset 0 0 0 2px var(--c), 0 40px 70px -40px rgba(6, 22, 60, 0.9); transform: translateY(-4px); }
   .family__link:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   /* The stage: the product's own tint, an organic blob in its colour behind the bottle, a soft floor shadow below it. */
-  .family__stage { --stage-h: clamp(11rem, 6rem + 9vw, 14.5rem); position: relative; isolation: isolate; display: grid; place-items: end center; height: var(--stage-h); padding-block-end: calc(var(--stage-h) * 0.1); border-radius: calc(var(--r-l) - 0.5rem); background: var(--tint); overflow: hidden; }
+  .family__stage { --stage-h: clamp(12rem, 6rem + 11vw, 17rem); position: relative; isolation: isolate; display: grid; place-items: end center; height: var(--stage-h); padding-block-end: calc(var(--stage-h) * 0.1); border-radius: calc(var(--r-l) - 0.5rem); background: var(--tint); overflow: hidden; }
   .family__stage::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 52%; width: 62%; aspect-ratio: 1.1; translate: -50% -50%; border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%; background: var(--c); opacity: 0.12; transition: scale 0.6s var(--ease-out), rotate 0.6s var(--ease-out); }
   .family__stage::after { content: ''; position: absolute; z-index: -1; left: 50%; bottom: 10%; width: 42%; height: 7%; translate: -50% 50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(10, 25, 60, 0.28), transparent); }
-  .family__pack { position: relative; height: calc(var(--stage-h) * 0.8); width: auto; transform-origin: 50% 100%; transition: transform 0.55s var(--ease-out); }
-  .family__link:hover .family__pack, .family__link:focus-visible .family__pack { transform: translateY(-8px) rotate(-3deg); }
+  .family__pack { position: relative; height: calc(var(--stage-h) * 0.82); width: auto; transform-origin: 50% 100%; transition: translate 0.55s var(--ease-out), rotate 0.55s var(--ease-out); }
+  /* Hover uses the individual translate/rotate properties: the entrance motion owns transform (one writer each). */
+  .family__link:hover .family__pack, .family__link:focus-visible .family__pack { translate: 0 -8px; rotate: -3deg; }
   .family__link:hover .family__stage::before { scale: 1.12; rotate: 12deg; }
   .family__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-width: 0; padding-inline: 0.35rem; }
   .family__name { font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); line-height: 1; letter-spacing: -0.01em; color: var(--c); }
+  .family__reg { font-size: 0.5em; vertical-align: 0.8em; margin-inline-start: 0.05em; }
   .family__go { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--c); color: var(--c); transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
   .family__go :global(svg) { width: 1.15rem; height: 1.15rem; }
   .family__link:hover .family__go, .family__link:focus-visible .family__go { background: var(--c); color: #fff; }
