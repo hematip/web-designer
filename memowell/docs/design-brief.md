@@ -1150,3 +1150,5 @@ Each hero now answers the visitor's first question — what this page is, for wh
 - **/about:** "Kondor Pharma is the Canadian company that developed K-Vie™ and makes Memowell®. Find where Memowell® is sold, how to become a partner and how to get in touch." (the page's three sections)
 
 Both builds and both copy checks pass.
+
+- **2026-12-01 (client: the Alzheimer's card on /who-its-for was much bigger than the others).** Measured at 1440: 1263px against 569–782px; its approved text is about twice as long (three paragraphs and the list of six). Moving the list into a full-width strip was tried and did not reduce the height, so each card now shows its first paragraph and the rest of its approved text opens in place under a "Read more" pill (native disclosure; "Show less" moves below the opened text; the opened text fades in, not with reduced motion; ScrollTrigger re-measures on toggle). Cards with a single paragraph (family history, MCI) are unchanged. Card heights at 1440 are now 521–767px. All text stays in the page, in order. New UI strings `read_more`, `read_less`. Both builds and both copy checks pass.

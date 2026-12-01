@@ -108,3 +108,8 @@ mm.add(MQ.motion, () => {
     gsap.set([count, word, unit, ...(copy ? copy.children : [])].filter(Boolean), { clearProps: 'opacity,transform' });
   };
 });
+
+// "Read more" changes a card's height: re-measure the scroll scenes below it (and keep the opened card in view).
+document.querySelectorAll('[data-wf-more]').forEach((d) => {
+  d.addEventListener('toggle', () => requestAnimationFrame(() => ScrollTrigger.refresh()));
+});

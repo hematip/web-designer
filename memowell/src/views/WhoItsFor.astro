@@ -19,6 +19,16 @@ const intro = section(page, 'intro');
 const closing = section(page, 'closing');
 const groups = page.sections.filter((x: any) => !['intro', 'closing'].includes(x.id));
 const stageOf = (g: any) => g.eyebrow || g.heading;
+// Each card shows its first paragraph; the rest of the approved text (further paragraphs, the Alzheimer's list) opens
+// under "Read more", so a long group does not make its card far taller than the others (client 2026-12-01). The full
+// text stays in the page, in order.
+const splitFirst = (body: string) => {
+  const html = md(body);
+  const end = html.indexOf('</p>');
+  if (end < 0) return { first: html, rest: '' };
+  return { first: html.slice(0, end + 4), rest: html.slice(end + 4).trim() };
+};
+const ui = site.ui;
 ---
 <Base locale={locale} routePath={routePath} title={page.meta_title} description={page.meta_description} fallback={fallback} status={page.status}>
   <PageHead locale={locale} title={intro.heading} body={intro.body} accent="Memowell®" kicker={navLabel} />
@@ -27,6 +37,7 @@ const stageOf = (g: any) => g.eyebrow || g.heading;
   <div class="wf-groups" data-wf-groups>
     {groups.map((g: any, i: number) => {
       const photo = photoOf(locale, 'who-its-for', g.id);
+      const parts = splitFirst(g.body);
       return (
         <section class:list={['wf-card', { 'wf-card--flip': i % 2 === 1 }]} id={g.id} aria-labelledby={`${g.id}-title`} data-wf-card>
           <div class="wrap">
@@ -39,7 +50,13 @@ const stageOf = (g: any) => g.eyebrow || g.heading;
               <div class="wf-card__copy" data-wf-copy>
                 <p class="wf-card__stage"><span class="wf-card__dot" aria-hidden="true"></span>{stageOf(g)}</p>
                 <h2 id={`${g.id}-title`} class="wf-card__title">{g.heading}</h2>
-                <div class="prose wf-card__prose" set:html={md(g.body)} />
+                <div class="prose wf-card__prose" set:html={parts.first} />
+                {parts.rest && (
+                  <details class="wf-card__more" data-wf-more>
+                    <summary><span class="wf-card__more-open">{ui.read_more ?? 'Read more'}</span><span class="wf-card__more-close">{ui.read_less ?? 'Show less'}</span><span class="wf-card__chev" aria-hidden="true"></span></summary>
+                    <div class="prose wf-card__prose wf-card__rest" set:html={parts.rest} />
+                  </details>
+                )}
                 <Sources dois={g.sources} locale={locale} class="wf-card__sources" />
               </div>
             </div>
@@ -100,6 +117,21 @@ const stageOf = (g: any) => g.eyebrow || g.heading;
   .wf-card__prose { max-width: 40rem; font-size: 1.0625rem; line-height: 1.7; color: var(--ink-soft); }
   .wf-card__prose :global(p) { margin: 0; }
   .wf-card__prose :global(p + p), .wf-card__prose :global(ul + p), .wf-card__prose :global(p + ul) { margin-block-start: 1.1em; }
+  /* "Read more": a quiet disclosure under the first paragraph; the rest of the text opens in place. */
+  .wf-card__more { display: grid; gap: var(--s-3); }
+  .wf-card__more summary { display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start; cursor: pointer; list-style: none; min-height: 2.75rem; padding: 0.4rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--line-strong); color: var(--ink); font: 700 0.9375rem/1.2 var(--font-body); transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out); }
+  .wf-card__more summary::-webkit-details-marker { display: none; }
+  .wf-card__more summary:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .wf-card__more summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .wf-card__chev { width: 0.5rem; height: 0.5rem; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; rotate: 45deg; translate: 0 -0.15rem; transition: rotate 0.3s var(--ease-out), translate 0.3s var(--ease-out); }
+  .wf-card__more[open] .wf-card__chev { rotate: 225deg; translate: 0 0.1rem; }
+  .wf-card__more-close { display: none; }
+  .wf-card__more[open] .wf-card__more-open { display: none; }
+  .wf-card__more[open] .wf-card__more-close { display: inline; }
+  .wf-card__more[open] summary { order: 2; }
+  .wf-card__more[open] .wf-card__rest { animation: wf-more-in 0.5s var(--ease-out) both; }
+  @keyframes wf-more-in { from { opacity: 0; transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .wf-card__more[open] .wf-card__rest { animation: none; } }
   /* The six difficulties (Alzheimer's card): small tiles, two across. */
   .wf-card__prose :global(ul) { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
   .wf-card__prose :global(ul li) { position: relative; margin: 0; padding: 0.8rem 1rem 0.8rem 2.25rem; border-radius: 14px; background: var(--paper-2); color: var(--ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
