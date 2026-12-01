@@ -1,20 +1,16 @@
 ---
-// Who can benefit (redesign 2026-12-01, client: the previous "path" version read as broken — a sticky rail and sticky
-// titles slid over the text, sizes and grounds kept changing). Calm and orderly now, nothing sticky:
-// 1. the page head with its photograph (unchanged);
-// 2. "At a glance": the five groups in the client's order as five quiet tiles, each a link to its section;
-// 3. the five sections, one layout throughout: stage label and title on the start side, the approved text on the end
-//    side in one reading size, sources under it; sections alternate white and pale grounds and are parted by space;
-// 4. the closing question in a pale panel beside its own figure (86 billion neurons).
-// Copy is the approved copy, unchanged; stage labels (eyebrow) are structural. Motion (who-scenes.js): each block rises
-// in once as it reaches the screen; reduced motion and no-JS show the page as is.
+// Who can benefit (2026-12-01, client): after the page head, each of the five groups is a framed card — its own
+// photograph in a frame with the label's arched corner, beside the approved text — and the cards come up one by one
+// as the page is scrolled (a Framer-style scroll reveal, built with GSAP like the rest of the site: who-scenes.js).
+// Photograph and text swap sides from card to card. Copy is the approved copy, unchanged; stage labels (eyebrow) are
+// structural; the photographs are illustrative and reused from the site's library. Reduced motion and no-JS: the
+// cards stand in place.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Sources from '../components/Sources.astro';
 import ProductDisclaimer from '../components/ProductDisclaimer.astro';
 import ProBand from '../components/ProBand.astro';
 import Photo from '../components/Photo.astro';
-import Icon from '../components/Icon.astro';
 import { getPage, getSite, section, md, photoOf } from '../lib/content.js';
 
 const { locale, routePath } = Astro.props;
@@ -32,44 +28,36 @@ const stageOf = (g: any) => g.eyebrow || g.heading;
     {photo && <Photo slot="media" photo={photo} variant="portrait" sizes="(min-width: 64rem) 34vw, 92vw" eager />}
   </PageHead>
 
-  <nav class="wf-glance" aria-labelledby="wf-glance-title" data-wf-reveal>
-    <div class="wrap">
-      <h2 id="wf-glance-title" class="wf-glance__title">{site.ui.on_this_page}</h2>
-      <ul class="wf-glance__list" role="list">
-        {groups.map((g: any) => (
-          <li>
-            <a class="wf-glance__tile" href={`#${g.id}`}>
-              <span class="wf-glance__stage">{stageOf(g)}</span>
-              <span class="wf-glance__heading">{g.heading}</span>
-              <span class="wf-glance__go" aria-hidden="true"><Icon name="arrow" /></span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </nav>
 
-  <div class="wf-groups">
-    {groups.map((g: any) => (
-      <section class="wf-ch" id={g.id} aria-labelledby={`${g.id}-title`}>
-        <div class="wrap wf-ch__inner">
-          <header class="wf-ch__head" data-wf-reveal>
-            <p class="wf-ch__stage"><span class="wf-ch__dot" aria-hidden="true"></span>{stageOf(g)}</p>
-            <h2 id={`${g.id}-title`} class="wf-ch__title">{g.heading}</h2>
-          </header>
-          <div class="wf-ch__body" data-wf-reveal>
-            <div class="prose wf-ch__prose" set:html={md(g.body)} />
-            <Sources dois={g.sources} locale={locale} class="wf-ch__sources" />
+  <div class="wf-groups" data-wf-groups>
+    {groups.map((g: any, i: number) => {
+      const photo = photoOf(locale, 'who-its-for', g.id);
+      return (
+        <section class:list={['wf-card', { 'wf-card--flip': i % 2 === 1 }]} id={g.id} aria-labelledby={`${g.id}-title`} data-wf-card>
+          <div class="wrap">
+            <div class="wf-card__frame" data-wf-frame data-text-motion="off">
+              {photo && (
+                <div class="wf-card__media" data-wf-media>
+                  <Photo photo={photo} variant="fill" sizes="(min-width: 64rem) 42vw, 92vw" />
+                </div>
+              )}
+              <div class="wf-card__copy" data-wf-copy>
+                <p class="wf-card__stage"><span class="wf-card__dot" aria-hidden="true"></span>{stageOf(g)}</p>
+                <h2 id={`${g.id}-title`} class="wf-card__title">{g.heading}</h2>
+                <div class="prose wf-card__prose" set:html={md(g.body)} />
+                <Sources dois={g.sources} locale={locale} class="wf-card__sources" />
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-    ))}
+        </section>
+      );
+    })}
   </div>
 
   {closing && (
     <section class="wf-close" id={closing.id} aria-labelledby="wf-close-title">
       <div class="wrap">
-        <div class="wf-close__panel" data-wf-reveal>
+        <div class="wf-close__panel" data-wf-frame data-text-motion="off">
           {closing.figure && (
             <p class="wf-close__figure" aria-hidden="true">
               <span class="wf-close__num">{closing.figure}</span>
@@ -95,47 +83,33 @@ const stageOf = (g: any) => g.eyebrow || g.heading;
 </script>
 
 <style>
-  /* ---- At a glance: five quiet tiles in the client's order, each a link to its section ---- */
-  .wf-glance { padding-block: clamp(3rem, 6vw, 5rem) 0; }
-  .wf-glance__title { margin: 0 0 var(--s-3); font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
-  :global([dir='rtl']) .wf-glance__title { letter-spacing: 0; text-transform: none; }
-  .wf-glance__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(0.75rem, 1.4vw, 1.25rem); }
-  .wf-glance__list li { display: grid; }
-  .wf-glance__tile {
-    display: grid; grid-template-rows: auto 1fr auto; gap: 0.5rem; min-height: 100%; padding: 1.1rem 1.15rem 1rem;
-    border-radius: var(--r-m); background: var(--paper-2); color: var(--ink); text-decoration: none;
-    box-shadow: inset 0 0 0 1px var(--line);
-    transition: background-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), transform 0.35s var(--ease-out);
+  /* ---- The five cards: a frame each, photograph and text side by side, swapping sides ---- */
+  .wf-groups { display: grid; gap: clamp(2rem, 5vw, 4.5rem); padding-block: clamp(3.5rem, 7vw, 6rem) 0; overflow-x: clip; }
+  .wf-card__frame {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch;
+    border-radius: var(--r-l); border-start-start-radius: clamp(3rem, 7vw, 6rem); overflow: hidden;
+    background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 40px 80px -56px rgba(27, 42, 90, 0.5);
+    transform-origin: 50% 100%;
   }
-  .wf-glance__stage { font: 700 1rem/1.25 var(--font-display); color: var(--ink); }
-  .wf-glance__heading { font-size: 0.875rem; line-height: 1.45; color: var(--ink-soft); }
-  .wf-glance__go { display: grid; place-items: center; justify-self: start; width: 2rem; height: 2rem; border-radius: 50%; background: #fff; color: var(--blue); box-shadow: inset 0 0 0 1px var(--line); transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
-  .wf-glance__go :global(svg) { width: 1rem; height: 1rem; rotate: 90deg; }
-  .wf-glance__tile:hover { background: #fff; box-shadow: inset 0 0 0 1px var(--blue), 0 18px 36px -26px rgba(27, 42, 90, 0.45); transform: translateY(-2px); }
-  .wf-glance__tile:hover .wf-glance__go { background: var(--navy); color: #fff; box-shadow: none; }
-  .wf-glance__tile:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-
-  /* ---- The five sections: one layout, alternating grounds, nothing sticky ---- */
-  .wf-groups { margin-block-start: clamp(0.5rem, 1.5vw, 1.5rem); }
-  .wf-ch { padding-block: clamp(3.5rem, 7vw, 6rem); }
-  .wf-ch:nth-child(even) { background: var(--paper-2); }
-  .wf-ch__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-4); align-items: start; }
-  .wf-ch__head { grid-column: 1 / span 5; display: grid; gap: var(--s-2); justify-items: start; }
-  .wf-ch__body { grid-column: 7 / span 6; display: grid; gap: var(--s-3); min-width: 0; }
-  .wf-ch__stage { display: inline-flex; align-items: center; gap: 0.55rem; margin: 0; font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan-ink); }
-  :global([dir='rtl']) .wf-ch__stage { letter-spacing: 0; text-transform: none; }
-  .wf-ch__dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 0.25rem rgba(6, 178, 200, 0.16); }
-  .wf-ch__title { margin: 0; max-width: 18ch; font: 700 clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
-  .wf-ch__prose { max-width: 38rem; font-size: 1.0625rem; line-height: 1.7; color: var(--ink-soft); }
-  .wf-ch__prose :global(p) { margin: 0; }
-  .wf-ch__prose :global(p + p), .wf-ch__prose :global(ul + p), .wf-ch__prose :global(p + ul) { margin-block-start: 1.1em; }
-  /* The six difficulties (Alzheimer's section): small tiles, two across. */
-  .wf-ch__prose :global(ul) { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
-  .wf-ch__prose :global(ul li) { position: relative; margin: 0; padding: 0.8rem 1rem 0.8rem 2.25rem; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
-  .wf-ch__prose :global(ul li::before) { content: ''; position: absolute; inset-inline-start: 1rem; top: 1.2rem; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--cyan); }
-  :global([dir='rtl']) .wf-ch__prose :global(ul li) { padding: 0.8rem 2.25rem 0.8rem 1rem; }
-  .wf-ch:nth-child(even) .wf-ch__prose :global(ul li) { background: #fff; }
-  .wf-ch :global(.wf-ch__sources) { margin: 0; padding-block-start: var(--s-2); border-block-start: 1px solid var(--line); font-size: 0.875rem; }
+  .wf-card--flip .wf-card__frame { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border-start-start-radius: var(--r-l); border-start-end-radius: clamp(3rem, 7vw, 6rem); }
+  .wf-card--flip .wf-card__media { order: 2; }
+  .wf-card__media { position: relative; min-height: 26rem; overflow: hidden; }
+  .wf-card__media :global(.photo) { position: absolute; inset: 0; border-radius: 0; height: 100%; }
+  .wf-card__copy { display: grid; align-content: start; gap: var(--s-3); padding: clamp(1.75rem, 1.2rem + 2.6vw, 3.5rem); min-width: 0; }
+  .wf-card__stage { display: inline-flex; align-items: center; gap: 0.55rem; margin: 0; font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan-ink); }
+  :global([dir='rtl']) .wf-card__stage { letter-spacing: 0; text-transform: none; }
+  .wf-card__dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 0.25rem rgba(6, 178, 200, 0.16); }
+  .wf-card__title { margin: 0; max-width: 20ch; font: 700 clamp(1.625rem, 1.15rem + 1.6vw, 2.5rem)/1.1 var(--font-display); letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+  :global([dir='rtl']) .wf-card__title { max-width: none; }
+  .wf-card__prose { max-width: 40rem; font-size: 1.0625rem; line-height: 1.7; color: var(--ink-soft); }
+  .wf-card__prose :global(p) { margin: 0; }
+  .wf-card__prose :global(p + p), .wf-card__prose :global(ul + p), .wf-card__prose :global(p + ul) { margin-block-start: 1.1em; }
+  /* The six difficulties (Alzheimer's card): small tiles, two across. */
+  .wf-card__prose :global(ul) { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .wf-card__prose :global(ul li) { position: relative; margin: 0; padding: 0.8rem 1rem 0.8rem 2.25rem; border-radius: 14px; background: var(--paper-2); color: var(--ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
+  .wf-card__prose :global(ul li::before) { content: ''; position: absolute; inset-inline-start: 1rem; top: 1.2rem; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--cyan); }
+  :global([dir='rtl']) .wf-card__prose :global(ul li) { padding: 0.8rem 2.25rem 0.8rem 1rem; }
+  .wf-card :global(.wf-card__sources) { margin: 0; padding-block-start: var(--s-2); border-block-start: 1px solid var(--line); font-size: 0.875rem; }
 
   /* ---- Closing: a pale panel, the figure beside the question ---- */
   .wf-close { padding-block: clamp(3.5rem, 7vw, 6rem) 0; }
@@ -154,19 +128,15 @@ const stageOf = (g: any) => g.eyebrow || g.heading;
   .wf-close__prose :global(p) { margin: 0; }
   .wf-close__prose :global(p + p) { margin-block-start: 1.1em; }
 
-  /* ---- Narrower screens ---- */
-  @media (max-width: 71.99rem) {
-    .wf-glance__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
+  /* ---- Narrower screens: photograph above the text ---- */
   @media (max-width: 63.99rem) {
-    .wf-ch__head, .wf-ch__body, .wf-close__figure, .wf-close__copy { grid-column: 1 / -1; }
+    .wf-card__frame, .wf-card--flip .wf-card__frame { grid-template-columns: 1fr; }
+    .wf-card--flip .wf-card__media { order: 0; }
+    .wf-card__media { min-height: 0; aspect-ratio: 16 / 10; }
+    .wf-close__figure, .wf-close__copy { grid-column: 1 / -1; }
   }
   @media (max-width: 47.99rem) {
-    .wf-glance__list { grid-template-columns: 1fr; gap: 0.5rem; }
-    .wf-glance__tile { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; column-gap: 0.75rem; padding: 0.85rem 1rem; }
-    .wf-glance__stage { grid-column: 1; }
-    .wf-glance__heading { grid-column: 1; grid-row: 2; }
-    .wf-glance__go { grid-column: 2; grid-row: 1 / span 2; }
-    .wf-ch__prose :global(ul) { grid-template-columns: 1fr; }
+    .wf-card__media { aspect-ratio: 4 / 3; }
+    .wf-card__prose :global(ul) { grid-template-columns: 1fr; }
   }
 </style>

@@ -18,6 +18,14 @@ sections:
       alt: ""
 
   - id: memory-health
+    # Illustrative photography (AI-generated, reused from the site's library; 2026-12-01 redesign). Needs client approval: see README.
+    photo:
+      src: "/img/photos/wellness-lunch"
+      width: 1600
+      height: 1063
+      widths: [640, 1024, 1600]
+      focus: "45% 30%"
+      alt: ""
     # Stage label on the path rail and the chapter (structural label, 2026-11-30 redesign).
     eyebrow: "Memory health"
     heading: "People who value better memory and the regulation of neuroinflammation"
@@ -28,6 +36,14 @@ sections:
     sources: ["10.1186/s12974-020-01820-6"]
 
   - id: approaching-65
+    # Illustrative photography (AI-generated, reused from the site's library; 2026-12-01 redesign). Needs client approval: see README.
+    photo:
+      src: "/img/photos/caregiver-walk"
+      width: 1600
+      height: 2000
+      widths: [640, 1024, 1600]
+      focus: "50% 35%"
+      alt: ""
     eyebrow: "Past mid-life"
     heading: "People past mid-life"
     body: |-
@@ -37,12 +53,28 @@ sections:
     sources: ["10.3233/JAD-179925", "10.1007/s12035-009-8066-z", "PMC10363282"]
 
   - id: family-history
+    # Illustrative photography (AI-generated, reused from the site's library; 2026-12-01 redesign). Needs client approval: see README.
+    photo:
+      src: "/img/photos/family-pause"
+      width: 1600
+      height: 1197
+      widths: [640, 1024, 1600]
+      focus: "50% 45%"
+      alt: ""
     eyebrow: "Family history"
     heading: "People with a family history of Alzheimer's disease"
     body: |-
       Experiencing Alzheimer's disease in a close relative often makes people pay more attention to their own memory health. For those whose parent, brother or sister is affected, family history can go together with a higher likelihood of developing the disease; even so, it does not mean the disease is certain. These people can decide on the place of Memowell® in their own care plan after counselling, an assessment of risk factors and planning for cognitive health. For spouses and other caregivers, attending to sleep, stress and general health also matters. For them, Memowell® can be considered as an option to support memory, alongside lifestyle changes and with their individual situation reviewed.
 
   - id: mci
+    # Illustrative photography (AI-generated, reused from the site's library; 2026-12-01 redesign). Needs client approval: see README.
+    photo:
+      src: "/img/photos/doctor-office"
+      width: 1600
+      height: 2143
+      widths: [640, 1024, 1600]
+      focus: "55% 60%"
+      alt: ""
     eyebrow: "Mild cognitive impairment"
     heading: "People with mild cognitive impairment"
     body: |-
@@ -50,6 +82,14 @@ sections:
     sources: ["10.1177/15500594211042708", "10.3390/ijms241310523"]
 
   - id: living-with-alzheimers
+    # Illustrative photography (AI-generated, reused from the site's library; 2026-12-01 redesign). Needs client approval: see README.
+    photo:
+      src: "/img/photos/caregiver-planner"
+      width: 1600
+      height: 2000
+      widths: [640, 1024, 1600]
+      focus: "50% 30%"
+      alt: ""
     eyebrow: "Alzheimer's disease"
     heading: "People with Alzheimer's disease"
     body: |-
