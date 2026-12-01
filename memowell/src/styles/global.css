@@ -134,7 +134,8 @@ a:hover { color: var(--royal-hover); text-decoration-thickness: 0.14em; }
 .aurora { position: relative; isolation: isolate; overflow: clip; background: var(--brand-gradient-diag); }
 .aurora::before {
   content: ''; position: absolute; z-index: -1; pointer-events: none; width: 58%; aspect-ratio: 1.35; inset-inline-end: -14%; top: -22%;
-  opacity: 0.32; mix-blend-mode: screen;
+  /* 2026-12-01 (client): every head as the product head — quieter (0.2, was 0.32) and desaturated (pale blue-grey). */
+  opacity: 0.2; filter: saturate(0.35); mix-blend-mode: screen;
   background: repeating-linear-gradient(-38deg, var(--cyan-stripe) 0 4px, transparent 4px 12px);
   -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
   translate: calc((var(--ax, 72) - 72) * 0.12%) calc((var(--ay, 38) - 38) * 0.12%);
