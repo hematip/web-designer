@@ -27,7 +27,7 @@ const titleHtml = accent && title.includes(accent) ? title.replace(accent, `<spa
       </div>
     )}
     <div class="page-head__copy">
-      {kicker && <p class="ed-kicker page-head__kicker">{kicker}</p>}
+      {/* The page-name eyebrow is no longer shown (client 2026-12-01): the navigation marks the page and the title names it. */}
       <h1 class:list={{ 'page-head__wide': wide }} data-split="load" set:html={titleHtml} />
     </div>
     {hasAside && (
