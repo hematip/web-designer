@@ -101,6 +101,7 @@ ui:
   locale_pending: "Coming soon"
   required: "required"
   submit: "Send"
+  other_stores: "Other Amazon stores"
   published: "Published"
   last_reviewed: "Last reviewed"
   author: "Author"

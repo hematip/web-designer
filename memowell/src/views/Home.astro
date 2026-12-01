@@ -4,6 +4,7 @@ import Action from '../components/Action.astro';
 import Sources from '../components/Sources.astro';
 import Photo from '../components/Photo.astro';
 import Blob from '../components/Blob.astro';
+import StorePicker from '../components/StorePicker.astro';
 import Icon from '../components/Icon.astro';
 import { getPage, getSite, section, md, mdInline, photoOf } from '../lib/content.js';
 
@@ -407,7 +408,7 @@ const chapters: { label: string; body?: string }[] = formulation.chapters ?? [];
       <div class="h-close__copy" data-close-copy>
         <h2 id="closing-title" class="h-close__title" set:html={accentWord(closing.heading, closing.accent ?? 'conversation')} />
         <p class="h-close__text">{closing.body}</p>
-        <div class="btn-row">{closing.actions.map((a: any) => <Action action={a} locale={locale} variant="light" />)}</div>
+        <div class="btn-row"><StorePicker stores={closing.actions ?? []} locale={locale} tone="dark" /></div>
       </div>
     </div>
   </section>
