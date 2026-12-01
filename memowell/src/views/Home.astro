@@ -620,8 +620,11 @@ const chapters: { label: string; body?: string }[] = formulation.chapters ?? [];
   :global(.h-who.is-story) .h-who__detail { position: sticky; top: var(--who-detail-top); }
   :global(.h-who.is-story) .h-who__entry:last-child .h-who__detail { position: static; }
   :global(.h-who__gallery.is-focused) { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) 4.5rem; }
-  :global(.h-who__gallery.is-focused) .h-who__frame { grid-row: 2; grid-column: span 1; border-radius: var(--r-s); }
-  :global(.h-who__gallery.is-focused) :global(.h-who__frame.is-active) { grid-column: 1 / -1; grid-row: 1; border-radius: var(--r-m); }
+  /* :nth-child(n) lifts these above the contact sheet's `:nth-child(4/5) { span 3 }` rule (2026-12-01: that rule won in
+     the focused state, so thumbnails took uneven widths, the grid grew implicit columns and the featured photo could
+     collapse to a sliver). */
+  :global(.h-who__gallery.is-focused) > .h-who__frame:nth-child(n) { grid-row: 2; grid-column: span 1; border-radius: var(--r-s); }
+  :global(.h-who__gallery.is-focused) > :global(.h-who__frame.is-active):nth-child(n) { grid-column: 1 / -1; grid-row: 1; border-radius: var(--r-m); }
 
   /* ============ Evidence: the measured gap, on the catalogue's navy ground ============ */
   .h-evidence { position: relative; isolation: isolate; overflow: clip; padding-block: var(--section); }
