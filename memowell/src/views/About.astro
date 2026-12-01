@@ -4,6 +4,7 @@
 // contact. The retired addresses (/about/availability, /about/partners, /contact) redirect to the sections.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import StorePicker from '../components/StorePicker.astro';
 import Action from '../components/Action.astro';
 import Form from '../components/Form.astro';
 import Photo from '../components/Photo.astro';
@@ -71,7 +72,7 @@ const description = page.meta_description || contact?.meta_description || '';
         <div class="amazon" data-reveal>
           <p class="ed-pull">{amazon.body}</p>
           {amazonUrls.length > 0
-            ? <div class="btn-row">{amazonUrls.map((u: any) => <Action action={{ label: u.label, href: u.url, external: true }} locale={locale} />)}</div>
+            ? <StorePicker stores={amazonUrls.map((u: any) => ({ label: u.label, href: u.url }))} locale={locale} />
             : <Pending label="Amazon listing URL(s)" detail="Not supplied (brief Part 9)." />}
         </div>
       </div>
