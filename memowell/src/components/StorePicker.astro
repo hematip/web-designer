@@ -1,31 +1,29 @@
 ---
-// Where to buy, by market. Since 2026-12-01 the UAE launch fixes the main button to Amazon.ae (Settings →
-// launch_market); the regional choice below applies only when that setting is empty. (2026-11-30, client: "the visitor should see the Amazon of their own region, not three").
-// One main button: the listing for the visitor's market, chosen in the browser from the device's time zone and
-// language region (Canada → Amazon.ca, the UAE → Amazon.ae, anywhere else → Amazon.com). Nothing is stored and no
-// location is requested or sent. The other listings stay one tap away under "Other Amazon stores" (a native
-// disclosure). Without JavaScript the main button is Amazon.com and the rest are under the disclosure. Every listing
-// and its approved label stay in the page.
+// Where to buy, by market (client 2026-11-30 / 2026-12-01). The same site serves the UAE (launch market), Canada and
+// other countries. One main button: the listing for the visitor's own market, chosen in the browser from the device's
+// time zone first and its language region second — Canada → Amazon.ca, the UAE → Amazon.ae, the United States →
+// Amazon.com. Visitors from anywhere else, and without JavaScript, get the default market (Settings → default_market,
+// AE). Nothing is stored, no location is requested and nothing is sent. Because a guess can be wrong (expats,
+// travellers, VPNs), the other countries stay one tap away under "Buying from another country?", each by name with
+// its approved label.
 import Icon from './Icon.astro';
 import { getSite, settings } from '../lib/content.js';
 
 interface Props { stores: { label: string; href: string }[]; locale: string; tone?: 'light' | 'dark' }
 const { stores = [], locale, tone = 'light' } = Astro.props;
 const ui = getSite(locale).data.ui;
+const names: Record<string, string> = ui.market_names ?? {};
 const marketOf = (href: string) => {
   const host = String(href ?? '').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
   const tld = host.split('.').slice(1).join('.');
   return ({ ca: 'CA', com: 'US', ae: 'AE', 'co.uk': 'UK', de: 'DE', fr: 'FR', sa: 'SA' } as Record<string, string>)[tld] ?? tld.toUpperCase();
 };
 const list = stores.map((s) => ({ ...s, code: marketOf(s.href) }));
-// A launch market in Settings fixes the main button for everyone (client 2026-12-01: the UAE); otherwise Amazon.com
-// until the browser picks the visitor's market.
-const fixed = String(settings.launch_market ?? '').trim().toUpperCase();
-const main = (fixed && list.find((s) => s.code === fixed)) || list.find((s) => s.code === 'US') || list[0];
-const pickByRegion = !fixed || main.code !== fixed;
+const fallback = String(settings.default_market ?? '').trim().toUpperCase();
+const main = (fallback && list.find((s) => s.code === fallback)) || list.find((s) => s.code === 'US') || list[0];
 ---
 {main && (
-  <div class:list={['store-pick', `store-pick--${tone}`]} data-store-pick data-store-auto={pickByRegion ? '' : undefined}>
+  <div class:list={['store-pick', `store-pick--${tone}`]} data-store-pick>
     <a class="store-pick__main" href={main.href} rel="noopener" data-store-main>
       <span class="store-pick__code" aria-hidden="true" data-store-code>{main.code}</span>
       <span class="store-pick__label" data-store-label>{main.label}</span>
@@ -33,11 +31,15 @@ const pickByRegion = !fixed || main.code !== fixed;
     </a>
     {list.length > 1 && (
       <details class="store-pick__more">
-        <summary>{ui.other_stores ?? 'Other Amazon stores'}<span class="store-pick__chev" aria-hidden="true"></span></summary>
+        <summary>{ui.other_stores ?? 'Buying from another country?'}<span class="store-pick__chev" aria-hidden="true"></span></summary>
         <ul class="store-pick__list" role="list">
           {list.map((s) => (
-            <li data-store={s.code} hidden={s === main || undefined}>
-              <a href={s.href} rel="noopener"><span class="store-pick__code" aria-hidden="true">{s.code}</span><span>{s.label}</span><span class="store-pick__go" aria-hidden="true"><Icon name="external" /></span></a>
+            <li data-store={s.code} data-label={s.label} hidden={s === main || undefined}>
+              <a href={s.href} rel="noopener">
+                <span class="store-pick__code" aria-hidden="true">{s.code}</span>
+                <span class="store-pick__row"><span class="store-pick__name">{names[s.code] ?? s.code}</span><span class="store-pick__sub">{s.label}</span></span>
+                <span class="store-pick__go" aria-hidden="true"><Icon name="external" /></span>
+              </a>
             </li>
           ))}
         </ul>
@@ -47,35 +49,36 @@ const pickByRegion = !fixed || main.code !== fixed;
 )}
 
 <script>
-  // The visitor's market, from the device's time zone first, then its language region. No storage, no requests.
+  // The visitor's market: time zone first, then language region; null when neither points to a listed market.
+  const CANADA = /^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Regina|Swift_Current|Halifax|Glace_Bay|Moncton|Goose_Bay|St_Johns|Whitehorse|Dawson|Dawson_Creek|Fort_Nelson|Creston|Yellowknife|Inuvik|Cambridge_Bay|Rankin_Inlet|Resolute|Iqaluit|Pangnirtung|Atikokan|Nipigon|Thunder_Bay|Rainy_River)$/;
+  const USA = /^(America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Boise|Detroit|Menominee|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+)|Pacific\/Honolulu)$/;
   const market = () => {
     const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } })();
-    if (/^Asia\/Dubai$/.test(tz)) return 'AE';
-    if (/^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Regina|Swift_Current|Halifax|Glace_Bay|Moncton|Goose_Bay|St_Johns|Whitehorse|Dawson|Dawson_Creek|Fort_Nelson|Creston|Yellowknife|Inuvik|Cambridge_Bay|Rankin_Inlet|Resolute|Iqaluit|Pangnirtung|Atikokan|Nipigon|Thunder_Bay|Rainy_River)$/.test(tz)) return 'CA';
+    if (tz === 'Asia/Dubai') return 'AE';
+    if (CANADA.test(tz)) return 'CA';
+    if (USA.test(tz)) return 'US';
+    if (tz) return null;
     for (const l of navigator.languages ?? [navigator.language]) {
       const region = String(l).split('-')[1]?.toUpperCase();
-      if (region === 'AE') return 'AE';
-      if (region === 'CA') return 'CA';
+      if (region === 'AE' || region === 'CA') return region;
     }
-    return 'US';
+    return null;
   };
   const code = market();
-  document.querySelectorAll<HTMLElement>('[data-store-pick][data-store-auto]').forEach((pick) => {
+  if (code) document.querySelectorAll<HTMLElement>('[data-store-pick]').forEach((pick) => {
     const items = [...pick.querySelectorAll<HTMLElement>('[data-store]')];
     const hit = items.find((li) => li.dataset.store === code);
-    if (!hit) return;
-    const link = hit.querySelector('a');
+    const link = hit?.querySelector('a');
     const main = pick.querySelector<HTMLAnchorElement>('[data-store-main]');
-    if (!link || !main) return;
+    if (!hit || !link || !main) return;
     main.href = link.href;
     const label = pick.querySelector('[data-store-label]');
     const codeEl = pick.querySelector('[data-store-code]');
-    if (label) label.textContent = hit.textContent?.replace(code, '').trim() ?? '';
+    if (label) label.textContent = hit.dataset.label ?? '';
     if (codeEl) codeEl.textContent = code;
     items.forEach((li) => { li.hidden = li === hit; });
   });
 </script>
-
 <style>
   .store-pick { display: grid; justify-items: start; gap: 0.85rem; }
   .store-pick__main {
@@ -94,7 +97,7 @@ const pickByRegion = !fixed || main.code !== fixed;
   .store-pick__main:hover .store-pick__go { transform: translate(2px, -2px); }
 
   /* The other stores: a quiet disclosure under the button. */
-  .store-pick__more { width: min(100%, 22rem); }
+  .store-pick__more { width: min(100%, 24rem); }
   .store-pick__more summary { display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; list-style: none; font: 600 0.9375rem/1.3 var(--font-body); color: var(--ink-soft); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.25em; padding-block: 0.25rem; }
   .store-pick__more summary::-webkit-details-marker { display: none; }
   .store-pick__more summary:hover { color: var(--ink); }
@@ -105,6 +108,9 @@ const pickByRegion = !fixed || main.code !== fixed;
   .store-pick__list li:not([hidden]) ~ li:not([hidden]) { border-block-start: 1px solid var(--line); }
   .store-pick__list a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; padding: 0.45rem 0.75rem 0.45rem 0.45rem; border-radius: calc(var(--r-m) - 0.3rem); color: var(--ink); text-decoration: none; font: 700 0.9375rem/1.25 var(--font-body); transition: background-color 0.25s var(--ease-out); }
   :global([dir='rtl']) .store-pick__list a { padding: 0.45rem 0.45rem 0.45rem 0.75rem; }
+  .store-pick__row { display: grid; gap: 0.1rem; }
+  .store-pick__name { font: 700 0.9375rem/1.25 var(--font-body); }
+  .store-pick__sub { font: 500 0.8125rem/1.3 var(--font-body); color: var(--ink-soft); }
   .store-pick__list .store-pick__code { width: 2.25rem; height: 2.25rem; background: var(--sky); color: var(--blue); }
   .store-pick__list .store-pick__go { color: var(--ink-soft); }
   .store-pick__list a:hover, .store-pick__list a:focus-visible { background: var(--sky); }

@@ -101,7 +101,8 @@ ui:
   locale_pending: "Coming soon"
   required: "required"
   submit: "Send"
-  other_stores: "Other Amazon stores"
+  other_stores: "Buying from another country?"
+  market_names: { CA: "Canada", AE: "United Arab Emirates", US: "United States", UK: "United Kingdom", SA: "Saudi Arabia" }
   published: "Published"
   last_reviewed: "Last reviewed"
   author: "Author"

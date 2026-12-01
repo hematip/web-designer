@@ -52,10 +52,11 @@ contact:
     - { label: "LinkedIn", url: "https://www.linkedin.com/company/kondor-pharma-inc/" }
     - { label: "X", url: "https://twitter.com/KondorPharma" }
 
-# Launch market (client 2026-12-01: "for now the site launches for the UAE"). The main "Buy" button shows this
-# market's listing for every visitor; the other listings stay under "Other Amazon stores". Leave empty to choose the
-# listing from each visitor's region instead (Canada → .ca, the UAE → .ae, elsewhere → .com).
-launch_market: "AE"
+# Default market (client 2026-12-01: the site launches for the UAE; the same site also serves Canada and other
+# countries). The main "Buy" button shows the listing for the visitor's own market (Canada → .ca, the UAE → .ae,
+# the United States → .com, from the device's time zone and language); visitors from anywhere else, and visitors
+# without JavaScript, get this market's listing. The others stay under "Buying from another country?".
+default_market: "AE"
 
 # Amazon listings (found 2026-11-22 from the public listings; the client confirms they are the official ones).
 amazon_urls:

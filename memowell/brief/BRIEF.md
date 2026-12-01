@@ -453,7 +453,7 @@ Meta description: `Memowell® is a dietary supplement for memory and cognitive h
 >
 > [Buy on Amazon.ca] [Buy on Amazon.com] [Buy on Amazon.ae]
 
-*Note (2026-12-01, client):* the three labels are shown by market — one main button for the visitor's market (Canada → Amazon.ca, the UAE → Amazon.ae, elsewhere → Amazon.com, from the device's time zone and language), the others under "Other Amazon stores". Labels unchanged. Since 2026-12-01 (UAE launch) the main button is Amazon.ae for every visitor (Settings → launch_market: AE).
+*Note (2026-12-01, client):* the three labels are shown by market — one main button for the visitor's market (Canada → Amazon.ca, the UAE → Amazon.ae, elsewhere → Amazon.com, from the device's time zone and language), the others under "Other Amazon stores". Labels unchanged. Since 2026-12-01: visitors from regions without a listing, and without JavaScript, get Amazon.ae (UAE launch; Settings → default_market); the fallback reads "Buying from another country?" and names each country.
 
 *Note (2026-11-30, redesign):* beside the line, three facts from the approved intro sentence ("90 vegetarian capsules", "Made by Kondor Pharma in Canada", "NPN 80107357"); the two actions are shown as store tiles with the store's address under each label. Structural microcopy, no claim, for agency approval.
 

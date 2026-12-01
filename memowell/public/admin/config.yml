@@ -413,7 +413,7 @@ collections:
                 fields:
                   - { label: "Label", name: label, widget: string }
                   - { label: "URL", name: url, widget: string }
-          - { label: "Launch market (main Buy button for everyone, e.g. AE; empty = by visitor region)", name: launch_market, widget: string, required: false }
+          - { label: "Default market (main Buy button when the visitor's region has no listing, e.g. AE)", name: default_market, widget: string, required: false }
           - label: "Amazon listings"
             name: amazon_urls
             widget: list
