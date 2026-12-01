@@ -1,17 +1,12 @@
 ---
 // The official front-view bottle inside a glass frame (2026-11-29, client): a rounded panel over the page head's
-// gradient, colourless, with a thin light rim. Two of the label's organic shapes stand behind the bottle as soft,
-// still lights inside the glass (client 2026-11-29: the lights stay fixed; no pointer motion). Decorative only; the
-// bottle is the official cutout, never redrawn.
-import Blob from './Blob.astro';
+// gradient, colourless, with a thin light rim. The soft lights that stood behind the bottle (two of the label's shapes,
+// blurred) were removed at the client's request on 2026-12-01. Decorative only; the bottle is the official cutout,
+// never redrawn.
 interface Props { alt?: string; id: string }
 const { alt = '', id } = Astro.props;
 ---
 <div class="bottle-stage" data-id={id}>
-  <div class="bottle-stage__mark" aria-hidden="true">
-    <div class="bottle-stage__shape bottle-stage__shape--white"><Blob id={`${id}-white`} tone="white" stripes={false} /></div>
-    <div class="bottle-stage__shape bottle-stage__shape--cyan"><Blob id={`${id}-cyan`} tone="cyan" stripes={false} /></div>
-  </div>
   <img src="/img/bottle-560.webp" srcset="/img/bottle-360.webp 360w, /img/bottle-560.webp 560w, /img/bottle-820.webp 820w" sizes="(min-width: 64rem) 300px, 56vw" width="895" height="1713" alt={alt} />
 </div>
 <style>
@@ -26,17 +21,5 @@ const { alt = '', id } = Astro.props;
     backdrop-filter: blur(18px) brightness(1.04); -webkit-backdrop-filter: blur(18px) brightness(1.04);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 40px 70px -40px rgba(6, 12, 51, 0.5);
   }
-  /* The lights live inside the glass and fade out before its rim: `closest-side` puts the mask's transparent stop on
-     the nearest edge, so nothing is ever cut into a straight edge. */
-  .bottle-stage__mark { position: absolute; z-index: -1; inset: 0; pointer-events: none;
-    -webkit-mask-image: radial-gradient(closest-side, #000 46%, rgba(0, 0, 0, 0.5) 76%, transparent 99%);
-    mask-image: radial-gradient(closest-side, #000 46%, rgba(0, 0, 0, 0.5) 76%, transparent 99%);
-    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-  /* The label's shapes as soft lights, blurred wide and blended as light, fixed in place. */
-  .bottle-stage__shape { position: absolute; left: 50%; top: 50%; opacity: 0.55; filter: blur(44px) saturate(1.1); mix-blend-mode: screen; }
-  .bottle-stage__shape :global(.blob) { filter: drop-shadow(0 0 60px rgba(94, 207, 217, 0.35)); }
-  .bottle-stage__shape--white { width: 150%; opacity: 0.22; translate: -50% -52%; }
-  .bottle-stage__shape--cyan { width: 125%; rotate: -24deg; opacity: 0.46; translate: -62% -28%; }
-  :global([dir='rtl']) .bottle-stage__shape--cyan { rotate: 24deg; translate: -38% -28%; }
   .bottle-stage img { position: relative; z-index: 1; width: 46%; filter: drop-shadow(0 30px 34px rgba(20, 30, 80, 0.45)); }
 </style>
