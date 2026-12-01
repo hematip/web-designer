@@ -35,9 +35,9 @@ const main = (fallback && list.find((s) => s.code === fallback)) || list.find((s
         <ul class="store-pick__list" role="list">
           {list.map((s) => (
             <li data-store={s.code} data-label={s.label} hidden={s === main || undefined}>
-              <a href={s.href} rel="noopener">
+              <a href={s.href} rel="noopener" title={names[s.code]}>
                 <span class="store-pick__code" aria-hidden="true">{s.code}</span>
-                <span class="store-pick__row"><span class="store-pick__name">{names[s.code] ?? s.code}</span><span class="store-pick__sub">{s.label}</span></span>
+                <span>{s.label}</span>
                 <span class="store-pick__go" aria-hidden="true"><Icon name="external" /></span>
               </a>
             </li>
@@ -97,24 +97,28 @@ const main = (fallback && list.find((s) => s.code === fallback)) || list.find((s
   .store-pick__main:hover .store-pick__go { transform: translate(2px, -2px); }
 
   /* The other stores: a quiet disclosure under the button. */
-  .store-pick__more { width: min(100%, 24rem); }
+  .store-pick__more { width: 100%; }
   .store-pick__more summary { display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; list-style: none; font: 600 0.9375rem/1.3 var(--font-body); color: var(--ink-soft); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.25em; padding-block: 0.25rem; }
   .store-pick__more summary::-webkit-details-marker { display: none; }
   .store-pick__more summary:hover { color: var(--ink); }
   .store-pick__more summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
   .store-pick__chev { width: 0.5rem; height: 0.5rem; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; rotate: 45deg; translate: 0 -0.15rem; transition: rotate 0.3s var(--ease-out), translate 0.3s var(--ease-out); }
   .store-pick__more[open] .store-pick__chev { rotate: 225deg; translate: 0 0.1rem; }
-  .store-pick__list { list-style: none; margin: 0.6rem 0 0; padding: 0.3rem; display: grid; border-radius: var(--r-m); background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 18px 36px -28px rgba(27, 42, 90, 0.45); }
-  .store-pick__list li:not([hidden]) ~ li:not([hidden]) { border-block-start: 1px solid var(--line); }
-  .store-pick__list a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; padding: 0.45rem 0.75rem 0.45rem 0.45rem; border-radius: calc(var(--r-m) - 0.3rem); color: var(--ink); text-decoration: none; font: 700 0.9375rem/1.25 var(--font-body); transition: background-color 0.25s var(--ease-out); }
-  :global([dir='rtl']) .store-pick__list a { padding: 0.45rem 0.45rem 0.45rem 0.75rem; }
-  .store-pick__row { display: grid; gap: 0.1rem; }
-  .store-pick__name { font: 700 0.9375rem/1.25 var(--font-body); }
-  .store-pick__sub { font: 500 0.8125rem/1.3 var(--font-body); color: var(--ink-soft); }
-  .store-pick__list .store-pick__code { width: 2.25rem; height: 2.25rem; background: var(--sky); color: var(--blue); }
+  /* The other countries (client 2026-12-01: the boxed list read like a dropdown form): small outlined pills in the
+     same family as the main button, side by side, fading in when the disclosure opens. */
+  .store-pick__list { list-style: none; margin: 0.65rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .store-pick__more[open] .store-pick__list { animation: store-pick-in 0.45s var(--ease-out) both; }
+  @keyframes store-pick-in { from { opacity: 0; transform: translateY(-6px); } }
+  @media (prefers-reduced-motion: reduce) { .store-pick__more[open] .store-pick__list { animation: none; } }
+  .store-pick__list a { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.3rem 1rem 0.3rem 0.3rem; border-radius: 999px; border: 1.5px solid var(--line-strong); color: var(--ink); text-decoration: none; font: 700 0.9375rem/1.2 var(--font-body); transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out); }
+  :global([dir='rtl']) .store-pick__list a { padding: 0.3rem 0.3rem 0.3rem 1rem; }
+  .store-pick__list .store-pick__code { width: 2.1rem; height: 2.1rem; background: var(--sky); color: var(--blue); font-size: 0.6875rem; }
   .store-pick__list .store-pick__go { color: var(--ink-soft); }
-  .store-pick__list a:hover, .store-pick__list a:focus-visible { background: var(--sky); }
-  .store-pick__list a:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+  .store-pick__list .store-pick__go :global(svg) { width: 0.95rem; height: 0.95rem; }
+  .store-pick__list a:hover, .store-pick__list a:focus-visible { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .store-pick__list a:hover .store-pick__code, .store-pick__list a:focus-visible .store-pick__code { background: rgba(255, 255, 255, 0.16); color: #fff; }
+  .store-pick__list a:hover .store-pick__go, .store-pick__list a:focus-visible .store-pick__go { color: var(--cyan-stripe); }
+  .store-pick__list a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
   /* On a dark ground (home closing): a white main button, light disclosure. */
   .store-pick--dark .store-pick__main { background: #fff; color: var(--midnight); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.5); }
@@ -125,4 +129,10 @@ const main = (fallback && list.find((s) => s.code === fallback)) || list.find((s
   .store-pick--dark .store-pick__more summary { color: var(--on-dark-soft); text-decoration-color: rgba(255, 255, 255, 0.4); }
   .store-pick--dark .store-pick__more summary:hover { color: #fff; }
   .store-pick--dark .store-pick__more summary:focus-visible { outline-color: var(--focus-on-dark); }
+  .store-pick--dark .store-pick__list a { border-color: rgba(255, 255, 255, 0.35); color: #fff; }
+  .store-pick--dark .store-pick__list .store-pick__code { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .store-pick--dark .store-pick__list .store-pick__go { color: var(--cyan-stripe); }
+  .store-pick--dark .store-pick__list a:hover, .store-pick--dark .store-pick__list a:focus-visible { background: #fff; border-color: #fff; color: var(--midnight); }
+  .store-pick--dark .store-pick__list a:hover .store-pick__code, .store-pick--dark .store-pick__list a:focus-visible .store-pick__code { background: var(--sky); color: var(--blue); }
+  .store-pick--dark .store-pick__list a:focus-visible { outline-color: var(--focus-on-dark); }
 </style>
