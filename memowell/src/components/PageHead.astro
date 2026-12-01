@@ -46,16 +46,17 @@ const titleHtml = accent && title.includes(accent) ? title.replace(accent, `<spa
     margin: 0 clamp(0.5rem, 1.5vw, 1.5rem); border-radius: 0 0 var(--r-xl) var(--r-xl);
     padding-block: calc(var(--header-h) + clamp(3rem, 2rem + 3.5vw, 5.5rem)) clamp(3.5rem, 2.5rem + 3.5vw, 5.5rem);
   }
-  .page-head__grid { position: relative; z-index: 1; display: grid; gap: var(--s-4); justify-items: start; }
-  .page-head__top { display: grid; gap: var(--s-3); justify-items: start; }
-  .page-head__copy { display: grid; justify-items: start; min-width: 0; }
-  .page-head__aside { display: grid; gap: var(--s-4); justify-items: start; min-width: 0; }
+  /* Centred (client 2026-12-01): kicker, title, intro and actions on the page's axis. */
+  .page-head__grid { position: relative; z-index: 1; display: grid; gap: var(--s-4); justify-items: center; text-align: center; }
+  .page-head__top { display: grid; gap: var(--s-3); justify-items: center; }
+  .page-head__copy { display: grid; justify-items: center; min-width: 0; }
+  .page-head__aside { display: grid; gap: var(--s-4); justify-items: center; min-width: 0; }
   .page-head__kicker { margin-block-end: var(--s-3); }
   .page-head h1 { max-width: 16ch; font-size: clamp(2.5rem, 1.4rem + 4.2vw, 5.5rem); letter-spacing: -0.03em; line-height: 0.98; text-wrap: balance; }
   .page-head h1.page-head__wide { max-width: 20ch; }
   .page-head h1 :global(.accent) { color: var(--cyan); }
-  .page-head__lead { max-width: 44rem; font-size: var(--fs-lead); line-height: 1.55; color: var(--on-dark-soft); }
-  .page-head__aside :global(.btn-row) { margin: 0; }
+  .page-head__lead { max-width: 40rem; margin-inline: auto; font-size: var(--fs-lead); line-height: 1.55; color: var(--on-dark-soft); }
+  .page-head__aside :global(.btn-row), .page-head__aside :global(ul) { margin: 0; justify-content: center; }
   .page-head__note {
     max-width: 46rem; margin: 0; font-style: italic; color: #fff;
     padding: 0.85rem 1.25rem; border-radius: var(--r-m); background: rgba(6, 178, 200, 0.14); border: 1px solid rgba(6, 178, 200, 0.45);

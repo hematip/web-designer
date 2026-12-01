@@ -4,7 +4,8 @@ meta_title: "Memowell® for healthcare professionals | Memowell®"
 meta_description: "Study designs, results, composition and cautions for Memowell®, with DOI links. Includes a form to reach Kondor Pharma scientific affairs."
 sections:
   - id: entrance
-    note: "This section is written for healthcare professionals. It assumes clinical vocabulary and reports findings at the level of the published papers."
+    # Notice removed at the client's request (2026-12-01): "This section is written for healthcare professionals. It assumes
+    # clinical vocabulary and reports findings at the level of the published papers."
     heading: "Memowell® for healthcare professionals"
     body: |-
       Memowell® is a dietary supplement containing K-Vie™, a micronized microcrystalline *Boswellia* extract standardised to 40% boswellic acids. Licensed in Canada under NPN 80107357.

@@ -31,8 +31,8 @@ const entries = [
 ].filter(Boolean) as { id: string; title: string }[];
 ---
 <Base locale={locale} routePath={routePath} title={page.meta_title} description={page.meta_description} fallback={fallback} status={page.status} bodyClass="page-pro">
-  <PageHead locale={locale} title={entrance.heading} body={entrance.body} note={entrance.note} accent="Memowell®" kicker={navLabel} wide />
-  {photo && <div class="wrap pro-photo ed-photo" data-reveal><Photo photo={photo} variant="wide" sizes="(min-width: 90rem) 1360px, 94vw" /></div>}
+  <!-- 2026-12-01 (client): no notice above the title and no photograph under the head. -->
+  <PageHead locale={locale} title={entrance.heading} body={entrance.body} accent="Memowell®" kicker={navLabel} wide />
 
   <nav class="wrap pro-index ed-index" aria-labelledby="otp-title">
     <p id="otp-title" class="ed-index__title">{ui.on_this_page}</p>
