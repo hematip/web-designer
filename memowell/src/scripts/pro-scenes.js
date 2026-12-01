@@ -88,3 +88,61 @@ mm.add(MQ.motion, () => {
 
   return () => made.forEach(([tl, st, targets, extra]) => { st.kill(); tl.kill(); if (targets?.length) gsap.set(targets.filter(Boolean), { clearProps: 'opacity,transform,--rule' }); extra?.(); });
 });
+
+// The trial chart (2026-12-01, client: engaging motion for the charts and tables). When it reaches the screen: the
+// zero line draws across and the grid fades in; then each group (placebo of both panels, then K-Vie™) builds — the
+// box grows out of the zero line to its quartiles, the whiskers extend from the box and their caps appear, the median
+// and mean marks appear, the outliers drop into place — and last the significance stars pop above K-Vie™. The table view
+// below wipes in row by row. The studies table: each row wipes in from the reading start, one after another, its DOI
+// links settling last. Replays on re-entry from below. Reduced motion and no-JS: the finished chart and tables.
+mm.add(MQ.motion, () => {
+  const made = [];
+  const rtl = document.documentElement.dir === 'rtl';
+  const wipeFrom = rtl ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)';
+  const replay = (tl, trigger, start) => ScrollTrigger.create({
+    trigger, start, end: 'bottom top',
+    onEnter: () => tl.restart(), onEnterBack: () => tl.restart(), onLeaveBack: () => tl.pause(0),
+  });
+
+  $$('[data-tc]').forEach((chart) => {
+    const tl = gsap.timeline({ paused: true });
+    const zero = $$('[data-tc-line="zero"]', chart);
+    const grid = $$('[data-tc-line="grid"]', chart);
+    tl.fromTo(zero, { attr: { 'stroke-dasharray': '0 400' } }, { attr: { 'stroke-dasharray': '400 0' }, duration: 0.9, ease: 'power2.inOut' }, 0)
+      .from(grid, { opacity: 0, duration: 0.6, stagger: 0.03 }, 0.2);
+    const groups = $$('[data-tc-group]', chart);
+    const order = [...groups.filter((_, i) => i % 2 === 0), ...groups.filter((_, i) => i % 2 === 1)];
+    order.forEach((g, k) => {
+      const at = 0.7 + k * 0.32;
+      // Attributes, not transforms, so every mark lands exactly on its drawn value.
+      const zeroY = +g.dataset.zero;
+      const box = $('[data-tc-box]', g), up = $('[data-tc-wh="up"]', g), down = $('[data-tc-wh="down"]', g);
+      const by = +box.getAttribute('y'), bh = +box.getAttribute('height');
+      const origin = Math.min(Math.max(zeroY, by), by + bh); // the zero line, clamped into the box
+      const upTop = +up.getAttribute('y1'), downEnd = +down.getAttribute('y2');
+      tl.fromTo(box, { attr: { y: origin, height: 0 } }, { attr: { y: by, height: bh }, duration: 0.8, ease: 'expo.out' }, at)
+        .fromTo(up, { attr: { y1: by } }, { attr: { y1: upTop }, duration: 0.6, ease: 'power3.out' }, at + 0.35)
+        .fromTo(down, { attr: { y2: by + bh } }, { attr: { y2: downEnd }, duration: 0.6, ease: 'power3.out' }, at + 0.35)
+        .from($$('[data-tc-cap]', g), { opacity: 0, duration: 0.3 }, at + 0.8)
+        .from($$('[data-tc-mark]', g), { opacity: 0, duration: 0.35 }, at + 0.55)
+        .from($$('[data-tc-out]', g), { opacity: 0, y: -14, duration: 0.6, ease: 'bounce.out', stagger: 0.06 }, at + 0.85);
+    });
+    const stars = $$('[data-tc-star]', chart);
+    if (stars.length) tl.from(stars, { opacity: 0, scale: 0, transformOrigin: '50% 50%', duration: 0.6, ease: 'back.out(3)', stagger: 0.1 }, 0.7 + order.length * 0.32 + 0.6);
+    const cells = $$('[data-tc-row]', chart).flatMap((r) => [...r.children]);
+    if (cells.length) tl.fromTo(cells, { clipPath: wipeFrom }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power2.out', stagger: 0.025, clearProps: 'clipPath' }, 1.2);
+    made.push([tl, replay(tl, chart, 'top 78%')]);
+  });
+
+  const studies = $('#studies .studies-table');
+  if (studies) {
+    const tl = gsap.timeline({ paused: true });
+    tl.from($$('thead th', studies), { opacity: 0, y: -8, duration: 0.5, stagger: 0.05, ease: 'power2.out' }, 0);
+    $$('tbody tr', studies).forEach((r, i) => {
+      tl.fromTo([...r.children], { clipPath: wipeFrom }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.out', stagger: 0.06, clearProps: 'clipPath' }, 0.3 + i * 0.22)
+        .from($$('.doi-list li', r), { opacity: 0, x: rtl ? -10 : 10, duration: 0.5, ease: 'power2.out', stagger: 0.06 }, 0.75 + i * 0.22);
+    });
+    made.push([tl, replay(tl, studies, 'top 80%')]);
+  }
+  return () => made.forEach(([tl, st]) => { st.kill(); tl.revert(); });
+});

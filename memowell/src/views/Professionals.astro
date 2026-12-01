@@ -59,7 +59,7 @@ const pw = mechanism?.pathway ?? null;
               <thead><tr>{studies.columns.map((c: string) => <th scope="col">{c}</th>)}</tr></thead>
               <tbody>
                 {studies.rows.map((r: any) => (
-                  <tr data-dx-row>
+                  <tr>
                     <th scope="row" data-label={studies.columns[0]} set:html={mdInline(r.study)} />
                     <td data-label={studies.columns[1]}>{r.population}</td>
                     <td data-label={studies.columns[2]}>{r.design}</td>
@@ -241,7 +241,8 @@ const pw = mechanism?.pathway ?? null;
   :global([dir='rtl']) .dx-rail__label { letter-spacing: 0; text-transform: none; }
   .dx-rail__notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
   .dx-rail__notes li { padding-inline-start: 0.8rem; border-inline-start: 2px solid var(--cyan); font: 600 0.9375rem/1.35 var(--font-body); color: var(--ink); font-variant-numeric: tabular-nums; }
-  .dx-main { grid-column: 4 / span 7; display: grid; gap: var(--s-4); min-width: 0; }
+  /* minmax(0, 1fr): a wide child (the chart's table) scrolls in its own box instead of widening the column. */
+  .dx-main { grid-column: 4 / span 7; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); min-width: 0; }
   .dx-main--wide { grid-column: 4 / -1; }
   .dx-title { margin: 0; max-width: 24ch; font: 700 clamp(1.75rem, 1.2rem + 1.9vw, 3rem)/1.08 var(--font-display); letter-spacing: -0.028em; color: var(--ink); text-wrap: balance; }
   .dx-title--s { font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.125rem); }
