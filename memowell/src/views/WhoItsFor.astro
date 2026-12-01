@@ -40,7 +40,7 @@ const ui = site.ui;
       const parts = splitFirst(g.body);
       return (
         <section class:list={['wf-card', { 'wf-card--flip': i % 2 === 1 }]} id={g.id} aria-labelledby={`${g.id}-title`} data-wf-card>
-          <div class="wrap">
+          <div class="wf-card__wrap">
             <div class="wf-card__frame" data-wf-frame data-text-motion="off">
               {photo && (
                 <div class="wf-card__media" data-wf-media>
@@ -98,6 +98,8 @@ const ui = site.ui;
 <style>
   /* ---- The five cards: a frame each, photograph and text side by side, swapping sides ---- */
   .wf-groups { display: grid; gap: clamp(2rem, 5vw, 4.5rem); padding-block: clamp(3.5rem, 7vw, 6rem) 0; overflow-x: clip; }
+  /* The cards take the header bar's width (client 2026-12-01), not the narrower content column. */
+  .wf-card__wrap { width: calc(100% - 2 * var(--gutter)); max-width: calc(var(--max) + 2 * var(--gutter) - 2rem); margin-inline: auto; }
   .wf-card__frame {
     display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch;
     border-radius: var(--r-l); border-start-start-radius: clamp(3rem, 7vw, 6rem); overflow: hidden;
