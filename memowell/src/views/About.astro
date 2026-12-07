@@ -108,7 +108,7 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   <!-- 1 · The family: a shelf on the wave. Kondor's Blue Wave levels out into one line and the three bottles stand on
        it, one size; each bottle with its name is a single link. -->
   <section class="ab-family k-chapter" id="products" aria-labelledby="other-title" data-text-motion="off">
-    <svg class="ab-edge ab-edge--top ab-edge--paper" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V2C1430 52 1396 70 1310 74C1180 80 1000 108 820 100C640 92 520 22 360 18C220 15 112 52 0 88Z" /><path class="ab-edge__crest" d="M1440 2C1430 52 1396 70 1310 74C1180 80 1000 108 820 100C640 92 520 22 360 18C220 15 112 52 0 88" pathLength="1" data-co-crest /></svg>
+    <svg class="ab-edge ab-edge--top ab-edge--paper" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V2C1426 52 1300 108 1160 108C960 108 840 36 640 36C480 36 340 96 190 96C110 96 50 74 0 62Z" /><path class="ab-edge__crest" d="M1440 2C1426 52 1300 108 1160 108C960 108 840 36 640 36C480 36 340 96 190 96C110 96 50 74 0 62" pathLength="1" data-co-crest /></svg>
     <div class="wrap">
       <div class="ab-head" data-ab-rise>
         <h2 id="other-title" class="ab-title k-type">{products.heading}</h2>
@@ -451,7 +451,7 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   .ab-edge--paper path { fill: var(--paper); }
   .ab-edge--ice path { fill: var(--paper-2); }
   .ab-family, .ab-desk, .ab-route { --edge-h: clamp(2.75rem, 1.5rem + 5vw, 7rem); }
-  .ab-family { padding-block-start: calc(var(--edge-h) + clamp(3rem, 6vw, 5.5rem)); }
+  .ab-family { --edge-h: clamp(3.75rem, 2rem + 7vw, 10rem); padding-block-start: calc(var(--edge-h) + clamp(3rem, 6vw, 5.5rem)); }
   .ab-family > .wrap { position: relative; z-index: 1; }
   .ab-partners { position: relative; z-index: 1; }
   .ab-desk { position: relative; z-index: 0; overflow-x: clip; background: var(--paper-2); padding-block-start: calc(var(--edge-h) + clamp(3rem, 6vw, 5rem)); }

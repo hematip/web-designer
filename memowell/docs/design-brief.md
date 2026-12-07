@@ -1321,3 +1321,13 @@ Both builds and both copy checks pass.
     - States: mid and end.
     - No overflow and no console errors.
     - Both builds and both copy checks pass.
+- **2026-12-07 (client: "here it breaks and the curve is spoiled; the wave's right side should be deeper and the line's movement should change the wave's curve more visibly", with a sketch).**
+  - **The kink.** While the wave formed, each Bézier control point was raised by its own amount. At an anchor whose two handles were at different stages, the tangent broke and a corner appeared at the forming front. The moving edge is now sampled every 4 units: the target wave at each sample is blended with a smoothstep. The edge stays smooth at every stage, and the final outline is the same curve as the static cap.
+  - **The shape (from the client's sketch).** The end-side point stays at the top and leaves steeply into a deep, wide trough on the end side. It rises through a long S to a broad crest left of centre, then dips into a shallower second trough and rises a little at the start edge. Outline: `M1440 2C1426 52 1300 108 1160 108C960 108 840 36 640 36C480 36 340 96 190 96C110 96 50 74 0 62`, in About.astro too.
+  - **More visible change.** Before the line arrives, the edge is a straight line at the wave's middle height (70 of 120). As the green head passes, the crest rises and both troughs deepen just ahead of it, so the line visibly bends the edge both ways.
+  - **Cap height.** The family cap is taller, `clamp(3.75rem, 2rem + 7vw, 10rem)` instead of the shared `clamp(2.75rem, 1.5rem + 5vw, 7rem)`, to carry the larger swing. The section's top padding follows it.
+  - **Phones.** Phones use the mirror image. **RTL:** mirrored by the cap.
+  - **Checked.**
+    - Widths: 2560 (continuous scroll; 0 px gap at the corner), 2000 (mid and end states), Arabic RTL 2000, 1920 reduced motion, 1440, 820 and 390.
+    - No overflow and no console errors.
+    - Both builds and both copy checks pass.

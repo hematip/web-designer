@@ -89,15 +89,33 @@ if (desk) {
 // edge of its wave; the wave rises out of the flat edge behind the line's head. One path in the page (the turn and
 // the drop, measured from the live layout) and the wave's own edge (the fill shape and its green stroke, morphed in
 // the wave's 1440x120 units). render(u): 0 = nothing past the steps, the wave flat; 1 = the line in, the wave formed.
-// The products wave, with its end-side point lifted to the top of the edge and leaving straight downwards, so the line
-// that lands there turns softly into it (the same shape is in About.astro for the no-script state). Phones land the
-// line at the start side, so they use the mirror image.
-const WAVE = [[1440, 2], [1430, 52], [1396, 70], [1310, 74], [1180, 80], [1000, 108], [820, 100], [640, 92], [520, 22], [360, 18], [220, 15], [112, 52], [0, 88]];
-const WAVE_M = WAVE.map(([x, y]) => [1440 - x, y]).reverse();
-const FLAT = 116;
-const SPAN = 300;
+// The products wave (the same shape is in About.astro for the no-script state): its end-side point sits at the top of
+// the edge and leaves steeply downwards into a deep trough, so the line that lands there turns softly into it; then a
+// crest and a second, shallower trough. Phones land the line at the start side, so they use the mirror image.
+const WAVE = [[1440, 2], [1426, 52], [1300, 108], [1160, 108], [960, 108], [840, 36], [640, 36], [480, 36], [340, 96], [190, 96], [110, 96], [50, 74], [0, 62]];
+// Before the line arrives the edge is a straight line at the wave's middle height, so as the line passes the crest rises
+// and the troughs deepen.
+const MID = 70;
+const SPAN = 320;
+const N = 360;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const smooth = (v) => { const t = clamp01(v); return t * t * (3 - 2 * t); };
+// The wave's height (units) at x, on the Bezier outline above.
+const waveAt = (x) => {
+  for (let i = 0; i < WAVE.length - 1; i += 3) {
+    const [x0, x1, x2, x3] = [WAVE[i][0], WAVE[i + 1][0], WAVE[i + 2][0], WAVE[i + 3][0]];
+    if (x > x0 + 1e-6 || x < x3 - 1e-6) continue;
+    const bx = (t) => (1 - t) ** 3 * x0 + 3 * (1 - t) ** 2 * t * x1 + 3 * (1 - t) * t * t * x2 + t ** 3 * x3;
+    let lo = 0, hi = 1;
+    for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (bx(m) > x) lo = m; else hi = m; }
+    const t = (lo + hi) / 2;
+    const [y0, y1, y2, y3] = [WAVE[i][1], WAVE[i + 1][1], WAVE[i + 2][1], WAVE[i + 3][1]];
+    return (1 - t) ** 3 * y0 + 3 * (1 - t) ** 2 * t * y1 + 3 * (1 - t) * t * t * y2 + t ** 3 * y3;
+  }
+  return MID;
+};
+// Sampled every 4 units, so the shape can be blended point by point and stays smooth while it forms.
+const WAVE_T = Array.from({ length: N + 1 }, (_, i) => waveAt((i * 1440) / N));
 function companyLink(company, path, steps, crest) {
   const svg = crest.ownerSVGElement;
   const fill = svg.querySelector('path:not([data-co-crest])');
@@ -112,27 +130,6 @@ function companyLink(company, path, steps, crest) {
   over.append(turn);
   company.append(over);
   const orig = { fill: fill.getAttribute('d'), crest: crest.getAttribute('d') };
-
-  // Heights of the edge's points: flat ahead of the head, the wave behind it (over SPAN units).
-  const ys = (h, dir, W) => W.map(([x, y]) => FLAT + (y - FLAT) * smooth((dir < 0 ? x - h : h - x) / SPAN));
-  const shape = (y, open, W) => {
-    let out = open ? `M1440 ${y[0].toFixed(1)}` : `M0 0H1440V${y[0].toFixed(1)}`;
-    for (let i = 1; i < W.length; i += 3) out += `C${W[i][0]} ${y[i].toFixed(1)} ${W[i + 1][0]} ${y[i + 1].toFixed(1)} ${W[i + 2][0]} ${y[i + 2].toFixed(1)}`;
-    return open ? out : `${out}Z`;
-  };
-  // The edge's height (wave units) at x on the current shape.
-  const at = (x, y, W) => {
-    for (let i = 0; i < W.length - 1; i += 3) {
-      const [x0, x1, x2, x3] = [W[i][0], W[i + 1][0], W[i + 2][0], W[i + 3][0]];
-      if (x > x0 + 1e-6 || x < x3 - 1e-6) continue;
-      const bx = (t) => (1 - t) ** 3 * x0 + 3 * (1 - t) ** 2 * t * x1 + 3 * (1 - t) * t * t * x2 + t ** 3 * x3;
-      let lo = 0, hi = 1;
-      for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; if (bx(m) > x) lo = m; else hi = m; }
-      const t = (lo + hi) / 2;
-      return (1 - t) ** 3 * y[i] + 3 * (1 - t) ** 2 * t * y[i + 1] + 3 * (1 - t) * t * t * y[i + 2] + t ** 3 * y[i + 3];
-    }
-    return FLAT;
-  };
 
   const render = (u) => {
     const rtl = document.documentElement.dir === 'rtl';
@@ -175,27 +172,35 @@ function companyLink(company, path, steps, crest) {
       const c3 = [m[0] + tM[0] * k2, m[1] + tM[1] * k2], c4 = [ex - tE[0] * k2, ey - tE[1] * k2];
       return { d: `M${P(sx0, sy0)}C${P(...c1)} ${P(...c2)} ${P(...m)}C${P(...c3)} ${P(...c4)} ${P(ex, ey)}`, len: 1.08 * (k1 + k2) / 0.4 };
     };
-    const W = phone ? WAVE_M : WAVE;
-    const lc = flow(capY(W[dir < 0 ? 0 : W.length - 1][1])).len;
+    const lc = flow(capY(WAVE[0][1])).len;
     const lw = w.width;
     const f = lc / (lc + lw);
     const uc = clamp01(u / f);
     const uw = clamp01((u - f) / (1 - f));
-    // h: the green's head along the wave. The wave stands up to SPAN ahead of it; while the line comes down, the
-    // landing end rises to meet it.
+    // h: the green's head along the wave (units). The wave is formed up to the head and eases back to the straight
+    // middle line over SPAN ahead of it; while the line comes down, the landing end rises to meet it.
     const h = jv + dir * uw * 1440;
-    const y = ys(h + dir * SPAN * smooth(uc), dir, W);
-    const ey = capY(at(jv, y, W));
+    const hh = h + dir * SPAN * (smooth(uc) - 1);
+    const y = new Array(N + 1);
+    for (let i = 0; i <= N; i++) {
+      const x = (i * 1440) / N;
+      const k = smooth((dir < 0 ? x - hh : hh - x) / SPAN);
+      y[i] = MID + ((phone ? WAVE_T[N - i] : WAVE_T[i]) - MID) * k;
+    }
+    const yAt = (x) => { const r = (clamp01(x / 1440) * N); const i = Math.min(N - 1, Math.floor(r)); return y[i] + (y[i + 1] - y[i]) * (r - i); };
+    const ey = capY(y[dir < 0 ? N : 0]);
     turn.setAttribute('d', flow(ey).d);
     turn.style.strokeDashoffset = (1 - uc).toFixed(4);
     over.style.height = `${Math.ceil(ey + 4)}px`;
-    fill.setAttribute('d', shape(y, false, W));
+    let d = `M0 0H1440V${y[N].toFixed(2)}`;
+    for (let i = N - 1; i >= 0; i--) d += `L${((i * 1440) / N).toFixed(1)} ${y[i].toFixed(2)}`;
+    fill.setAttribute('d', `${d}Z`);
     // The green edge: only from where the line came in to its head, traced on the current shape.
     const hx = Math.min(1440, Math.max(0, h));
     let line = '';
     if (uw > 0) {
-      const n = Math.max(2, Math.ceil(Math.abs(hx - jv) / 6));
-      for (let i = 0; i <= n; i++) { const x = jv + ((hx - jv) * i) / n; line += `${i ? 'L' : 'M'}${x.toFixed(1)} ${at(x, y, W).toFixed(2)}`; }
+      const n = Math.max(2, Math.ceil(Math.abs(hx - jv) / 4));
+      for (let i = 0; i <= n; i++) { const x = jv + ((hx - jv) * i) / n; line += `${i ? 'L' : 'M'}${x.toFixed(1)} ${yAt(x).toFixed(2)}`; }
     }
     crest.setAttribute('d', line || 'M0 0');
     crest.style.strokeDasharray = 'none';
