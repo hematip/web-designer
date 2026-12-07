@@ -1379,3 +1379,4 @@ Both builds and both copy checks pass.
     - States: 3560×1345 (the client's framing), 1920×1400, 2000×1000, 1440×900 (before, mid-play, settled, back up, anchor load), 390×844 (same set), Arabic RTL 2000, and 1440 reduced motion.
     - No overflow and no console errors.
     - Both builds and both copy checks pass.
+- **2026-12-07 (client: "remove the blob from behind the contact form altogether").** The blob behind the contact card is removed. The contact section now has no blob; the card stands on the plain paper ground. Checked at 1440, 390 and Arabic RTL 1600: no overflow, no console errors; both builds and both copy checks pass.

@@ -21,7 +21,6 @@ import Photo from '../components/Photo.astro';
 import Pending from '../components/Pending.astro';
 import ProBand from '../components/ProBand.astro';
 import Icon from '../components/Icon.astro';
-import Blob from '../components/Blob.astro';
 import kondorLogo from '../assets/brand/kondor-pharma-logo.svg?raw';
 import { getPage, getSite, section, md, mdInline, href, settings, photoOf, IS_PREVIEW } from '../lib/content.js';
 
@@ -186,9 +185,6 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
           )}
         </div>
         <div class="desk-wrap">
-          <!-- The card's ground: the label shape held behind its top end corner (client 2026-12-07: it no longer drifts
-               at the section edge). -->
-          <div class="desk-ground" aria-hidden="true"><Blob id="desk-ground" tone="light" stripes={false} /></div>
         <div class="desk" data-desk>
           <div class="desk__tabs" role="tablist" aria-label={contactIntro.heading} data-desk-tabs hidden>
             {routes.map((r: any, i: number) => (
@@ -467,10 +463,6 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   .ab-route > :not(.ab-edge) { position: relative; z-index: 1; }
   /* The contact card stands on the label shape: held behind its top end corner, showing above and beside it. */
   .desk-wrap { position: relative; isolation: isolate; min-width: 0; }
-  .desk-ground { position: absolute; z-index: -1; inset-block-start: calc(-0.3 * var(--g)); inset-inline-end: calc(-0.34 * var(--g)); width: var(--g); --g: clamp(15rem, 10rem + 18vw, 30rem); pointer-events: none; }
-  :global([dir='rtl']) .desk-ground { scale: -1 1; }
-  .desk-ground :global(.blob__g-a) { stop-color: #e6eef8; }
-  .desk-ground :global(.blob__g-b) { stop-color: #d3e2f3; }
 
   @media (max-width: 63.99rem) {
     .co-top { grid-template-columns: 1fr; }
@@ -507,6 +499,5 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
     .desk__tabs { grid-template-columns: 1fr; border-radius: var(--r-m); }
     .desk__tab { border-radius: var(--r-m); }
     .desk__ink { border-radius: var(--r-m); }
-    .desk-ground { --g: 15rem; inset-inline-end: -5.5rem; }
   }
 </style>
