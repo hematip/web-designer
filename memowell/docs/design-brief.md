@@ -1290,3 +1290,4 @@ Both builds and both copy checks pass.
 **Checked.**
 - Renders at 1440, 820 and 390, with reduced motion and in the Arabic RTL preview. The line, steps and crest are drawn in order. There is no horizontal overflow and no console errors.
 - Both builds and both copy checks pass.
+- **2026-12-07 (client: "why does the green line run to the end? shorter is better").** The steps line no longer runs out to the viewport edges. It now spans exactly the content width, from the first step's tick to the end of the fourth column, still fading at its end (the start side in RTL). The link to the wave is carried by the crest stroke alone.
