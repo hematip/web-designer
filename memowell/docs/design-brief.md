@@ -1310,3 +1310,14 @@ Both builds and both copy checks pass.
   - **Margins.** On narrow margins (1400–1440) the S is steep. Its first handle is limited to the room available, so the bend stays clean.
   - **Phones.** The vertical line flows on down and lands on the wave's end point at the start edge.
   - **Checked.** 2400, 2000 RTL, 1920, 1440 (reduced motion), 1400, 820 and 390. No overflow, no console errors.
+- **2026-12-07 (client: "make the wave's curve join the line beautifully, a downward curve suits it better" and "why does the line break while scrolling? fix it").**
+  - **The break.** The steps line and the S-plus-wave were driven by two separate scroll triggers whose ranges touched. Each smooths its own catch-up, so during a fast scroll one could lag the other and a gap opened at the corner. One scrubbed trigger now drives the whole run, from the steps line through the S to the wave's edge. A second, non-animating trigger only measures where the steps end, to split that one progress value. Measured while scrolling continuously at 2560, 1440 and Arabic RTL 2000: the gap between the end of the steps line and the start of the S is 0 px at every frame.
+  - **The join.** The wave's end-side point is lifted almost to the top of the cap (y 2 of 120). From there the wave leaves downward over a wide, rounded shoulder (1430/52 → 1396/70 → 1310/74) before its first swell. The S arrives at about 75°, so it meets the wave as one continuous downward curve instead of a beak.
+  - **No-script cap.** The cap's static fill and crest use the same new outline.
+  - **Phones.** Phones use the mirror image, so the lifted end is on the start side where the vertical line lands.
+  - **Motion.** The landing end rises to meet the line while the S draws, and the wave still forms just ahead of the green head as it travels.
+  - **Checked.**
+    - Widths: 2560, 2000 RTL, 1920 reduced motion, 1440, 820 and 390.
+    - States: mid and end.
+    - No overflow and no console errors.
+    - Both builds and both copy checks pass.

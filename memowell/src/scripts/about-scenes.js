@@ -89,7 +89,11 @@ if (desk) {
 // edge of its wave; the wave rises out of the flat edge behind the line's head. One path in the page (the turn and
 // the drop, measured from the live layout) and the wave's own edge (the fill shape and its green stroke, morphed in
 // the wave's 1440x120 units). render(u): 0 = nothing past the steps, the wave flat; 1 = the line in, the wave formed.
-const WAVE = [[1440, 58], [1384, 34], [1300, 26], [1192, 44], [1060, 66], [980, 108], [820, 100], [640, 92], [520, 22], [360, 18], [220, 15], [112, 52], [0, 88]];
+// The products wave, with its end-side point lifted to the top of the edge and leaving straight downwards, so the line
+// that lands there turns softly into it (the same shape is in About.astro for the no-script state). Phones land the
+// line at the start side, so they use the mirror image.
+const WAVE = [[1440, 2], [1430, 52], [1396, 70], [1310, 74], [1180, 80], [1000, 108], [820, 100], [640, 92], [520, 22], [360, 18], [220, 15], [112, 52], [0, 88]];
+const WAVE_M = WAVE.map(([x, y]) => [1440 - x, y]).reverse();
 const FLAT = 116;
 const SPAN = 300;
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
@@ -110,16 +114,16 @@ function companyLink(company, path, steps, crest) {
   const orig = { fill: fill.getAttribute('d'), crest: crest.getAttribute('d') };
 
   // Heights of the edge's points: flat ahead of the head, the wave behind it (over SPAN units).
-  const ys = (h, dir) => WAVE.map(([x, y]) => FLAT + (y - FLAT) * smooth((dir < 0 ? x - h : h - x) / SPAN));
-  const shape = (y, open) => {
+  const ys = (h, dir, W) => W.map(([x, y]) => FLAT + (y - FLAT) * smooth((dir < 0 ? x - h : h - x) / SPAN));
+  const shape = (y, open, W) => {
     let out = open ? `M1440 ${y[0].toFixed(1)}` : `M0 0H1440V${y[0].toFixed(1)}`;
-    for (let i = 1; i < WAVE.length; i += 3) out += `C${WAVE[i][0]} ${y[i].toFixed(1)} ${WAVE[i + 1][0]} ${y[i + 1].toFixed(1)} ${WAVE[i + 2][0]} ${y[i + 2].toFixed(1)}`;
+    for (let i = 1; i < W.length; i += 3) out += `C${W[i][0]} ${y[i].toFixed(1)} ${W[i + 1][0]} ${y[i + 1].toFixed(1)} ${W[i + 2][0]} ${y[i + 2].toFixed(1)}`;
     return open ? out : `${out}Z`;
   };
   // The edge's height (wave units) at x on the current shape.
-  const at = (x, y) => {
-    for (let i = 0; i < WAVE.length - 1; i += 3) {
-      const [x0, x1, x2, x3] = [WAVE[i][0], WAVE[i + 1][0], WAVE[i + 2][0], WAVE[i + 3][0]];
+  const at = (x, y, W) => {
+    for (let i = 0; i < W.length - 1; i += 3) {
+      const [x0, x1, x2, x3] = [W[i][0], W[i + 1][0], W[i + 2][0], W[i + 3][0]];
       if (x > x0 + 1e-6 || x < x3 - 1e-6) continue;
       const bx = (t) => (1 - t) ** 3 * x0 + 3 * (1 - t) ** 2 * t * x1 + 3 * (1 - t) * t * t * x2 + t ** 3 * x3;
       let lo = 0, hi = 1;
@@ -157,38 +161,41 @@ function companyLink(company, path, steps, crest) {
     const flow = (ey) => {
       const dx = ex - sx0, dy = Math.max(1, ey - sy0);
       if (phone) {
-        const s = Math.sign(dx) || -e, tE = [s * 0.5, 0.866];
+        const s = Math.sign(dx) || -e, tE = [s * Math.cos(1.3), Math.sin(1.3)];
         const c1 = [sx0, sy0 + 0.38 * dy], c2 = [ex - tE[0] * 0.34 * dy, ey - tE[1] * 0.34 * dy];
         return { d: `M${P(sx0, sy0)}C${P(...c1)} ${P(...c2)} ${P(ex, ey)}`, len: 1.08 * Math.hypot(dx, dy) };
       }
       const sg = Math.sign(dx) || e;
       const m = [sx0 + 0.35 * dx, sy0 + 0.46 * dy];
       const tM = [sg * Math.cos(1.4), Math.sin(1.4)];
-      const tE = [sg * Math.cos(0.92), Math.sin(0.92)];
+      const tE = [sg * Math.cos(1.3), Math.sin(1.3)];
       const k1 = 0.4 * Math.hypot(m[0] - sx0, m[1] - sy0), k2 = 0.4 * Math.hypot(ex - m[0], ey - m[1]);
       // the first handle never runs past the room there is, so a narrow margin gives a clean bend, not a bulge
       const c1 = [sx0 + sg * Math.min(k1, 0.8 * Math.abs(dx)), sy0], c2 = [m[0] - tM[0] * k1, m[1] - tM[1] * k1];
       const c3 = [m[0] + tM[0] * k2, m[1] + tM[1] * k2], c4 = [ex - tE[0] * k2, ey - tE[1] * k2];
       return { d: `M${P(sx0, sy0)}C${P(...c1)} ${P(...c2)} ${P(...m)}C${P(...c3)} ${P(...c4)} ${P(ex, ey)}`, len: 1.08 * (k1 + k2) / 0.4 };
     };
-    const lc = flow(capY(FLAT)).len;
+    const W = phone ? WAVE_M : WAVE;
+    const lc = flow(capY(W[dir < 0 ? 0 : W.length - 1][1])).len;
     const lw = w.width;
     const f = lc / (lc + lw);
     const uc = clamp01(u / f);
     const uw = clamp01((u - f) / (1 - f));
-    const h = jv + dir * uw * (1440 + SPAN);
-    const y = ys(h, dir);
-    const ey = capY(at(jv, y));
+    // h: the green's head along the wave. The wave stands up to SPAN ahead of it; while the line comes down, the
+    // landing end rises to meet it.
+    const h = jv + dir * uw * 1440;
+    const y = ys(h + dir * SPAN * smooth(uc), dir, W);
+    const ey = capY(at(jv, y, W));
     turn.setAttribute('d', flow(ey).d);
     turn.style.strokeDashoffset = (1 - uc).toFixed(4);
     over.style.height = `${Math.ceil(ey + 4)}px`;
-    fill.setAttribute('d', shape(y, false));
+    fill.setAttribute('d', shape(y, false, W));
     // The green edge: only from where the line came in to its head, traced on the current shape.
     const hx = Math.min(1440, Math.max(0, h));
     let line = '';
     if (uw > 0) {
       const n = Math.max(2, Math.ceil(Math.abs(hx - jv) / 6));
-      for (let i = 0; i <= n; i++) { const x = jv + ((hx - jv) * i) / n; line += `${i ? 'L' : 'M'}${x.toFixed(1)} ${at(x, y).toFixed(2)}`; }
+      for (let i = 0; i <= n; i++) { const x = jv + ((hx - jv) * i) / n; line += `${i ? 'L' : 'M'}${x.toFixed(1)} ${at(x, y, W).toFixed(2)}`; }
     }
     crest.setAttribute('d', line || 'M0 0');
     crest.style.strokeDasharray = 'none';
@@ -252,29 +259,25 @@ mm.add(MQ.motion, () => {
 
     const path = $('[data-co-path]', company);
     const steps = $$('[data-co-step]', company);
-    const setP = (p) => path?.style.setProperty('--p', p.toFixed(4));
-    const st = ScrollTrigger.create({
-      trigger: path, start: 'top 82%', end: 'bottom 55%', scrub: 0.6,
-      onUpdate: (self) => {
-        setP(self.progress);
-        steps.forEach((el, i) => { const k = gsap.utils.clamp(0, 1, (self.progress * steps.length - i) * 1.6); gsap.set(el, { opacity: k, y: (1 - k) * 18 }); });
-      },
-      onRefresh: (self) => setP(self.progress),
-    });
-    setP(st.progress);
-    made.push([{ kill() {} }, st, steps, () => path?.style.removeProperty('--p')]);
-
     const crest = document.querySelector('[data-co-crest]');
-    if (crest) {
-      const link = companyLink(company, path, steps, crest);
-      const ls = ScrollTrigger.create({
-        trigger: path, start: 'bottom 60%', endTrigger: link.fam, end: 'top 20%', scrub: 0.6,
-        onUpdate: (self) => link.render(self.progress),
-        onRefresh: (self) => link.render(self.progress),
-      });
-      link.render(ls.progress);
-      made.push([{ kill() {} }, ls, [], link.reset]);
-    }
+    const setP = (p) => path?.style.setProperty('--p', p.toFixed(4));
+    const showSteps = (p) => {
+      setP(p);
+      steps.forEach((el, i) => { const k = gsap.utils.clamp(0, 1, (p * steps.length - i) * 1.6); gsap.set(el, { opacity: k, y: (1 - k) * 18 }); });
+    };
+    // One scrubbed range: the steps line first (until the steps' bottom reaches 55% of the screen), then the line flows
+    // on into the wave. A single driver, so the line is always continuous.
+    const link = crest ? companyLink(company, path, steps, crest) : null;
+    const stepsEnd = ScrollTrigger.create({ trigger: path, start: 'bottom 55%' });
+    let g = 1;
+    const apply = (p) => { showSteps(clamp01(p / g)); link?.render(clamp01((p - g) / (1 - g))); };
+    const st = ScrollTrigger.create({
+      trigger: path, start: 'top 82%', ...(link ? { endTrigger: link.fam, end: 'top 20%' } : { end: 'bottom 55%' }), scrub: 0.6,
+      onRefresh: (self) => { g = link ? Math.min(0.95, Math.max(0.05, (stepsEnd.start - self.start) / Math.max(1, self.end - self.start))) : 1; apply(self.progress); },
+      onUpdate: (self) => apply(self.progress),
+    });
+    apply(st.progress);
+    made.push([{ kill() {} }, st, steps, () => { stepsEnd.kill(); path?.style.removeProperty('--p'); link?.reset(); }]);
   }
 
   // The shelf: the wave's lines draw and its hills fade up with the scroll; then the bottles rise one by one out of the
