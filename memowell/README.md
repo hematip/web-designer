@@ -41,7 +41,7 @@ BOTTLE_BOX="x0,y0,x1,y1" node scripts/prepare-photo.mjs <src.png> <name>   # sam
 - **Languages.** EN is the default at `/`; FR is at `/fr/` and AR at `/ar/`, with a full RTL layout. In the production build they stay unpublished until `published_locales` in Settings includes them. Until a translation exists, the preview shows the English original inside the mirrored layout with English language semantics. Nothing is machine-translated for publication.
 - **Honest states.**
   - Forms open the visitor's email app addressed to the `email` set in Settings → forms (info@kondor.ae since 2026-11-30); a form-service `endpoint` overrides it; with neither, a form stays disabled with "This form will open soon."
-  - The catalogue button shows "This file will be available soon." until a file is approved; the summary PDF is linked.
+  - The summary PDF is linked. There is no partner catalogue (client, 2026-12-07), so the partners section has no download button.
   - Unpublished pages are never linked.
 
 ## Visual direction (v3, 2026-11-08): "the label, in motion"

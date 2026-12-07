@@ -7,7 +7,7 @@
 //    stay on the Memowell® system;
 // 1. the family — a shelf on the wave: Kondor's Blue Wave levels out into a line and Memowell®, Strowell® and Genuwell®
 //    (the brand master packshots, all at one size) stand on it; each bottle and its name is one link;
-// 2. partners — the product as a short specification sheet beside the photograph, the catalogue, a way into the desk;
+// 2. partners — the product as a short specification sheet beside the photograph, a way into the desk;
 // 3. the contact desk — one card, three routes as tabs; the form changes in place (all three stand without JS).
 // 4. where to find Memowell® (last, client 2026-12-07) — the two offices as one directory sheet, other markets and
 //    Amazon closing it.
@@ -150,8 +150,8 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   </section>
 
   {partners && (
-    <!-- 2 · Partners: the product as a short specification sheet beside the photograph, the catalogue, and a way into the
-         partnership desk below. -->
+    <!-- 2 · Partners: the product as a short specification sheet beside the photograph, and a way into the partnership
+         desk below. -->
     <section class="ab-partners" id="partners" aria-labelledby="partners-title" data-text-motion="off">
       <div class="wrap ab-partners__grid">
         <div class="ab-partners__copy" data-ab-rise>
@@ -160,7 +160,7 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
             {sheet.map((r: any) => (<div class="ab-sheet__row"><dt><span set:html={mdInline(r.label)} />{r.colon && <span class="ab-sheet__colon">:</span>}</dt><dd set:html={mdInline(r.value)} /></div>))}
           </dl>
           <div class="btn-row">
-            {partnersIntro.actions.map((a: any) => <Action action={a} locale={locale} variant="secondary" />)}
+            {(partnersIntro.actions ?? []).map((a: any) => <Action action={a} locale={locale} variant="secondary" />)}
             <a class="btn" href="#partnership" data-desk-open="partnership"><span class="btn__roll"><span>{partnersForm.heading}</span></span><Icon name="arrow" class="arrow" /></a>
           </div>
           <p class="ab-partners__note">{partnersForm.body}</p>

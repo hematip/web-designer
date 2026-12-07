@@ -1351,3 +1351,11 @@ Both builds and both copy checks pass.
   - **Measured.** About 3.3 px per px of scroll throughout at 2000×1070, and about 3.0 at 1440×900. The end part is about 40% slower and there is no jump.
   - **Thread.** The shelf's thread now starts at the same 10% point, so it still picks up the moment the wave's line reaches the edge. It ends as the shelf's top reaches 5% (was 25%).
   - **Checked.** Continuous scroll at 2560 (0 px gap at the corner), 2000 and Arabic RTL 2000 mid states, and the speed profiles above. No overflow and no console errors. Both builds and both copy checks pass.
+- **2026-12-07 (client: "we have no catalogue for this section").** The "Download the catalogue (PDF)" button and its pending note are removed from "For pharmacies and distribution partners". "Talk to us" is now the section's only action.
+  - **Records.**
+    - The approved copy in `brief/BRIEF.md` loses the button, with a dated client-direction note. The copy check therefore stays exact.
+    - The two open items for the partner catalogue PDF are closed.
+    - The README and the settings comment say there is no partner catalogue.
+    - The CMS still offers the catalogue action, unused.
+  - **Open for the client.** The approved "Supporting material" sentence still names "a product catalogue". It is left unchanged until the client says whether it stays.
+  - **Checked.** 1600, 390 and Arabic RTL 1600. No overflow and no console errors. Both builds and both copy checks pass.

@@ -991,15 +991,15 @@ Meta title: `Pharmacy and distribution enquiries | Memowell®`
 >
 > **Supporting material:** three published clinical studies, a product catalogue, and composition and storage specifications.
 >
-> [Download the catalogue (PDF)]
->
 > ## Talk to us
 >
 > Tell us where you are and what you distribute, and we will come back to you.
 >
 > Fields: Company · Country · Your role · Email · Phone · What you would like to discuss
 
-*Note:* no prices, margins or terms belong on this page. The catalogue PDF file has not been supplied for the site.
+*Note:* no prices, margins or terms belong on this page.
+
+*Note (2026-12-07, client direction):* there is no catalogue for this section. The [Download the catalogue (PDF)] button is retired, and "Talk to us" is the section's only action. The "Supporting material" sentence is unchanged and still names a product catalogue; whether it stays is for the client to confirm.
 
 ---
 
@@ -1248,7 +1248,7 @@ Requirements:
     - the published studies
     - the five questions in Part 4
   - Built: `public/downloads/memowell-doctor-summary.pdf` (one A4 page, from the approved copy of `/memowell` and `/science`, the five questions, both disclaimers). Linked 2026-11-21 at the client's direction; scientific sign-off of the file pending.
-- **Catalogue PDF** for partners: not supplied.
+- ~~**Catalogue PDF** for partners~~: none (client, 2026-12-07); the button is retired.
 
 ### Accessibility and readability (client priority)
 - Many readers are elderly or have memory problems.
@@ -1303,7 +1303,7 @@ Requirements:
 | Which language `memowell.ru` opens in | Domain setup | Client |
 | French and Arabic translations | FR / AR versions | Client's translator + scientific officer |
 | One-page summary PDF | Primary action | Built and linked (2026-11-21); file awaiting scientific sign-off |
-| Catalogue PDF for partners | `/about#partners` | Client |
+| ~~Catalogue PDF for partners~~ (closed 2026-12-07: there is no partner catalogue; the button is retired) | — | — |
 | ~~Sharper packshots of Memowell®, Strowell and Genuwell~~ (resolved 2026-12-01: the Kondor brand masters) | — | — |
 | Amazon listing URL(s) | Availability page, home closing | .ca and .com set from the public listings 2026-11-22; Amazon.ae supplied by the client 2026-11-30 |
 | Terms of use text | `/terms` | Client |
