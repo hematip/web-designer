@@ -392,30 +392,52 @@ mm.add(MQ.motion, () => {
     setDraw(0);
     const ht = gsap.fromTo(hills, { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: shelf, start: 'top 95%', end: 'top 45%', scrub: 0.6, onUpdate: (self) => setDraw(self.progress), onRefresh: (self) => { measure(); setDraw(self.progress); } } });
     made.push([ht, ht.scrollTrigger, hills, () => crests.forEach((el) => { el.style.removeProperty('stroke-dasharray'); el.style.removeProperty('stroke-dashoffset'); })]);
-    // The thread carries on from the products wave's green line (which ends as the section's top reaches 10%) and
-    // draws across the shelf; each bottle rises out of the line as the head reaches it, and sinks back if the head
-    // goes back past it.
+    // The thread carries on from the products wave's green line. Once that line has left the screen (the section's
+    // top at 10%), or sooner when the whole section is already in view (tall screens), the thread draws across the
+    // shelf on its own, in time rather than with the scroll, so the bottles are never held back while the section
+    // is in view (client 2026-12-07: scrubbed to the shelf's top, they stayed hidden on a framed section). Each
+    // bottle rises out of the line as the head reaches it; scrolling back above that point draws the thread back
+    // and the bottles sink. A hidden bottle shows no hover glow (data-down).
     const thread = shelfThread(shelf);
+    const section = shelf.closest('section');
+    const items = packs.map((pack) => pack.closest('.shelf__item'));
     const rises = packs.map((pack, i) => gsap.timeline({ paused: true })
       .fromTo(pack, { yPercent: 104 }, { yPercent: 0, duration: 1.2, ease: 'expo.out' })
       .fromTo(labels[i], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.35));
     const up = rises.map(() => false);
     let at = packs.map(() => 0);
-    const apply = (t) => {
+    const head = { t: 0 };
+    const apply = () => {
+      const t = head.t;
       thread?.render(t);
       rises.forEach((tl, i) => {
-        const want = thread ? t >= at[i] : t > 0;
-        if (want !== up[i]) { up[i] = want; if (want) tl.play(); else tl.reverse(); }
+        const want = t > 0 && (!thread || t >= at[i]);
+        if (want !== up[i]) { up[i] = want; items[i]?.toggleAttribute('data-down', !want); if (want) tl.play(); else tl.reverse(); }
       });
     };
+    items.forEach((el) => el?.toggleAttribute('data-down', true));
+    const run = gsap.to(head, { t: 1, duration: 1.9, ease: 'sine.inOut', paused: true, onUpdate: apply });
     const st = ScrollTrigger.create({
-      trigger: shelf.closest('section'), start: 'top 10%', endTrigger: shelf, end: 'top 5%', scrub: 0.6,
-      onRefresh: (self) => { if (thread) at = thread.layout(); apply(self.progress); },
-      onUpdate: (self) => apply(self.progress),
+      trigger: section,
+      // whichever comes first: the wave's line leaving the screen, or the bottles' base (the foot of the wells)
+      // coming into view (98% of the screen), so a section framed on screen, or reached by its anchor, is never empty
+      start: () => {
+        const y = window.scrollY;
+        const vh = window.innerHeight;
+        const top = section.getBoundingClientRect().top + y;
+        const well = shelf.querySelector('.shelf__well');
+        const base = well ? well.getBoundingClientRect().bottom + y : top + section.offsetHeight;
+        return Math.min(top - 0.1 * vh, base - 0.98 * vh);
+      },
+      end: 'max',
+      onEnter: () => run.timeScale(1).play(),
+      onLeaveBack: () => run.timeScale(1.6).reverse(),
+      onRefresh: () => { if (thread) at = thread.layout(); apply(); },
     });
     if (thread) at = thread.layout();
-    apply(st.progress);
-    made.push([{ kill() { rises.forEach((tl) => tl.kill()); } }, st, [...packs, ...labels], () => thread?.reset()]);
+    if (st.progress > 0) run.progress(1);
+    apply();
+    made.push([{ kill() { run.kill(); rises.forEach((tl) => tl.kill()); } }, st, [...packs, ...labels], () => { thread?.reset(); items.forEach((el) => el?.toggleAttribute('data-down', false)); }]);
   }
 
   const photo = $('[data-ab-photo]');

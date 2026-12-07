@@ -359,6 +359,8 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   /* Hover/focus: the chosen bottle lifts off the line in its own light; the other two step back. */
   .shelf__link:hover .shelf__pack, .shelf__link:focus-visible .shelf__pack { translate: 0 calc(-1 * var(--lift) + 0.25rem); }
   .shelf__link:hover .shelf__halo, .shelf__link:focus-visible .shelf__halo { opacity: 1; scale: 1; }
+  /* A bottle that has not risen yet (motion) shows no glow on hover. */
+  .shelf__item[data-down] .shelf__halo { visibility: hidden; }
   .shelf__link:hover .shelf__label, .shelf__link:focus-visible .shelf__label { border-color: currentColor; }
   .shelf__link:hover :global(.shelf__go), .shelf__link:focus-visible :global(.shelf__go) { opacity: 1; translate: 2px 0; }
   /* The entrance motion owns the label's opacity, so the others step back by colour only (one writer each). */

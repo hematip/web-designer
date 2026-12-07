@@ -1368,3 +1368,14 @@ Both builds and both copy checks pass.
 - **2026-12-07 (client: "remove that too, we have no catalogue for now").** "a product catalogue" is removed from the partners' "Supporting material" line. It now reads "three published clinical studies, and composition and storage specifications." The comma stays, because the second item has its own "and".
   - **Records.** The approved copy in `brief/BRIEF.md` changes to match, with a dated client-direction note, so the copy check stays exact. The open question in the previous entry is closed.
   - **Checked.** 1600, 390 and Arabic RTL 1600. No overflow and no console errors. Both builds and both copy checks pass.
+- **2026-12-07 (client, screenshot of an empty products shelf on a wide screen: "what is this?!").**
+  - **Cause.** The thread was scrubbed from the section's top at 10% to the shelf's top at 5%, and the bottles rose only as its head reached them. On a wide or short screen the whole section is framed well before that end. The client saw the heading, an empty shelf, a thread stopped a quarter of the way, and a glowing disc: the hover glow of a bottle that had not risen yet.
+  - **Fix: timed thread.** The thread now carries on in time, not with the scroll. Once the wave's green line has left the screen (the section's top at 10%), the thread draws across the shelf in about 1.9 s, and each bottle rises out of the line as the head reaches it.
+  - **Fix: earlier start.** The thread also starts sooner if the bottles' base comes into view first (98% of the screen). This covers tall screens, phones and a direct `#products` landing. A framed section is therefore never empty.
+  - **Reverse.** Scrolling back above the start draws the thread back and the bottles sink.
+  - **Hover glow.** A bottle that has not risen shows no hover glow (`data-down`).
+  - **Reduced motion.** Unchanged: the finished state.
+  - **Checked.**
+    - States: 3560×1345 (the client's framing), 1920×1400, 2000×1000, 1440×900 (before, mid-play, settled, back up, anchor load), 390×844 (same set), Arabic RTL 2000, and 1440 reduced motion.
+    - No overflow and no console errors.
+    - Both builds and both copy checks pass.
