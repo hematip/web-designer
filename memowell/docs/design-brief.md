@@ -1303,3 +1303,10 @@ Both builds and both copy checks pass.
   - **Fades removed.** The fades at the end of the steps line are removed so the line connects.
   - **Checked.** 1920, 1440, 820 and 390, mid and end states, reduced motion and Arabic RTL. The line stays connected, there is no overflow and there are no console errors.
 - **2026-12-07 (client: "the green line shouldn't enter in the middle of the wave; it should enter at the wave's right end").** On screens wider than the content, the drop sat at the end of the content and so met the wave in its middle. Now, after the fourth step, the line runs on to just inside the screen's end edge (8–22 px from it), turns down there and enters the wave at its end, then runs along the whole wave. RTL: the left end. Tablet: the same, from step 4's stretch. Phones were already entering at the end. Checked at 1400, 1440, 1920 (reduced motion), 820 and Arabic RTL.
+- **2026-12-07 (client: "it still doesn't enter at the wave's last point; instead of turning 90° straight down, let it go wavy and slanted until it reaches the wave's edge").** The orthogonal turn-and-drop is replaced by one flowing, slanted S:
+  - **Path.** It leaves the end of the steps line horizontally, bends down, eases back towards the end side, and lands exactly on the wave's end point at the screen edge (the left edge in RTL).
+  - **Shape.** Two cubic segments; the inflection sits about a third of the way across and just under halfway down.
+  - **Along the wave.** From that point the green runs back along the whole wave, and the wave rises out of a flat edge behind it, starting from that end.
+  - **Margins.** On narrow margins (1400–1440) the S is steep. Its first handle is limited to the room available, so the bend stays clean.
+  - **Phones.** The vertical line flows on down and lands on the wave's end point at the start edge.
+  - **Checked.** 2400, 2000 RTL, 1920, 1440 (reduced motion), 1400, 820 and 390. No overflow, no console errors.

@@ -120,7 +120,7 @@ function companyLink(company, path, steps, crest) {
   const at = (x, y) => {
     for (let i = 0; i < WAVE.length - 1; i += 3) {
       const [x0, x1, x2, x3] = [WAVE[i][0], WAVE[i + 1][0], WAVE[i + 2][0], WAVE[i + 3][0]];
-      if (x > x0 || x < x3) continue;
+      if (x > x0 + 1e-6 || x < x3 - 1e-6) continue;
       const bx = (t) => (1 - t) ** 3 * x0 + 3 * (1 - t) ** 2 * t * x1 + 3 * (1 - t) * t * t * x2 + t ** 3 * x3;
       let lo = 0, hi = 1;
       for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; if (bx(m) > x) lo = m; else hi = m; }
@@ -138,40 +138,50 @@ function companyLink(company, path, steps, crest) {
     const w = svg.getBoundingClientRect();
     const pr = path.getBoundingClientRect();
     const e = rtl ? -1 : 1;
-    // Desktop/tablet: the line runs on past the steps to just inside the screen's end edge, drops there and enters
-    // the wave at its end. Phones: the vertical line runs on down the start side and enters the wave at that end.
-    const m = phone ? 0 : Math.max(8, Math.min(22, ((c.width - pr.width) / 2) * 0.35));
-    let R = 16;
-    const toVx = (x) => { const f = (x - w.left) / w.width; return 1440 * (rtl ? 1 - f : f); };
-    let sx, sy, jx, dir;
+    // Desktop/tablet: from the end of the steps line the green line flows down in a slanted S to the wave's end point
+    // at the screen's end edge and comes back along the wave from there. Phones: the vertical line flows on down to
+    // the wave's end point at the start edge.
+    let sx, sy, ex, dir;
     if (phone) {
-      sx = rtl ? pr.right - 1 : pr.left + 1; sy = pr.bottom; jx = sx + e * R; dir = 1;
+      sx = rtl ? pr.right - 1 : pr.left + 1; sy = pr.bottom; ex = rtl ? c.width : 0; dir = 1;
     } else {
       const last = steps[steps.length - 1];
       const ref = tablet && last ? last.getBoundingClientRect() : pr;
-      sx = rtl ? ref.left : ref.right; sy = ref.top + 1; dir = -1;
-      R = Math.max(8, Math.min(32, e * ((rtl ? c.left + m : c.right - m) - sx)));
-      jx = (rtl ? c.left + m : c.right - m) - e * R;
+      sx = rtl ? ref.left : ref.right; sy = ref.top + 1; ex = rtl ? 0 : c.width; dir = -1;
     }
-    const xd0 = (rtl ? m : c.width - m);
-    const jv = Math.min(1440, Math.max(0, toVx(jx)));
-    const run = dir < 0 ? jv : 1440 - jv;
-    const sx0 = sx - c.left, sy0 = sy - c.top, jx0 = jx - c.left;
-    const drop = Math.max(0, w.top + (FLAT / 120) * w.height - c.top - sy0);
-    const lc = phone ? drop - R + (Math.PI * R) / 2 : Math.abs(xd0 - e * R - sx0) + drop - 2 * R + Math.PI * R;
-    const lw = (run / 1440) * w.width;
+    const jv = dir < 0 ? 1440 : 0;
+    const sx0 = sx - c.left, sy0 = sy - c.top;
+    const capY = (v) => w.top + (v / 120) * w.height - c.top;
+    const P = (x, y2) => `${x.toFixed(1)} ${y2.toFixed(1)}`;
+    // The flowing line to (ex, ey): its path and its length (approximate, for pacing).
+    const flow = (ey) => {
+      const dx = ex - sx0, dy = Math.max(1, ey - sy0);
+      if (phone) {
+        const s = Math.sign(dx) || -e, tE = [s * 0.5, 0.866];
+        const c1 = [sx0, sy0 + 0.38 * dy], c2 = [ex - tE[0] * 0.34 * dy, ey - tE[1] * 0.34 * dy];
+        return { d: `M${P(sx0, sy0)}C${P(...c1)} ${P(...c2)} ${P(ex, ey)}`, len: 1.08 * Math.hypot(dx, dy) };
+      }
+      const sg = Math.sign(dx) || e;
+      const m = [sx0 + 0.35 * dx, sy0 + 0.46 * dy];
+      const tM = [sg * Math.cos(1.4), Math.sin(1.4)];
+      const tE = [sg * Math.cos(0.92), Math.sin(0.92)];
+      const k1 = 0.4 * Math.hypot(m[0] - sx0, m[1] - sy0), k2 = 0.4 * Math.hypot(ex - m[0], ey - m[1]);
+      // the first handle never runs past the room there is, so a narrow margin gives a clean bend, not a bulge
+      const c1 = [sx0 + sg * Math.min(k1, 0.8 * Math.abs(dx)), sy0], c2 = [m[0] - tM[0] * k1, m[1] - tM[1] * k1];
+      const c3 = [m[0] + tM[0] * k2, m[1] + tM[1] * k2], c4 = [ex - tE[0] * k2, ey - tE[1] * k2];
+      return { d: `M${P(sx0, sy0)}C${P(...c1)} ${P(...c2)} ${P(...m)}C${P(...c3)} ${P(...c4)} ${P(ex, ey)}`, len: 1.08 * (k1 + k2) / 0.4 };
+    };
+    const lc = flow(capY(FLAT)).len;
+    const lw = w.width;
     const f = lc / (lc + lw);
     const uc = clamp01(u / f);
     const uw = clamp01((u - f) / (1 - f));
-    const h = jv + dir * uw * (run + SPAN);
+    const h = jv + dir * uw * (1440 + SPAN);
     const y = ys(h, dir);
-    const jy = w.top + (at(jv, y) / 120) * w.height - c.top;
-    const sw = rtl ? 1 : 0;
-    turn.setAttribute('d', phone
-      ? `M${sx0} ${sy0}V${jy - R}A${R} ${R} 0 0 ${sw} ${jx0} ${jy}`
-      : `M${sx0} ${sy0}H${xd0 - e * R}A${R} ${R} 0 0 ${1 - sw} ${xd0} ${sy0 + R}V${jy - R}A${R} ${R} 0 0 ${1 - sw} ${jx0} ${jy}`);
+    const ey = capY(at(jv, y));
+    turn.setAttribute('d', flow(ey).d);
     turn.style.strokeDashoffset = (1 - uc).toFixed(4);
-    over.style.height = `${Math.ceil(jy + 4)}px`;
+    over.style.height = `${Math.ceil(ey + 4)}px`;
     fill.setAttribute('d', shape(y, false));
     // The green edge: only from where the line came in to its head, traced on the current shape.
     const hx = Math.min(1440, Math.max(0, h));
