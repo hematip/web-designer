@@ -1344,3 +1344,10 @@ Both builds and both copy checks pass.
     - Widths: 2000 (mid and end), 1440, 820, 390 (mid and end), Arabic RTL 2000 (mid and end), 1920 reduced motion, and 1440 without JavaScript.
     - No overflow and no console errors.
     - Both builds and both copy checks pass.
+- **2026-12-07 (client: "while scrolling, as the end of the line goes to join the wave below, its speed suddenly goes up a lot; slow it down a little").**
+  - **Cause.** The one scroll range was split at a fixed scroll point (the steps' bottom at 55%), not by length. The short steps line got about half the range, so the flowing line and the long wave edge had to draw in the other half. Measured at 2000×1070, the head moved 2.7 px per px of scroll along the steps, then jumped to 5.3.
+  - **Fix: split by length.** The range is now split by length: the steps line against the flowing line plus the wave edge (the vertical line on phones). The head therefore keeps one steady pace through the whole run.
+  - **Fix: longer range.** The range is also a little longer: it starts as the steps line enters at 90% of the screen (was 82%) and ends as the products section's top reaches 10% (was 20%).
+  - **Measured.** About 3.3 px per px of scroll throughout at 2000×1070, and about 3.0 at 1440×900. The end part is about 40% slower and there is no jump.
+  - **Thread.** The shelf's thread now starts at the same 10% point, so it still picks up the moment the wave's line reaches the edge. It ends as the shelf's top reaches 5% (was 25%).
+  - **Checked.** Continuous scroll at 2560 (0 px gap at the corner), 2000 and Arabic RTL 2000 mid states, and the speed profiles above. No overflow and no console errors. Both builds and both copy checks pass.

@@ -131,7 +131,9 @@ function companyLink(company, path, steps, crest) {
   company.append(over);
   const orig = { fill: fill.getAttribute('d'), crest: crest.getAttribute('d') };
 
-  const render = (u) => {
+  // The live geometry: where the line leaves the steps, where it lands, the flowing line, and the lengths of the
+  // flowing line and the wave edge (for pacing).
+  const geo = () => {
     const rtl = document.documentElement.dir === 'rtl';
     const phone = window.matchMedia('(max-width: 47.99rem)').matches;
     const tablet = !phone && window.matchMedia('(max-width: 63.99rem)').matches;
@@ -174,6 +176,11 @@ function companyLink(company, path, steps, crest) {
     };
     const lc = flow(capY(WAVE[0][1])).len;
     const lw = w.width;
+    return { phone, jv, dir, capY, flow, lc, lw };
+  };
+
+  const render = (u) => {
+    const { phone, jv, dir, capY, flow, lc, lw } = geo();
     const f = lc / (lc + lw);
     const uc = clamp01(u / f);
     const uw = clamp01((u - f) / (1 - f));
@@ -213,7 +220,9 @@ function companyLink(company, path, steps, crest) {
     crest.style.removeProperty('stroke-dasharray');
     crest.style.removeProperty('visibility');
   };
-  return { render, reset, fam };
+  // the length of the run after the steps: the flowing line and the wave edge
+  const size = () => { const { lc, lw } = geo(); return lc + lw; };
+  return { render, reset, fam, size };
 }
 
 // The family's thread: the green line that ran along the products wave leaves the screen at one side and comes back in
@@ -343,19 +352,27 @@ mm.add(MQ.motion, () => {
       setP(p);
       steps.forEach((el, i) => { const k = gsap.utils.clamp(0, 1, (p * steps.length - i) * 1.6); gsap.set(el, { opacity: k, y: (1 - k) * 18 }); });
     };
-    // One scrubbed range: the steps line first (until the steps' bottom reaches 55% of the screen), then the line flows
-    // on into the wave. A single driver, so the line is always continuous.
+    // One scrubbed range: the steps line first, then the line flows on into the wave. A single driver, so the line is
+    // always continuous.
     const link = crest ? companyLink(company, path, steps, crest) : null;
-    const stepsEnd = ScrollTrigger.create({ trigger: path, start: 'bottom 55%' });
     let g = 1;
     const apply = (p) => { showSteps(clamp01(p / g)); link?.render(clamp01((p - g) / (1 - g))); };
+    // One scroll range for the whole run, split by length (the steps line, then the flowing line and the wave edge),
+    // so the head moves at one steady pace instead of speeding up once it leaves the steps.
+    const split = () => {
+      if (!link || !path) return 1;
+      const r = path.getBoundingClientRect();
+      const ls = window.matchMedia('(max-width: 47.99rem)').matches ? r.height : r.width;
+      return Math.min(0.9, Math.max(0.1, ls / Math.max(1, ls + link.size())));
+    };
     const st = ScrollTrigger.create({
-      trigger: path, start: 'top 82%', ...(link ? { endTrigger: link.fam, end: 'top 20%' } : { end: 'bottom 55%' }), scrub: 0.6,
-      onRefresh: (self) => { g = link ? Math.min(0.95, Math.max(0.05, (stepsEnd.start - self.start) / Math.max(1, self.end - self.start))) : 1; apply(self.progress); },
+      trigger: path, ...(link ? { start: 'top 90%', endTrigger: link.fam, end: 'top 10%' } : { start: 'top 82%', end: 'bottom 55%' }), scrub: 0.6,
+      onRefresh: (self) => { g = split(); apply(self.progress); },
       onUpdate: (self) => apply(self.progress),
     });
+    g = split();
     apply(st.progress);
-    made.push([{ kill() {} }, st, steps, () => { stepsEnd.kill(); path?.style.removeProperty('--p'); link?.reset(); }]);
+    made.push([{ kill() {} }, st, steps, () => { path?.style.removeProperty('--p'); link?.reset(); }]);
   }
 
   // The shelf: the wave's lines draw and its hills fade up with the scroll; the bottles rise out of the thread (each
@@ -375,7 +392,7 @@ mm.add(MQ.motion, () => {
     setDraw(0);
     const ht = gsap.fromTo(hills, { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: shelf, start: 'top 95%', end: 'top 45%', scrub: 0.6, onUpdate: (self) => setDraw(self.progress), onRefresh: (self) => { measure(); setDraw(self.progress); } } });
     made.push([ht, ht.scrollTrigger, hills, () => crests.forEach((el) => { el.style.removeProperty('stroke-dasharray'); el.style.removeProperty('stroke-dashoffset'); })]);
-    // The thread carries on from the products wave's green line (which ends as the section's top reaches 20%) and
+    // The thread carries on from the products wave's green line (which ends as the section's top reaches 10%) and
     // draws across the shelf; each bottle rises out of the line as the head reaches it, and sinks back if the head
     // goes back past it.
     const thread = shelfThread(shelf);
@@ -392,7 +409,7 @@ mm.add(MQ.motion, () => {
       });
     };
     const st = ScrollTrigger.create({
-      trigger: shelf.closest('section'), start: 'top 20%', endTrigger: shelf, end: 'top 25%', scrub: 0.6,
+      trigger: shelf.closest('section'), start: 'top 10%', endTrigger: shelf, end: 'top 5%', scrub: 0.6,
       onRefresh: (self) => { if (thread) at = thread.layout(); apply(self.progress); },
       onUpdate: (self) => apply(self.progress),
     });
