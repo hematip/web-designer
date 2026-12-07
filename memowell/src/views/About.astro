@@ -20,6 +20,7 @@ import Photo from '../components/Photo.astro';
 import Pending from '../components/Pending.astro';
 import ProBand from '../components/ProBand.astro';
 import Icon from '../components/Icon.astro';
+import Blob from '../components/Blob.astro';
 import kondorLogo from '../assets/brand/kondor-pharma-logo.svg?raw';
 import { getPage, getSite, section, md, mdInline, href, settings, photoOf, IS_PREVIEW } from '../lib/content.js';
 
@@ -79,6 +80,7 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   <!-- 1 · The family: a shelf on the wave. Kondor's Blue Wave levels out into one line and the three bottles stand on
        it, one size; each bottle with its name is a single link. -->
   <section class="ab-family k-chapter" id="products" aria-labelledby="other-title" data-text-motion="off">
+    <svg class="ab-edge ab-edge--top ab-edge--paper" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V58C1384 34 1300 26 1192 44C1060 66 980 108 820 100C640 92 520 22 360 18C220 15 112 52 0 88Z" /></svg>
     <div class="wrap">
       <div class="ab-head" data-ab-rise>
         <h2 id="other-title" class="ab-title k-type">{products.heading}</h2>
@@ -145,6 +147,8 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
     <!-- 3 · The contact desk: one card, three routes as tabs (general, scientific, partnership); the form changes in
          place. Without JS all three forms stand in order. Links to #general / #scientific / #partnership open that tab. -->
     <section class="ab-desk" id="contact" aria-labelledby="contact-title" data-text-motion="off">
+      <svg class="ab-edge ab-edge--top ab-edge--paper" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V30C1320 76 1180 104 1010 92C860 81 760 46 600 42C420 38 250 92 0 66Z" /></svg>
+      <div class="ab-drift" aria-hidden="true" data-ab-drift><Blob id="ab-drift" tone="light" stripes={false} /></div>
       <div class="wrap ab-desk__grid">
         <div class="ab-desk__intro" data-ab-rise>
           <h2 id="contact-title" class="ab-title">{contactIntro.heading}</h2>
@@ -179,6 +183,7 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
          licensed) and the UAE, as one typographic directory sheet — two columns, a rule between them — with the
          other-markets / Amazon row closing the same sheet. -->
     <section class="ab-route k-chapter" id="availability" aria-labelledby="availability-title" data-text-motion="off">
+      <svg class="ab-edge ab-edge--top ab-edge--ice" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V58C1384 34 1300 26 1192 44C1060 66 980 108 820 100C640 92 520 22 360 18C220 15 112 52 0 88Z" /></svg>
       <div class="wrap">
         <div class="ab-head" data-ab-rise>
           <h2 id="availability-title" class="ab-title k-type" set:html={availIntro.heading.replace('Memowell®', '<span class="accent">Memowell®</span>')} />
@@ -387,6 +392,27 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   .offices .offices__cell:first-child { padding-inline-end: clamp(1.5rem, 1rem + 3vw, 4.5rem); }
   .offices .offices__cell + .offices__cell { padding-inline-start: clamp(1.5rem, 1rem + 3vw, 4.5rem); border-inline-start: 1px solid var(--line-strong); }
 
+  /* ---- Section edges and the shape across a border (client 2026-12-07, direction C; reference: soft coloured fields
+     with curved edges). Kondor chapters meet their neighbours on the Blue Wave's crest; the Memowell chapters on one
+     broad swell from the top of the label blob. The edge is a cap in the colour of the section above, drawn at the
+     top of the section below. One large label shape lies across the partners / contact border, half in each. ---- */
+  .ab-edge { position: absolute; z-index: 0; inset-inline: 0; top: -1px; width: 100%; height: var(--edge-h); pointer-events: none; }
+  :global([dir='rtl']) .ab-edge { scale: -1 1; }
+  .ab-edge--paper path { fill: var(--paper); }
+  .ab-edge--ice path { fill: var(--paper-2); }
+  .ab-family, .ab-desk, .ab-route { --edge-h: clamp(2.75rem, 1.5rem + 5vw, 7rem); }
+  .ab-family { padding-block-start: calc(var(--edge-h) + clamp(3rem, 6vw, 5.5rem)); }
+  .ab-family > .wrap { position: relative; z-index: 1; }
+  .ab-partners { position: relative; z-index: 1; }
+  .ab-desk { position: relative; z-index: 0; overflow-x: clip; background: var(--paper-2); padding-block-start: calc(var(--edge-h) + clamp(3rem, 6vw, 5rem)); }
+  .ab-desk > .wrap { position: relative; z-index: 2; }
+  .ab-route { position: relative; padding-block-start: calc(var(--edge-h) + clamp(3rem, 6vw, 5rem)); }
+  .ab-route > :not(.ab-edge) { position: relative; z-index: 1; }
+  .ab-drift { position: absolute; z-index: 1; top: 0; inset-inline-end: max(-8rem, -6vw); width: min(58vw, 54rem); translate: 0 -52%; pointer-events: none; }
+  :global([dir='rtl']) .ab-drift { scale: -1 1; }
+  .ab-drift :global(.blob__g-a) { stop-color: #edf3fa; }
+  .ab-drift :global(.blob__g-b) { stop-color: #dce8f5; }
+
   @media (max-width: 63.99rem) {
     .ab-partners__grid, .ab-desk__grid { grid-template-columns: 1fr; }
     .ab-desk__intro { position: static; }
@@ -408,5 +434,6 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
     .desk__tabs { grid-template-columns: 1fr; border-radius: var(--r-m); }
     .desk__tab { border-radius: var(--r-m); }
     .desk__ink { border-radius: var(--r-m); }
+    .ab-drift { width: 120vw; inset-inline-end: -45vw; translate: 0 -46%; }
   }
 </style>

@@ -1252,3 +1252,14 @@ Both builds and both copy checks pass.
 
 **Checked.** 1440, 820, 390, reduced motion and the Arabic RTL preview for both: rows aligned, contact values sit beside their labels in RTL, no overflow, no console errors. Both builds and both copy checks pass.
 - **2026-12-07 (client: "A, but lower — at the end of the page").** Direction **A, the sheet**, chosen; B (the halves) and the preview-only `?offices=b` switch are removed. The section now closes the About page: maker's sign → family → partners → contact desk → **where to find Memowell®** → the professional band. Links to `/about#availability` (menu, home) still land on it. The maker's sign now leads straight into the family shelf.
+
+## 2026-12-07 — About: curved section edges and one shape across a border (client: direction C)
+
+**Client.** Reference: a site whose sections are divided by soft coloured fields with curved edges and large, quiet organic shapes behind the content. Of three proposed directions the client chose **C** (curved edges plus a brand shape that crosses a border), on About first.
+
+**Now (About only).**
+- **Two edge languages, one per brand.** Kondor chapters meet their neighbours on the Blue Wave's crest (the same wave as the family shelf): the white maker's sign → the Kondor-blue family; the contact desk's ice field → the white "Where to find Memowell®" sheet. The Memowell chapters meet on one broad, uneven swell taken from the top of the label blob: partners (white) → the contact desk, which is now a flat ice field (`--paper-2`) instead of a white-to-ice gradient. Each edge is an SVG cap in the colour of the section above, drawn at the top of the section below (`.ab-edge`); mirrored in RTL.
+- **One shape across a border.** A large label blob in two pale blues (`#edf3fa` → `#dce8f5`, no stripes, no drops) lies across the partners / contact border on the end side, half in each section: behind the partners photograph and the contact card, so it ties the two Memowell chapters together. It drifts slowly with the scroll (rises and turns a few degrees, scrubbed; GSAP owns its transform). Reduced motion: it rests in place. Phones: wider and further out, still across the border. Horizontal overflow clipped on the desk section.
+- **Not used from the reference:** text shadows, card shadows, small bubbles, shapes on dark sections.
+
+**Checked.** 1440, 820, 390, reduced motion and the Arabic RTL preview: edges flush with the sections, the shape behind content, no horizontal overflow, no console errors. Both builds and both copy checks pass.
