@@ -921,7 +921,35 @@ The index has pagination.
 Meta title: `Kondor Pharma, the company behind Memowell®`
 > # The company behind Memowell®
 >
-> Kondor Pharma is the Canadian company that developed K-Vie™ and makes Memowell®. Find where Memowell® is sold, how to become a partner and how to get in touch.
+> Find where Memowell® is sold, how to become a partner and how to get in touch.
+
+*Note (2026-12-07, client):* the hero keeps only the page guide; the company sentence opens the new company section below it.
+
+> ## Kondor Pharma
+>
+> Kondor Pharma is the Canadian company that developed K-Vie™ and makes Memowell®.
+>
+> Kondor Pharma grew out of a research collaboration on *Boswellia* resin, and today develops and manufactures its products in Canada, led by botanical scientists and medical experts. Its mission is to develop natural, plant-based health products that harness the power of *Boswellia* to help prevent memory loss and other inflammation-related conditions that become more prominent as we age.
+>
+> Markham (Canada) · Dubai (UAE)
+>
+> Find
+>
+> plant extracts that are active in the human body.
+>
+> Test
+>
+> every raw material and every batch, for content and quality.
+>
+> Study
+>
+> each ingredient in human cell-based assays.
+>
+> Trial
+>
+> clinical studies in people, including randomized, placebo-controlled trials.
+
+*Note (2026-12-07, client):* new company section. Story, mission and the four development steps are taken from kondorpharma.com (Our Purpose, home page, Development process) and approved by the client. The mission sentence keeps the company's own "help prevent memory loss" at the client's direction; flagged for the scientific officer and for UAE regulatory review (Kondor claims gate: prevention wording). Not used: "clinically proven", "neuroprotective", customer testimonials. kondorpharma.com's Why Kondor page names Mississauga as head office while its footer and this site give Markham; no head-office claim is made.
 
 *Note (2026-12-01, UX copy review):* new hero description, written from approved facts on the site (replaces the earlier intro). Needs client / scientific-officer approval.
 

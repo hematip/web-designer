@@ -1,6 +1,7 @@
 ---
 // About (redesign 2026-12-01, client: the combined direction). Four chapters, each in its own form:
-// 0. the maker's sign (Kondor Pharma identity, 2026-12-01) — the Kondor Pharma mark with "Visit kondorpharma.com" under
+// 0. Kondor Pharma (2026-12-07) — the mark, the company sentence, story and mission, four development steps on a line
+//    that runs into the wave below; formerly the maker's sign (Kondor Pharma identity, 2026-12-01) with "Visit kondorpharma.com" under
 //    it. The company chapters (sign, offices, family) speak in Kondor's
 //    own identity — its blue and leaf green, the Prompt typeface, the line and Blue Wave motifs; partners and the desk
 //    stay on the Memowell® system;
@@ -37,6 +38,7 @@ const label = (hash: string, fallbackLabel: string) => sections.find((c) => c.hr
 
 const intro = section(page, 'intro');
 const products = section(page, 'products');
+const company = section(page, 'company');
 const availIntro = section(avail, 'intro'), markets = section(avail, 'markets'), amazon = section(avail, 'amazon');
 const amazonUrls = settings.amazon_urls ?? [];
 const partnersIntro = section(partners, 'intro'), partnersForm = section(partners, 'form');
@@ -69,18 +71,44 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
 <Base locale={locale} routePath={routePath} title={page.meta_title} description={description} fallback={fallback} status={page.status}>
   <PageHead locale={locale} title={intro.heading} body={intro.body} accent="Memowell®" />
 
-  <!-- 0 · The maker's sign: the Kondor Pharma mark, with "Visit kondorpharma.com" under it. -->
-  <div class="ab-maker k-chapter" data-maker>
-    <a class="ab-maker__mark" href={visit?.href ?? settings.kondor_url} rel="noopener" data-maker-mark>
-      <span class="ab-maker__logo" aria-hidden="true" set:html={kondorLogo.replace('role="img" aria-label="Kondor Pharma"', 'focusable="false"')} />
-      {visit && <span class="ab-maker__visit" data-maker-visit>{visit.label}<Icon name="external" class="ab-maker__ext" /></span>}
-    </a>
-  </div>
+  <!-- 0 · Kondor Pharma (client 2026-12-07): the company in its own section — the mark and the way to kondorpharma.com,
+       the company sentence (moved from the hero), its story and mission, then the four development steps on a Kondor-green
+       line. The line runs on into the crest of the wave below, where the products stand: how a product is made leads to
+       the products. -->
+  {company && (
+    <section class="ab-company k-chapter" id="kondor" aria-labelledby="kondor-title" data-company data-text-motion="off">
+      <div class="wrap">
+        <div class="co-top">
+          <div class="co-sign" data-co-rise>
+            <h2 id="kondor-title" class="co-logo" data-co-mark><span class="visually-hidden">{company.heading}</span><span aria-hidden="true" set:html={kondorLogo.replace('role="img" aria-label="Kondor Pharma"', 'focusable="false"')} /></h2>
+            {visit && <a class="co-visit" href={visit.href} rel="noopener">{visit.label}<Icon name="external" class="co-ext" /></a>}
+            {company.trust && <p class="co-offices">{company.trust}</p>}
+          </div>
+          <div class="co-copy" data-co-rise>
+            <p class="co-lead k-type">{company.lead}</p>
+            <div class="co-body" set:html={md(company.body)} />
+          </div>
+        </div>
+        <div class="co-path" data-co-path>
+          <span class="co-line" aria-hidden="true" data-co-line></span>
+          <ol class="co-steps" role="list">
+            {(company.items ?? []).map((it: any, i: number) => (
+              <li class="co-step" data-co-step>
+                <span class="co-step__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="co-step__t k-type">{it.title}</h3>
+                <p class="co-step__b">{it.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- 1 · The family: a shelf on the wave. Kondor's Blue Wave levels out into one line and the three bottles stand on
        it, one size; each bottle with its name is a single link. -->
   <section class="ab-family k-chapter" id="products" aria-labelledby="other-title" data-text-motion="off">
-    <svg class="ab-edge ab-edge--top ab-edge--paper" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V58C1384 34 1300 26 1192 44C1060 66 980 108 820 100C640 92 520 22 360 18C220 15 112 52 0 88Z" /></svg>
+    <svg class="ab-edge ab-edge--top ab-edge--paper" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V58C1384 34 1300 26 1192 44C1060 66 980 108 820 100C640 92 520 22 360 18C220 15 112 52 0 88Z" /><path class="ab-edge__crest" d="M1440 58C1384 34 1300 26 1192 44C1060 66 980 108 820 100C640 92 520 22 360 18C220 15 112 52 0 88" pathLength="1" data-co-crest /></svg>
     <div class="wrap">
       <div class="ab-head" data-ab-rise>
         <h2 id="other-title" class="ab-title k-type">{products.heading}</h2>
@@ -263,16 +291,35 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   :global([lang='ar']) .k-type { font-family: var(--font-arabic); letter-spacing: 0; }
   .ab-route .ab-title { color: var(--k-blue); }
 
-  /* ---- 0 · The maker's sign ---- */
-  .ab-maker { display: grid; justify-items: center; padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(4rem, 3rem + 4vw, 6.5rem); background: var(--paper); }
-  .ab-maker__mark { display: grid; justify-items: center; gap: clamp(0.9rem, 0.6rem + 1vw, 1.4rem); width: clamp(9.5rem, 7rem + 8vw, 14rem); color: var(--k-blue); text-decoration: none; }
-  .ab-maker__logo { display: block; }
-  .ab-maker__logo :global(svg) { display: block; width: 100%; height: auto; overflow: visible; }
-  .ab-maker__visit { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; font: 600 clamp(0.875rem, 0.8rem + 0.3vw, 1rem)/1.2 var(--font-k); color: var(--k-blue); padding-block-end: 0.15rem; border-block-end: 1.5px solid rgba(19, 79, 148, 0.25); transition: border-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
-  :global([lang='ar']) .ab-maker__visit { font-family: var(--font-arabic); }
-  .ab-maker__mark :global(.ab-maker__ext) { width: 0.95em; height: 0.95em; }
-  .ab-maker__mark:hover .ab-maker__visit, .ab-maker__mark:focus-visible .ab-maker__visit { border-color: var(--k-green); color: var(--k-ink); }
-  .ab-maker__mark:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; border-radius: 6px; }
+  /* ---- 0 · Kondor Pharma: the company ---- */
+  .ab-company { overflow-x: clip; background: var(--paper); padding-block: clamp(4rem, 3rem + 5vw, 8rem) clamp(3.5rem, 2.5rem + 4vw, 6.5rem); scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .co-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 5vw, 7rem); align-items: start; }
+  .co-sign { display: grid; justify-items: start; gap: var(--s-3); }
+  .co-logo { margin: 0; width: clamp(11rem, 8rem + 9vw, 17rem); color: var(--k-blue); }
+  .co-logo :global(svg) { display: block; width: 100%; height: auto; overflow: visible; }
+  .co-visit { display: inline-flex; align-items: center; gap: 0.4rem; margin-block-start: var(--s-2); font: 600 clamp(0.9375rem, 0.85rem + 0.3vw, 1.0625rem)/1.2 var(--font-k); color: var(--k-blue); text-decoration: none; padding-block-end: 0.2rem; border-block-end: 1.5px solid rgba(19, 79, 148, 0.25); transition: border-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+  .co-visit:hover, .co-visit:focus-visible { border-color: var(--k-green); color: var(--k-ink); }
+  .co-visit :global(.co-ext) { width: 0.95em; height: 0.95em; }
+  .co-offices { margin: 0; font-size: 0.9375rem; color: var(--ink-soft); }
+  :global([lang='ar']) .co-visit { font-family: var(--font-arabic); }
+  .co-copy { display: grid; gap: var(--s-4); }
+  .co-lead { margin: 0; font-size: clamp(1.625rem, 1.1rem + 1.9vw, 2.75rem); line-height: 1.12; color: var(--k-blue); text-wrap: balance; }
+  :global([lang='ar']) .co-lead { font-weight: 700; line-height: 1.35; }
+  .co-body { max-width: 40rem; font-size: var(--fs-lead); line-height: 1.6; color: var(--ink-soft); }
+  .co-body :global(p) { margin: 0; }
+  .co-lead, .co-body { unicode-bidi: plaintext; }
+  /* The four steps on one line; --p (0 → 1) draws it — written by the motion layer only, 1 without it. */
+  .co-path { --p: 1; position: relative; margin-block-start: clamp(3.5rem, 2rem + 5vw, 6.5rem); }
+  .co-line { position: absolute; inset-inline: calc(-1 * var(--gutter)) calc(-1 * max(var(--gutter), (100vw - var(--max)) / 2)); top: 0; height: 2px; background: linear-gradient(90deg, var(--k-green) 0 92%, rgba(85, 185, 71, 0)); scale: var(--p) 1; transform-origin: 0 50%; }
+  :global([dir='rtl']) .co-line { background: linear-gradient(270deg, var(--k-green) 0 92%, rgba(85, 185, 71, 0)); transform-origin: 100% 50%; }
+  .co-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 3rem); }
+  .co-step { position: relative; display: grid; gap: 0.4rem; align-content: start; padding-block-start: clamp(1.5rem, 1rem + 1vw, 2rem); }
+  .co-step::before { content: ''; position: absolute; inset-inline-start: 0; top: -7px; width: 2px; height: 16px; background: var(--k-green); }
+  .co-step__n { font: 600 0.8125rem/1 var(--font-k); letter-spacing: 0.12em; color: var(--k-green); }
+  .co-step__t { margin: 0; font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem); line-height: 1.1; color: var(--k-blue); }
+  .co-step__b { margin: 0; color: var(--ink-soft); line-height: 1.55; unicode-bidi: plaintext; }
+  /* The crest of the wave below takes the line on (drawn from the end side), with --c (0 → 1). */
+  .ab-edge__crest { fill: none !important; stroke: var(--k-green); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--c, 1)); }
 
   /* ---- 1 · The family: a shelf on the wave ---- */
   .ab-family { position: relative; isolation: isolate; overflow: hidden; padding-block-start: clamp(4rem, 8vw, 7rem); background: var(--k-blue); color: #fff; }
@@ -414,11 +461,25 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   .ab-drift :global(.blob__g-b) { stop-color: #dce8f5; }
 
   @media (max-width: 63.99rem) {
+    .co-top { grid-template-columns: 1fr; }
+    .co-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); }
+    /* two rows: each step carries its own stretch of the line, drawn as the step arrives */
+    .co-line { display: none; }
+    .co-step { border-block-start: 2px solid var(--k-green); }
+    .co-step::before { top: -9px; }
     .ab-partners__grid, .ab-desk__grid { grid-template-columns: 1fr; }
     .ab-desk__intro { position: static; }
     .ab-partners__photo { max-width: 30rem; }
   }
   @media (max-width: 47.99rem) {
+    /* Phones: the steps in one column on a vertical line at the start side. */
+    .co-path { padding-inline-start: 1.5rem; }
+    .co-step { border-block-start: 0; }
+    .co-line { display: block; inset: 0 auto 0 0; width: 2px; height: auto; background: linear-gradient(180deg, var(--k-green) 0 92%, rgba(85, 185, 71, 0)); scale: 1 var(--p); transform-origin: 50% 0; }
+    :global([dir='rtl']) .co-line { inset: 0 0 0 auto; background: linear-gradient(180deg, var(--k-green) 0 92%, rgba(85, 185, 71, 0)); transform-origin: 50% 0; }
+    .co-steps { grid-template-columns: 1fr; row-gap: var(--s-4); }
+    .co-step { padding-block-start: 0; }
+    .co-step::before { top: 0.45rem; inset-inline-start: calc(-1.5rem - 7px); width: 16px; height: 2px; }
     /* Phones: a shorter wave below the line (the same drawing at 240px; its line falls at 60px). */
     .shelf { --lift: 0.75rem; min-height: calc(var(--base) + 180px); }
     .shelf__wave { height: 240px; }

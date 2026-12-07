@@ -7,9 +7,23 @@ sections:
   - id: intro
     heading: "The company behind Memowell®"
     body: |-
-      Kondor Pharma is the Canadian company that developed K-Vie™ and makes Memowell®. Find where Memowell® is sold, how to become a partner and how to get in touch.
+      Find where Memowell® is sold, how to become a partner and how to get in touch.
     actions:
       - { label: "Visit kondorpharma.com", href: "https://kondorpharma.com", external: true }
+  # The company (client 2026-12-07): the company sentence moved here from the hero; the story, mission and the four
+  # development steps are from kondorpharma.com (Our Purpose, home page, Development process), approved by the client.
+  # trust = the offices line under the logo.
+  - id: company
+    heading: "Kondor Pharma"
+    lead: "Kondor Pharma is the Canadian company that developed K-Vie™ and makes Memowell®."
+    body: |-
+      Kondor Pharma grew out of a research collaboration on *Boswellia* resin, and today develops and manufactures its products in Canada, led by botanical scientists and medical experts. Its mission is to develop natural, plant-based health products that harness the power of *Boswellia* to help prevent memory loss and other inflammation-related conditions that become more prominent as we age.
+    trust: "Markham (Canada) · Dubai (UAE)"
+    items:
+      - { title: "Find", body: "plant extracts that are active in the human body." }
+      - { title: "Test", body: "every raw material and every batch, for content and quality." }
+      - { title: "Study", body: "each ingredient in human cell-based assays." }
+      - { title: "Trial", body: "clinical studies in people, including randomized, placebo-controlled trials." }
   - id: products
     heading: "Other Kondor Pharma products"
     items:

@@ -106,17 +106,39 @@ mm.add(MQ.motion, () => {
     made.push([tl, replay(tl, ends[0].parentElement, 'top 82%'), parts]);
   }
 
-  // The maker's sign: the mark rises, the leaf settles, the link follows.
-  const maker = $('[data-maker]');
-  if (maker) {
-    const mark = $('[data-maker-mark]', maker);
-    const leaf = $('.k-leaf', mark);
-    const visit = $('[data-maker-visit]', maker);
+  // Kondor Pharma: the mark and the copy rise (the leaf settles on the mark); then, scrubbed with the scroll, the green
+  // line draws through the four steps (each step appears as the line reaches it) and runs on into the wave's crest below.
+  const company = $('[data-company]');
+  if (company) {
+    const rises = $$('[data-co-rise]', company);
+    const leaf = $('[data-co-mark] .k-leaf', company);
     const tl = gsap.timeline({ paused: true })
-      .fromTo(mark, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out' })
-      .fromTo(leaf, { scale: 0.2, rotate: -40, opacity: 0, transformOrigin: '0% 100%' }, { scale: 1, rotate: 0, opacity: 1, duration: 0.9, ease: 'back.out(2)' }, 0.25)
-      .fromTo(visit, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.45);
-    made.push([tl, replay(tl, maker, 'top 88%'), [mark, leaf, visit].filter(Boolean)]);
+      .fromTo(rises, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.12 });
+    if (leaf) tl.fromTo(leaf, { scale: 0.2, rotate: -40, opacity: 0, transformOrigin: '0% 100%' }, { scale: 1, rotate: 0, opacity: 1, duration: 0.9, ease: 'back.out(2)' }, 0.3);
+    made.push([tl, replay(tl, company, 'top 85%'), [...rises, leaf]]);
+
+    const path = $('[data-co-path]', company);
+    const steps = $$('[data-co-step]', company);
+    const setP = (p) => path?.style.setProperty('--p', p.toFixed(4));
+    const st = ScrollTrigger.create({
+      trigger: path, start: 'top 82%', end: 'bottom 55%', scrub: 0.6,
+      onUpdate: (self) => {
+        setP(self.progress);
+        steps.forEach((el, i) => { const k = gsap.utils.clamp(0, 1, (self.progress * steps.length - i) * 1.6); gsap.set(el, { opacity: k, y: (1 - k) * 18 }); });
+      },
+      onRefresh: (self) => setP(self.progress),
+    });
+    setP(st.progress);
+    made.push([{ kill() {} }, st, steps, () => path?.style.removeProperty('--p')]);
+
+    const crest = document.querySelector('[data-co-crest]');
+    const fam = crest?.closest('section');
+    if (crest && fam) {
+      const setC = (c) => fam.style.setProperty('--c', c.toFixed(4));
+      const cs = ScrollTrigger.create({ trigger: fam, start: 'top 88%', end: 'top 35%', scrub: 0.6, onUpdate: (self) => setC(self.progress) });
+      setC(cs.progress);
+      made.push([{ kill() {} }, cs, [], () => fam.style.removeProperty('--c')]);
+    }
   }
 
   // The shelf: the wave's lines draw and its hills fade up with the scroll; then the bottles rise one by one out of the

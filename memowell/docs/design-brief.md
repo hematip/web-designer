@@ -1263,3 +1263,30 @@ Both builds and both copy checks pass.
 - **Not used from the reference:** text shadows, card shadows, small bubbles, shapes on dark sections.
 
 **Checked.** 1440, 820, 390, reduced motion and the Arabic RTL preview: edges flush with the sections, the shape behind content, no horizontal overflow, no console errors. Both builds and both copy checks pass.
+
+## 2026-12-07 — About: Kondor Pharma becomes a full chapter (client: design 2, "the path into the wave")
+
+**Client.** The first view showed three sections at once, and the middle one (the maker's sign) held only a logo and a link while the company description sat in the hero. The company description moves out of the hero into its own section, with the logo, the link and more about the company. Copy approved; "help prevent memory loss" kept at the client's direction; the Persian-name idea dropped.
+
+**Copy (BRIEF Part 4 ABOUT, source kondorpharma.com).** The hero keeps only the guide sentence ("Find where Memowell® is sold, how to become a partner and how to get in touch."). The new `company` section holds:
+- the lead;
+- the origin, manufacture and mission paragraph;
+- the two offices (Markham · Dubai), with no head-office claim;
+- four development steps: Find · Test · Study · Trial.
+
+"Help prevent memory loss" is flagged for the scientific officer and the UAE regulatory review.
+
+**Design.**
+- Kondor identity, white field. On the start side sit the full Kondor logo, the "Visit kondorpharma.com" link and the offices line. On the end side sit the lead in Prompt (Kondor blue) and the body.
+- Below them, the four steps sit on one green line that comes in from the page edge. Each step has a tick, a number, a title and one line of text.
+- The line continues into the family section as a green stroke along the crest of its Blue Wave, so the company's method runs straight into its products.
+- **Motion:** the logo's leaf settles and the two columns rise. The green line draws with the scroll, and each step appears as the line reaches it. The wave's crest then draws as the family section arrives. Only CSS `--p` and `--c` are scrubbed; GSAP owns opacity and transform.
+- **Reduced motion and no JS:** everything is drawn.
+- **Tablet:** two rows of steps, each step carrying its own stretch of the line.
+- **Phones:** one column, with the line running down the start side and the ticks pointing in.
+- **RTL:** mirrored.
+- The old maker's sign is removed.
+
+**Checked.**
+- Renders at 1440, 820 and 390, with reduced motion and in the Arabic RTL preview. The line, steps and crest are drawn in order. There is no horizontal overflow and no console errors.
+- Both builds and both copy checks pass.
