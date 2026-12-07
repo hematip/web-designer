@@ -138,7 +138,10 @@ function companyLink(company, path, steps, crest) {
     const w = svg.getBoundingClientRect();
     const pr = path.getBoundingClientRect();
     const e = rtl ? -1 : 1;
-    const R = phone ? 16 : Math.max(10, Math.min(36, ((c.width - pr.width) / 2) * 0.5));
+    // Desktop/tablet: the line runs on past the steps to just inside the screen's end edge, drops there and enters
+    // the wave at its end. Phones: the vertical line runs on down the start side and enters the wave at that end.
+    const m = phone ? 0 : Math.max(8, Math.min(22, ((c.width - pr.width) / 2) * 0.35));
+    let R = 16;
     const toVx = (x) => { const f = (x - w.left) / w.width; return 1440 * (rtl ? 1 - f : f); };
     let sx, sy, jx, dir;
     if (phone) {
@@ -146,13 +149,16 @@ function companyLink(company, path, steps, crest) {
     } else {
       const last = steps[steps.length - 1];
       const ref = tablet && last ? last.getBoundingClientRect() : pr;
-      sx = rtl ? ref.left : ref.right; sy = ref.top + 1; jx = sx; dir = -1;
+      sx = rtl ? ref.left : ref.right; sy = ref.top + 1; dir = -1;
+      R = Math.max(8, Math.min(32, e * ((rtl ? c.left + m : c.right - m) - sx)));
+      jx = (rtl ? c.left + m : c.right - m) - e * R;
     }
+    const xd0 = (rtl ? m : c.width - m);
     const jv = Math.min(1440, Math.max(0, toVx(jx)));
     const run = dir < 0 ? jv : 1440 - jv;
     const sx0 = sx - c.left, sy0 = sy - c.top, jx0 = jx - c.left;
     const drop = Math.max(0, w.top + (FLAT / 120) * w.height - c.top - sy0);
-    const lc = phone ? drop - R + (Math.PI * R) / 2 : drop - 2 * R + Math.PI * R;
+    const lc = phone ? drop - R + (Math.PI * R) / 2 : Math.abs(xd0 - e * R - sx0) + drop - 2 * R + Math.PI * R;
     const lw = (run / 1440) * w.width;
     const f = lc / (lc + lw);
     const uc = clamp01(u / f);
@@ -163,7 +169,7 @@ function companyLink(company, path, steps, crest) {
     const sw = rtl ? 1 : 0;
     turn.setAttribute('d', phone
       ? `M${sx0} ${sy0}V${jy - R}A${R} ${R} 0 0 ${sw} ${jx0} ${jy}`
-      : `M${sx0} ${sy0}A${R} ${R} 0 0 ${1 - sw} ${sx0 + e * R} ${sy0 + R}V${jy - R}A${R} ${R} 0 0 ${1 - sw} ${jx0} ${jy}`);
+      : `M${sx0} ${sy0}H${xd0 - e * R}A${R} ${R} 0 0 ${1 - sw} ${xd0} ${sy0 + R}V${jy - R}A${R} ${R} 0 0 ${1 - sw} ${jx0} ${jy}`);
     turn.style.strokeDashoffset = (1 - uc).toFixed(4);
     over.style.height = `${Math.ceil(jy + 4)}px`;
     fill.setAttribute('d', shape(y, false));
