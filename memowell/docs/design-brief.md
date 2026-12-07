@@ -1359,3 +1359,9 @@ Both builds and both copy checks pass.
     - The CMS still offers the catalogue action, unused.
   - **Open for the client.** The approved "Supporting material" sentence still names "a product catalogue". It is left unchanged until the client says whether it stays.
   - **Checked.** 1600, 390 and Arabic RTL 1600. No overflow and no console errors. Both builds and both copy checks pass.
+- **2026-12-07 (client: "this blob has an aimless, drifting feel here"; the client chose to tie it to the contact form).** The soft blob that floated in the contact section is now the contact card's ground.
+  - **Placement.** It sits behind the card's top end corner, pinned to the card itself rather than to the section. It peeks out above and beside that corner, a little past the card's edge, so it reads as the card's ground and not as a stray shape.
+  - **Motion.** It is now static. The scroll drift is removed.
+  - **RTL.** It is mirrored and sits at the top left.
+  - **Sizes.** `clamp(15rem, 10rem + 18vw, 30rem)`; 15rem on phones, tucked closer to the edge. The tones are a little lighter, so the form stays the focus.
+  - **Checked.** Widths 2000, 1440, 390 and Arabic RTL 1600. No overflow and no console errors. Both builds and both copy checks pass.

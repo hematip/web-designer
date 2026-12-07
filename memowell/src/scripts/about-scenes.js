@@ -418,13 +418,6 @@ mm.add(MQ.motion, () => {
     made.push([{ kill() { rises.forEach((tl) => tl.kill()); } }, st, [...packs, ...labels], () => thread?.reset()]);
   }
 
-  // The label shape across the partners / contact border drifts slowly with the scroll (rises and turns a little).
-  const drift = $('[data-ab-drift]');
-  if (drift) {
-    const tw = gsap.fromTo(drift, { yPercent: 14, rotate: -7 }, { yPercent: -10, rotate: 5, ease: 'none', scrollTrigger: { trigger: drift.parentElement, start: 'top bottom', end: 'top top', scrub: 0.9 } });
-    made.push([tw, tw.scrollTrigger, [drift]]);
-  }
-
   const photo = $('[data-ab-photo]');
   if (photo) {
     const rtl = document.documentElement.dir === 'rtl';
