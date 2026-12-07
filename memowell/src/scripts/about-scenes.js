@@ -97,11 +97,13 @@ mm.add(MQ.motion, () => {
     made.push([tl, replay(tl, el, 'top 85%'), [...el.children]]);
   });
 
-  // The offices: the two cards rise one after the other.
+  // The offices: the two offices rise one after the other.
   const ends = $$('[data-route-end]');
   if (ends.length) {
-    const tl = gsap.timeline({ paused: true }).from(ends, { opacity: 0, y: 40, duration: 1, ease: 'expo.out', stagger: 0.14 });
-    made.push([tl, replay(tl, ends[0].parentElement, 'top 82%'), ends]);
+    // The content of each office rises (not the office itself, which in the halves direction carries its tint).
+    const parts = ends.flatMap((e) => [...e.children]);
+    const tl = gsap.timeline({ paused: true }).fromTo(parts, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.08 });
+    made.push([tl, replay(tl, ends[0].parentElement, 'top 82%'), parts]);
   }
 
   // The maker's sign: the mark rises, the leaf settles, the link follows.

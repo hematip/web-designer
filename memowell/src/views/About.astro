@@ -77,60 +77,75 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   </div>
 
   {avail && (
-    <!-- 1 · The offices: Canada (made and licensed) and the UAE as two cards side by side; availability (other markets,
-         Amazon) closes the section. -->
+    <!-- 1 · The offices: Kondor Pharma's two offices, Canada (made and licensed) and the UAE, then availability (other
+         markets, Amazon). Two directions under client review (2026-12-07), one markup:
+         A "sheet" — a two-column typographic directory, a rule between the columns, the market row closing it;
+         B "halves" — a full-width band, Canada on white and the UAE on a light Kondor-blue tint, a Kondor-blue strip
+         below for other markets and Amazon. The preview shows A; ?offices=b shows B. -->
     <section class="ab-route k-chapter" id="availability" aria-labelledby="availability-title" data-text-motion="off">
       <div class="wrap">
         <div class="ab-head" data-ab-rise>
           <h2 id="availability-title" class="ab-title k-type" set:html={availIntro.heading.replace('Memowell®', '<span class="accent">Memowell®</span>')} />
           <div class="ab-lead" set:html={md(availIntro.body)} />
         </div>
+      </div>
+      {!filled && IS_PREVIEW && <div class="wrap"><p class="pending">[offices] — not supplied</p></div>}
 
+      <div class="offices offices--a" data-offices>
         {filled && (
-          <div class="route" data-route>
-            <div class="route__ends">
-              {offices.slice(0, 2).map((o: any, i: number) => {
-                const oid = `office-${o.label.toLowerCase().replace(/\W+/g, '-')}`;
-                const market = (markets?.items ?? []).find((m: any) => m.title === o.label);
-                return (
-                  <section class:list={['route__end', `route__end--${i ? 'b' : 'a'}`]} aria-labelledby={oid} data-route-end>
-                    <p class="route__country" id={oid}>{o.label}</p>
-                    <div class="route__card">
-                      <address>
-                        <strong class="route__company">{o.company}</strong>
-                        {(o.address ?? []).map((l: string) => <span class="route__addr">{l}</span>)}
-                      </address>
-                      {market && <p class="route__market">{market.body}</p>}
-                      <dl class="route__lines">
-                        {(o.lines ?? []).map((l: any) => (
-                          <div><dt>{l.label}</dt><dd>{l.href ? <a href={l.href} dir="ltr" {...(/^https?:/.test(l.href) ? { rel: 'noopener' } : {})}>{l.value}</a> : <span dir="ltr">{l.value}</span>}</dd></div>
-                        ))}
-                      </dl>
-                    </div>
-                  </section>
-                );
-              })}
-            </div>
+          <div class="offices__grid" data-route>
+            {offices.slice(0, 2).map((o: any, i: number) => {
+              const oid = `office-${o.label.toLowerCase().replace(/\W+/g, '-')}`;
+              const market = (markets?.items ?? []).find((m: any) => m.title === o.label);
+              return (
+                <section class:list={['office', `office--${i ? 'b' : 'a'}`]} aria-labelledby={oid} data-route-end>
+                  <h3 class="office__country k-type" id={oid}>{o.label}</h3>
+                  <div class="office__body">
+                    <address class="office__addr">
+                      <strong class="office__company">{o.company}</strong>
+                      {(o.address ?? []).map((l: string) => <span class="office__line">{l}</span>)}
+                    </address>
+                    {market && <p class="office__npn">{market.body}</p>}
+                  </div>
+                  <dl class="office__lines">
+                    {(o.lines ?? []).map((l: any) => (
+                      <div><dt>{l.label}</dt><dd>{l.href ? <a href={l.href} dir="ltr" {...(/^https?:/.test(l.href) ? { rel: 'noopener' } : {})}>{l.value}</a> : <span dir="ltr">{l.value}</span>}</dd></div>
+                    ))}
+                  </dl>
+                </section>
+              );
+            })}
           </div>
         )}
-        {!filled && IS_PREVIEW && <p class="pending">[offices] — not supplied</p>}
 
-        <div class="ab-where" data-ab-rise>
-          {(markets?.items ?? []).filter((m: any) => !offices.some((o: any) => o.label === m.title)).map((m: any) => (
-            <div class="ab-where__item">
-              <h3 class="ab-where__title">{m.title}</h3>
-              <p>{m.body}</p>
-              <div class="btn-row">{markets.actions.map((a: any) => <Action action={a} locale={locale} variant="secondary" small />)}</div>
+        <div class="offices__foot">
+          <div class="offices__foot-in" data-ab-rise>
+            {(markets?.items ?? []).filter((m: any) => !offices.some((o: any) => o.label === m.title)).map((m: any) => (
+              <div class="offices__cell">
+                <h3 class="offices__title k-type">{m.title}</h3>
+                <p>{m.body}</p>
+                <div class="btn-row">{markets.actions.map((a: any) => <Action action={a} locale={locale} variant="secondary" small />)}</div>
+              </div>
+            ))}
+            <div class="offices__cell offices__cell--buy">
+              <p class="offices__lead">{amazon.body}</p>
+              {amazonUrls.length > 0
+                ? <StorePicker stores={amazonUrls.map((u: any) => ({ label: u.label, href: u.url }))} locale={locale} />
+                : <Pending label="Amazon listing URL(s)" detail="Not supplied (brief Part 9)." />}
             </div>
-          ))}
-          <div class="ab-where__item ab-where__item--buy">
-            <p class="ab-where__lead">{amazon.body}</p>
-            {amazonUrls.length > 0
-              ? <StorePicker stores={amazonUrls.map((u: any) => ({ label: u.label, href: u.url }))} locale={locale} />
-              : <Pending label="Amazon listing URL(s)" detail="Not supplied (brief Part 9)." />}
           </div>
         </div>
       </div>
+      {IS_PREVIEW && (
+        <script is:inline>
+          // Preview only: ?offices=b shows direction B (client review 2026-12-07).
+          (function () {
+            var v = new URLSearchParams(location.search).get('offices');
+            var el = document.querySelector('[data-offices]');
+            if (el && v === 'b') { el.classList.remove('offices--a'); el.classList.add('offices--b'); }
+          })();
+        </script>
+      )}
     </section>
   )}
 
@@ -252,7 +267,7 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   @font-face { font-family: 'Prompt'; src: url('/fonts/prompt-600.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
   .k-chapter { --k-blue: #134f94; --k-green: #55b947; --k-ink: #28303c; --font-k: 'Prompt', var(--font-display); }
   .ab-title.k-type, .k-type { font-family: var(--font-k); font-weight: 600; letter-spacing: -0.015em; }
-  :global([lang='ar']) .k-type, :global([lang='ar']) .route__country { font-family: var(--font-arabic); letter-spacing: 0; }
+  :global([lang='ar']) .k-type { font-family: var(--font-arabic); letter-spacing: 0; }
   .ab-route .ab-title { color: var(--k-blue); }
 
   /* ---- 0 · The maker's sign ---- */
@@ -266,31 +281,66 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   .ab-maker__mark:hover .ab-maker__visit, .ab-maker__mark:focus-visible .ab-maker__visit { border-color: var(--k-green); color: var(--k-ink); }
   .ab-maker__mark:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; border-radius: 6px; }
 
-  /* ---- 1 · The route ---- */
+  /* ---- 1 · The offices (two directions under review: A sheet, B halves) ---- */
   .ab-route { padding-block: clamp(4rem, 8vw, 7rem); scroll-margin-top: calc(var(--header-h) + 1rem); }
-  .route__ends { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 5rem); }
-  .route__end { display: grid; justify-items: center; gap: 0.75rem; text-align: center; }
-  .route__country { margin: 0; font: 600 0.875rem/1.3 var(--font-k); letter-spacing: 0.16em; text-transform: uppercase; color: var(--k-blue); }
-  :global([dir='rtl']) .route__country { letter-spacing: 0; text-transform: none; }
-  .route__card { width: min(100%, 30rem); display: grid; gap: var(--s-3); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: var(--r-l); background: #fff; box-shadow: inset 0 0 0 1px var(--line); text-align: start; }
-  .route__end--a .route__card { border-start-start-radius: clamp(2.5rem, 5vw, 4rem); }
-  .route__end--b .route__card { border-start-end-radius: clamp(2.5rem, 5vw, 4rem); }
-  .route__card address { font-style: normal; display: grid; gap: 0.15rem; color: var(--ink-soft); line-height: 1.5; }
-  .route__company { font: 700 clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem)/1.15 var(--font-display); letter-spacing: -0.02em; color: var(--ink); margin-block-end: 0.35rem; }
-  .route__market { margin: 0; padding: 0.55rem 0.9rem; border-radius: 999px; background: var(--sky); color: var(--blue); font-weight: 700; font-size: 0.9375rem; justify-self: start; }
-  .route__lines { margin: 0; display: grid; gap: 0.35rem; padding-block-start: var(--s-2); border-block-start: 1px solid var(--line); }
-  .route__lines div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--s-2); align-items: baseline; }
-  .route__lines dt { color: var(--ink-soft); font-size: 0.9375rem; }
-  .route__lines dd { margin: 0; font-weight: 600; overflow-wrap: break-word; }
+  .ab-route .ab-head { margin-block-end: clamp(2.5rem, 5vw, 4.5rem); }
+  /* Shared parts */
+  .office { display: grid; align-content: start; }
+  .office__country { margin: 0; font: 600 clamp(2rem, 1.3rem + 2.2vw, 3.25rem)/1.02 var(--font-k); letter-spacing: -0.025em; color: var(--k-blue); text-wrap: balance; }
+  :global([lang='ar']) .office__country { font-family: var(--font-arabic); font-weight: 700; letter-spacing: 0; }
+  .office__body { display: grid; gap: var(--s-2); align-content: start; }
+  .office__addr { font-style: normal; display: grid; gap: 0.1rem; color: var(--ink-soft); line-height: 1.55; }
+  .office__company { font: 700 1.1875rem/1.3 var(--font-display); color: var(--k-ink); margin-block-end: 0.3rem; }
+  .office__npn { margin: 0; font-weight: 600; color: var(--k-ink); }
   /* English names and addresses keep their own direction in the Arabic page ("Kondor Pharma Inc.", not ".Kondor Pharma Inc"). */
-  .route__company, .route__addr, .route__market { unicode-bidi: plaintext; }
-  .route__lines a { color: var(--ink); text-underline-offset: 0.2em; text-decoration-color: var(--line-strong); }
-  .route__lines a:hover { color: var(--blue); }
-  .ab-where { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 5rem); margin-block-start: clamp(3rem, 6vw, 5rem); padding-block-start: var(--s-4); border-block-start: 1px solid var(--line-strong); }
-  .ab-where__item { display: grid; gap: var(--s-2); align-content: start; justify-items: start; }
-  .ab-where__item p { margin: 0; color: var(--ink-soft); }
-  .ab-where__title { margin: 0; font: 700 1.375rem/1.2 var(--font-display); color: var(--ink); }
-  .ab-where__lead { font: 600 clamp(1.125rem, 1rem + 0.5vw, 1.375rem)/1.4 var(--font-display) !important; color: var(--ink) !important; }
+  .office__company, .office__line, .office__npn, .offices__cell p { unicode-bidi: plaintext; }
+  .office__lines { margin: 0; display: grid; align-content: start; }
+  .office__lines div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s-2); align-items: baseline; padding-block: 0.7rem; border-block-start: 1px solid var(--line); }
+  .office__lines dt { font: 600 0.75rem/1.5 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+  :global([dir='rtl']) .office__lines dt { letter-spacing: 0; text-transform: none; font-size: 0.875rem; }
+  .office__lines dd { margin: 0; display: flex; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .office__lines a { color: var(--k-ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.35s var(--ease-out), color 0.25s var(--ease-out); }
+  .office__lines a:hover, .office__lines a:focus-visible { color: var(--k-blue); background-size: 100% 1px; }
+  :global([dir='rtl']) .office__lines a { background-position: 100% 100%; }
+  .offices__cell { display: grid; gap: var(--s-2); align-content: start; justify-items: start; }
+  .offices__cell p { margin: 0; color: var(--ink-soft); }
+  .offices__title { margin: 0; font: 600 1.375rem/1.2 var(--font-k); color: var(--k-blue); }
+  :global([lang='ar']) .offices__title { font-family: var(--font-arabic); font-weight: 700; }
+  .offices__lead { font: 600 clamp(1.0625rem, 1rem + 0.35vw, 1.25rem)/1.45 var(--font-display) !important; color: var(--k-ink) !important; max-width: 30rem; }
+
+  /* A · The sheet: one typographic directory in the wrap — heavy rules top and bottom (as the partners sheet), a hairline
+     between the two offices, the market row closing it on the same two columns. Rows line up across columns (subgrid). */
+  .offices--a { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+  .offices--a .offices__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto; border-block-start: 2px solid var(--k-ink); }
+  .offices--a .office { grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--s-3); padding-block: clamp(1.75rem, 1.2rem + 1.5vw, 2.75rem) var(--s-3); }
+  .offices--a .office--a { padding-inline-end: clamp(1.5rem, 1rem + 3vw, 4.5rem); }
+  .offices--a .office--b { padding-inline-start: clamp(1.5rem, 1rem + 3vw, 4.5rem); border-inline-start: 1px solid var(--line-strong); }
+  .offices--a .office__lines { margin-block-start: var(--s-2); }
+  .offices--a .offices__foot-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block-start: 1px solid var(--line-strong); border-block-end: 2px solid var(--k-ink); }
+  .offices--a .offices__cell { padding-block: clamp(1.5rem, 1rem + 1.5vw, 2.25rem); }
+  .offices--a .offices__cell:first-child { padding-inline-end: clamp(1.5rem, 1rem + 3vw, 4.5rem); }
+  .offices--a .offices__cell + .offices__cell { padding-inline-start: clamp(1.5rem, 1rem + 3vw, 4.5rem); border-inline-start: 1px solid var(--line-strong); }
+
+  /* B · The halves: a full-width band split down the middle — Canada on white, the UAE on a light Kondor-blue tint;
+     the content of each half lines up with the page wrap. A Kondor-blue strip below carries other markets and Amazon. */
+  .offices--b { --half-out: max(var(--gutter), calc(100% - var(--max) / 2)); --half-in: clamp(1.5rem, 1rem + 3vw, 4.5rem); --k-tint: #eaf1f9; }
+  .offices--b .offices__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto; border-block-start: 1px solid var(--line); }
+  .offices--b .office { grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--s-3); padding-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }
+  .offices--b .office--a { padding-inline: var(--half-out) var(--half-in); background: #fff; }
+  .offices--b .office--b { padding-inline: var(--half-in) var(--half-out); background: var(--k-tint); }
+  .offices--b .office__lines { margin-block-start: var(--s-2); max-width: 30rem; }
+  .offices--b .office--b .office__lines div { border-color: rgba(19, 79, 148, 0.16); }
+  .offices--b .offices__foot { background: var(--k-blue); color: #fff; }
+  .offices--b .offices__foot-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(2 * var(--half-in)); width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem) var(--gutter); }
+  .offices--b .offices__cell { align-items: center; }
+  .offices--b .offices__cell p { color: rgba(255, 255, 255, 0.82); }
+  .offices--b .offices__title { color: #fff; font-size: 1.125rem; }
+  .offices--b .offices__lead { color: #fff !important; }
+  .offices--b .offices__foot :global(.btn) { --btn-bg: #fff; --btn-fg: var(--k-blue); }
+  .offices--b .offices__foot :global(.btn:hover) { --btn-bg: var(--k-tint); --btn-fg: var(--k-ink); }
+  .offices--b .offices__foot :global(.btn--secondary) { --btn-bg: transparent; --btn-fg: #fff; --btn-border: rgba(255, 255, 255, 0.45); }
+  .offices--b .offices__foot :global(.btn--secondary:hover) { --btn-bg: #fff; --btn-fg: var(--k-blue); --btn-border: #fff; }
+  .offices--b .offices__foot :global(.store-pick__more summary) { color: #fff; }
 
   /* ---- 2 · The family: a shelf on the wave ---- */
   .ab-family { position: relative; isolation: isolate; overflow: hidden; padding-block-start: clamp(4rem, 8vw, 7rem); background: var(--k-blue); color: #fff; }
@@ -381,8 +431,14 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
     .shelf__wave { height: 240px; }
     .shelf__label { gap: 0.25rem; }
     .shelf__name { font-size: 0.9375rem; }
-    .route__ends { grid-template-columns: 1fr; row-gap: var(--s-5); }
-    .ab-where { grid-template-columns: 1fr; }
+    .offices__grid, .offices__foot-in { grid-template-columns: 1fr !important; }
+    .office { grid-row: auto !important; grid-template-rows: none !important; }
+    .offices--a .office--a { padding-inline-end: 0; }
+    .offices--a .office--b { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--line-strong); }
+    .offices--a .offices__cell:first-child { padding-inline-end: 0; }
+    .offices--a .offices__cell + .offices__cell { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--line); }
+    .offices--b .office--a, .offices--b .office--b { padding-inline: var(--gutter); }
+    .offices--b .offices__foot-in { row-gap: var(--s-4); }
     .ab-sheet__row { grid-template-columns: 1fr; gap: 0.25rem; }
     .desk__tabs { grid-template-columns: 1fr; border-radius: var(--r-m); }
     .desk__tab { border-radius: var(--r-m); }

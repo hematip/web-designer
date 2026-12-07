@@ -1238,3 +1238,16 @@ Both builds and both copy checks pass.
 - **2026-12-01 (client: "fix them").** Buttons are flat across the site: no drop shadow and no hover lift; hover changes colour only (the rolling label and arrow nudge stay). On About the office cards, the contact desk and its tab ink lose their shadows too; the cards keep their 1px line. The floating header bar and its menu keep their shadow (it separates them from the page beneath).
 - **2026-12-01 (client).** The preview-only "market registration status" pending note removed from the availability row; the gap stays in brief Part 9.
 
+
+## 2026-12-07 — About: the offices redrawn, two directions for the client to choose (bex-web-design)
+
+**Client.** "This section has turned out very bad" (the two framed office cards with country labels above them and a loose availability row under a rule). Of three proposed directions the client asked to **see A and B built** before choosing.
+
+**Both, same markup and copy** (`.offices`; offices from Settings → contact, markets and Amazon from the availability page; no card, no shadow, no frame):
+- each office: the country as a large Prompt heading in Kondor blue (h3), then company and address, the NPN as one plain line (Canada), then the contact lines as a small directory (uppercase label · value, hairline between rows). Rows line up across the two offices (CSS subgrid), so both contact lists start on the same line.
+- **A — the sheet.** One typographic directory inside the page width, in the language of the partners spec sheet: a heavy ink rule on top and bottom, a hairline down the middle between Canada and the UAE, and the other-markets / Amazon row closing the same sheet on the same two columns.
+- **B — the halves.** A full-width band split down the middle: Canada on white, the UAE on a very light Kondor-blue tint (`#eaf1f9`), each half's content aligned to the page width. Below it a Kondor-blue strip with "Other markets" (outline button in white) and the Amazon button in white with "Buying from another country?".
+- Motion (both): the content of each office rises line by line (not the tinted block itself), then the market row. Phones: one column; in B the halves stack as two full-width bands.
+- **Preview switch:** the preview build shows A; `/about?offices=b` (and `/ar/about?offices=b`) shows B. The switch is a preview-only script and is not in the production build. The unchosen direction and the switch are removed once the client decides.
+
+**Checked.** 1440, 820, 390, reduced motion and the Arabic RTL preview for both: rows aligned, contact values sit beside their labels in RTL, no overflow, no console errors. Both builds and both copy checks pass.
