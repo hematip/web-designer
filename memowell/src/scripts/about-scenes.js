@@ -84,6 +84,123 @@ if (desk) {
   document.fonts?.ready.then(placeInk);
 }
 
+// ---- Kondor Pharma: the steps line runs on into the wave ----
+// After the fourth step the green line turns down, comes into the top of the products section and lays down as the
+// edge of its wave; the wave rises out of the flat edge behind the line's head. One path in the page (the turn and
+// the drop, measured from the live layout) and the wave's own edge (the fill shape and its green stroke, morphed in
+// the wave's 1440x120 units). render(u): 0 = nothing past the steps, the wave flat; 1 = the line in, the wave formed.
+const WAVE = [[1440, 58], [1384, 34], [1300, 26], [1192, 44], [1060, 66], [980, 108], [820, 100], [640, 92], [520, 22], [360, 18], [220, 15], [112, 52], [0, 88]];
+const FLAT = 116;
+const SPAN = 300;
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const smooth = (v) => { const t = clamp01(v); return t * t * (3 - 2 * t); };
+function companyLink(company, path, steps, crest) {
+  const svg = crest.ownerSVGElement;
+  const fill = svg.querySelector('path:not([data-co-crest])');
+  const fam = svg.closest('section');
+  const ns = 'http://www.w3.org/2000/svg';
+  const over = document.createElementNS(ns, 'svg');
+  over.setAttribute('class', 'co-link');
+  over.setAttribute('aria-hidden', 'true');
+  over.setAttribute('focusable', 'false');
+  const turn = document.createElementNS(ns, 'path');
+  turn.setAttribute('pathLength', '1');
+  over.append(turn);
+  company.append(over);
+  const orig = { fill: fill.getAttribute('d'), crest: crest.getAttribute('d') };
+
+  // Heights of the edge's points: flat ahead of the head, the wave behind it (over SPAN units).
+  const ys = (h, dir) => WAVE.map(([x, y]) => FLAT + (y - FLAT) * smooth((dir < 0 ? x - h : h - x) / SPAN));
+  const shape = (y, open) => {
+    let out = open ? `M1440 ${y[0].toFixed(1)}` : `M0 0H1440V${y[0].toFixed(1)}`;
+    for (let i = 1; i < WAVE.length; i += 3) out += `C${WAVE[i][0]} ${y[i].toFixed(1)} ${WAVE[i + 1][0]} ${y[i + 1].toFixed(1)} ${WAVE[i + 2][0]} ${y[i + 2].toFixed(1)}`;
+    return open ? out : `${out}Z`;
+  };
+  // The edge's height (wave units) at x on the current shape.
+  const at = (x, y) => {
+    for (let i = 0; i < WAVE.length - 1; i += 3) {
+      const [x0, x1, x2, x3] = [WAVE[i][0], WAVE[i + 1][0], WAVE[i + 2][0], WAVE[i + 3][0]];
+      if (x > x0 || x < x3) continue;
+      const bx = (t) => (1 - t) ** 3 * x0 + 3 * (1 - t) ** 2 * t * x1 + 3 * (1 - t) * t * t * x2 + t ** 3 * x3;
+      let lo = 0, hi = 1;
+      for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; if (bx(m) > x) lo = m; else hi = m; }
+      const t = (lo + hi) / 2;
+      return (1 - t) ** 3 * y[i] + 3 * (1 - t) ** 2 * t * y[i + 1] + 3 * (1 - t) * t * t * y[i + 2] + t ** 3 * y[i + 3];
+    }
+    return FLAT;
+  };
+
+  const render = (u) => {
+    const rtl = document.documentElement.dir === 'rtl';
+    const phone = window.matchMedia('(max-width: 47.99rem)').matches;
+    const tablet = !phone && window.matchMedia('(max-width: 63.99rem)').matches;
+    const c = company.getBoundingClientRect();
+    const w = svg.getBoundingClientRect();
+    const pr = path.getBoundingClientRect();
+    const e = rtl ? -1 : 1;
+    const R = phone ? 16 : Math.max(10, Math.min(36, ((c.width - pr.width) / 2) * 0.5));
+    const toVx = (x) => { const f = (x - w.left) / w.width; return 1440 * (rtl ? 1 - f : f); };
+    let sx, sy, jx, dir;
+    if (phone) {
+      sx = rtl ? pr.right - 1 : pr.left + 1; sy = pr.bottom; jx = sx + e * R; dir = 1;
+    } else {
+      const last = steps[steps.length - 1];
+      const ref = tablet && last ? last.getBoundingClientRect() : pr;
+      sx = rtl ? ref.left : ref.right; sy = ref.top + 1; jx = sx; dir = -1;
+    }
+    const jv = Math.min(1440, Math.max(0, toVx(jx)));
+    const run = dir < 0 ? jv : 1440 - jv;
+    const sx0 = sx - c.left, sy0 = sy - c.top, jx0 = jx - c.left;
+    const drop = Math.max(0, w.top + (FLAT / 120) * w.height - c.top - sy0);
+    const lc = phone ? drop - R + (Math.PI * R) / 2 : drop - 2 * R + Math.PI * R;
+    const lw = (run / 1440) * w.width;
+    const f = lc / (lc + lw);
+    const uc = clamp01(u / f);
+    const uw = clamp01((u - f) / (1 - f));
+    const h = jv + dir * uw * (run + SPAN);
+    const y = ys(h, dir);
+    const jy = w.top + (at(jv, y) / 120) * w.height - c.top;
+    const sw = rtl ? 1 : 0;
+    turn.setAttribute('d', phone
+      ? `M${sx0} ${sy0}V${jy - R}A${R} ${R} 0 0 ${sw} ${jx0} ${jy}`
+      : `M${sx0} ${sy0}A${R} ${R} 0 0 ${1 - sw} ${sx0 + e * R} ${sy0 + R}V${jy - R}A${R} ${R} 0 0 ${1 - sw} ${jx0} ${jy}`);
+    turn.style.strokeDashoffset = (1 - uc).toFixed(4);
+    over.style.height = `${Math.ceil(jy + 4)}px`;
+    fill.setAttribute('d', shape(y, false));
+    // The green edge: only from where the line came in to its head, traced on the current shape.
+    const hx = Math.min(1440, Math.max(0, h));
+    let line = '';
+    if (uw > 0) {
+      const n = Math.max(2, Math.ceil(Math.abs(hx - jv) / 6));
+      for (let i = 0; i <= n; i++) { const x = jv + ((hx - jv) * i) / n; line += `${i ? 'L' : 'M'}${x.toFixed(1)} ${at(x, y).toFixed(2)}`; }
+    }
+    crest.setAttribute('d', line || 'M0 0');
+    crest.style.strokeDasharray = 'none';
+    crest.style.visibility = line ? 'visible' : 'hidden';
+  };
+  const reset = () => {
+    over.parentNode?.removeChild(over);
+    fill.setAttribute('d', orig.fill);
+    crest.setAttribute('d', orig.crest);
+    crest.style.removeProperty('stroke-dasharray');
+    crest.style.removeProperty('visibility');
+  };
+  return { render, reset, fam };
+}
+
+// Reduced motion: the finished state, drawn once and kept on resize.
+mm.add('(prefers-reduced-motion: reduce)', () => {
+  const company = $('[data-company]');
+  const crest = document.querySelector('[data-co-crest]');
+  if (!company || !crest) return undefined;
+  const link = companyLink(company, $('[data-co-path]', company), $$('[data-co-step]', company), crest);
+  const draw = () => link.render(1);
+  draw();
+  document.fonts?.ready.then(draw);
+  window.addEventListener('resize', draw);
+  return () => { window.removeEventListener('resize', draw); link.reset(); };
+});
+
 // ---- Motion ----
 mm.add(MQ.motion, () => {
   const made = [];
@@ -132,12 +249,15 @@ mm.add(MQ.motion, () => {
     made.push([{ kill() {} }, st, steps, () => path?.style.removeProperty('--p')]);
 
     const crest = document.querySelector('[data-co-crest]');
-    const fam = crest?.closest('section');
-    if (crest && fam) {
-      const setC = (c) => fam.style.setProperty('--c', c.toFixed(4));
-      const cs = ScrollTrigger.create({ trigger: fam, start: 'top 88%', end: 'top 35%', scrub: 0.6, onUpdate: (self) => setC(self.progress) });
-      setC(cs.progress);
-      made.push([{ kill() {} }, cs, [], () => fam.style.removeProperty('--c')]);
+    if (crest) {
+      const link = companyLink(company, path, steps, crest);
+      const ls = ScrollTrigger.create({
+        trigger: path, start: 'bottom 60%', endTrigger: link.fam, end: 'top 20%', scrub: 0.6,
+        onUpdate: (self) => link.render(self.progress),
+        onRefresh: (self) => link.render(self.progress),
+      });
+      link.render(ls.progress);
+      made.push([{ kill() {} }, ls, [], link.reset]);
     }
   }
 

@@ -1291,3 +1291,14 @@ Both builds and both copy checks pass.
 - Renders at 1440, 820 and 390, with reduced motion and in the Arabic RTL preview. The line, steps and crest are drawn in order. There is no horizontal overflow and no console errors.
 - Both builds and both copy checks pass.
 - **2026-12-07 (client: "why does the green line run to the end? shorter is better").** The steps line no longer runs out to the viewport edges. It now spans exactly the content width, from the first step's tick to the end of the fourth column, still fading at its end (the start side in RTL). The link to the wave is carried by the crest stroke alone.
+- **2026-12-07 (client: "the idea of joining the wave was good but it was cut off; make the green line, with the scroll, carry on and become the wave, and the wave take shape with it").** The steps line now really becomes the wave's edge:
+  - **One continuous line.** After the fourth step the line turns down on a rounded corner just outside the content, drops past the steps, and turns again into the top edge of "Other Kondor Pharma products".
+  - **The wave forms with the line.** The products section starts with a flat top. As the line runs along it (towards the start side), the Blue Wave rises out of the flat edge just behind the line's head, and the green stroke traces the edge as it forms.
+  - **Measurement.** The turn and drop are measured from the live layout. The edge's shape and stroke are rebuilt in the wave's own units on every scroll update, so the line and the wave stay joined at every width.
+  - **Scroll range.** One scrubbed range runs from the end of the steps to the products section reaching the upper fifth of the screen. It is split between the drop and the edge by their lengths, so the line moves at an even pace.
+  - **Tablet.** The line leaves from the end of step 4's own stretch.
+  - **Phones.** The vertical line runs on down the start side and turns into the edge towards the far side.
+  - **RTL.** Mirrored.
+  - **Reduced motion.** The finished state is drawn once: line in, wave formed. Without JavaScript the wave keeps its full green crest.
+  - **Fades removed.** The fades at the end of the steps line are removed so the line connects.
+  - **Checked.** 1920, 1440, 820 and 390, mid and end states, reduced motion and Arabic RTL. The line stays connected, there is no overflow and there are no console errors.
