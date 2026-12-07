@@ -1380,3 +1380,19 @@ Both builds and both copy checks pass.
     - No overflow and no console errors.
     - Both builds and both copy checks pass.
 - **2026-12-07 (client: "remove the blob from behind the contact form altogether").** The blob behind the contact card is removed. The contact section now has no blob; the card stands on the plain paper ground. Checked at 1440, 390 and Arabic RTL 1600: no overflow, no console errors; both builds and both copy checks pass.
+- **2026-12-07 (client: "make the contact form smaller, so that choosing the second and third tabs, where the form gets taller, does not run past the viewport and need scrolling").**
+  - **Measured before.** The card was 980 / 1136 / 1228 px tall for the three tabs. The space under the header is 816 px at 1440×900.
+  - **Change.** Within the contact card only:
+    - Short fields pair up in two columns. Messages, the send row and the notes run full width.
+    - Inputs are 3rem tall (were 3.6rem) with tighter padding and radius.
+    - The message boxes are 6.75rem tall and can still be resized.
+    - Field, panel and card spacing is tighter, and the tabs are a little lower.
+    - The email-app note is set a step smaller.
+    - A trial with that note beside the send button was dropped: it crowded the first tab, whose send row has its own note.
+    - On phones the fields stay in one column.
+  - **Result.**
+    - The card is now 659 / 691 / 762 px. Every tab fits under the header at 1440×900 and larger (1920×1080: 996 px available).
+    - At 1366×768 (684 px available) the first tab fits, and the second and third are 5 and 75 px over.
+    - Phones still scroll, since one column of fields cannot fit a phone screen.
+  - **Markup.** Form textarea fields carry a `field--wide` class.
+  - **Checked.** 1440×900 (all tabs), 1920×1080, 1366×768, 1280×720, 390×844 and Arabic RTL 1440. No overflow and no console errors. Both builds and both copy checks pass.

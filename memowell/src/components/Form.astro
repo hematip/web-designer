@@ -30,7 +30,7 @@ const fill = (t: string) => (t ?? '').replace('{email}', email);
   {!open && <Pending label={`destination address for the ${form} form`} detail="Not supplied (brief Part 9). The form activates when its email or endpoint is set in Settings → forms." />}
   <fieldset disabled={!open}>
     {def.fields.map((f: any) => (
-      <div class="field">
+      <div class:list={['field', f.type === 'textarea' && 'field--wide']}>
         <label for={`${uid}-${f.name}`}>{f.label}{f.required && <span class="req"> ({ui.required})</span>}</label>
         {f.type === 'textarea'
           ? <textarea id={`${uid}-${f.name}`} name={f.name} required={f.required} rows="5" data-label={f.label} />

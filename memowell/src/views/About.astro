@@ -404,6 +404,18 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   .desk.is-tabbed .desk__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .desk__intro { color: var(--ink-soft); }
   .desk__panel :global(.form) { max-width: none; }
+  /* Compact card (client 2026-12-07): the tallest tab fits in a 1440x900 screen under the header. Short fields
+     pair up in two columns; messages, the send row and notes run full width; inputs and padding are tighter. */
+  .desk { gap: var(--s-3); padding: clamp(1.25rem, 0.75rem + 1.6vw, 2.25rem); }
+  .desk__panel { gap: var(--s-2); }
+  .desk__panel :global(.form), .desk__panel :global(.form fieldset) { gap: 0.85rem 1rem; }
+  .desk__panel :global(.form fieldset) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .desk__panel :global(.form fieldset > :not(.field)), .desk__panel :global(.field--wide) { grid-column: 1 / -1; }
+  .desk__panel :global(.field) { gap: 0.3rem; }
+  .desk__panel :global(.field input) { min-height: 3rem; padding: 0.55rem 1rem; border-radius: 12px; }
+  .desk__panel :global(.field textarea) { min-height: 5.5rem; block-size: 6.75rem; padding: 0.55rem 1rem; border-radius: 12px; }
+  .desk__tab { min-height: 2.75rem; }
+  .desk__panel :global(.form__via) { font-size: 0.9375rem; }
 
   /* ---- 4 · Where to find Memowell®: the offices as one directory sheet (closes the page) ---- */
   .ab-route { padding-block: clamp(4rem, 8vw, 7rem); scroll-margin-top: calc(var(--header-h) + 1rem); }
@@ -476,6 +488,7 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
     .ab-partners__photo { max-width: 30rem; }
   }
   @media (max-width: 47.99rem) {
+    .desk__panel :global(.form fieldset) { grid-template-columns: 1fr; }
     /* Phones: the steps in one column on a vertical line at the start side. */
     .co-path { padding-inline-start: 1.5rem; }
     .co-step { border-block-start: 0; }
