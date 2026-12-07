@@ -32,7 +32,7 @@ BOTTLE="x,y,h" node scripts/prepare-photo.mjs <src.png> <name>       # export a 
 BOTTLE_BOX="x0,y0,x1,y1" node scripts/prepare-photo.mjs <src.png> <name>   # same, but fitting the cutout to a bottle already in the frame (packshots)
 ```
 
-**Review preview.** Every push to `claude/Memowell-Kondor` (or `main`) that touches `memowell/` runs `.github/workflows/memowell-preview.yml`: it builds `dist-preview`, runs `check:preview`, and deploys to production of the Vercel project `memowell-preview` in the account the repository secret `VERCEL_TOKEN` belongs to (the project is created on the first run), so the review URL stays the same; the job summary prints it. Moving the preview to another Vercel account only means replacing that token. Without the secret the deploy is skipped. (Until 2026-12-07 it went to `memowell-preview-site` in the Bextudio team, which is overdue.)
+**Review preview.** Every push to `claude/Memowell-Kondor` (or `main`) that touches `memowell/` runs `.github/workflows/memowell-preview.yml`: it builds `dist-preview`, runs `check:preview`, and deploys to production of the Vercel project `memowell-preview` in the account the repository secret `VERCEL_TOKEN` belongs to (the project is created on the first run), so the review URL stays the same (https://memowell-preview.vercel.app since 2026-12-07); the job summary prints it. Moving the preview to another Vercel account only means replacing that token. Without the secret the deploy is skipped. (Until 2026-12-07 it went to `memowell-preview-site` in the Bextudio team, which is overdue.)
 
 ## How content works
 
