@@ -1365,3 +1365,6 @@ Both builds and both copy checks pass.
   - **RTL.** It is mirrored and sits at the top left.
   - **Sizes.** `clamp(15rem, 10rem + 18vw, 30rem)`; 15rem on phones, tucked closer to the edge. The tones are a little lighter, so the form stays the focus.
   - **Checked.** Widths 2000, 1440, 390 and Arabic RTL 1600. No overflow and no console errors. Both builds and both copy checks pass.
+- **2026-12-07 (client: "remove that too, we have no catalogue for now").** "a product catalogue" is removed from the partners' "Supporting material" line. It now reads "three published clinical studies, and composition and storage specifications." The comma stays, because the second item has its own "and".
+  - **Records.** The approved copy in `brief/BRIEF.md` changes to match, with a dated client-direction note, so the copy check stays exact. The open question in the previous entry is closed.
+  - **Checked.** 1600, 390 and Arabic RTL 1600. No overflow and no console errors. Both builds and both copy checks pass.

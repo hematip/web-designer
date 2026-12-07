@@ -16,7 +16,7 @@ sections:
     body: |-
       **The product:** Memowell®, a dietary supplement containing K-Vie™ *Boswellia* extract standardised to 40% boswellic acids. 90 vegetarian capsules per bottle. Gluten-free. Manufactured in Canada by Kondor Pharma, NPN 80107357.
 
-      **Supporting material:** three published clinical studies, a product catalogue, and composition and storage specifications.
+      **Supporting material:** three published clinical studies, and composition and storage specifications.
     # No catalogue button: there is no partner catalogue (client, 2026-12-07).
     actions: []
     image_alt: "A Memowell® bottle held in one hand, showing its size."
