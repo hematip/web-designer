@@ -1251,3 +1251,4 @@ Both builds and both copy checks pass.
 - **Preview switch:** the preview build shows A; `/about?offices=b` (and `/ar/about?offices=b`) shows B. The switch is a preview-only script and is not in the production build. The unchosen direction and the switch are removed once the client decides.
 
 **Checked.** 1440, 820, 390, reduced motion and the Arabic RTL preview for both: rows aligned, contact values sit beside their labels in RTL, no overflow, no console errors. Both builds and both copy checks pass.
+- **2026-12-07 (client: "A, but lower — at the end of the page").** Direction **A, the sheet**, chosen; B (the halves) and the preview-only `?offices=b` switch are removed. The section now closes the About page: maker's sign → family → partners → contact desk → **where to find Memowell®** → the professional band. Links to `/about#availability` (menu, home) still land on it. The maker's sign now leads straight into the family shelf.
