@@ -1396,3 +1396,21 @@ Both builds and both copy checks pass.
     - Phones still scroll, since one column of fields cannot fit a phone screen.
   - **Markup.** Form textarea fields carry a `field--wide` class.
   - **Checked.** 1440×900 (all tabs), 1920×1080, 1366×768, 1280×720, 390×844 and Arabic RTL 1440. No overflow and no console errors. Both builds and both copy checks pass.
+- **2026-12-07 (client: "give the 'For pharmacies and distribution partners' section creative text and appear motion for the text and the table"; idea 1 of three proposed, "the specification sheet", chosen).**
+  - **Idea.** The specification sheet fills itself in, like a spec sheet being filled out.
+  - **Sequence.**
+    1. The heading's lines rise from a mask.
+    2. The heavy top rule draws from the reading start.
+    3. Row by row: the hairline draws, then the label steps in from the reading side, then the value follows line by line.
+    4. The closing rule draws.
+    5. "Talk to us" and its note rise.
+  - **Timing.** It plays once as the copy reaches 80% of the screen, about 2.8 s in all, and rewinds when scrolled back above that point. The photograph keeps its corner opening.
+  - **Construction.**
+    - The sheet's rules are now drawn lines (pseudo-elements scaled by `--rule-top`, `--rule-end` and `--rule`, all 1 by default), not borders, so the static, no-JS and reduced-motion layouts are unchanged.
+    - Lines are split with SplitText (whole lines only).
+    - On a re-split the old timeline is reverted before the new one is built.
+  - **RTL.** The rules draw from the right.
+  - **Checked.**
+    - Frames: 1440×900 (before, early, mid, settled), 390×844, Arabic RTL 1600, and 1440 reduced motion (static).
+    - No overflow and no console errors.
+    - Both builds and both copy checks pass.

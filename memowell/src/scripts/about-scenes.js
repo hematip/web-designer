@@ -6,6 +6,7 @@
 //   heads and the availability row rise; on the shelf the wave draws in and the bottles rise out of its line one by one; the partners photograph opens from its corner;
 //   switching tabs fades the new form in.
 import { gsap, ScrollTrigger, mm, MQ, getLenis } from './motion.js';
+import { SplitText } from 'gsap/SplitText';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -323,6 +324,53 @@ mm.add(MQ.motion, () => {
     const tl = gsap.timeline({ paused: true }).from(el.children, { opacity: 0, y: 30, duration: 1, ease: 'expo.out', stagger: 0.09 });
     made.push([tl, replay(tl, el, 'top 85%'), [...el.children]]);
   });
+
+  // Partners: the specification sheet fills itself in (client 2026-12-07). The heading's lines rise from a mask; the
+  // heavy top rule draws from the reading start; then row by row the hairline draws, the label steps in and the
+  // value follows line by line; the closing rule draws and the action and its note rise. Once, as the copy reaches
+  // 80% of the screen; rewinds when scrolled back above it.
+  const scene = $('[data-sheet-scene]');
+  if (scene) {
+    const rtl = document.documentElement.dir === 'rtl';
+    const heading = $('.ab-title', scene);
+    const sheet = $('[data-sheet]', scene);
+    const rows = $$('[data-sheet-row]', scene);
+    const dts = rows.map((r) => $('dt', r));
+    const dds = rows.map((r) => $('dd', r));
+    const tail = [$('.btn-row', scene), $('.ab-partners__note', scene)].filter(Boolean);
+    let headLines = null;
+    const ddLines = dds.map(() => null);
+    let tl = null;
+    const build = () => {
+      if (!headLines || ddLines.some((l) => !l)) return;
+      const p = tl ? tl.progress() : 0;
+      tl?.revert(); // undo the old one first, so the new tweens read the real (resting) values
+      tl = gsap.timeline({ paused: true })
+        .from(headLines, { yPercent: 110, duration: 1.05, ease: 'expo.out', stagger: 0.09 }, 0)
+        .fromTo(sheet, { '--rule-top': 0 }, { '--rule-top': 1, duration: 0.9, ease: 'power3.inOut' }, 0.3);
+      let t = 0.8;
+      rows.forEach((row, i) => {
+        if (i) { tl.fromTo(row, { '--rule': 0 }, { '--rule': 1, duration: 0.7, ease: 'power3.inOut' }, t - 0.15); t += 0.2; }
+        tl.from(dts[i], { opacity: 0, x: rtl ? 14 : -14, duration: 0.6, ease: 'power3.out' }, t)
+          .from(ddLines[i], { opacity: 0, y: 14, duration: 0.7, ease: 'power3.out', stagger: 0.08 }, t + 0.12);
+        t += 0.4 + 0.08 * ddLines[i].length;
+      });
+      tl.fromTo(sheet, { '--rule-end': 0 }, { '--rule-end': 1, duration: 0.9, ease: 'power3.inOut' }, t - 0.25)
+        .from(tail, { opacity: 0, y: 22, duration: 0.9, ease: 'expo.out', stagger: 0.1 }, t + 0.15);
+      tl.progress(p);
+    };
+    const splits = [
+      SplitText.create(heading, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (self) => { headLines = self.lines; build(); } }),
+      ...dds.map((dd, i) => SplitText.create(dd, { type: 'lines', autoSplit: true, onSplit: (self) => { ddLines[i] = self.lines; build(); } })),
+    ];
+    const st = ScrollTrigger.create({
+      trigger: scene, start: 'top 80%', end: 'bottom top',
+      onEnter: () => tl?.restart(), onEnterBack: () => { if (tl && tl.progress() === 0) tl.restart(); }, onLeaveBack: () => tl?.pause(0),
+    });
+    made.push([{ kill() { tl?.kill(); splits.forEach((s) => s.revert()); } }, st, [...dts, ...tail], () => {
+      [sheet, ...rows].forEach((el) => { el.style.removeProperty('--rule-top'); el.style.removeProperty('--rule-end'); el.style.removeProperty('--rule'); });
+    }]);
+  }
 
   // The offices: the two offices rise one after the other.
   const ends = $$('[data-route-end]');
