@@ -1331,3 +1331,16 @@ Both builds and both copy checks pass.
     - Widths: 2560 (continuous scroll; 0 px gap at the corner), 2000 (mid and end states), Arabic RTL 2000, 1920 reduced motion, 1440, 820 and 390.
     - No overflow and no console errors.
     - Both builds and both copy checks pass.
+- **2026-12-07 (client: "remove the straight green lines here; instead let the top green line come in from the left and carry on across the section to the right, as a wave").**
+  - **The thread.** The straight shelf line is gone. The green line that runs along the products wave leaves the screen at the left edge. It comes back in at the same edge, lower down, eases down to the first bottle and runs on across the section to the far edge as a wave.
+  - **Bottles.** Each bottle sits in a trough, with the line passing behind it. The wave swells gently between bottles (about 40 px at most). Past the last bottle it swells larger and its waves lengthen as it runs out of the far edge.
+  - **Measurement.** The path is built from the live layout, so the troughs stay under the bottles at every width.
+  - **Entry side.** It always enters where the wave's green line leaves the screen: the left on desktop and the right in RTL. Phones use the mirrored wave, so there it is the right (the left in RTL).
+  - **Motion.** The thread draws in as a continuation: it starts when the section's top reaches 20%, the moment the wave's green line reaches the edge, and finishes as the shelf reaches the top quarter. Each bottle rises out of the line as the head reaches it, and sinks back if the head goes back past it. Before, the bottles rose on a timer.
+  - **Reduced motion.** The finished state is drawn once.
+  - **No JavaScript.** The thread keeps a static version of the 1440 layout.
+  - **Fix: lines cut short on wide screens.** In this stretched drawing, lines with a non-scaling stroke measure their dashes in screen pixels. A dash sized in the drawing's own units therefore fell short on screens wider than 1440. That is why the straight line showed in pieces, and the two faint crest lines stopped short too. The thread and both crest lines now size their dashes from their real on-screen length, so they draw in full at every width.
+  - **Checked.**
+    - Widths: 2000 (mid and end), 1440, 820, 390 (mid and end), Arabic RTL 2000 (mid and end), 1920 reduced motion, and 1440 without JavaScript.
+    - No overflow and no console errors.
+    - Both builds and both copy checks pass.

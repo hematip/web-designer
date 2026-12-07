@@ -121,13 +121,12 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
         <defs>
           <linearGradient id="kw-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
           <linearGradient id="kw-leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55B947" stop-opacity=".2" /><stop offset=".7" stop-color="#55B947" stop-opacity="0" /></linearGradient>
-          <linearGradient id="kw-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0"><stop offset="0" stop-color="#55B947" stop-opacity="0" /><stop offset=".12" stop-color="#55B947" /><stop offset=".88" stop-color="#55B947" /><stop offset="1" stop-color="#55B947" stop-opacity="0" /></linearGradient>
         </defs>
         <path class="shelf__hill" d="M 0 150 C 160 30, 360 0, 560 44 S 960 150, 1180 54 S 1380 24, 1440 50 V 320 H 0 Z" fill="url(#kw-sky)" data-shelf-hill />
-        <path class="shelf__crest" d="M 0 150 C 160 30, 360 0, 560 44 S 960 150, 1180 54 S 1380 24, 1440 50" pathLength="1" data-shelf-line />
+        <path class="shelf__crest" d="M 0 150 C 160 30, 360 0, 560 44 S 960 150, 1180 54 S 1380 24, 1440 50" data-shelf-line />
         <path class="shelf__hill" d="M 0 210 C 260 120, 520 130, 760 182 S 1200 250, 1440 150 V 320 H 0 Z" fill="url(#kw-leaf)" data-shelf-hill />
-        <path class="shelf__crest shelf__crest--leaf" d="M 0 210 C 260 120, 520 130, 760 182 S 1200 250, 1440 150" pathLength="1" data-shelf-line />
-        <path class="shelf__line" d="M 0 80 H 1440" pathLength="1" data-shelf-line />
+        <path class="shelf__crest shelf__crest--leaf" d="M 0 210 C 260 120, 520 130, 760 182 S 1200 250, 1440 150" data-shelf-line />
+        <path class="shelf__thread" d="M-2 -70C2 -69.8 14 -69.6 22 -68.6C30 -67.6 38 -66 46 -64.1C54 -62.2 62 -59.7 70 -57C78 -54.2 86 -51 94 -47.6C102 -44.2 110 -40.4 118 -36.5C126 -32.5 134 -28.3 142 -23.9C150 -19.6 158 -15.1 166 -10.5C174 -6 182 -1.3 190 3.4C198 8 206 12.7 214 17.3C222 21.9 230 26.5 238 30.9C246 35.3 254 39.6 262 43.6C270 47.7 278 51.6 286 55.1C294 58.7 302 62 310 65C318 67.9 326 70.5 334 72.7C342 74.8 350 76.6 358 77.8C366 79 374 79.8 382 80C390 80.1 398 79.6 406 78.5C414 77.5 422 75.6 430 73.4C438 71.3 446 68.4 454 65.6C462 62.8 470 59.6 478 56.7C486 53.8 494 50.8 502 48.4C510 46.1 518 43.9 526 42.5C534 41.1 542 40.2 550 40C558 39.9 566 40.4 574 41.6C582 42.7 590 44.6 598 46.8C606 49 614 51.9 622 54.7C630 57.5 638 60.7 646 63.6C654 66.5 662 69.5 670 71.8C678 74.2 686 76.3 694 77.7C702 79 710 79.9 718 80C726 80.1 734 79.5 742 78.3C750 77.1 758 75.2 766 73C774 70.8 782 67.9 790 65C798 62.2 806 59 814 56.1C822 53.3 830 50.3 838 48C846 45.6 854 43.5 862 42.2C870 40.9 878 40.1 886 40C894 39.9 902 40.6 910 41.8C918 43 926 45 934 47.2C942 49.5 950 52.4 958 55.2C966 58.1 974 61.3 982 64.2C990 67 998 70 1006 72.3C1014 74.6 1022 76.7 1030 77.9C1038 79.2 1046 80 1054 80C1062 80 1070 79.3 1078 78.1C1086 76.8 1094 74.8 1102 72.5C1110 70.2 1118 67.3 1126 64.3C1134 61.3 1142 57.9 1150 54.7C1158 51.5 1166 48.2 1174 45.1C1182 42.1 1190 39.1 1198 36.6C1206 34 1214 31.7 1222 29.9C1230 28 1238 26.5 1246 25.5C1254 24.4 1262 23.8 1270 23.6C1278 23.4 1286 23.7 1294 24.3C1302 24.9 1310 26 1318 27.4C1326 28.7 1334 30.5 1342 32.4C1350 34.4 1358 36.7 1366 39.1C1374 41.5 1382 44.1 1390 46.8C1398 49.4 1406 52.1 1414 54.7C1422 57.3 1433 60.8 1438 62.3C1443 63.7 1441 63.3 1442 63.5" data-shelf-thread />
       </svg>
       <div class="wrap">
         <ul class="shelf__row" role="list">
@@ -333,10 +332,12 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
      at --base from the top of the shelf; the wave is drawn 320px tall with its line 80px down, so it starts 80px above. */
   .shelf { --pack-h: clamp(9.5rem, 6rem + 11vw, 17.5rem); --lift: 1.25rem; --base: calc(var(--lift) + var(--pack-h)); position: relative; isolation: isolate; min-height: calc(var(--base) + 240px); }
   .shelf__wave { position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: 320px; overflow: visible; }
-  .shelf__crest, .shelf__line { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--draw, 1)); }
+  /* Scripted, the crest lines and the thread draw in with dashes sized on screen; without script they are simply there. */
+  .shelf__crest { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
   .shelf__crest { stroke: rgba(255, 255, 255, 0.38); stroke-width: 1.5; }
   .shelf__crest--leaf { stroke: rgba(85, 185, 71, 0.55); stroke-width: 1.5; }
-  .shelf__line { stroke: url(#kw-line); stroke-width: 2.5; }
+  /* The thread: the green line of the products wave, come back in and running across the shelf. */
+  .shelf__thread { fill: none; stroke: var(--k-green); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
   .shelf__row { list-style: none; margin: 0 auto; padding: 0; max-width: 60rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.5rem, 3vw, 3rem); }
   .shelf__link { display: grid; justify-items: center; gap: clamp(1rem, 0.7rem + 1.2vw, 1.75rem); color: #fff; text-decoration: none; }
   /* The well ends exactly on the shelf line, so a bottle rising in emerges from the line. */

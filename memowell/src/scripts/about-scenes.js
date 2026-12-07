@@ -216,17 +216,90 @@ function companyLink(company, path, steps, crest) {
   return { render, reset, fam };
 }
 
+// The family's thread: the green line that ran along the products wave leaves the screen at one side and comes back in
+// at the same side, lower down, running across the section as a wave to the other side. Each bottle sits in a trough
+// (the line passes behind it) and the wave swells between them and on beyond the last one. It enters on the side where
+// the wave's green ends: the left on desktop (the right in RTL); phones use the mirrored wave, so there it is the right
+// (the left in RTL). Built in screen pixels from the live layout, written in the shelf drawing's 1440x320 units.
+// layout() returns, for each bottle, the share of the thread drawn when the head reaches it.
+function shelfThread(shelf) {
+  const svg = shelf.querySelector('.shelf__wave');
+  const thread = svg?.querySelector('[data-shelf-thread]');
+  const packs = [...shelf.querySelectorAll('[data-shelf-pack]')];
+  if (!thread || !packs.length) return null;
+  const orig = thread.getAttribute('d');
+  let len = 0;
+  const layout = () => {
+    const rtl = document.documentElement.dir === 'rtl';
+    const phone = window.matchMedia('(max-width: 47.99rem)').matches;
+    const fromLeft = rtl === phone;
+    const r = svg.getBoundingClientRect();
+    const W = r.width, Hs = r.height;
+    if (!W || !Hs) return packs.map(() => 1);
+    const base = (80 * Hs) / 320;
+    const s = (x) => (fromLeft ? x - r.left : r.right - x);
+    const box = packs.map((el) => { const q = el.getBoundingClientRect(); return [Math.min(s(q.left), s(q.right)), Math.max(s(q.left), s(q.right))]; });
+    const cs = box.map(([m, z]) => (m + z) / 2).sort((m, n) => m - n);
+    const c0 = cs[0], cN = cs[cs.length - 1];
+    const P = cs.length > 1 ? (cN - c0) / (cs.length - 1) : 320;
+    const A = Math.min(20, 0.06 * P);
+    const E = Math.min(150, 0.4 * c0);
+    const step = 4;
+    const xs = [], ys = [];
+    let phi = 0;
+    for (let sx = -2; ; sx += step) {
+      const x = Math.min(sx, W + 2);
+      // phase: one wave per bottle spacing up to the last bottle, then lengthening as it runs out
+      if (x <= cN) phi = (2 * Math.PI * (x - c0)) / P;
+      else phi += (2 * Math.PI * step) / (P * (1 + 0.8 * smooth((x - cN) / P)));
+      // no swell before the first bottle: there the line only eases down from where it came in
+      const amp = x < c0 ? 0 : A * (1 + 0.6 * smooth((x - cN) / P));
+      xs.push(x);
+      ys.push(base - amp * (1 - Math.cos(phi)) - E * smooth((c0 - x) / c0));
+      if (x >= W + 2) break;
+    }
+    const u = (x, y) => `${(((fromLeft ? x : W - x) * 1440) / W).toFixed(1)} ${((y * 320) / Hs).toFixed(2)}`;
+    let d = '';
+    const cum = [0];
+    xs.forEach((x, i) => { d += `${i ? 'L' : 'M'}${u(x, ys[i])}`; if (i) cum.push(cum[i - 1] + Math.hypot(x - xs[i - 1], ys[i] - ys[i - 1])); });
+    thread.setAttribute('d', d);
+    len = cum[cum.length - 1];
+    thread.style.strokeDasharray = `${len.toFixed(1)} ${(len + 10).toFixed(1)}`;
+    // the head reaches a bottle at its near side
+    return box.map(([m]) => { const k = xs.findIndex((x) => x >= m); return k < 0 ? 1 : cum[k] / len; });
+  };
+  const render = (t) => { thread.style.strokeDashoffset = ((len + 2) * (1 - t)).toFixed(1); };
+  const reset = () => { thread.setAttribute('d', orig); thread.style.removeProperty('stroke-dasharray'); thread.style.removeProperty('stroke-dashoffset'); };
+  return { layout, render, reset };
+}
+
+// A path drawn with a non-scaling stroke in a stretched drawing measures its dashes in screen pixels, so a dash sized
+// in the path's own units falls short on wide screens. Its length on screen, to size the dash.
+function screenLen(path, n = 240) {
+  const svg = path.ownerSVGElement;
+  const r = svg.getBoundingClientRect();
+  const vb = svg.viewBox.baseVal;
+  const sx = r.width / vb.width, sy = r.height / vb.height;
+  const L = path.getTotalLength();
+  let out = 0, q = path.getPointAtLength(0);
+  for (let i = 1; i <= n; i++) { const pt = path.getPointAtLength((L * i) / n); out += Math.hypot((pt.x - q.x) * sx, (pt.y - q.y) * sy); q = pt; }
+  return out;
+}
+
 // Reduced motion: the finished state, drawn once and kept on resize.
 mm.add('(prefers-reduced-motion: reduce)', () => {
   const company = $('[data-company]');
   const crest = document.querySelector('[data-co-crest]');
   if (!company || !crest) return undefined;
   const link = companyLink(company, $('[data-co-path]', company), $$('[data-co-step]', company), crest);
-  const draw = () => link.render(1);
+  const shelf = $('[data-shelf]');
+  const thread = shelf ? shelfThread(shelf) : null;
+  const draw = () => { link.render(1); thread?.layout(); thread?.render(1); };
   draw();
   document.fonts?.ready.then(draw);
   window.addEventListener('resize', draw);
-  return () => { window.removeEventListener('resize', draw); link.reset(); };
+  window.addEventListener('load', draw);
+  return () => { window.removeEventListener('resize', draw); window.removeEventListener('load', draw); link.reset(); thread?.reset(); };
 });
 
 // ---- Motion ----
@@ -285,22 +358,47 @@ mm.add(MQ.motion, () => {
     made.push([{ kill() {} }, st, steps, () => { stepsEnd.kill(); path?.style.removeProperty('--p'); link?.reset(); }]);
   }
 
-  // The shelf: the wave's lines draw and its hills fade up with the scroll; then the bottles rise one by one out of the
-  // shelf line (each well ends on the line and hides what is below it) and their names follow.
+  // The shelf: the wave's lines draw and its hills fade up with the scroll; the bottles rise out of the thread (each
+  // well ends on the line and hides what is below it) and their names follow.
   const shelf = $('[data-shelf]');
   if (shelf) {
     const svg = $('.shelf__wave', shelf);
     const hills = $$('[data-shelf-hill]', shelf);
     const packs = $$('[data-shelf-pack]', shelf);
     const labels = $$('[data-shelf-label]', shelf);
-    const setDraw = (p) => svg?.style.setProperty('--draw', p.toFixed(4));
+    // the wave's two crest lines draw with the hills, their dashes sized on screen
+    const crests = svg ? $$('.shelf__crest', svg) : [];
+    let lens = crests.map(() => 0);
+    const measure = () => { lens = crests.map((el) => screenLen(el)); crests.forEach((el, i) => { el.style.strokeDasharray = `${lens[i].toFixed(1)} ${(lens[i] + 10).toFixed(1)}`; }); };
+    const setDraw = (p) => crests.forEach((el, i) => { el.style.strokeDashoffset = ((lens[i] + 2) * (1 - p)).toFixed(1); });
+    measure();
     setDraw(0);
-    const ht = gsap.fromTo(hills, { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: shelf, start: 'top 95%', end: 'top 45%', scrub: 0.6, onUpdate: (self) => setDraw(self.progress), onRefresh: (self) => setDraw(self.progress) } });
-    made.push([ht, ht.scrollTrigger, hills, () => svg?.style.removeProperty('--draw')]);
-    const tl = gsap.timeline({ paused: true })
-      .fromTo(packs, { yPercent: 104 }, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.14 })
-      .fromTo(labels, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.14 }, 0.35);
-    made.push([tl, replay(tl, shelf, 'top 62%'), [...packs, ...labels]]);
+    const ht = gsap.fromTo(hills, { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: shelf, start: 'top 95%', end: 'top 45%', scrub: 0.6, onUpdate: (self) => setDraw(self.progress), onRefresh: (self) => { measure(); setDraw(self.progress); } } });
+    made.push([ht, ht.scrollTrigger, hills, () => crests.forEach((el) => { el.style.removeProperty('stroke-dasharray'); el.style.removeProperty('stroke-dashoffset'); })]);
+    // The thread carries on from the products wave's green line (which ends as the section's top reaches 20%) and
+    // draws across the shelf; each bottle rises out of the line as the head reaches it, and sinks back if the head
+    // goes back past it.
+    const thread = shelfThread(shelf);
+    const rises = packs.map((pack, i) => gsap.timeline({ paused: true })
+      .fromTo(pack, { yPercent: 104 }, { yPercent: 0, duration: 1.2, ease: 'expo.out' })
+      .fromTo(labels[i], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.35));
+    const up = rises.map(() => false);
+    let at = packs.map(() => 0);
+    const apply = (t) => {
+      thread?.render(t);
+      rises.forEach((tl, i) => {
+        const want = thread ? t >= at[i] : t > 0;
+        if (want !== up[i]) { up[i] = want; if (want) tl.play(); else tl.reverse(); }
+      });
+    };
+    const st = ScrollTrigger.create({
+      trigger: shelf.closest('section'), start: 'top 20%', endTrigger: shelf, end: 'top 25%', scrub: 0.6,
+      onRefresh: (self) => { if (thread) at = thread.layout(); apply(self.progress); },
+      onUpdate: (self) => apply(self.progress),
+    });
+    if (thread) at = thread.layout();
+    apply(st.progress);
+    made.push([{ kill() { rises.forEach((tl) => tl.kill()); } }, st, [...packs, ...labels], () => thread?.reset()]);
   }
 
   // The label shape across the partners / contact border drifts slowly with the scroll (rises and turns a little).
