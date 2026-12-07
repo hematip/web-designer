@@ -1,7 +1,10 @@
-# Builds the Memowell preview (all locales, drafts marked Pending, noindex) and deploys it to the
-# existing Vercel project "memowell-preview-site", so every push updates the same preview URL.
-# Needs one repository secret: VERCEL_TOKEN (a Vercel access token scoped to the Bextudio team).
-# Without it the deploy job is skipped, not failed.
+# Builds the Memowell preview (all locales, drafts marked Pending, noindex) and deploys it to Vercel, so every push
+# updates the same preview URL.
+# Needs one repository secret: VERCEL_TOKEN (a Vercel access token). The deploy goes to the account the token belongs
+# to (its default team): the project named below is found there, or created on the first run. Moving the preview to
+# another Vercel account therefore only means replacing the token. (2026-12-07: moved off the Bextudio team, whose
+# account is overdue; the old project memowell-preview-site stays there, no longer updated.)
+# Without the secret the deploy job is skipped, not failed.
 name: Memowell preview → Vercel
 
 on:
@@ -33,8 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
-      VERCEL_ORG_ID: team_5YAFKBqybGYoiM6NftjGJAL3
-      VERCEL_PROJECT_ID: prj_tOehHzjcjAiCfSCm4lOc6V8ei1KC
+      PROJECT_NAME: memowell-preview
     defaults:
       run:
         working-directory: memowell
@@ -48,10 +50,29 @@ jobs:
       - run: npm ci
       - run: npm run build:preview
       - run: npm run check:preview
-      - name: Deploy to Vercel (production of memowell-preview-site)
+      - name: Find or create the Vercel project in the token's account
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          api() { curl -sS -H "Authorization: Bearer $VERCEL_TOKEN" -H 'Content-Type: application/json' "$@"; }
+          team=$(api https://api.vercel.com/v2/user | jq -r '.user.defaultTeamId // empty')
+          q=${team:+?teamId=$team}
+          id=$(api "https://api.vercel.com/v9/projects/$PROJECT_NAME$q" | jq -r '.id // empty')
+          if [ -z "$id" ]; then
+            id=$(api -X POST "https://api.vercel.com/v11/projects$q" -d "{\"name\":\"$PROJECT_NAME\",\"framework\":null}" | jq -r '.id // empty')
+            echo "Created Vercel project $PROJECT_NAME"
+          fi
+          [ -n "$id" ] || { echo "::error::Could not find or create the Vercel project (check the token)"; exit 1; }
+          org=${team:-$(api https://api.vercel.com/v2/user | jq -r '.user.id')}
+          echo "VERCEL_ORG_ID=$org" >> "$GITHUB_ENV"
+          echo "VERCEL_PROJECT_ID=$id" >> "$GITHUB_ENV"
+      - name: Deploy to Vercel (production of the preview project)
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           url=$(npx --yes vercel@59.26.0 deploy dist-preview --prod --yes --token "$VERCEL_TOKEN")
           echo "Deployed: $url"
-          echo "### Deployed $url" >> "$GITHUB_STEP_SUMMARY"
+          q=${VERCEL_ORG_ID:+?teamId=$VERCEL_ORG_ID}; case "$VERCEL_ORG_ID" in team_*) ;; *) q= ;; esac
+          site=$(curl -sS -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID/domains$q" | jq -r '.domains[0].name // empty')
+          echo "Preview site: https://$site"
+          echo "### Preview site https://$site (deployment $url)" >> "$GITHUB_STEP_SUMMARY"
