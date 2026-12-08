@@ -144,14 +144,14 @@ const pw = mechanism?.pathway ?? null;
     <section class="dx-sec" id="composition" aria-labelledby="comp-title" data-dx>
       <div class="wrap dx-sec__grid">
         <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{composition.eyebrow}</p></aside>
-        <div class="dx-main dx-split">
+        <div class="dx-main dx-split" data-cs>
           <div class="dx-split__lead">
-            <h2 id="comp-title" class="dx-title">{composition.heading}</h2>
-            {composition.rail?.length > 0 && <ul class="dx-rail__notes" role="list" aria-hidden="true" data-dx-key>{composition.rail.map((n: string) => <li>{n}</li>)}</ul>}
+            <h2 id="comp-title" class="dx-title" data-own>{composition.heading}</h2>
+            {composition.rail?.length > 0 && <ul class="dx-rail__notes" role="list" aria-hidden="true" data-cs-notes>{composition.rail.map((n: string) => <li>{n}</li>)}</ul>}
           </div>
           <div class="dx-split__body">
-          <dl class="dx-sheet">
-            {rows.map((r: any) => (<div class="dx-sheet__row" data-dx-row><dt><span set:html={mdInline(r.label)} />{r.colon && <span class="dx-sheet__colon">:</span>}</dt><dd set:html={mdInline(r.value)} /></div>))}
+          <dl class="dx-sheet" data-cs-sheet>
+            {rows.map((r: any) => (<div class="dx-sheet__row" data-cs-row><dt><span set:html={mdInline(r.label)} />{r.colon && <span class="dx-sheet__colon">:</span>}</dt><dd set:html={mdInline(r.value)} /></div>))}
           </dl>
           {sheetNote && <p class="dx-sheet__note" set:html={mdInline(sheetNote)} />}
           </div>
@@ -287,7 +287,7 @@ const pw = mechanism?.pathway ?? null;
   .dx-rail__label { margin: 0; font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan-ink); }
   :global([dir='rtl']) .dx-rail__label { letter-spacing: 0; text-transform: none; }
   .dx-rail__notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
-  .dx-rail__notes li { padding-inline-start: 0.8rem; border-inline-start: 2px solid var(--cyan); font: 600 0.9375rem/1.35 var(--font-body); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dx-rail__notes li { position: relative; padding-inline-start: 0.8rem; font: 600 0.9375rem/1.35 var(--font-body); color: var(--ink); font-variant-numeric: tabular-nums; }
   /* minmax(0, 1fr): a wide child (the chart's table) scrolls in its own box instead of widening the column. */
   .dx-main { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); min-width: 0; }
   .dx-title { margin: 0; max-width: 24ch; font: 700 clamp(1.75rem, 1.2rem + 1.9vw, 3rem)/1.08 var(--font-display); letter-spacing: -0.028em; color: var(--ink); text-wrap: balance; }
@@ -348,9 +348,16 @@ const pw = mechanism?.pathway ?? null;
   .rs-band__text :global(p) { margin: 0; font: 500 clamp(1.375rem, 1.1rem + 1.1vw, 2.125rem)/1.35 var(--font-display); letter-spacing: -0.014em; text-wrap: pretty; }
 
   /* ---- Composition: a product-information sheet ---- */
-  .dx-sheet { margin: 0; display: grid; border-block: 2px solid var(--ink); }
-  .dx-sheet__row { display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); gap: var(--s-3); padding-block: 1rem; border-block-start: 1px solid var(--line); }
-  .dx-sheet__row:first-child { border-block-start: 0; }
+  /* The sheet's rules and the notes' bars are drawn lines, so the Composition scene can draw them in (client
+     2026-12-08): --rule-top / --rule-end (sheet), --rule (row hairlines), --bar (notes); all 1 when static. */
+  .dx-rail__notes li::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 2px; background: var(--cyan); transform-origin: 50% 0; scale: 1 var(--bar, 1); }
+  .dx-sheet { position: relative; margin: 0; display: grid; padding-block: 2px; }
+  .dx-sheet::before, .dx-sheet::after { content: ''; position: absolute; inset-inline: 0; height: 2px; background: var(--ink); transform-origin: 0 50%; }
+  .dx-sheet::before { top: 0; scale: var(--rule-top, 1) 1; }
+  .dx-sheet::after { bottom: 0; scale: var(--rule-end, 1) 1; }
+  .dx-sheet__row { position: relative; display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); gap: var(--s-3); padding-block: 1rem; }
+  .dx-sheet__row + .dx-sheet__row::before { content: ''; position: absolute; top: 0; inset-inline: 0; height: 1px; background: var(--line); transform-origin: 0 50%; scale: var(--rule, 1) 1; }
+  :global([dir='rtl']) .dx-sheet::before, :global([dir='rtl']) .dx-sheet::after, :global([dir='rtl']) .dx-sheet__row + .dx-sheet__row::before { transform-origin: 100% 50%; }
   .dx-sheet dt { font: 700 0.8125rem/1.5 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
   :global([dir='rtl']) .dx-sheet dt { letter-spacing: 0; text-transform: none; }
   /* The approved text keeps its colon ("Active: …"), hidden in the sheet layout. */

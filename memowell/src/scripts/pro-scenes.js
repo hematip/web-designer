@@ -6,7 +6,7 @@
 // - Monitoring: the timeline fills and its stops light; the CBC markers move up or down in turn.
 // Entrances replay when a section is entered again; scrubbed parts follow the scroll both ways. Reduced motion and
 // no-JS: the resolved dossier (pathway blocked, markers in place).
-import { gsap, ScrollTrigger, mm, MQ } from './motion.js';
+import { gsap, ScrollTrigger, SplitText, mm, MQ } from './motion.js';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -22,7 +22,7 @@ mm.add(MQ.motion, () => {
   // Sections: the rule draws, then rail, title and key line rise; table and sheet rows step in.
   $$('[data-dx]').forEach((sec) => {
     const grid = $('.dx-sec__grid', sec);
-    const parts = [$('.dx-rail', sec), $('.dx-title', sec), $('[data-dx-key]', sec)].filter(Boolean);
+    const parts = [$('.dx-rail', sec), $('.dx-title:not([data-own])', sec), $('[data-dx-key]', sec)].filter(Boolean);
     const rows = $$('[data-dx-row]', sec);
     const tl = gsap.timeline({ paused: true });
     if (grid) tl.fromTo(grid, { '--rule': 0 }, { '--rule': 1, duration: 1.1, ease: 'expo.inOut' }, 0);
@@ -74,6 +74,70 @@ mm.add(MQ.motion, () => {
     tl.from(band, { opacity: 0, y: 32, duration: 0.8, ease: 'expo.out' }, 0)
       .from(text, { opacity: 0, x: document.documentElement.dir === 'rtl' ? -24 : 24, duration: 0.8, ease: 'power3.out' }, 0.25);
     made.push([tl, replay(tl, band, 'top 85%'), [band, text]]);
+  }
+
+  // Composition: the sheet writes itself (client 2026-12-08, same grammar as About's partners sheet). The title's lines
+  // rise from a mask; each note's cyan bar grows down, its text steps in and its number counts up (333, 40, 90); the
+  // sheet's top rule draws from the reading start, then row by row the hairline draws, the label steps in and the
+  // value follows line by line; the closing rule draws and the note under the sheet rises. Once, as it reaches 80% of
+  // the screen; rewinds when scrolled back above it.
+  const cs = $('[data-cs]');
+  if (cs) {
+    const rtl = document.documentElement.dir === 'rtl';
+    const title = $('.dx-title', cs);
+    const notes = $$('[data-cs-notes] li', cs);
+    const sheet = $('[data-cs-sheet]', cs);
+    const rows = $$('[data-cs-row]', cs);
+    const dts = rows.map((r) => $('dt', r));
+    const dds = rows.map((r) => $('dd', r));
+    const tail = [$('.dx-sheet__note', cs)].filter(Boolean);
+    // The notes' leading numbers, counted up in their own text node (restored on cleanup).
+    const counts = notes.map((li) => {
+      const node = li.firstChild;
+      const m = node && node.nodeType === 3 ? node.textContent.match(/^(\d+)(.*)$/s) : null;
+      return m ? { node, orig: node.textContent, n: +m[1], rest: m[2] } : null;
+    });
+    let tLines = null;
+    const ddLines = dds.map(() => null);
+    let tl = null;
+    const build = () => {
+      if (!tLines || ddLines.some((l) => !l)) return;
+      const p = tl ? tl.progress() : 0;
+      tl?.revert();
+      tl = gsap.timeline({ paused: true }).from(tLines, { yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.09 }, 0);
+      notes.forEach((li, i) => {
+        const at = 0.35 + i * 0.18;
+        tl.fromTo(li, { '--bar': 0 }, { '--bar': 1, duration: 0.45, ease: 'power3.out' }, at)
+          .from(li, { opacity: 0, x: rtl ? 10 : -10, duration: 0.5, ease: 'power3.out' }, at + 0.12);
+        const c = counts[i];
+        if (c) {
+          const o = { v: 0 };
+          tl.fromTo(o, { v: 0 }, { v: c.n, duration: 0.9, ease: 'power2.out', onUpdate: () => { c.node.textContent = Math.round(o.v) + c.rest; } }, at + 0.12);
+        }
+      });
+      tl.fromTo(sheet, { '--rule-top': 0 }, { '--rule-top': 1, duration: 0.9, ease: 'power3.inOut' }, 0.3);
+      let t = 0.8;
+      rows.forEach((row, i) => {
+        if (i) { tl.fromTo(row, { '--rule': 0 }, { '--rule': 1, duration: 0.7, ease: 'power3.inOut' }, t - 0.15); t += 0.18; }
+        tl.from(dts[i], { opacity: 0, x: rtl ? 14 : -14, duration: 0.6, ease: 'power3.out' }, t)
+          .from(ddLines[i], { opacity: 0, y: 14, duration: 0.65, ease: 'power3.out', stagger: 0.07 }, t + 0.12);
+        t += 0.32 + 0.07 * ddLines[i].length;
+      });
+      tl.fromTo(sheet, { '--rule-end': 0 }, { '--rule-end': 1, duration: 0.9, ease: 'power3.inOut' }, t - 0.25);
+      if (tail.length) tl.from(tail, { opacity: 0, y: 18, duration: 0.8, ease: 'expo.out' }, t + 0.1);
+      tl.progress(p);
+    };
+    const splits = [
+      SplitText.create(title, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (self) => { tLines = self.lines; build(); } }),
+      ...dds.map((dd, i) => SplitText.create(dd, { type: 'lines', autoSplit: true, onSplit: (self) => { ddLines[i] = self.lines; build(); } })),
+    ];
+    const st = ScrollTrigger.create({
+      trigger: cs, start: 'top 80%', end: 'bottom top',
+      onEnter: () => tl?.restart(), onEnterBack: () => { if (tl && tl.progress() === 0) tl.restart(); }, onLeaveBack: () => tl?.pause(0),
+    });
+    made.push([{ kill() { tl?.revert(); splits.forEach((s) => s.revert()); counts.forEach((c) => { if (c) c.node.textContent = c.orig; }); } }, st, [...notes, ...dts, ...tail], () => {
+      [sheet, ...rows, ...notes].forEach((el) => { for (const k of ['--rule-top', '--rule-end', '--rule', '--bar']) el.style.setProperty(k, ''); });
+    }]);
   }
 
   // Results: count the figures up.

@@ -1503,3 +1503,12 @@ Both builds and both copy checks pass.
   - **Motion.** Each row rises in as it arrives (chart side, then label and text); the band rises and its sentence follows a beat later; replays from below. Reduced motion and no-JS: static.
   - **Arabic chart.** The chart's SVG text is now always drawn left to right (`direction: ltr`). In RTL it read "10-" and "™K-Vie"; the panels still mirror.
   - **Checked.** 1440×900, 390×844, Arabic 1440 and reduced motion; no overflow or console errors; both builds and copy checks pass.
+
+- **2026-12-08 — Science "Composition": the sheet writes itself (client: «موشن اپییر بذار»; chose «Sheet that writes itself»).**
+  - **Grammar.** Same as About's partners sheet.
+  - **Left side.** The title's lines rise from a mask. Each note's cyan bar grows down, then its text steps in from the reading start and its leading number counts up (333, 40, 90).
+  - **Right side.** The sheet's top rule draws from the reading start. Then row by row the hairline draws, the label steps in and the value follows line by line. The closing rule draws and the note under the sheet rises.
+  - **Trigger.** Once, as the section reaches 80% of the screen; rewinds when scrolled back above it.
+  - **Static states.** The sheet's rules and the notes' bars are now drawable pseudo-element lines (`--rule-top`, `--rule-end`, `--rule`, `--bar`, all 1 when static), so no-JS and reduced motion show the finished sheet. The generic section entrance no longer moves this title or these rows.
+  - **Copy.** Unchanged; the counted numbers return to their exact text on cleanup.
+  - **Checked.** Frames at 1440×900, Arabic RTL 1440, 390×844, reduced motion; no overflow or console errors; both builds and copy checks pass.
