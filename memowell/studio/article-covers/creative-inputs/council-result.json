@@ -1,0 +1,10 @@
+{
+  "decision": {
+    "path": "/home/user/web-designer/memowell/studio/article-covers/creative/memowell-article-covers/article-covers/1/decision.json",
+    "sha256": "0bd2eade83c8ac900601b50b3cef93668ca0975daf7e3309040667432db8dee7",
+    "replayed": false
+  },
+  "direction": "/home/user/web-designer/memowell/studio/article-covers/creative/memowell-article-covers/article-covers/1/council/memowell-article-covers/article-covers/1/direction.json",
+  "direction_sha256": "722af24c53a05e349be2d241ab79561ff59c41e193d457574182c98c420b47fa",
+  "next": "dispatch"
+}

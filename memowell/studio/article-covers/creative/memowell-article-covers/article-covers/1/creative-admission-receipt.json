@@ -1,0 +1,22 @@
+{
+  "schema": "creative-request-admission-1",
+  "status": "ready",
+  "mode": "new_direction",
+  "request_sha256": "ff98d7f1b2ccc7147aefbe25a497d6c8e938ea242a43ecbd8dd3f9c21d9c9c1b",
+  "intake_sha256": "608246dde26eb5ddf1fd30fcfd654b5d25f2391b9798ee564ee6d01d69100aad",
+  "brand_binding": {
+    "brand": "Kondor Pharma",
+    "knowledge_version": "2026.11.22",
+    "binding_sha256": "27929ba1a724e756d46c0a696c270caf806d570148330ec2c06c94f551d162ec"
+  },
+  "destinations": [
+    "website"
+  ],
+  "dispatches": {
+    "website": {
+      "path": "/home/user/web-designer/memowell/studio/article-covers/creative/memowell-article-covers/article-covers/1/dispatch/website.json",
+      "sha256": "89a7fe9926f980354ff56985969e1a365b534c3379912b800aae73d4d09ae272"
+    }
+  },
+  "production_authorized": false
+}

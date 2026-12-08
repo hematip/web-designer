@@ -1,0 +1,371 @@
+{
+  "schema": "creative-first-dispatch-1",
+  "capability": "website",
+  "project_id": "memowell-article-covers",
+  "request_id": "article-covers",
+  "revision": 1,
+  "brand_binding": {
+    "brand": "Kondor Pharma",
+    "knowledge_version": "2026.11.22",
+    "binding_sha256": "27929ba1a724e756d46c0a696c270caf806d570148330ec2c06c94f551d162ec"
+  },
+  "brief_sha256": "fb8fcc8c3280a4d25df6176255d629fc6a25e1a4e5747b2b3c83e6c7cf1ecf96",
+  "decision_sha256": "0bd2eade83c8ac900601b50b3cef93668ca0975daf7e3309040667432db8dee7",
+  "direction_sha256": "722af24c53a05e349be2d241ab79561ff59c41e193d457574182c98c420b47fa",
+  "direction_path": "council/memowell-article-covers/article-covers/1/direction.json",
+  "strategy": {
+    "objective": "Give each of the eight Memory health articles one cover photograph that makes its subject recognisable in the list and on the article page, in the site's calm and honest manner, so a worried reader picks the right article and trusts what follows.",
+    "audience_decision": "Picture the midlife adult who has noticed a change in themselves or in a parent, and the older parent who wants to stay independent; when people appear they are capable adults in their own kitchens, streets and gardens, never cases, symptoms or patients.",
+    "tension": "Readers want reassurance and a next step, yet a supplement brand's pictures are easily read as a promise; the covers have to feel warm and human without hinting that anything will be cured, restored or proven by the product.",
+    "desired_response": "The reader thinks 'this one is about my situation, and this site explains it straight', opens the article, and later feels ready to raise the subject with a doctor or pharmacist.",
+    "success_criteria": [
+      "A reader can match each cover to its article title without reading the caption.",
+      "The eight covers and the family-notebook photograph read as one family in the two-column list.",
+      "No cover implies a cure, recovery, before-and-after, brain, mechanism, product effect or diagnosis.",
+      "No face repeats across the series or with people already on the site, and no doctor appears.",
+      "Every cover keeps its subject and any face clear of the frosted band at the card and hero crops."
+    ],
+    "evidence": [
+      {
+        "skill": "creative-brief-lead",
+        "field": "DP06",
+        "decision": "Cast the midlife adult and the independent older parent as capable people in everyday settings, never as cases."
+      },
+      {
+        "skill": "creative-brief-lead",
+        "field": "DP57",
+        "decision": "Treat every picture as a claim: no cure, recovery, mechanism or product-effect cue anywhere in the series."
+      },
+      {
+        "skill": "creative-project-strategist",
+        "field": "TS",
+        "decision": "The cover serves discovery in the article list; its job is to make the right article findable and the next step feel calm."
+      },
+      {
+        "skill": "creative-director",
+        "field": "VS",
+        "decision": "Brand governance and exact assets rank above mood references, so product, logo, stripes and glow stay out of editorial photographs."
+      },
+      {
+        "skill": "creative-identity-reviewer",
+        "field": "DP67",
+        "decision": "Authority comes from accuracy and restraint rather than a white coat, so the series needs no doctor."
+      }
+    ],
+    "held_decisions": [
+      {
+        "field": "DP54",
+        "decision": "Check whether daily behaviour supports timing",
+        "gap_id": "G1",
+        "skill": "creative-project-strategist"
+      },
+      {
+        "field": "DP55",
+        "decision": "Check whether a habit supports the intended mechanism",
+        "gap_id": "G1",
+        "skill": "creative-project-strategist"
+      },
+      {
+        "field": "DP55",
+        "decision": "Review habit-led ideas",
+        "gap_id": "G1",
+        "skill": "creative-director"
+      },
+      {
+        "field": "DP69",
+        "decision": "Constrain the broad direction to the documented form language.",
+        "gap_id": "G1",
+        "skill": "creative-director"
+      },
+      {
+        "field": "DP54",
+        "decision": "Hold claims of everyday use without evidence",
+        "gap_id": "G1",
+        "skill": "identity-strategist"
+      },
+      {
+        "field": "DP55",
+        "decision": "Separate rituals from observed use",
+        "gap_id": "G1",
+        "skill": "identity-strategist"
+      },
+      {
+        "field": "DP75",
+        "decision": "Keep any new logo-system decision on hold pending an exact registered source",
+        "gap_id": "G1",
+        "skill": "identity-strategist"
+      },
+      {
+        "field": "DP75",
+        "decision": "Separate a mark proposal from a governed asset",
+        "gap_id": "G1",
+        "skill": "identity-visual-designer"
+      }
+    ],
+    "project_unknowns": [
+      "The eight article bodies are drafts awaiting scientific-officer approval; a cover may need revisiting if an article's scope changes.",
+      "Whether each cover needs a visible 'illustrative image' note, given the approved brief's rule that generated people must not be presented as patients, doctors or testimonials.",
+      "Cover description (alt text) wording for each article is new copy and needs agency approval under the site's verbatim-copy rule.",
+      "Current market fit is held: business stage, sales strategy, marketing strategy and competitor review are missing from the Brand Brain."
+    ]
+  },
+  "specialist_handoff": {
+    "schema": "creative-specialist-handoff-1",
+    "status": "proposed",
+    "project_id": "memowell-article-covers",
+    "request_id": "article-covers",
+    "revision": 1,
+    "brand_binding": {
+      "brand": "Kondor Pharma",
+      "knowledge_version": "2026.11.22",
+      "binding_sha256": "27929ba1a724e756d46c0a696c270caf806d570148330ec2c06c94f551d162ec"
+    },
+    "intake_sha256": "5a1a0bf55ead715fedb6f9c797a40aa2ecc8fd44883ae9b966859562cdc1f2fa",
+    "proposal_sha256": "ffabf6a44b38248daf61401355b1490334de0681e145ec39b60f8d5c9f91711e",
+    "capability": "website",
+    "objective": "The eight draft articles on Memowell's /memory-health page have no photograph, so the article list and each article page fall back to the category brand cover. Each article needs one cover photograph that tells a general reader, at a glance and without words in the image, what that article is about, in Memowell's calm and evidence-led manner, without implying a cure, a recovery, a product effect or a diagnosis. One master per article must survive two crops: the list card (592:280) under the site's frosted author/category band, and the article hero (12:7, 4:3 on phones).",
+    "expected_output": "Eight article cover photographs (wide master cropped to 592:280 card and 12:7 hero) for the Memowell Memory health articles",
+    "selected_route": {
+      "id": "people-and-things",
+      "title": "People for lived moments, real things for the science",
+      "inference": "Four articles start from something a person lives through and four explain a process, a test or a symptom; matching the subject to what each article does keeps people at the centre where the article is about them and keeps the science factual where a person would only be decoration or a label.",
+      "creative_decision": "Articles about a lived situation show people in ordinary, capable moments; articles that explain a process, a test or a symptom show the real objects involved; all eight share one daylight world of lived-in homes and plain workrooms, natural materials and colour that comes from the scene; mood warm, calm and straightforward. 1 Mild cognitive impairment (people): a woman in her early seventies adding an item to a handwritten list on her fridge door, shopping bag on her arm, getting on with her day. 2 Forgetting names (people): two neighbours meeting on a quiet residential pavement, a man in his mid-sixties mid-greeting with a warm, searching smile and a woman in her fifties laughing with him. 3 Inflammation (things): a plain, unbranded laboratory bench by a window with a rack of clear sample vials, a pipette and a closed notebook. 4 How memory is measured (things): a pencil, a wristwatch and a clipboard with an unreadable form on a pale clinic table, the everyday objects a memory test asks people to name. 5 Family history (people): a man in his mid-forties and his father in his early eighties walking in step along a tree-lined path. 6 Brain fog (things): a bedside table at dawn with a glass of water, folded reading glasses and a closed paperback beside the unmade edge of a bed, pointing to sleep, the commonest cause the article names. 7 Talking to a parent (people): a daughter in her mid-forties and her mother in her late seventies at a garden table over tea, turned toward each other, the daughter listening. 8 Boswellic acids (things): a small heap of pale frankincense resin tears on undyed linen beside a cut Boswellia twig with leaves, plant material only.",
+      "validation_question": "Seen as the two-column list beside the notebook photograph, do the people and object covers read as one guide, and can each be matched to its title?",
+      "tradeoff": "The grid mixes two registers, so it holds together only if light, materials and colour stay shared; four covers have no person in them, and the seven new faces still need careful, clearly distinct casting.",
+      "evidence_fields": [
+        {
+          "skill": "creative-brief-lead",
+          "field": "DP06"
+        },
+        {
+          "skill": "creative-brief-lead",
+          "field": "DP57"
+        },
+        {
+          "skill": "creative-project-strategist",
+          "field": "DP50"
+        },
+        {
+          "skill": "creative-director",
+          "field": "VS"
+        },
+        {
+          "skill": "creative-identity-reviewer",
+          "field": "DP67"
+        }
+      ]
+    },
+    "selected_evidence": [
+      {
+        "field": "DP06",
+        "decision": "Separate persona from observed audience needs",
+        "knowledge_version": "2026.11.22",
+        "status": "sourced",
+        "usage": "conceptual_direction",
+        "evidence": {
+          "path": "references/sources/rev03/audience.md",
+          "sha256": "1f07b1908e99e42ede3420c6cdb8bf7ee6d0db14687158627d370b7bd017a241",
+          "locator": "## Rev03 page 0010",
+          "start_line": 176,
+          "end_line": 226,
+          "span_sha256": "fd3ae65c5239b1bc4f9f0c3d622b0d83e2c1fb401e89c63d5b49fd28740e8c04",
+          "excerpt": "## Rev03 page 0010\n\nAudience Personas\nPersona 1 - The Proactive Capacity Preserver\nInner statement\n“I want to protect the abilities I will need later, before I am forced to react.”\nDimension\nStrategic definition\nProfile\nAge 42-65; educated; middle-to-upper income; health-\nconscious; often managing career and family health.\nCore job\nBuild a credible, sustainable routine that supports \ncognitive and physical capacity.\nPrimary pain\nOverchoice, contradictory claims and fear of taking \nineffective products.\nDecision logic\nResearch-led; compares ingredients, evidence, licensing \nand practitioner opinion.\nEmotional trigger\nFamily history, milestone birthday, visible decline in a peer \nor parent.\nTrust requirement\nTransparent formulation, quality system, licensed claims \nand expert material.\nLikely objection\n“I do not need this yet” or “There is not enough proof.”\nPrimary channels\nGoogle, LinkedIn, podcasts, pharmacy, practitioner, long-\nform education.\nBest message\nResponsible action today protects the choices available \ntomorrow.\nPersona 2 - The Independent Healthy Ager\nInner statement\n“I want to keep managing my own life and stay present for my family.”\nDimension\nStrategic definition\nPr",
+          "excerpt_truncated": true
+        },
+        "limitation": "Master audience personas from Rev03. Use the selected product profile for product work.",
+        "skill": "creative-brief-lead"
+      },
+      {
+        "field": "DP57",
+        "decision": "Carry the brand boundaries into intake",
+        "knowledge_version": "2026.11.22",
+        "status": "sourced",
+        "usage": "brand_rule",
+        "evidence": {
+          "path": "references/sources/rev03/brand-world.md",
+          "sha256": "48a696e9852e76d1c29590a1acf9878bb2078446e34a1bd36935e5269ce5e69b",
+          "locator": "## Rev03 page 0579",
+          "start_line": 1157,
+          "end_line": 1202,
+          "span_sha256": "865ce329c77a85943dab46f50cec36ef7cbb274f296f3c4c3194dda3eb130fe9",
+          "excerpt": "## Rev03 page 0579\n\n12 / BOUNDARIES\nNO CLAIM BEYOND THE EVIDENCE\nORGANIZATIONAL OPERATING SYSTEM\nFINAL AND LOCKED\nLOCKED DEFINITION\nDEFINITION\nKondor grants freedom to educate, adapt and create only inside explicit boundaries for scope, evidence transfer, \npublic claims, audience level, partner readiness, safe use and expansion.\nCORE THESIS\nCreative strength, scientific interest or commercial pressure can never compensate for missing evidence, permission, fit or \naccountability.\nSTRATEGIC PURPOSE\nConvert every Enemy into a testable stop rule with a clear consequence and escalation path.\nOPERATING INTERPRETATION\nBoundaries do not make the city timid. They make responsible confidence possible. A boundary breach triggers pause, relabel, review, referral or stop - not \nsilent compromise.\nOPERATING ARCHITECTURE\nELEMENT\nOPERATING MEANING\nNo universal bioregulation claim\nCurrent scope remains inflammation-focused until separately evidenced \nand approved.\nNo evidence transfer\nDo not move results across products, formulas, populations or outcomes \nwithout substantiation.\nNo unauthorized treatment language\nConsumer/retail communication cannot claim cure, treatment, \nprevention or recovery wi",
+          "excerpt_truncated": true
+        },
+        "limitation": "Strategic boundaries and claim ceiling; use the scoped claim gate for public communication.",
+        "skill": "creative-brief-lead"
+      },
+      {
+        "field": "DP50",
+        "decision": "Ground the brand lens",
+        "knowledge_version": "2026.11.22",
+        "status": "sourced",
+        "usage": "conceptual_direction",
+        "evidence": {
+          "path": "references/sources/rev03/brand-world.md",
+          "sha256": "48a696e9852e76d1c29590a1acf9878bb2078446e34a1bd36935e5269ce5e69b",
+          "locator": "## Rev03 page 0564",
+          "start_line": 644,
+          "end_line": 688,
+          "span_sha256": "c279e933f937d5c9fed62078edf1a025bbbb18c0366dc35cd78553c7c9bce4a1",
+          "excerpt": "## Rev03 page 0564\n\n05 / CULTURE\nREGULATE CULTURE\nCULTURAL AND SELECTION SYSTEM\nFINAL AND LOCKED - DESIGNED CULTURE\nLOCKED DEFINITION\nDEFINITION\nREGULATE Culture is the human and social operating code of Kondor City. It trains people to read before \nreacting, make evidence visible, guide rather than dominate, understand systems, listen to context, adapt \nresponsibly, translate clearly and evolve through learning.\nCORE THESIS\nBioregulation becomes credible only when it changes how people think, speak, decide, teach, hand off responsibility and learn \ntogether.\nSTRATEGIC PURPOSE\nTurn the scientific idea into a repeatable culture that can govern employees, educators, partners, pharmacy interactions and citizen experience.\nOPERATING INTERPRETATION\nThis is not a list of biological systems. It is a culture for people. Each letter is an observable social norm that later becomes a Daily Behavior, Habit, Boundary or \nRole.\nOPERATING ARCHITECTURE\nELEMENT\nOPERATING MEANING\nR - Read before reacting\nStart with the response, context and person before recommending a \nproduct or message.\nE - Evidence before assertion\nName the source, proof level and limitation before using certainty.\nG - Guide, do",
+          "excerpt_truncated": true
+        },
+        "limitation": "Designed brand culture; it does not prove community behaviour.",
+        "skill": "creative-project-strategist"
+      },
+      {
+        "field": "VS",
+        "decision": "Carry the visual identity constraints into the shared direction.",
+        "knowledge_version": "2026.11.22",
+        "status": "sourced",
+        "usage": "brand_rule",
+        "evidence": {
+          "path": "references/external-skills/kondor-brand-creative/references/visual-style-system.md",
+          "sha256": "6c4b7f0653427fd30dac25519a1d9ac24ec5f330c7ad68e614d8e38936a41616",
+          "locator": "## Reference hierarchy",
+          "start_line": 21,
+          "end_line": 31,
+          "span_sha256": "8c571a01220efe6b5791bd604663f19e7966a19a25ffec213239356d0f1f92c9",
+          "excerpt": "## Reference hierarchy\nWhen references disagree, prioritize:\n1. official brand strategy and design governance in `references/brand/`,\n2. product packaging and exact brand assets,\n3. product-specific audience intelligence,\n4. uploaded audience/product moodboards as execution references.\n\nMoodboards guide scene tone and casting. They do not override identity, claim, color, logo, or dignity rules.\n\n---",
+          "excerpt_truncated": false
+        },
+        "limitation": "Use the scoped documented hierarchy for identity references and production decisions.",
+        "skill": "creative-director"
+      },
+      {
+        "field": "DP67",
+        "decision": "Check personality and character implications of the concept",
+        "knowledge_version": "2026.11.22",
+        "status": "sourced",
+        "usage": "brand_rule",
+        "evidence": {
+          "path": "references/sources/kondor-brain/skills/kondor-copywriter/SOURCE-SKILL.md",
+          "sha256": "49bba87b2bf89e53354e339f6b1ea301a638a79e3077019dc8f80d1f8cd7d054",
+          "locator": "- Archetype: **THE SCIENTIFIC GUIDE.**",
+          "start_line": 36,
+          "end_line": 37,
+          "span_sha256": "c5c4b7c5d2cb0ff91b59d8081eadefaf25d44d8837090a138a71250638a3aacc",
+          "excerpt": "   - Archetype: **THE SCIENTIFIC GUIDE.**\n2. **Kondor City Canvas** — write with REGULATE: read before reacting; evidence before assertion; guide, do not dominate; understand the whole; listen for signals; adapt responsibly; translate science clearly; evolve through learning.",
+          "excerpt_truncated": false,
+          "end_locator": "evolve through learning."
+        },
+        "limitation": "Brand role and editorial positioning only. Keep human agency and point to the source. No observed behavior, repeat-habit, product claim, medical recommendation or marketing approval follows from this archetype.",
+        "skill": "creative-identity-reviewer"
+      }
+    ],
+    "selection_reason": "People for lived moments, real things for the science keeps people at the centre of the four articles about living with a worry or a conversation, as the brand's human-presence rule and the notebook photograph ask, while the four explanation articles show the actual things the science or symptom concerns, so no generated person is cast as a patient or a symptom and no doctor is needed. It needs seven new faces rather than eleven, keeps the brain-fog and science covers clear of claim risk, and still gives every article one subject a reader can name. Lived moments came close but forces a person into the science covers; Quiet evidence is the safest but empties the relationship articles.",
+    "intent": "Produce eight cover masters for the /memory-health articles from the selected route, one per article in list order, each checked as the 592:280 card under its frosted band and as the 12:7 and 4:3 hero, then set them in each article's Cover image field with a drafted cover description for agency approval. Generate nothing until the user approves this direction in chat, show the brand generator's cost before any paid generation, and run the brand's visual-identity QA on every delivered file.",
+    "fixed_elements": [
+      "One master photograph per article, eight in all, each with a single subject a reader can link to its title; the subjects are those named in the selected route.",
+      "No Memowell bottle or capsule, no logo, and no text, numbers or legible writing in any picture; lists, forms and books stay unreadable.",
+      "Seven people in all, each a distinct, specific, photorealistic individual with a written casting line: a woman in her early seventies; a man in his mid-sixties and a woman in her fifties; a son in his mid-forties and his father in his early eighties; a daughter in her mid-forties and her mother in her late seventies; varied origins, builds, hair and clothing, none resembling anyone already on the site, including the father and son in the family-notebook photograph.",
+      "No doctor or specialist appears; if one is ever added at the user's request it is @dr in medical attire.",
+      "No cure, recovery, before-and-after, mist clearing, brain, mechanism, product or product-effect cue; the boswellic acids cover shows plant material only, never beside a capsule, powder, bottle or lab glass.",
+      "No coloured line graphics, stripes, sparkles or underlines; no heavy shadow, glow, heavy grade or glossy, airbrushed finish; real skin, real wear and believable homes.",
+      "Each picture keeps a calm, uneventful zone that the site's frosted author/date and category band can rest on without covering a face, an active hand or the subject.",
+      "One shared world for the series: daylight from a believable source, lived-in homes and plain workrooms, natural materials, colour coming from the scene itself.",
+      "Set without current market data at the user's choice («۱ ادامه بدون دادهٔ بازار»); the current-market-fit check stays held."
+    ],
+    "specialist_freedom": [
+      "Composition, camera position, lens, framing and where the calm zone sits inside the 592:280 card crop and the 12:7 and 4:3 hero crops.",
+      "Exact casting of each person within the stated ages and the distinctness rule, plus wardrobe, expression and gesture.",
+      "Light direction, time of day and grading within natural daylight, and the incidental props that complete each scene inside the fixed elements.",
+      "Prompting and model use under the brand's image-model rule, how many variants are shown to the client, and the draft cover description for agency approval.",
+      "Whether a visible illustrative-image note is added to people covers, once the user decides."
+    ],
+    "held_decisions": [
+      {
+        "field": "DP54",
+        "decision": "Check whether daily behaviour supports timing",
+        "gap_id": "G1",
+        "skill": "creative-project-strategist"
+      },
+      {
+        "field": "DP55",
+        "decision": "Check whether a habit supports the intended mechanism",
+        "gap_id": "G1",
+        "skill": "creative-project-strategist"
+      },
+      {
+        "field": "DP55",
+        "decision": "Review habit-led ideas",
+        "gap_id": "G1",
+        "skill": "creative-director"
+      },
+      {
+        "field": "DP69",
+        "decision": "Constrain the broad direction to the documented form language.",
+        "gap_id": "G1",
+        "skill": "creative-director"
+      },
+      {
+        "field": "DP54",
+        "decision": "Hold claims of everyday use without evidence",
+        "gap_id": "G1",
+        "skill": "identity-strategist"
+      },
+      {
+        "field": "DP55",
+        "decision": "Separate rituals from observed use",
+        "gap_id": "G1",
+        "skill": "identity-strategist"
+      },
+      {
+        "field": "DP75",
+        "decision": "Keep any new logo-system decision on hold pending an exact registered source",
+        "gap_id": "G1",
+        "skill": "identity-strategist"
+      },
+      {
+        "field": "DP75",
+        "decision": "Separate a mark proposal from a governed asset",
+        "gap_id": "G1",
+        "skill": "identity-visual-designer"
+      }
+    ],
+    "project_unknowns": [
+      "The eight article bodies are drafts awaiting scientific-officer approval; a cover may need revisiting if an article's scope changes.",
+      "Whether each cover needs a visible 'illustrative image' note, given the approved brief's rule that generated people must not be presented as patients, doctors or testimonials.",
+      "Cover description (alt text) wording for each article is new copy and needs agency approval under the site's verbatim-copy rule.",
+      "Current market fit is held: business stage, sales strategy, marketing strategy and competitor review are missing from the Brand Brain."
+    ],
+    "constraints": [
+      "market_waiver: {\"choice\": \"proceed_without_market\", \"user_answer\": \"۱ ادامه بدون دادهٔ بازار\", \"missing\": [\"business_stage\", \"sales_strategy\", \"marketing_strategy\", \"competitor_review\"]}. The direction is made without current market data and the current-market-fit decision stays held.",
+      "Gap G1 / DP69 Form Language: the user gave no override; the brand working default applies (read the unchanged authoritative Kondor source for this task and leave unmapped facts unknown).",
+      "Never the Memowell bottle or capsule, no logo and no text in any image (composite-first; the site places its own band and type).",
+      "Casting: every person is a distinct, specific photorealistic individual with a written casting per person; no repeated face across the eight covers.",
+      "Doctors or specialists only as @dr in medical attire (OWNER-20261102-DR); owner preference is to avoid doctors in these covers unless a route truly needs one.",
+      "No coloured line graphics, no headline underline, no heavy shadows, no glossy or AI-looking imagery; calm, honest, evidence-led Scientific Guide tone.",
+      "Visuals count as claims: no cure, before/after, restored memory, fog-lifting, brain imagery or mechanism; the boswellic acids article must not imply product efficacy.",
+      "The site lays a frosted-glass band over the lower part of every card image, so each picture needs a calm lower area; exact framing stays with the website studio's designer.",
+      "Image production later follows the brand's model rule (Seedream 5.0 Pro, else GPT Image 2.6 Sunburst) and runs only after the user approves the direction in chat."
+    ],
+    "locked_copy": [],
+    "acceptance_criteria": [
+      "Each of the eight covers has one clear subject that a reader can link to its article title without a caption.",
+      "The eight covers read as one family beside the existing 'A family notebook' photograph: natural daylight, real homes and real objects, calm and unposed, no glossy or AI-smooth look.",
+      "No cover shows the Memowell bottle or capsule, any logo, or any text, number or legible writing inside the image.",
+      "No cover implies a cure, recovery, before/after, fog lifting into clarity, restored memory, a brain or a mechanism, or that a supplement works; the boswellic acids cover shows the botanical resin only.",
+      "Every person shown is a distinct, specific, photorealistic individual; no face repeats across the eight covers or with people already on the site; no doctor appears unless a route truly needs one, and then only as @dr in medical attire.",
+      "No coloured line graphics, no underline, no heavy shadow and no artificial glow or heavy grade.",
+      "Each master keeps a quiet lower area so the card's frosted author/date and category band never covers a face, a hand doing something, or the subject, and each master still reads at the 12:7 and 4:3 hero crops.",
+      "The user approves the direction in chat before any image is generated."
+    ],
+    "approach": "creative",
+    "roundtable": {
+      "sha256": "543cdee548871ce9273db254db1a63311d62c128444a0e8a66ba197ac0ba7a36",
+      "decision": "Articles about a lived situation show people in ordinary, capable moments; articles that explain a process, a test or a symptom show the real objects involved; all eight share one daylight world of lived-in homes and plain workrooms, natural materials and colour that comes from the scene; mood warm, calm and straightforward. 1 Mild cognitive impairment (people): a woman in her early seventies adding an item to a handwritten list on her fridge door, shopping bag on her arm, getting on with her day. 2 Forgetting names (people): two neighbours meeting on a quiet residential pavement, a man in his mid-sixties mid-greeting with a warm, searching smile and a woman in her fifties laughing with him. 3 Inflammation (things): a plain, unbranded laboratory bench by a window with a rack of clear sample vials, a pipette and a closed notebook. 4 How memory is measured (things): a pencil, a wristwatch and a clipboard with an unreadable form on a pale clinic table, the everyday objects a memory test asks people to name. 5 Family history (people): a man in his mid-forties and his father in his early eighties walking in step along a tree-lined path. 6 Brain fog (things): a bedside table at dawn with a glass of water, folded reading glasses and a closed paperback beside the unmade edge of a bed, pointing to sleep, the commonest cause the article names. 7 Talking to a parent (people): a daughter in her mid-forties and her mother in her late seventies at a garden table over tea, turned toward each other, the daughter listening. 8 Boswellic acids (things): a small heap of pale frankincense resin tears on undyed linen beside a cut Boswellia twig with leaves, plant material only.",
+      "limits": "The direction covers the subjects, mood and fixed rules of eight editorial covers only; framing, casting detail, light and grading belong to the website designer. People covers must not be captioned or described as patients, the illustrative-note question stays open for the user, the article drafts still await scientific approval, and the direction was made without current market data, so the current-market-fit check and the habit, timing and form-language decisions held for missing evidence remain held."
+    },
+    "identity_consultation": {
+      "sha256": "b3d0ebf8402e646a3296c1a7690dfa46f9c695e42450ef3dafd0e18801623fbf",
+      "issuer": {
+        "name": "identity-studio",
+        "version": "0.15.51"
+      },
+      "production_authorized": false
+    }
+  },
+  "production_authorized": false,
+  "delivery_lane": "full"
+}
