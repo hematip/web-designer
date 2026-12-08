@@ -1576,3 +1576,14 @@ Both builds and both copy checks pass.
   - Before/after full-page shots at 1440 and 390 against the live site: page heights within ±50px except Science (+430, the new rhythm) and the phone pages (+150 to 210, from the 24px gutter and 72px section steps).
   - Every page wheel-scrolled with motion on at 1440 and 390, including Arabic and French: no horizontal scroll, no console errors.
   - Both builds and copy checks pass.
+
+### 2026-12-08 · Science mechanism pathway in the brand glass; smaller dots
+
+- **Request.** "Make the circle icons smaller. Use the brand's glass style in this part's design."
+- **Glass.** The Bextudio Figma card recipe (node 22877:10373), as used on Home: backdrop blur 9.879px, a white wash at 122.79° from 40% (8.95%) to 1% (114%), and a white hairline rim.
+  - Glass only reads over colour, so the panel's pale ground now carries three soft brand colour fields: blue lower start, cyan centre, light cyan lower end. These are radial gradients on the panel itself, with no clipping, so Chromium's rectangular-backdrop artefact inside rounded clips does not appear.
+  - The four steps are glass cards. The active step (inflammatory enzymes) keeps its cyan ring; the later steps stay dimmed.
+  - The compounds box is navy glass (navy 94% → 80%, same blur, faint white rim).
+  - No drop shadows.
+- **Dots.** 8px (were 13px) with a 4px halo. The arrows now sit on the dot centres: 20px from the card top on desktop, 20px from the start edge when stacked on phones.
+- **Checked.** Played with motion at 1440×900, 390×844 and Arabic RTL 1440: the blur is applied, dots measure 8px, and there are no console errors. Both builds and copy checks pass.
