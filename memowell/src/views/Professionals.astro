@@ -238,11 +238,11 @@ const pw = mechanism?.pathway ?? null;
 </script>
 
 <style>
-  /* ---- Dossier grammar: a heavy rule, a narrow rail (label, margin notes), the main column ---- */
+  /* ---- Dossier grammar: a thin light rule (was 3px ink; client 2026-12-08), a narrow rail (label, margin notes), the main column ---- */
   .dx { padding-block: clamp(2.5rem, 5vw, 4.5rem) 0; }
   .dx-sec { padding-block: clamp(3rem, 6vw, 5.5rem); scroll-margin-top: calc(var(--header-h) + 1rem); }
   .dx-sec__grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-3); }
-  .dx-sec__grid::before { content: ''; grid-column: 1 / -1; height: 3px; margin-block-end: clamp(1.25rem, 2.5vw, 2rem); background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--rule, 1)); }
+  .dx-sec__grid::before { content: ''; grid-column: 1 / -1; height: 1px; margin-block-end: clamp(1.25rem, 2.5vw, 2rem); background: var(--line); transform-origin: 0 50%; transform: scaleX(var(--rule, 1)); }
   :global([dir='rtl']) .dx-sec__grid::before { transform-origin: 100% 50%; }
   /* The rule divides sections: none above the first one, which follows the hero directly (client 2026-12-01). */
   .dx > .dx-sec:first-child .dx-sec__grid::before { content: none; }

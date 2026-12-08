@@ -1,5 +1,5 @@
 // Science as a clinical dossier (2026-12-01, client: the combined direction). Motion serves the argument:
-// - every section's heavy rule draws across as it arrives, and its rail, title and key line rise in;
+// - every section's divider rule draws across as it arrives, and its rail, title and key line rise in;
 // - Results: the headline figures count up (from 0, keeping their sign and decimals) when they reach the screen;
 // - Mechanism: the pathway builds with the scroll, step by step (inflammatory molecules → enzymes → aggregates →
 //   memory decline); then the Memowell® compounds arrive above the enzymes step, block it, and the steps after it fade;
