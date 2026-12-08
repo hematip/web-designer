@@ -1272,6 +1272,24 @@ Requirements:
 - None specified.
 - If you add any, it must be named in the privacy policy, with cookie consent as required by the market.
 
+
+### Forms and newsletter (note 2026-12-08, client request; pending agency approval)
+- **Sending.** Every form is emailed to info@kondor.ae through FormSubmit, a third-party form service.
+  - The first submission sends an activation email to info@kondor.ae; delivery starts once "Activate Form" is clicked.
+  - The privacy policy must name the form service, and the newsletter list held by Kondor Pharma.
+- **Newsletter sign-up, new copy, not in Part 4:**
+  - Heading: "Memory health, by email"
+  - Text: "New Memory health articles and research updates on Memowell®, sent to your inbox."
+  - Email field label: "Your email"
+  - Consent: "I agree to receive the Memowell® newsletter from Kondor Pharma by email. I can unsubscribe at any time." The box starts unticked and is required.
+  - Button: "Subscribe"
+  - Messages: "Thank you. You are signed up for the Memowell® newsletter." / "Sorry, the sign-up did not go through. Please try again in a moment."
+- **Form status lines, new:**
+  - "Sending…"
+  - "Thank you. Your message has been sent to {email}."
+  - "Sorry, your message could not be sent. Please try again, or send it from your email app." with the link "Open it in your email app"
+  - "Your message goes to {email}. We reply by email."
+- **Sending the newsletter itself is not set up.** Sign-ups arrive as emails. A mailing tool (and its double opt-in) is the client's choice.
 ---
 
 ## Part 8. Delivery expectations

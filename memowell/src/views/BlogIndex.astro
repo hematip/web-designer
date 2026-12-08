@@ -8,6 +8,7 @@ import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import ArticleCover from '../components/ArticleCover.astro';
+import Newsletter from '../components/Newsletter.astro';
 import { getPage, getSite, section, href, getArticlesWithFallback, fill, IS_PREVIEW, photoOf, formatDate } from '../lib/content.js';
 
 const { locale, routePath, pageNumber = 1, category } = Astro.props;
@@ -39,7 +40,9 @@ const title = category ? `${catLabel(category)} — ${page.meta_title}` : pageNu
 ---
 <Base locale={locale} routePath={routePath} title={title} description={page.meta_description} fallback={fallback} status={page.status}>
   {/* The categories left the page head (client 2026-12-08): they sit with the articles, as a sticky tab bar. */}
-  <PageHead locale={locale} title={intro.heading} body={intro.body} kicker={navLabel} />
+  <PageHead locale={locale} title={intro.heading} body={intro.body} kicker={navLabel}>
+    <Newsletter locale={locale} variant="head" />
+  </PageHead>
 
   <section class="wrap articles" aria-label={intro.categories_label}>
     <!-- Categories as tabs beside the list (client 2026-12-08): a sticky bar under the site header; each tab is a real

@@ -1,6 +1,7 @@
 ---
 import { getSite, href, settings, IS_PREVIEW } from '../lib/content.js';
 import { pathIsLive } from '../lib/routes.js';
+import Newsletter from './Newsletter.astro';
 
 interface Props { locale: string; routePath: string }
 const { locale, routePath } = Astro.props;
@@ -21,6 +22,8 @@ const isLive = (h: string) => /^(https?:|#|mailto:)/.test(h) || pathIsLive(local
       </a>
       <p class="site-footer__slogan" aria-hidden="true"><span>LIVE WELL,</span>{' '}<span>STAY WELL</span></p>
     </div>
+
+    <Newsletter locale={locale} variant="footer" />
 
     <div class="site-footer__cols">
       {site.footer_columns.map((col: any) => (

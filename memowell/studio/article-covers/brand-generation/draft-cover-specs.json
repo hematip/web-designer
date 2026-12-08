@@ -1,0 +1,113 @@
+{
+  "status": "draft_blocked_no_valid_request",
+  "authority": "none — working notes for kondor-image-generator; not a brand-generation-request-1, not a plan, not approved for generation",
+  "source_direction": "creative/memowell-article-covers/article-covers/1/dispatch/website.json#/specialist_handoff/selected_route (route C people-and-things, user approval quote «مسیر C تأیید»)",
+  "settings": {
+    "model": "seedream_v5_pro",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "count": 1
+  },
+  "crop_geometry": {
+    "master": "16:9 (1.778)",
+    "card_592x280": "2.114 → keep full width, 84% of height (band over bottom)",
+    "hero_12x7": "1.714 → keep 96% of width, full height",
+    "hero_phone_4x3": "1.333 → keep 75% of width, full height",
+    "safe_zone": "central 70% width × upper 75% height; bottom ~25% calm"
+  },
+  "shared_world": "Photorealistic editorial documentary photograph, natural daylight from a believable window or open sky, soft natural shadows, true-to-life colour taken from the scene, natural materials (wood, linen, ceramic, stone, paper), real skin texture and real wear, calm and unposed. Wide 16:9 frame composed for cropping: keep the whole subject and every face inside the central 70% of the width and the upper three quarters of the height; leave the bottom quarter a calm, uneventful surface (floor, table top, pavement, fabric) with no face, hand or key object in it. No text, letters, numbers, legible writing, signage, logos, brands, labels, packaging, product, capsule or bottle; no doctor or medical uniform; no brain imagery; no glow, haze effect, lens flare, sparkles, coloured line graphics, heavy shadow, heavy grade or glossy airbrushed finish.",
+  "covers": [
+    {
+      "n": 1,
+      "article": "What is mild cognitive impairment, and how is it different from ageing?",
+      "kind": "people",
+      "subject": "A woman in her early seventies adding an item to a handwritten list on her fridge door, shopping bag on her arm, getting on with her day.",
+      "casting": [
+        "Woman, 72, East Asian (Korean heritage), petite and slim, chin-length straight silver bob with a soft fringe, light warm skin with fine natural lines, small gold stud earrings, oatmeal cotton cardigan over a pale blue striped shirt, dark navy trousers, canvas tote bag on her forearm."
+      ],
+      "scene": "Lived-in kitchen in morning light; she stands at the fridge in three-quarter view writing with a pencil on a small paper list held by a magnet (writing unreadable), relaxed, purposeful expression; fridge occupies left-centre, window light from the right.",
+      "draft_prompt": "A woman in her early seventies adding an item to a handwritten list on her fridge door, shopping bag on her arm, getting on with her day. Lived-in kitchen in morning light; she stands at the fridge in three-quarter view writing with a pencil on a small paper list held by a magnet (writing unreadable), relaxed, purposeful expression; fridge occupies left-centre, window light from the right. People: Woman, 72, East Asian (Korean heritage), petite and slim, chin-length straight silver bob with a soft fringe, light warm skin with fine natural lines, small gold stud earrings, oatmeal cotton cardigan over a pale blue striped shirt, dark navy trousers, canvas tote bag on her forearm. Photorealistic editorial documentary photograph, natural daylight from a believable window or open sky, soft natural shadows, true-to-life colour taken from the scene, natural materials (wood, linen, ceramic, stone, paper), real skin texture and real wear, calm and unposed. Wide 16:9 frame composed for cropping: keep the whole subject and every face inside the central 70% of the width and the upper three quarters of the height; leave the bottom quarter a calm, uneventful surface (floor, table top, pavement, fabric) with no face, hand or key object in it. No text, letters, numbers, legible writing, signage, logos, brands, labels, packaging, product, capsule or bottle; no doctor or medical uniform; no brain imagery; no glow, haze effect, lens flare, sparkles, coloured line graphics, heavy shadow, heavy grade or glossy airbrushed finish.",
+      "words": 242
+    },
+    {
+      "n": 2,
+      "article": "Forgetting names: when is it worth mentioning to a doctor?",
+      "kind": "people",
+      "subject": "Two neighbours meeting on a quiet residential pavement: a man in his mid-sixties mid-greeting with a warm, searching smile and a woman in her fifties laughing with him.",
+      "casting": [
+        "Man, 65, South Asian (Indian heritage), stocky medium build, bald crown with close-cut white hair at the sides, neat white moustache, warm medium-brown skin, rimless glasses, tan quilted gilet over a blue-and-white checked shirt.",
+        "Woman, 54, white Northern European, tall and slender, fair freckled skin, shoulder-length auburn hair with grey at the temples tied loosely back, dark green unbranded rain jacket, grey knit scarf."
+      ],
+      "scene": "Quiet tree-lined residential street, late-morning overcast daylight; the two face each other in mid-shot near a low garden wall, his hand lifted in greeting, she laughs; houses softly out of focus, no house numbers or signs.",
+      "draft_prompt": "Two neighbours meeting on a quiet residential pavement: a man in his mid-sixties mid-greeting with a warm, searching smile and a woman in her fifties laughing with him. Quiet tree-lined residential street, late-morning overcast daylight; the two face each other in mid-shot near a low garden wall, his hand lifted in greeting, she laughs; houses softly out of focus, no house numbers or signs. People: Man, 65, South Asian (Indian heritage), stocky medium build, bald crown with close-cut white hair at the sides, neat white moustache, warm medium-brown skin, rimless glasses, tan quilted gilet over a blue-and-white checked shirt. Woman, 54, white Northern European, tall and slender, fair freckled skin, shoulder-length auburn hair with grey at the temples tied loosely back, dark green unbranded rain jacket, grey knit scarf. Photorealistic editorial documentary photograph, natural daylight from a believable window or open sky, soft natural shadows, true-to-life colour taken from the scene, natural materials (wood, linen, ceramic, stone, paper), real skin texture and real wear, calm and unposed. Wide 16:9 frame composed for cropping: keep the whole subject and every face inside the central 70% of the width and the upper three quarters of the height; leave the bottom quarter a calm, uneventful surface (floor, table top, pavement, fabric) with no face, hand or key object in it. No text, letters, numbers, legible writing, signage, logos, brands, labels, packaging, product, capsule or bottle; no doctor or medical uniform; no brain imagery; no glow, haze effect, lens flare, sparkles, coloured line graphics, heavy shadow, heavy grade or glossy airbrushed finish.",
+      "words": 258
+    },
+    {
+      "n": 3,
+      "article": "What inflammation in the nervous system means",
+      "kind": "things",
+      "subject": "A plain, unbranded laboratory bench by a window with a rack of clear sample vials, a pipette and a closed notebook.",
+      "casting": [],
+      "scene": "Calm working lab bench of pale laminate and steel, window daylight from the left; a white rack of clear, unlabelled vials centre, a single-channel pipette lying beside it, a closed plain-covered notebook; no people, no screens, no coloured liquids, no labels.",
+      "draft_prompt": "A plain, unbranded laboratory bench by a window with a rack of clear sample vials, a pipette and a closed notebook. Calm working lab bench of pale laminate and steel, window daylight from the left; a white rack of clear, unlabelled vials centre, a single-channel pipette lying beside it, a closed plain-covered notebook; no people, no screens, no coloured liquids, no labels. Photorealistic editorial documentary photograph, natural daylight from a believable window or open sky, soft natural shadows, true-to-life colour taken from the scene, natural materials (wood, linen, ceramic, stone, paper), real skin texture and real wear, calm and unposed. Wide 16:9 frame composed for cropping: keep the whole subject and every face inside the central 70% of the width and the upper three quarters of the height; leave the bottom quarter a calm, uneventful surface (floor, table top, pavement, fabric) with no face, hand or key object in it. No text, letters, numbers, legible writing, signage, logos, brands, labels, packaging, product, capsule or bottle; no doctor or medical uniform; no brain imagery; no glow, haze effect, lens flare, sparkles, coloured line graphics, heavy shadow, heavy grade or glossy airbrushed finish.",
+      "words": 191
+    },
+    {
+      "n": 4,
+      "article": "How memory is measured: MMSE, CDR and RAVLT explained",
+      "kind": "things",
+      "subject": "A pencil, a wristwatch and a clipboard with an unreadable form on a pale clinic table, the everyday objects a memory test asks people to name.",
+      "casting": [],
+      "scene": "Top-down-to-45-degree view of a pale wood or light grey clinic table in soft window light; a plain clipboard holding a printed form whose lines are blurred and unreadable, a sharpened yellow-free natural-wood pencil and a simple analogue wristwatch with a leather strap (no brand, no numerals readable) arranged loosely in the centre.",
+      "draft_prompt": "A pencil, a wristwatch and a clipboard with an unreadable form on a pale clinic table, the everyday objects a memory test asks people to name. Top-down-to-45-degree view of a pale wood or light grey clinic table in soft window light; a plain clipboard holding a printed form whose lines are blurred and unreadable, a sharpened yellow-free natural-wood pencil and a simple analogue wristwatch with a leather strap (no brand, no numerals readable) arranged loosely in the centre. Photorealistic editorial documentary photograph, natural daylight from a believable window or open sky, soft natural shadows, true-to-life colour taken from the scene, natural materials (wood, linen, ceramic, stone, paper), real skin texture and real wear, calm and unposed. Wide 16:9 frame composed for cropping: keep the whole subject and every face inside the central 70% of the width and the upper three quarters of the height; leave the bottom quarter a calm, uneventful surface (floor, table top, pavement, fabric) with no face, hand or key object in it. No text, letters, numbers, legible writing, signage, logos, brands, labels, packaging, product, capsule or bottle; no doctor or medical uniform; no brain imagery; no glow, haze effect, lens flare, sparkles, coloured line graphics, heavy shadow, heavy grade or glossy airbrushed finish.",
+      "words": 207
+    },
+    {
+      "n": 5,
+      "article": "Family history of Alzheimer's disease: what the risk figures mean",
+      "kind": "people",
+      "subject": "A man in his mid-forties and his father in his early eighties walking in step along a tree-lined path.",
+      "casting": [
+        "Son, 45, Mediterranean (Greek heritage), lean runner's build, olive skin, dark wavy hair receding at the temples, short dark stubble, rust-orange crew-neck knit sweater, dark jeans.",
+        "Father, 82, Mediterranean (Greek heritage), slim and upright with a slight stoop, weathered olive skin, thick white hair combed back, bushy white eyebrows, clean-shaven, brown corduroy jacket over a cream knitted vest, wool flat cap."
+      ],
+      "scene": "Gravel path under tall plane trees in soft late-afternoon daylight; the two walk side by side toward the camera at mid distance, matching stride, talking easily; path and leaves fill the calm lower area.",
+      "draft_prompt": "A man in his mid-forties and his father in his early eighties walking in step along a tree-lined path. Gravel path under tall plane trees in soft late-afternoon daylight; the two walk side by side toward the camera at mid distance, matching stride, talking easily; path and leaves fill the calm lower area. People: Son, 45, Mediterranean (Greek heritage), lean runner's build, olive skin, dark wavy hair receding at the temples, short dark stubble, rust-orange crew-neck knit sweater, dark jeans. Father, 82, Mediterranean (Greek heritage), slim and upright with a slight stoop, weathered olive skin, thick white hair combed back, bushy white eyebrows, clean-shaven, brown corduroy jacket over a cream knitted vest, wool flat cap. Photorealistic editorial documentary photograph, natural daylight from a believable window or open sky, soft natural shadows, true-to-life colour taken from the scene, natural materials (wood, linen, ceramic, stone, paper), real skin texture and real wear, calm and unposed. Wide 16:9 frame composed for cropping: keep the whole subject and every face inside the central 70% of the width and the upper three quarters of the height; leave the bottom quarter a calm, uneventful surface (floor, table top, pavement, fabric) with no face, hand or key object in it. No text, letters, numbers, legible writing, signage, logos, brands, labels, packaging, product, capsule or bottle; no doctor or medical uniform; no brain imagery; no glow, haze effect, lens flare, sparkles, coloured line graphics, heavy shadow, heavy grade or glossy airbrushed finish.",
+      "words": 244
+    },
+    {
+      "n": 6,
+      "article": "Brain fog: a word people use for several different things",
+      "kind": "things",
+      "subject": "A bedside table at dawn with a glass of water, folded reading glasses and a closed paperback beside the unmade edge of a bed, pointing to sleep.",
+      "casting": [],
+      "scene": "Quiet bedroom at dawn, cool early daylight through a linen curtain; a simple wooden bedside table centre-right with a clear glass of water, folded reading glasses and a closed paperback with a plain cover (no title), beside the rumpled edge of a linen-covered bed; no mist, no haze effect, no clock display.",
+      "draft_prompt": "A bedside table at dawn with a glass of water, folded reading glasses and a closed paperback beside the unmade edge of a bed, pointing to sleep. Quiet bedroom at dawn, cool early daylight through a linen curtain; a simple wooden bedside table centre-right with a clear glass of water, folded reading glasses and a closed paperback with a plain cover (no title), beside the rumpled edge of a linen-covered bed; no mist, no haze effect, no clock display. Photorealistic editorial documentary photograph, natural daylight from a believable window or open sky, soft natural shadows, true-to-life colour taken from the scene, natural materials (wood, linen, ceramic, stone, paper), real skin texture and real wear, calm and unposed. Wide 16:9 frame composed for cropping: keep the whole subject and every face inside the central 70% of the width and the upper three quarters of the height; leave the bottom quarter a calm, uneventful surface (floor, table top, pavement, fabric) with no face, hand or key object in it. No text, letters, numbers, legible writing, signage, logos, brands, labels, packaging, product, capsule or bottle; no doctor or medical uniform; no brain imagery; no glow, haze effect, lens flare, sparkles, coloured line graphics, heavy shadow, heavy grade or glossy airbrushed finish.",
+      "words": 208
+    },
+    {
+      "n": 7,
+      "article": "Talking to a parent about memory without frightening them",
+      "kind": "people",
+      "subject": "A daughter in her mid-forties and her mother in her late seventies at a garden table over tea, turned toward each other, the daughter listening.",
+      "casting": [
+        "Daughter, 46, Latina (Mexican heritage), medium build, light-brown skin, long dark-brown hair in a low loose braid, small hoop earrings, mustard-yellow cotton cardigan over a white T-shirt.",
+        "Mother, 78, Latina (Mexican heritage), soft rounded build, deep tan skin with laugh lines, short curly salt-and-pepper hair, lilac blouse with a delicate collar, thin gold necklace."
+      ],
+      "scene": "Small home garden in mild daylight; a weathered wooden table with two plain ceramic mugs and a teapot; the two sit at the table turned toward each other in three-quarter view, mother speaking, daughter listening attentively with hands around her mug; greenery behind, out of focus.",
+      "draft_prompt": "A daughter in her mid-forties and her mother in her late seventies at a garden table over tea, turned toward each other, the daughter listening. Small home garden in mild daylight; a weathered wooden table with two plain ceramic mugs and a teapot; the two sit at the table turned toward each other in three-quarter view, mother speaking, daughter listening attentively with hands around her mug; greenery behind, out of focus. People: Daughter, 46, Latina (Mexican heritage), medium build, light-brown skin, long dark-brown hair in a low loose braid, small hoop earrings, mustard-yellow cotton cardigan over a white T-shirt. Mother, 78, Latina (Mexican heritage), soft rounded build, deep tan skin with laugh lines, short curly salt-and-pepper hair, lilac blouse with a delicate collar, thin gold necklace. Photorealistic editorial documentary photograph, natural daylight from a believable window or open sky, soft natural shadows, true-to-life colour taken from the scene, natural materials (wood, linen, ceramic, stone, paper), real skin texture and real wear, calm and unposed. Wide 16:9 frame composed for cropping: keep the whole subject and every face inside the central 70% of the width and the upper three quarters of the height; leave the bottom quarter a calm, uneventful surface (floor, table top, pavement, fabric) with no face, hand or key object in it. No text, letters, numbers, legible writing, signage, logos, brands, labels, packaging, product, capsule or bottle; no doctor or medical uniform; no brain imagery; no glow, haze effect, lens flare, sparkles, coloured line graphics, heavy shadow, heavy grade or glossy airbrushed finish.",
+      "words": 255
+    },
+    {
+      "n": 8,
+      "article": "What boswellic acids are, and why absorption matters",
+      "kind": "things",
+      "subject": "A small heap of pale frankincense resin tears on undyed linen beside a cut Boswellia twig with leaves, plant material only.",
+      "casting": [],
+      "scene": "Close still life on undyed natural linen on a wooden surface in soft side daylight; a small heap of translucent pale-amber frankincense resin tears centre, a freshly cut Boswellia twig with its pinnate leaves beside it; plant material only, no capsule, powder, bottle, jar, spoon or lab glass.",
+      "draft_prompt": "A small heap of pale frankincense resin tears on undyed linen beside a cut Boswellia twig with leaves, plant material only. Close still life on undyed natural linen on a wooden surface in soft side daylight; a small heap of translucent pale-amber frankincense resin tears centre, a freshly cut Boswellia twig with its pinnate leaves beside it; plant material only, no capsule, powder, bottle, jar, spoon or lab glass. Photorealistic editorial documentary photograph, natural daylight from a believable window or open sky, soft natural shadows, true-to-life colour taken from the scene, natural materials (wood, linen, ceramic, stone, paper), real skin texture and real wear, calm and unposed. Wide 16:9 frame composed for cropping: keep the whole subject and every face inside the central 70% of the width and the upper three quarters of the height; leave the bottom quarter a calm, uneventful surface (floor, table top, pavement, fabric) with no face, hand or key object in it. No text, letters, numbers, legible writing, signage, logos, brands, labels, packaging, product, capsule or bottle; no doctor or medical uniform; no brain imagery; no glow, haze effect, lens flare, sparkles, coloured line graphics, heavy shadow, heavy grade or glossy airbrushed finish.",
+      "words": 198
+    }
+  ],
+  "created_at": "2026-12-08T17:26:06.099719+00:00"
+}

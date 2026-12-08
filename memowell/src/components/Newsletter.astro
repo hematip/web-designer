@@ -1,0 +1,112 @@
+---
+// Newsletter sign-up (client 2026-12-08: "design a newsletter sign-up form, place it where it fits and in the
+// footer"). One email field, an explicit consent box (unticked; required) beside the Privacy policy link, and a
+// Subscribe button. Sends through Settings → forms → newsletter (FormSubmit → info@kondor.ae, one table row per
+// sign-up), with the same honest states as the enquiry forms (src/scripts/forms.js): "Sending…", then signed up, or
+// not sent with the email-app fallback. Without the endpoint the block is not shown at all (nothing to sign up to).
+// Variants: `footer` (a row above the footer's link columns), `head` (inside the Memory health page head, on the
+// brand gradient), `article` (after the article text, in the reading column, before sources).
+import { getSite, href, settings } from '../lib/content.js';
+import { pathIsLive } from '../lib/routes.js';
+
+interface Props { locale: string; variant?: 'footer' | 'head' | 'article'; id?: string }
+const { locale, variant = 'footer', id = `newsletter-${variant}` } = Astro.props;
+const site = getSite(locale).data;
+const t = site.newsletter ?? {};
+const ui = site.ui;
+const dest = settings.forms?.newsletter ?? {};
+const endpoint = dest.endpoint ?? '';
+const to = dest.email ?? '';
+const dark = variant === 'head';
+// The Privacy policy is linked once it is published (it is in the preview; the live site holds it until approved).
+const privacyLive = pathIsLive(locale, '/privacy');
+---
+{endpoint && t.heading && (
+  <section class:list={['nl', `nl--${variant}`, { 'nl--dark': dark }]} aria-labelledby={`${id}-title`}>
+    <div class="nl__copy">
+      <h2 class="nl__title" id={`${id}-title`}>{t.heading}</h2>
+      {t.body && <p class="nl__body">{t.body}</p>}
+    </div>
+    <form class="nl__form" id={id} action={endpoint} method="post"
+      data-endpoint={endpoint} data-to={to} data-subject={dest.subject}
+      data-sending={ui.form_sending} data-sent={t.sent} data-failed={t.failed} data-fallback-label={ui.form_fallback}>
+      <input type="hidden" name="_subject" value={dest.subject ?? ''} />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+      {dest.access_key && <input type="hidden" name="access_key" value={dest.access_key} />}
+      {dest.access_key && <input type="hidden" name="subject" value={dest.subject ?? ''} />}
+      {dest.access_key && <input type="hidden" name="from_name" value="Memowell® website" />}
+      <input type="hidden" name="form" value="newsletter" />
+      <input type="hidden" name="language" value={locale} />
+      <div class="form__trap" aria-hidden="true"><label>Leave empty <input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
+      <fieldset>
+        <label class="nl__label" for={`${id}-email`}>{t.email_label}</label>
+        <div class="nl__row">
+          <input class="nl__input" id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" required data-label="Email" />
+          <button class:list={['btn', { 'btn--light': dark }]} type="submit">{t.button}</button>
+        </div>
+        <div class="nl__terms">
+          <label class="nl__consent">
+            <input type="checkbox" name="consent" value="Yes" required />
+            <span>{t.consent}</span>
+          </label>
+          {privacyLive && <a class="nl__privacy" href={href(locale, '/privacy')}>{t.privacy}</a>}
+        </div>
+      </fieldset>
+      <div class="form__state" data-form-state tabindex="-1" role="status" aria-live="polite" hidden></div>
+    </form>
+  </section>
+)}
+
+<script>
+  import '../scripts/forms.js';
+</script>
+
+<style>
+  .nl { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-3) var(--s-4); align-items: start; }
+  .nl__copy { grid-column: 1 / span 5; display: grid; gap: var(--s-1); align-content: start; }
+  .nl__form { grid-column: 7 / -1; position: relative; display: grid; gap: var(--s-2); min-width: 0; }
+  .nl__title { font: var(--t-h4); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+  .nl__body { max-width: 34rem; color: var(--ink-soft); font: var(--t-body); text-wrap: pretty; }
+  .nl fieldset { display: grid; gap: var(--s-1); min-width: 0; margin: 0; padding: 0; border: 0; }
+  .nl__label { font-weight: 700; font-size: var(--fs-small); color: var(--ink); }
+  .nl__row { display: flex; gap: var(--s-1); }
+  .nl__input { flex: 1; min-width: 0; min-height: 3.5rem; padding: 0.75rem 1rem; font: inherit; color: var(--ink); background: #fff; border: 1.5px solid var(--line-strong); border-radius: var(--r-s); transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+  .nl__input:focus-visible { outline: none; border-color: var(--royal); box-shadow: 0 0 0 4px rgba(26, 66, 138, 0.18); }
+  .nl__row .btn { flex: none; min-height: 3.5rem; }
+  .nl__terms { display: flex; flex-wrap: wrap; align-items: start; gap: var(--s-1) var(--s-3); margin-block-start: var(--s-1); }
+  .nl__consent { flex: 1 1 22rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-1); align-items: start; font-size: var(--fs-small); line-height: 1.5; color: var(--ink-soft); cursor: pointer; }
+  .nl__consent input { width: 1.25rem; height: 1.25rem; margin: 0.125rem 0 0; accent-color: var(--royal); cursor: pointer; }
+  .nl__privacy { flex: none; font-size: var(--fs-small); line-height: 1.5; color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+  .nl__privacy:hover { color: var(--blue-bright); }
+  .nl__form.is-sent fieldset { opacity: 0.55; }
+
+  /* Footer: a row between the masthead and the link columns, parted by the same hairline. */
+  .nl--footer { padding-block: var(--s-5); border-block-start: 1px solid var(--line-strong); }
+
+  /* Article: after the text, in the 720px reading column; hairlines above and below, no box. */
+  .nl--article { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); padding-block: var(--s-5); border-block: 1px solid var(--line); }
+  .nl--article .nl__copy, .nl--article .nl__form { grid-column: 1 / -1; }
+
+  /* Memory health page head: on the brand gradient, beside the intro. */
+  .nl--head { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); width: 100%; max-width: 32rem; padding-block-start: var(--s-3); border-block-start: 1px solid rgba(255, 255, 255, 0.22); }
+  .nl--head .nl__copy, .nl--head .nl__form { grid-column: 1 / -1; }
+  .nl--head .nl__body { display: none; }
+  .nl--dark .nl__title { font: var(--t-eyebrow); letter-spacing: 0; color: var(--cyan-stripe); }
+  .nl--dark .nl__label { color: #fff; }
+  .nl--dark .nl__consent { color: var(--on-dark-soft); }
+  .nl--dark .nl__input { border-color: transparent; }
+  .nl--dark .nl__input:focus-visible { box-shadow: 0 0 0 4px rgba(132, 222, 233, 0.45); }
+  .nl--dark .nl__privacy { color: #fff; }
+  .nl--dark .nl__privacy:hover { color: var(--cyan); }
+  .nl--dark :global(.form__state) { color: var(--ink); }
+
+  @media (max-width: 63.99rem) {
+    .nl--footer { grid-template-columns: minmax(0, 1fr); }
+    .nl--footer .nl__copy, .nl--footer .nl__form { grid-column: 1 / -1; }
+  }
+  @media (max-width: 29.99rem) {
+    .nl__row { flex-direction: column; }
+    .nl__row .btn { width: 100%; justify-content: center; }
+  }
+</style>

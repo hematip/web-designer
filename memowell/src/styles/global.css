@@ -644,3 +644,17 @@ html[dir='rtl'] :is(.fallback-text, .fallback-block) { text-align: right; }
 @media (max-width: 40rem) {
   .ed-entry { padding-block: var(--s-4); }
 }
+
+/* Form sending states (2026-12-08). The honeypot stays out of sight and out of the tab order; the state line follows
+   the submit row: sent in the accent ink with a cyan rule, failed in the site's error red with the email-app link. */
+.form__trap { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.form { position: relative; }
+.form__state { display: grid; gap: var(--s-1); justify-items: start; padding: var(--s-2) var(--s-3); border-inline-start: 3px solid var(--cyan); background: #fff; border-radius: var(--r-s); border-start-start-radius: 0; border-end-start-radius: 0; color: var(--ink); font-weight: 600; }
+.form__state[hidden] { display: none; }
+.form__state:focus { outline: none; }
+.form__state:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.form__state p { margin: 0; }
+.form__state[data-kind='failed'] { border-inline-start-color: #b4232a; }
+.form__state a { font-weight: 600; color: var(--blue-bright); }
+.form.is-sent fieldset { opacity: 0.55; }
+.form [type='submit']:disabled { opacity: 0.7; cursor: progress; }

@@ -97,6 +97,11 @@ ui:
   form_closed: "This form will open soon."
   form_mail_note: "Send opens your email app with your message addressed to {email}."
   form_mail_opened: "Your email app should now open with the message ready to send. If it does not, write to {email}."
+  form_service_note: "Your message goes to {email}. We reply by email."
+  form_sending: "Sending…"
+  form_sent: "Thank you. Your message has been sent to {email}."
+  form_failed: "Sorry, your message could not be sent. Please try again, or send it from your email app."
+  form_fallback: "Open it in your email app"
   file_pending: "This file will be available soon."
   locale_pending: "Coming soon"
   required: "required"
@@ -122,3 +127,15 @@ ui:
   partnership_form_link: "Go to the partnership form"
   not_found_title: "Page not found"
   not_found_body: "This page does not exist. Use the menu, or go to the home page."
+
+# Newsletter sign-up (2026-12-08, client request; new copy, pending agency approval — BRIEF Part 7 note). Shown in the
+# footer, in the Memory health page head and after each article's text.
+newsletter:
+  heading: "Memory health, by email"
+  body: "New Memory health articles and research updates on Memowell®, sent to your inbox."
+  email_label: "Your email"
+  consent: "I agree to receive the Memowell® newsletter from Kondor Pharma by email. I can unsubscribe at any time."
+  privacy: "Privacy policy"
+  button: "Subscribe"
+  sent: "Thank you. You are signed up for the Memowell® newsletter."
+  failed: "Sorry, the sign-up did not go through. Please try again in a moment."

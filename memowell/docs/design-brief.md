@@ -1892,3 +1892,32 @@ Checked at 1440 on both list pages.
 - **Checked:**
   - 1440 and 390, /ar/ with reduced motion, no horizontal overflow;
   - sticky rail and photo stay inside their row.
+
+## 2026-12-08 — Doctor summary PDF, emailed forms, newsletter sign-up, CTA audit
+
+Client: «فایل PDF رو ری دیزاین کن… تمام CTA BUTTON ها رو چک کن… ثبت فرم ها به درستی ایمیل بشه… فرم عضویت در خبرنامه».
+
+- **Doctor summary PDF** (`scripts/build-summary-pdf.mjs` → `public/downloads/memowell-doctor-summary.pdf`):
+  - The bottle no longer overlaps text. It sits in its own end column inside a full-bleed brand-gradient header band, with the white logo, kicker, title and lead.
+  - Body: two columns (inside, how to take it, before you start | the research, each study on a cyan rule).
+  - The "Five questions" panel is pinned to the foot (`margin-top: auto`), numbered 1–3 | 4–5.
+  - A fit loop grows the body size (8.6 → 9.3pt) until the page is full, leaving no empty band under the content.
+- **Forms are emailed:**
+  - Every form (general, scientific, feedback, partnership, newsletter) posts to FormSubmit (`https://formsubmit.co/info@kondor.ae`), which emails the fields to info@kondor.ae as a table with Reply-To set to the visitor.
+  - `src/scripts/forms.js` shows the visitor the real outcome: "Sending…", then sent, or "could not be sent" with a link that opens their email app with the message already written. It never fakes success.
+  - Hidden fields: `_subject`, `_template`, `_captcha`, `form`, `language`, plus a honeypot.
+  - Provider-agnostic: Web3Forms works via the `access_key` setting; Formspree via its endpoint.
+  - Both need a one-time step on info@kondor.ae (FormSubmit's activation email, or the Web3Forms key).
+- **Newsletter** (`src/components/Newsletter.astro`):
+  - Fields: email, an unticked required consent box, a Privacy policy link (shown only once that page is live), and Subscribe.
+  - Three placements:
+    - the footer, as a row between the masthead and the link columns;
+    - the Memory health page head, beside the intro on the gradient (the Untitled UI blog-header pattern);
+    - after each article's text, in the reading column with hairlines and no box.
+  - It is not added to other pages, to avoid two sign-ups on one screen.
+  - New copy is pending agency approval (BRIEF Part 7 note).
+- **CTA audit:**
+  - Links: all 82 preview HTML files checked statically for internal paths, `#anchors`, the download and mailto addresses: 0 broken. External shop and social links return 200 (the doi.org publisher answers 403 to bots).
+  - Buttons: every `type=button` and `summary` clicked at 1440 and 390 on 9 pages; all change state, with no JS errors.
+  - Form flow tested against a mocked service: empty and no-consent submissions are blocked; success, and failure with the mailto fallback, both work.
+- **Fixed in passing:** the empty status box rendered because `display:grid` beat `[hidden]`; its corner radii are now logical (RTL).

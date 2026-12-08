@@ -330,6 +330,11 @@ collections:
           - { name: breadcrumb, label: "Breadcrumb name", widget: string, i18n: true }
           - { name: home, label: "Home", widget: string, i18n: true }
           - { name: form_closed, label: "Closed form notice", widget: string, i18n: true }
+          - { name: form_service_note, label: "Form: where the message goes ({email})", widget: string, i18n: true }
+          - { name: form_sending, label: "Form: sending", widget: string, i18n: true }
+          - { name: form_sent, label: "Form: sent ({email})", widget: string, i18n: true }
+          - { name: form_failed, label: "Form: could not be sent", widget: string, i18n: true }
+          - { name: form_fallback, label: "Form: email-app fallback link", widget: string, i18n: true }
           - { name: file_pending, label: "File not yet available", widget: string, i18n: true }
           - { name: locale_pending, label: "Language / page not yet available", widget: string, i18n: true }
           - { name: required, label: "Required field marker", widget: string, i18n: true }
@@ -350,6 +355,20 @@ collections:
           - { name: share_on, label: "Share on {name}", widget: string, i18n: true }
           - { name: not_found_title, label: "404 title", widget: string, i18n: true }
           - { name: not_found_body, label: "404 text", widget: string, i18n: true }
+      - label: "Newsletter sign-up"
+        name: newsletter
+        widget: object
+        i18n: true
+        collapsed: true
+        fields:
+          - { name: heading, label: "Heading", widget: string, i18n: true }
+          - { name: body, label: "Text", widget: string, i18n: true }
+          - { name: email_label, label: "Email field label", widget: string, i18n: true }
+          - { name: consent, label: "Consent box text", widget: text, i18n: true }
+          - { name: privacy, label: "Privacy policy link", widget: string, i18n: true }
+          - { name: button, label: "Button", widget: string, i18n: true }
+          - { name: sent, label: "Signed up message", widget: string, i18n: true }
+          - { name: failed, label: "Not sent message", widget: string, i18n: true }
 
   # ---------------------------------------------------------------------------------------
   - name: settings
@@ -390,10 +409,11 @@ collections:
             widget: object
             hint: "A form stays closed ('This form will open soon.') until its endpoint is set."
             fields:
-              - { label: "General", name: general, widget: object, fields: [{ label: "Email address", name: email, widget: string, required: false }, { label: "Email subject", name: subject, widget: string, required: false }, { label: "Endpoint URL (form service; overrides email)", name: endpoint, widget: string, required: false }] }
-              - { label: "Scientific question", name: scientific, widget: object, fields: [{ label: "Email address", name: email, widget: string, required: false }, { label: "Email subject", name: subject, widget: string, required: false }, { label: "Endpoint URL (form service; overrides email)", name: endpoint, widget: string, required: false }] }
-              - { label: "Professional feedback", name: feedback, widget: object, fields: [{ label: "Email address", name: email, widget: string, required: false }, { label: "Email subject", name: subject, widget: string, required: false }, { label: "Endpoint URL (form service; overrides email)", name: endpoint, widget: string, required: false }] }
-              - { label: "Partnership", name: partnership, widget: object, fields: [{ label: "Email address", name: email, widget: string, required: false }, { label: "Email subject", name: subject, widget: string, required: false }, { label: "Endpoint URL (form service; overrides email)", name: endpoint, widget: string, required: false }] }
+              - { label: "General", name: general, widget: object, fields: [{ label: "Email address", name: email, widget: string, required: false }, { label: "Email subject", name: subject, widget: string, required: false }, { label: "Endpoint URL (form service; overrides email)", name: endpoint, widget: string, required: false }, { label: "Access key (only for services that need one, e.g. Web3Forms)", name: access_key, widget: string, required: false }] }
+              - { label: "Scientific question", name: scientific, widget: object, fields: [{ label: "Email address", name: email, widget: string, required: false }, { label: "Email subject", name: subject, widget: string, required: false }, { label: "Endpoint URL (form service; overrides email)", name: endpoint, widget: string, required: false }, { label: "Access key (only for services that need one, e.g. Web3Forms)", name: access_key, widget: string, required: false }] }
+              - { label: "Professional feedback", name: feedback, widget: object, fields: [{ label: "Email address", name: email, widget: string, required: false }, { label: "Email subject", name: subject, widget: string, required: false }, { label: "Endpoint URL (form service; overrides email)", name: endpoint, widget: string, required: false }, { label: "Access key (only for services that need one, e.g. Web3Forms)", name: access_key, widget: string, required: false }] }
+              - { label: "Partnership", name: partnership, widget: object, fields: [{ label: "Email address", name: email, widget: string, required: false }, { label: "Email subject", name: subject, widget: string, required: false }, { label: "Endpoint URL (form service; overrides email)", name: endpoint, widget: string, required: false }, { label: "Access key (only for services that need one, e.g. Web3Forms)", name: access_key, widget: string, required: false }] }
+              - { label: "Newsletter sign-up", name: newsletter, widget: object, fields: [{ label: "Email address", name: email, widget: string, required: false }, { label: "Email subject", name: subject, widget: string, required: false }, { label: "Endpoint URL (form service; overrides email)", name: endpoint, widget: string, required: false }, { label: "Access key (only for services that need one, e.g. Web3Forms)", name: access_key, widget: string, required: false }] }
           - label: "Contact details"
             name: contact
             widget: object

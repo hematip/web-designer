@@ -16,14 +16,18 @@ downloads:
   catalogue: { approved: false, file: "" }
 
 # Form destinations (client answers 2026-11-30, item 17: all four forms to info@kondor.ae).
-# With only `email` set, sending opens the visitor's own email app with the message composed and addressed
-# (no third-party form service). An `endpoint` (a POST URL from a form service) takes precedence when set.
-# A form with neither stays visibly closed.
+# 2026-12-08 (client: "submissions must be emailed"): every form posts to FormSubmit, which emails the fields to
+# info@kondor.ae as a table (Reply-To: the visitor). The very first submission makes FormSubmit send an activation
+# email to info@kondor.ae; one click on "Activate Form" there turns delivery on. Another service: set `endpoint` to
+# https://api.web3forms.com/submit and `access_key` to the key Web3Forms sends to info@kondor.ae (or a Formspree
+# https://formspree.io/f/<id> endpoint, no key). `email` stays as the address shown on
+# the page and the email-app fallback. Clearing `endpoint` returns a form to email-app mode; clearing both closes it.
 forms:
-  general: { email: "info@kondor.ae", subject: "Memowell® website: general question", endpoint: "" }
-  scientific: { email: "info@kondor.ae", subject: "Memowell® website: scientific enquiry", endpoint: "" }
-  feedback: { email: "info@kondor.ae", subject: "Memowell® website: professional feedback", endpoint: "" }
-  partnership: { email: "info@kondor.ae", subject: "Memowell® website: distribution and partnership", endpoint: "" }
+  general: { email: "info@kondor.ae", subject: "Memowell® website: general question", endpoint: "https://formsubmit.co/info@kondor.ae" }
+  scientific: { email: "info@kondor.ae", subject: "Memowell® website: scientific enquiry", endpoint: "https://formsubmit.co/info@kondor.ae" }
+  feedback: { email: "info@kondor.ae", subject: "Memowell® website: professional feedback", endpoint: "https://formsubmit.co/info@kondor.ae" }
+  partnership: { email: "info@kondor.ae", subject: "Memowell® website: distribution and partnership", endpoint: "https://formsubmit.co/info@kondor.ae" }
+  newsletter: { email: "info@kondor.ae", subject: "Memowell® website: newsletter sign-up", endpoint: "https://formsubmit.co/info@kondor.ae" }
 
 # Contact details (client answers 2026-11-30, item 16: "the contact information on kondorpharma.com and
 # kondor.ae"). Transcribed from the "Contact Us" and "Contact Us (UAE)" blocks of kondorpharma.com and from
