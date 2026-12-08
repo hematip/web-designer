@@ -45,18 +45,24 @@ mm.add(MQ.motion, () => {
         .from($('.dx-step__n', it), { opacity: 0, y: 14, duration: 0.16, ease: 'power2.out' }, at + 0.02)
         .from($('.dx-step__body', it), { opacity: 0, y: 18, duration: 0.22, ease: 'power2.out' }, at + 0.05);
     });
-    // Where the steps already show at the top of the page (tall screens), they wait for the first scroll instead of
-    // arriving half-drawn (client 2026-12-08): the start is never before scroll position 1.
     const top = () => steps.getBoundingClientRect().top + window.scrollY;
-    const startAt = () => Math.max(1, top() - (stack ? 0.82 : 0.85) * window.innerHeight);
-    const st = ScrollTrigger.create({
-      trigger: steps, animation: tl, scrub: 0.6, invalidateOnRefresh: true,
-      start: startAt,
-      end: () => stack
-        ? Math.max(startAt() + 0.5 * window.innerHeight, top() + steps.offsetHeight - 0.7 * window.innerHeight)
-        : startAt() + 0.42 * window.innerHeight,
-    });
-    made.push([tl, st]);
+    // Where the steps already show on arrival (tall screens, at the top of the page), waiting for a scroll left an
+    // empty block under the heading (client 2026-12-08). They now play through on their own, once, right after the
+    // section's heading rises (about 2s), and stay drawn; no scrub is attached there.
+    if (window.scrollY < 1 && top() < window.innerHeight - 24) {
+      const run = gsap.to(tl, { progress: 1, duration: 2, ease: 'power1.inOut', delay: 0.6 });
+      made.push([tl, { kill() { run.kill(); } }]);
+    } else {
+      const startAt = () => Math.max(1, top() - (stack ? 0.82 : 0.85) * window.innerHeight);
+      const st = ScrollTrigger.create({
+        trigger: steps, animation: tl, scrub: 0.6, invalidateOnRefresh: true,
+        start: startAt,
+        end: () => stack
+          ? Math.max(startAt() + 0.5 * window.innerHeight, top() + steps.offsetHeight - 0.7 * window.innerHeight)
+          : startAt() + 0.42 * window.innerHeight,
+      });
+      made.push([tl, st]);
+    }
   }
 
   // Results rows and closing band (client 2026-12-08): each study row rises in as it arrives (label and text after the

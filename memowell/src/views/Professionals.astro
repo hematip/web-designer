@@ -13,6 +13,7 @@ import Sources from '../components/Sources.astro';
 import Form from '../components/Form.astro';
 import TrialChart from '../components/TrialChart.astro';
 import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
 import { getPage, getSite, section, md, mdInline, doiUrl, refLabel } from '../lib/content.js';
 
 const { locale, routePath } = Astro.props;
@@ -284,7 +285,12 @@ const metrics = (composition.rail ?? []).map((n: string) => {
               <h2 id="q-title" class="dx-title">{q.heading}</h2>
               <p class="ask__intro" data-reveal set:html={mdInline(q.body)} />
             </div>
-            {q.open_label && <button class="btn ask__open" type="button" aria-expanded="true" aria-controls="ask-panel" data-ask-open hidden>{q.open_label}</button>}
+            {q.open_label && (
+              <button class="btn ask__toggle" type="button" aria-expanded="true" aria-controls="ask-panel" data-ask-toggle hidden>
+                <span class="ask__label ask__label--open">{q.open_label}</span>
+                <span class="ask__label ask__label--close"><Icon name="close" class="ask__x" />{ui.close}</span>
+              </button>
+            )}
           </div>
           <div class="ask__panel" id="ask-panel" data-ask-panel>
             <div class="ask__inner">
@@ -300,31 +306,42 @@ const metrics = (composition.rail ?? []).map((n: string) => {
 <script>
   import '../scripts/pro-scenes.js';
 
-  // The question panel: with JavaScript the short form folds behind its button; pressing it unfolds the form (grid rows),
-  // the button fades away and focus moves to the first field. Without JavaScript the form simply stands open.
+  // The question panel: with JavaScript the short form folds behind its button. The button toggles it (client
+  // 2026-12-08: "it opens but cannot be closed"): "Ask your question" unfolds the form (grid rows) and moves focus to
+  // the first field; the same button, now an outlined "Close", folds it again. Escape inside the form closes it too
+  // and returns focus to the button. Without JavaScript the form simply stands open.
   const ask = document.querySelector<HTMLElement>('[data-ask]');
-  const open = ask?.querySelector<HTMLButtonElement>('[data-ask-open]');
+  const toggle = ask?.querySelector<HTMLButtonElement>('[data-ask-toggle]');
   const panel = ask?.querySelector<HTMLElement>('[data-ask-panel]');
-  if (ask && open && panel) {
+  if (ask && toggle && panel) {
     ask.classList.add('is-folded');
-    open.hidden = false;
-    open.setAttribute('aria-expanded', 'false');
+    toggle.hidden = false;
+    toggle.setAttribute('aria-expanded', 'false');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    open.addEventListener('click', () => {
-      ask.classList.add('is-opening');
-      ask.classList.remove('is-folded');
-      open.setAttribute('aria-expanded', 'true');
-      open.classList.add('is-going');
-      // Focus once the panel is visible (a hidden field cannot take focus; the visibility flip can land a frame late).
-      const first = panel.querySelector<HTMLElement>('input, textarea');
-      const focusFirst = (n = 0) => {
-        if (!first) return;
-        if (getComputedStyle(first).visibility === 'visible' || n > 40) first.focus({ preventScroll: true });
-        else requestAnimationFrame(() => focusFirst(n + 1));
-      };
-      focusFirst();
-      const done = () => { ask.classList.remove('is-opening'); open.hidden = true; };
-      if (reduce) done(); else setTimeout(done, 600);
+    let timer = 0;
+    const first = panel.querySelector<HTMLElement>('input, textarea');
+    // Focus once the panel is visible (a hidden field cannot take focus; the visibility flip can land a frame late).
+    const focusFirst = (n = 0) => {
+      if (!first || ask.classList.contains('is-folded')) return;
+      if (getComputedStyle(first).visibility === 'visible' || n > 40) first.focus({ preventScroll: true });
+      else requestAnimationFrame(() => focusFirst(n + 1));
+    };
+    const setOpen = (open: boolean) => {
+      clearTimeout(timer);
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open) {
+        ask.classList.add('is-opening');
+        ask.classList.remove('is-folded');
+        focusFirst();
+        timer = window.setTimeout(() => ask.classList.remove('is-opening'), reduce ? 0 : 600);
+      } else {
+        ask.classList.remove('is-opening');
+        ask.classList.add('is-folded');
+      }
+    };
+    toggle.addEventListener('click', () => setOpen(ask.classList.contains('is-folded')));
+    panel.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !ask.classList.contains('is-folded')) { setOpen(false); toggle.focus(); }
     });
   }
 </script>
@@ -414,8 +431,9 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   .rs-label--side { gap: 0.5rem; }
   .rs-label--side .rs-label__study { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); line-height: 1.1; letter-spacing: -0.02em; }
   /* The conclusion (client 2026-12-08: the navy band was too loud for what it says): body-size text in a quiet frame,
-     set apart from the study rows by space and a hairline, not by colour or scale. */
-  .rs-band { margin-block-start: var(--s-3); padding: var(--rs-pad); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--paper-2); }
+     set apart from the study rows by space and a hairline, not by colour or scale. No fill, only the frame's line
+     (client 2026-12-08). */
+  .rs-band { margin-block-start: var(--s-3); padding: var(--rs-pad); border: 1px solid var(--line-strong); border-radius: var(--r-m); background: transparent; }
   .rs-band__text { max-width: 52rem; }
   .rs-band__text :global(p) { margin: 0; font-size: 1.125rem; line-height: 1.556; color: var(--ink); text-wrap: pretty; }
 
@@ -532,15 +550,20 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   .ask__head { display: grid; grid-template-columns: minmax(0, 48rem) auto; justify-content: space-between; align-items: end; gap: var(--sp-24-24-40); }
   .ask__text { display: grid; gap: var(--s-1); justify-items: start; }
   .ask__intro { margin: var(--s-2) 0 0; max-width: 40rem; font: 400 1.125rem/1.556 var(--font-body); color: var(--ink-soft); text-wrap: pretty; }
-  .ask__open { transition: opacity 0.3s var(--ease); }
-  .ask__open.is-going { opacity: 0; }
-  .ask__open[hidden] { display: none; }
+  .ask__toggle[hidden] { display: none; }
+  .ask__label { display: inline-flex; align-items: center; gap: var(--s-1); }
+  .ask__label--close, .ask.is-folded .ask__label--open { display: inline-flex; }
+  .ask:not(.is-folded) .ask__label--open, .ask.is-folded .ask__label--close { display: none; }
+  .ask :global(.ask__x) { width: 1.1em; height: 1.1em; flex: none; }
+  /* Open: the button steps back to the outlined secondary style, so Send stays the one filled action. */
+  .ask:not(.is-folded) .ask__toggle { --btn-bg: transparent; --btn-fg: var(--ink); --btn-border: var(--line-strong); box-shadow: none; }
+  .ask:not(.is-folded) .ask__toggle:hover { --btn-bg: var(--ink); --btn-fg: #fff; --btn-border: var(--ink); }
   .ask__panel { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.6s var(--ease), visibility 0s linear 0s; }
   .ask__inner { min-height: 0; }
   .ask__inner > :global(.form) { max-width: none; padding-block-start: var(--sp-32-32-48); }
   .ask.is-folded .ask__panel { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.6s var(--ease), visibility 0s linear 0.6s; }
   .ask.is-folded .ask__inner, .ask.is-opening .ask__inner { overflow: hidden; }
-  @media (prefers-reduced-motion: reduce) { .ask__panel, .ask.is-folded .ask__panel, .ask__open { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .ask__panel, .ask.is-folded .ask__panel { transition: none; } }
   @media (max-width: 47.99rem) { .ask__head { grid-template-columns: minmax(0, 1fr); justify-items: start; align-items: start; } }
 
   /* ---- The studies table, as a journal table: heavy rules top and bottom ---- */
