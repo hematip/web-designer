@@ -164,15 +164,28 @@ sections:
 
   # The case-reports section was removed at the client's direction (2026-11-30).
 
+  # Client 2026-12-08: the two forms are separated by purpose. The question is asked, not ordered ("Do you have a
+  # scientific question?"), closes the page as a short panel, and its form opens behind a button; Country is left out.
   - id: question-form
     eyebrow: "Scientific affairs"
-    heading: "Ask a scientific question"
+    heading: "Do you have a scientific question?"
     body: |-
       Questions go to Kondor Pharma scientific affairs in Canada. Answers come by email within three to five working days, with sources.
     form: scientific
+    open_label: "Ask your question"
+    omit_fields: [country]
 
+  # Client 2026-12-08: its own section after Monitoring, the form beside a photograph. TEMPORARY photo (an existing
+  # library image) until the generated one, a prescriber outside Kondor Pharma, is approved.
   - id: feedback-form
     heading: "Report what you observed"
     body: |-
       If you have prescribed or dispensed Memowell®, what you saw is useful to us.
     form: feedback
+    photo:
+      src: "/img/photos/partners-counter"
+      width: 1600
+      height: 2143
+      widths: [640, 1024, 1600]
+      focus: "45% 35%"
+      alt: ""

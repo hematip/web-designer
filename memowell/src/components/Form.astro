@@ -10,9 +10,10 @@ import Icon from './Icon.astro';
 import Pending from './Pending.astro';
 import { formDefs, settings, getSite } from '../lib/content.js';
 
-interface Props { form: string; locale: string; labelledby?: string; beside?: string }
-const { form, locale, labelledby, beside } = Astro.props;
+interface Props { form: string; locale: string; labelledby?: string; beside?: string; omit?: string[]; layout?: 'pairs' | 'row' }
+const { form, locale, labelledby, beside, omit = [], layout } = Astro.props;
 const def = formDefs[form];
+const fields = def.fields.filter((f: any) => !omit.includes(f.name));
 const dest = settings.forms?.[form] ?? {};
 const endpoint = dest.endpoint ?? '';
 const email = endpoint ? '' : (dest.email ?? '');
@@ -21,7 +22,7 @@ const ui = getSite(locale).data.ui;
 const uid = `${form}-form`;
 const fill = (t: string) => (t ?? '').replace('{email}', email);
 ---
-<form class="form" action={endpoint || (email ? `mailto:${email}` : undefined)} method="post" enctype={email ? 'text/plain' : undefined}
+<form class:list={['form', layout && `form--${layout}`]} action={endpoint || (email ? `mailto:${email}` : undefined)} method="post" enctype={email ? 'text/plain' : undefined}
   aria-labelledby={labelledby} id={uid} novalidate={!open || undefined}
   data-mailto={email || undefined} data-subject={email ? (dest.subject ?? '') : undefined}>
   {!open && (
@@ -29,7 +30,7 @@ const fill = (t: string) => (t ?? '').replace('{email}', email);
   )}
   {!open && <Pending label={`destination address for the ${form} form`} detail="Not supplied (brief Part 9). The form activates when its email or endpoint is set in Settings → forms." />}
   <fieldset disabled={!open}>
-    {def.fields.map((f: any) => (
+    {fields.map((f: any) => (
       <div class:list={['field', f.type === 'textarea' && 'field--wide']}>
         <label for={`${uid}-${f.name}`}>{f.label}{f.required && <span class="req"> ({ui.required})</span>}</label>
         {f.type === 'textarea'

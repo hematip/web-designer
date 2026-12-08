@@ -506,6 +506,14 @@ a:hover { color: var(--royal-hover); text-decoration-thickness: 0.14em; }
 .field textarea { min-height: 9rem; resize: vertical; }
 .field input:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--royal); box-shadow: 0 0 0 4px rgba(26, 66, 138, 0.18); }
 fieldset:disabled .field input, fieldset:disabled .field textarea { background: var(--ice); color: var(--ink-soft); cursor: not-allowed; }
+/* Field layouts (client 2026-12-08): `pairs` sets short fields two to a row (a lone short field after a wide one spans
+   the row); `row` sets them three to a row. Labels sit on the row's baseline so the inputs line up. One column on phones. */
+.form--pairs fieldset, .form--row fieldset { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-2); }
+.form--row fieldset { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.form--pairs fieldset > *, .form--row fieldset > * { grid-column: 1 / -1; }
+.form--pairs .field:not(.field--wide), .form--row .field:not(.field--wide) { grid-column: auto; grid-template-rows: 1fr auto; align-items: end; }
+.form--pairs .field--wide + .field:not(.field--wide) { grid-column: 1 / -1; }
+@media (max-width: 47.99rem) { .form--pairs fieldset, .form--row fieldset { grid-template-columns: minmax(0, 1fr); } }
 .form__submit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
 .form__beside { max-width: 26rem; font-size: 1rem; color: var(--ink); }
 .form__via { font-size: 1rem; color: var(--ink-soft); }

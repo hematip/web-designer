@@ -1647,3 +1647,18 @@ Client: take this design as the model for layout, typography arrangement and tex
   - articles and legal pages.
 
   Reduced motion and no-JS: visible from the start. Checked at 1440, 390, /ar/ and with reduced motion: every tagged block hidden before it is reached and resolved after scrolling (0 stuck).
+
+- **Science forms separated by purpose (client 2026-12-08).** The two forms sat side by side with the same weight and look, although they serve different people: a prescriber or pharmacist reporting what they saw, and a reader with a question.
+  - **Report what you observed** is now its own section right after Monitoring, where the prescriber's follow-up (CBC, MMSE) leads. The layout follows the client's split contact reference (Untitled UI 1457:235279):
+    - the form sits on the start half (5 of 12 columns), with short fields two to a row (`layout="pairs"`; a lone short field after a wide one spans the row);
+    - a photograph fills the far half to the screen edge, square-cut, mirrored in /ar/, and becomes a 16:9 band above the form on phones;
+    - the photo is TEMPORARY: the library's partners-counter image, until the generated one (a prescriber outside Kondor Pharma, not the @dr character) is approved.
+  - **Do you have a scientific question?** The heading was "Ask a scientific question", which read as an order; the client changed it, and the brief copy deck now records the new heading. The section is now the page's closing panel:
+    - sky ground, radius 16, no shadow; eyebrow, question, the approved sentence, and an "Ask your question" button;
+    - the short form (Name, Profession, Email, Question; Country left out via the section's `omit_fields`, so the About desk's scientific form is unchanged) unfolds below the button (grid rows 0fr → 1fr, 0.6s). The button fades away and focus moves to Name;
+    - without JavaScript the form stands open and the button stays hidden; with reduced motion it opens at once.
+  - **CMS:** two new generic section fields, `open_label` and `omit_fields`. FR and AR fall back to English for this page, as before.
+  - **Checked** at 1440, 390, /ar/, reduced motion and no-JS:
+    - focus lands on Name after opening;
+    - the gap between the text and the first field is 32px;
+    - no reveal stays stuck.

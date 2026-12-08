@@ -857,11 +857,13 @@ DOIs link to `https://doi.org/<DOI>`. *Client ruling (2026-11-21):* the DOI is s
 - **Do not publish them.** Build the button and an empty target, and mark it "awaiting approved English text from the scientific officer".
 
 **Two forms**
-> ## Ask a scientific question
+> ## Do you have a scientific question?
 >
 > Questions go to Kondor Pharma scientific affairs in Canada. Answers come by email within three to five working days, with sources.
 >
-> Fields: Name · Profession · Country · Email · Your question
+> Fields: Name · Profession · Email · Your question
+
+*Client change 2026-12-08:* the heading was "Ask a scientific question" (read as an order); the form opens behind an "Ask your question" button and leaves out Country.
 
 > ## Report what you observed
 >
