@@ -116,7 +116,7 @@ const metrics = (composition.rail ?? []).map((n: string) => {
                     </li>
                   ))}
                 </ul>
-                {narrative.figure_note && <p class="dx-figs__note">{narrative.figure_note}</p>}
+                {narrative.figure_note && <p class="dx-figs__note" data-reveal>{narrative.figure_note}</p>}
               </div>
             )}
             {resParas.length === 4 ? (
@@ -135,10 +135,10 @@ const metrics = (composition.rail ?? []).map((n: string) => {
             ) : (
               <Fragment>
                 {narrative.chart_caption && <div class="dx-chart"><TrialChart caption={narrative.chart_caption} /></div>}
-                <div class="prose dx-prose dx-prose--cols" set:html={md(narrative.body)} />
+                <div class="prose dx-prose dx-prose--cols" data-reveal set:html={md(narrative.body)} />
               </Fragment>
             )}
-            <Sources dois={narrative.sources} locale={locale} class="dx-sources" />
+            <Sources dois={narrative.sources} locale={locale} class="dx-sources" reveal />
           </div>
         </div>
       </section>
@@ -199,8 +199,8 @@ const metrics = (composition.rail ?? []).map((n: string) => {
                 <figcaption id="pw-cap" class="visually-hidden">{[...pw.steps].join(' → ')}. {pw.blocker}: {pw.blocker_note}.</figcaption>
               </figure>
             )}
-            <div class="prose dx-prose dx-prose--cols" set:html={md(mechanism.body)} />
-            <Sources dois={mechanism.sources} locale={locale} class="dx-sources" />
+            <div class="prose dx-prose dx-prose--cols" data-reveal set:html={md(mechanism.body)} />
+            <Sources dois={mechanism.sources} locale={locale} class="dx-sources" reveal />
           </div>
         </div>
       </section>
@@ -222,7 +222,7 @@ const metrics = (composition.rail ?? []).map((n: string) => {
             )}
             {monitoring.markers?.length > 0 && (
               <div class="fu__panel">
-                <p class="fu__panel-label">{monitoring.markers_label}</p>
+                <p class="fu__panel-label" data-reveal>{monitoring.markers_label}</p>
                 <ul class="fu__markers" role="list">
                   {monitoring.markers.map((m: any) => (
                     <li class:list={['fu__marker', `fu__marker--${m.dir}`]} data-fu-marker>
@@ -235,8 +235,8 @@ const metrics = (composition.rail ?? []).map((n: string) => {
               </div>
             )}
           </div>
-          <div class="prose dx-prose dx-prose--cols" set:html={md(monitoring.body)} />
-          <Sources dois={monitoring.sources} locale={locale} class="dx-sources" />
+          <div class="prose dx-prose dx-prose--cols" data-reveal set:html={md(monitoring.body)} />
+          <Sources dois={monitoring.sources} locale={locale} class="dx-sources" reveal />
         </div>
       </div>
     </section>
@@ -250,7 +250,7 @@ const metrics = (composition.rail ?? []).map((n: string) => {
               <h2 id="meds-title" class="dx-title">{withMeds.heading}</h2>
               {withMeds.key_line && <p class="dx-key" aria-hidden="true" data-dx-key>{withMeds.key_line}</p>}
             </div>
-            <div class="prose dx-prose dx-prose--cols" set:html={md(withMeds.body)} />
+            <div class="prose dx-prose dx-prose--cols" data-reveal set:html={md(withMeds.body)} />
           </div>
         </div>
       </section>
@@ -262,12 +262,12 @@ const metrics = (composition.rail ?? []).map((n: string) => {
         <div class="dx-main dx-main--wide dx-desk__forms">
           <div class="dx-form" id="scientific-question">
             <h2 id="q-title" class="dx-title dx-title--s">{q.heading}</h2>
-            <div class="prose dx-form__intro" set:html={md(q.body)} />
+            <div class="prose dx-form__intro" data-reveal set:html={md(q.body)} />
             <Form form={q.form} locale={locale} labelledby="q-title" />
           </div>
           <div class="dx-form" id="report-observation">
             <h2 id="fb-title" class="dx-title dx-title--s">{fb.heading}</h2>
-            <div class="prose dx-form__intro" set:html={md(fb.body)} />
+            <div class="prose dx-form__intro" data-reveal set:html={md(fb.body)} />
             <Form form={fb.form} locale={locale} labelledby="fb-title" />
           </div>
         </div>

@@ -211,7 +211,7 @@ const chapters: { label: string; body?: string }[] = formulation.chapters ?? [];
           <li class="h-who__entry" id={`who-group-${i + 1}`} data-who-entry>
             <div class="h-who__detail">
               <h3>{item.title}</h3>
-              <p>{item.body}</p>
+              <p data-reveal>{item.body}</p>
             </div>
             {whoPhotos[i] && <div class="h-who__mobile-photo" aria-hidden="true" style={`--study-ratio: ${whoPhotos[i].width} / ${whoPhotos[i].height}`}><Photo photo={whoPhotos[i]} variant="portrait" sizes="(max-width: 63.99rem) 92vw, 1px" /></div>}
           </li>
@@ -253,8 +253,8 @@ const chapters: { label: string; body?: string }[] = formulation.chapters ?? [];
             </p>
           </div>
         )}
-        <p class="h-evidence__result" set:html={highlight(mdInline(evidenceParas[0] ?? ''), evidence.highlight)} />
-        {evidenceParas[1] && <p class="h-evidence__explain">{evidenceParas[1]}</p>}
+        <p class="h-evidence__result" data-reveal set:html={highlight(mdInline(evidenceParas[0] ?? ''), evidence.highlight)} />
+        {evidenceParas[1] && <p class="h-evidence__explain" data-reveal>{evidenceParas[1]}</p>}
       </div>
       {evidence.items?.length > 0 && (
         <dl class="h-evidence__facts">
@@ -295,12 +295,12 @@ const chapters: { label: string; body?: string }[] = formulation.chapters ?? [];
             </li>
           ))}
         </ol>
-        {directionsParas[0] && <p class="h-dir__food">{directionsParas[0]}</p>}
+        {directionsParas[0] && <p class="h-dir__food" data-reveal>{directionsParas[0]}</p>}
       </div>
-      <div class="h-course__copy" data-intro data-text-motion="off">
+      <div class="h-course__copy" data-text-motion="off">
         {directions.eyebrow && <h3 class="h-course__title">{directions.eyebrow}</h3>}
-        {directionsParas.slice(1).map((p: string) => <p class="h-course__text" data-intro-part>{p}</p>)}
-        <div class="h-course__action" data-intro-part>{directions.actions.map((a: any) => <Action action={a} locale={locale} variant="link" />)}</div>
+        {directionsParas.slice(1).map((p: string) => <p class="h-course__text" data-reveal>{p}</p>)}
+        <div class="h-course__action" data-reveal>{directions.actions.map((a: any) => <Action action={a} locale={locale} variant="link" />)}</div>
       </div>
       <div class="h-course" aria-hidden="true" data-course>
         <ol class="h-course__weeks" role="list">
@@ -368,7 +368,7 @@ const chapters: { label: string; body?: string }[] = formulation.chapters ?? [];
       </div>
     )}
     {doctor.card?.title && (
-      <div class="h-where__card" data-where-card>
+      <div class="h-where__card" data-where-card data-reveal>
         <span class="h-where__card-icon"><Icon name="pulse" /></span>
         <p><strong>{doctor.card.title}</strong>{doctor.card.body && <span>{doctor.card.body}</span>}</p>
       </div>

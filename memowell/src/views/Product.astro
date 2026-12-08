@@ -281,7 +281,7 @@ const caps = [
         <div class="sum__pattern" aria-hidden="true"><svg viewBox="0 0 440 330" focusable="false"><defs><pattern id="sum-stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="3.2" height="9" fill="var(--cyan-stripe)" /></pattern></defs><path fill="url(#sum-stripes)" d="M152 64C210 22 318 14 372 58C426 102 412 182 372 236C332 290 258 318 184 296C110 274 60 230 54 178C48 126 94 106 152 64Z" /></svg></div>
         <div class="sum__copy">
           <h2 id="summary-title" class="ed-title" data-split>{summary.heading}</h2>
-          <div class="ed-lead" set:html={md(summary.body)} />
+          <div class="ed-lead" data-reveal set:html={md(summary.body)} />
           <div class="btn-row">{summary.actions.map((a: any) => <Action action={a} locale={locale} variant="light" />)}</div>
         </div>
         <div class="sum__note" data-sum-note><Note locale={locale} state="complete" /></div>
@@ -317,7 +317,7 @@ const caps = [
         </div>
         <div class="buy__copy">
           <h2 id="buy-title" class="ed-title" set:html={buy.accent ? buy.heading.replace(buy.accent, `<span class="accent">${buy.accent}</span>`) : buy.heading} />
-          <p class="buy__text">{buy.body}</p>
+          <p class="buy__text" data-reveal>{buy.body}</p>
           {buyFacts.length > 0 && (
             <ul class="buy__facts" role="list">
               {buyFacts.map((f, i) => <li class="buy__fact" data-buy-item><span class="formula__dot buy__dot" aria-hidden="true"></span>{f}</li>)}

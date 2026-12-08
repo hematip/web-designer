@@ -1634,3 +1634,16 @@ Client: take this design as the model for layout, typography arrangement and tex
 - Follow-up (client): "a little space between the T and the card" — the crossbar now stops 8px above the enzymes card (measured 8px at 1440, 390 and /ar/).
 
 - **Accent text colour → brand bright blue (2026-12-08).** The client read the eyebrows as green: they used `#0b6d7c`, a darkened cyan that is not in the brand palette. `--cyan-ink` and `--cyan-deep` now resolve to `--blue-bright` `#124a95` (the gradient's left end, 8.6:1 on white). Because the change is at token level it applies site-wide: Science eyebrows, the 01–03 step numbers and the monitoring timeline labels; the Who-benefits stage labels; article kickers (`.ed-kicker`); the Home "where" card icons; the Product storage and caution icons; the disclaimer icon; and the Note tick, which sits on a white disc when checked. Brand cyan `#06b2c8` stays reserved for lines, glows and graphics, because at 2.6:1 on white it is too light for small text.
+
+- **Body text appear motion (client 2026-12-08).** "Should every body text appear like the facts under the Home evidence ('Alzheimer's & Dementia, 2023')?" An audit of the static paragraphs below the first screen found Home 17, Memowell 7, Science ~14 and About 6, against 0 on Who benefits; a moving fact row under a static result paragraph read as unfinished. The rule now: every static body block takes the shared `data-reveal` rise (autoAlpha 0 → 1, y 46 → 0, 1s power3.out, batches staggered 0.09s, start top 90%, once). It moves whole blocks, never lines or words, so reading is not slowed. Now tagged:
+  - Home: the Who stage texts, the evidence result and explanation, the food note, the course paragraphs and link, and the "where" card. The course block had been marked `data-intro` with no h2 and its parts never moved, so it moved to `data-reveal`.
+  - Memowell: the summary lead, the buy text and the product disclaimer.
+  - Science: the figure note, the narrative/mechanism/monitoring/with-medicines prose, the panel label, the Sources lines (new `reveal` prop on Sources) and the two form intros.
+
+  Kept still:
+  - the first screen (it has its own intro);
+  - scenes with their own text motion (the formulation chapters, Composition, Mechanism, the timeline, gluten);
+  - form helper text, and the tabbed contact desk on About (a hidden tab would never trigger);
+  - articles and legal pages.
+
+  Reduced motion and no-JS: visible from the start. Checked at 1440, 390, /ar/ and with reduced motion: every tagged block hidden before it is reached and resolved after scrolling (0 stuck).

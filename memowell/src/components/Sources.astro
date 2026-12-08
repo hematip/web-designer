@@ -1,11 +1,11 @@
 ---
 import { getSite, refUrl, refLabel } from '../lib/content.js';
-interface Props { dois?: string[]; locale: string; class?: string }
-const { dois = [], locale, class: cls = '' } = Astro.props;
+interface Props { dois?: string[]; locale: string; class?: string; reveal?: boolean }
+const { dois = [], locale, class: cls = '', reveal = false } = Astro.props;
 const ui = getSite(locale).data.ui;
 ---
 {dois.length > 0 && (
-  <p class:list={['sources', cls]}>
+  <p class:list={['sources', cls]} data-reveal={reveal ? '' : undefined}>
     <span class="sources__label">{dois.length > 1 ? ui.sources : ui.source}</span>{' '}
     {dois.map((d, i) => (<>{i > 0 && <>{' '}<span aria-hidden="true">·</span>{' '}</>}<a href={refUrl(d)} rel="noopener" lang="en" dir="ltr">{refLabel(d)}</a></>))}
   </p>
