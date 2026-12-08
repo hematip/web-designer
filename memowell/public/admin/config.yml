@@ -208,6 +208,8 @@ collections:
       - { label: "Order", name: order, widget: number, required: false, i18n: duplicate, value_type: int }
       - { label: "Title", name: title, widget: string, i18n: true }
       - { label: "One-sentence summary", name: summary, widget: string, required: false, i18n: true }
+      - { label: "Cover image (Memory health cards; optional: without it the first image in the body is used, else a brand cover)", name: cover, widget: image, required: false, i18n: duplicate }
+      - { label: "Cover description (alt text)", name: cover_alt, widget: string, required: false, i18n: true }
       - label: "Category"
         name: category
         widget: select

@@ -1741,3 +1741,40 @@ Client: «همپوشانی منحنی با متن Give it eight weeks رو در�
 | 1440, `/ar/` | 64px |
 
 Rendered in motion, reduced motion and RTL.
+
+### 2026-12-08 — Memory health: the article list after the client's reference (Untitled UI blog section, Figma 8671:79250)
+
+Client: «صفحه مقالات رو مثل این فایل فیگما ریدیزاین کن». The layout follows the reference. Fonts and text colours stay the site's own (standing rule), and the page head is unchanged.
+
+**Tabs**
+- Plain labels in a row at the start.
+- The current one sits on a quiet `--paper-2` panel that slides between tabs. This replaces the navy pill.
+- The article counts are gone.
+- The row stays sticky under the header (client 2026-12-08) on a frosted strip, and the in-place swap is kept.
+
+**Cards**
+- Two columns, 32px between them and 64px between rows; one column under 48rem.
+- Each card has a wide cover (592:280) with a frosted band over its foot: author and date (e.g. 8 Dec 2026) at the start, category at the end, in white over a darkening blur.
+- Below the cover: title (`--t-h3`), summary (`--t-body`, ink-soft), and "Read more" with an arrow (existing UI string, `aria-hidden`). The whole card is one link: the title.
+
+**Covers** (client chose brand covers, no generation)
+- New optional CMS field *Cover image* plus *Cover description*.
+- Without one, the first image in the article's body is used. "A family notebook…" uses its photograph.
+- Without either, the card draws a brand cover: the label's wave (cyan rim over a blue body) on one of four grounds, one per category:
+
+  | Category | Ground |
+  |---|---|
+  | Memory health | light cyan |
+  | Alzheimer's and MCI | navy, arc from the top |
+  | Inflammation | cyan to blue |
+  | For caregivers | pale cyan, blue wave |
+
+- Alternate cards mirror their cover, and RTL mirrors it too.
+
+**Pages**
+- A hairline, then Previous and Next as outlined steps at the ends, with numbered pages between them. The current page sits on `--paper-2`, and gaps show as "…" past seven pages.
+- Phones show "Page n of total" instead of the numbers.
+
+**Checked**
+- Rendered at 1440, at 390 and on `/ar/` (RTL).
+- Tab swap, page swap and card link work, with no console errors.

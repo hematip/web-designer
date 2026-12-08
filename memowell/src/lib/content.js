@@ -87,7 +87,9 @@ export function getArticles(locale) {
     if (loc !== locale) continue;
     const { data, body } = parseFrontmatter(raw);
     if (!isVisible(data)) continue;
-    out.push({ ...data, slug: file, body, locale: loc });
+    // The card cover: the article's own cover image, else the first image in its body (none: a brand cover is drawn).
+    const inBody = body.match(/<img[^>]+src="([^"]+)"/) || body.match(/!\[[^\]]*\]\(([^)\s]+)/);
+    out.push({ ...data, cover: data.cover || inBody?.[1] || '', slug: file, body, locale: loc });
   }
   // Newest first by published date, then the editorial order.
   return out.sort((a, b) => (b.published || '').localeCompare(a.published || '') || (a.order ?? 99) - (b.order ?? 99));
