@@ -1456,3 +1456,4 @@ Both builds and both copy checks pass.
   - **Motion.** The line draws with the scroll (scrubbed, both ways); each step's point, number and paragraph arrive as the line reaches it. Across on wide screens, down on phones; drawn from the right in RTL.
   - **No JS / reduced motion.** The line and points stand complete (`--draw` and `--pt` default to 1).
   - **Checked.** Scroll frames at 1440×900, 900×1000 and 390×844, Arabic RTL 1440, reduced motion; no overflow and no console errors. Both builds and both copy checks pass.
+  - **Same day — steps wait for the scroll (client: on a tall screen step 01 showed half-drawn at first view).** Where the steps already sit in the first screen, the scrubbed line now starts at the first scrolled pixel instead of at load; the heading and key line still rise in on load. Checked at 2560×1150 (hidden at load, 01 → 02 → 03 over the first ~320px), 2000×760, 1440×900 and 390×844; no console errors.
