@@ -1,2 +1,3 @@
 {"phase": "market_check", "event": "duration", "key": "creative-open", "time": 1796749806.2037868, "seconds": 0.0008861619999152026}
 {"phase": "strategy_reading", "event": "duration", "key": "creative-brief-lead", "time": 1796749806.951164, "seconds": 0.7472283230001722}
+{"phase": "strategy_reading", "event": "duration", "key": "creative-council", "time": 1796749978.438259, "seconds": 1.7717677999999069}

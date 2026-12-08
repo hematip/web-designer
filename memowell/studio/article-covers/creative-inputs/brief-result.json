@@ -1,0 +1,66 @@
+{
+  "next": "council",
+  "brief": {
+    "path": "/home/user/web-designer/memowell/studio/article-covers/creative/memowell-article-covers/article-covers/1/brief.json",
+    "sha256": "fb8fcc8c3280a4d25df6176255d629fc6a25e1a4e5747b2b3c83e6c7cf1ecf96",
+    "replayed": false
+  },
+  "role_intake": "/home/user/web-designer/memowell/studio/article-covers/creative/memowell-article-covers/article-covers/1/council/memowell-article-covers/article-covers/1/intake.json",
+  "held_decisions": [
+    {
+      "field": "DP54",
+      "decision": "Check whether daily behaviour supports timing",
+      "gap_id": "G1",
+      "skill": "creative-project-strategist"
+    },
+    {
+      "field": "DP55",
+      "decision": "Check whether a habit supports the intended mechanism",
+      "gap_id": "G1",
+      "skill": "creative-project-strategist"
+    },
+    {
+      "field": "DP55",
+      "decision": "Review habit-led ideas",
+      "gap_id": "G1",
+      "skill": "creative-director"
+    },
+    {
+      "field": "DP69",
+      "decision": "Constrain the broad direction to the documented form language.",
+      "gap_id": "G1",
+      "skill": "creative-director"
+    },
+    {
+      "field": "DP54",
+      "decision": "Hold claims of everyday use without evidence",
+      "gap_id": "G1",
+      "skill": "identity-strategist"
+    },
+    {
+      "field": "DP55",
+      "decision": "Separate rituals from observed use",
+      "gap_id": "G1",
+      "skill": "identity-strategist"
+    },
+    {
+      "field": "DP75",
+      "decision": "Keep any new logo-system decision on hold pending an exact registered source",
+      "gap_id": "G1",
+      "skill": "identity-strategist"
+    },
+    {
+      "field": "DP75",
+      "decision": "Separate a mark proposal from a governed asset",
+      "gap_id": "G1",
+      "skill": "identity-visual-designer"
+    }
+  ],
+  "formal_review": {
+    "status": "configured",
+    "mode": "author_review_and_chat_approval",
+    "dependent_operation": "formal_approval",
+    "reason": null,
+    "flow": "brief -> council -> user approves the direction in chat -> execution"
+  }
+}

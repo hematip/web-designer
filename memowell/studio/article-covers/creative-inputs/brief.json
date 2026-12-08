@@ -1,0 +1,43 @@
+{
+  "intake_sha256": "5f8e3367cab6d0aac90ca3c7fa8b1b3e865ee6a668dece1bad8d70d71f265ff5",
+  "problem": "The eight draft articles on Memowell's /memory-health page have no photograph, so the article list and each article page fall back to the category brand cover. Each article needs one cover photograph that tells a general reader, at a glance and without words in the image, what that article is about, in Memowell's calm and evidence-led manner, without implying a cure, a recovery, a product effect or a diagnosis. One master per article must survive two crops: the list card (592:280) under the site's frosted author/category band, and the article hero (12:7, 4:3 on phones).",
+  "audience": "General readers of /memory-health: adults around midlife (about 42 to 65) who have noticed a memory change in themselves or in a parent, older adults (about 58 to 78) who want to keep running their own lives, and adult children acting as carers. Some readers have memory problems themselves. They arrive from search or from the site, read calmly, distrust supplement marketing, and want one credible next step, usually a conversation with a doctor or pharmacist.",
+  "project_lead": "Creative Brief Lead for the Memowell website (Kondor Pharma), handing the approved direction to the website studio that owns the article pages",
+  "deliverables": [
+    "Cover photograph 1: What is mild cognitive impairment, and how is it different from ageing? (one master, cropped to the 592:280 card and the 12:7 / 4:3 hero)",
+    "Cover photograph 2: Forgetting names: when is it worth mentioning to a doctor? (one master, both crops)",
+    "Cover photograph 3: What inflammation in the nervous system means (one master, both crops)",
+    "Cover photograph 4: How memory is measured: MMSE, CDR and RAVLT explained (one master, both crops)",
+    "Cover photograph 5: Family history of Alzheimer's disease: what the risk figures mean (one master, both crops)",
+    "Cover photograph 6: Brain fog: a word people use for several different things (one master, both crops)",
+    "Cover photograph 7: Talking to a parent about memory without frightening them (one master, both crops)",
+    "Cover photograph 8: What boswellic acids are, and why absorption matters (one master, both crops)"
+  ],
+  "acceptance_criteria": [
+    "Each of the eight covers has one clear subject that a reader can link to its article title without a caption.",
+    "The eight covers read as one family beside the existing 'A family notebook' photograph: natural daylight, real homes and real objects, calm and unposed, no glossy or AI-smooth look.",
+    "No cover shows the Memowell bottle or capsule, any logo, or any text, number or legible writing inside the image.",
+    "No cover implies a cure, recovery, before/after, fog lifting into clarity, restored memory, a brain or a mechanism, or that a supplement works; the boswellic acids cover shows the botanical resin only.",
+    "Every person shown is a distinct, specific, photorealistic individual; no face repeats across the eight covers or with people already on the site; no doctor appears unless a route truly needs one, and then only as @dr in medical attire.",
+    "No coloured line graphics, no underline, no heavy shadow and no artificial glow or heavy grade.",
+    "Each master keeps a quiet lower area so the card's frosted author/date and category band never covers a face, a hand doing something, or the subject, and each master still reads at the 12:7 and 4:3 hero crops.",
+    "The user approves the direction in chat before any image is generated."
+  ],
+  "project_unknowns": [
+    "The eight article bodies are drafts awaiting scientific-officer approval; a cover may need revisiting if an article's scope changes.",
+    "Whether each cover needs a visible 'illustrative image' note, given the approved brief's rule that generated people must not be presented as patients, doctors or testimonials.",
+    "Cover description (alt text) wording for each article is new copy and needs agency approval under the site's verbatim-copy rule.",
+    "Current market fit is held: business stage, sales strategy, marketing strategy and competitor review are missing from the Brand Brain."
+  ],
+  "constraints": [
+    "market_waiver: {\"choice\": \"proceed_without_market\", \"user_answer\": \"۱ ادامه بدون دادهٔ بازار\", \"missing\": [\"business_stage\", \"sales_strategy\", \"marketing_strategy\", \"competitor_review\"]}. The direction is made without current market data and the current-market-fit decision stays held.",
+    "Gap G1 / DP69 Form Language: the user gave no override; the brand working default applies (read the unchanged authoritative Kondor source for this task and leave unmapped facts unknown).",
+    "Never the Memowell bottle or capsule, no logo and no text in any image (composite-first; the site places its own band and type).",
+    "Casting: every person is a distinct, specific photorealistic individual with a written casting per person; no repeated face across the eight covers.",
+    "Doctors or specialists only as @dr in medical attire (OWNER-20261102-DR); owner preference is to avoid doctors in these covers unless a route truly needs one.",
+    "No coloured line graphics, no headline underline, no heavy shadows, no glossy or AI-looking imagery; calm, honest, evidence-led Scientific Guide tone.",
+    "Visuals count as claims: no cure, before/after, restored memory, fog-lifting, brain imagery or mechanism; the boswellic acids article must not imply product efficacy.",
+    "The site lays a frosted-glass band over the lower part of every card image, so each picture needs a calm lower area; exact framing stays with the website studio's designer.",
+    "Image production later follows the brand's model rule (Seedream 5.0 Pro, else GPT Image 2.6 Sunburst) and runs only after the user approves the direction in chat."
+  ]
+}
