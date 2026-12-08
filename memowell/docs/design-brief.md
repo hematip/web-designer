@@ -1530,3 +1530,14 @@ Both builds and both copy checks pass.
 - **Panels.** MMSE first, then CDR-SOB, in the chart and in the table rows. This matches the copy's order and the headline figure (+3.11 MMSE). Kondor's source chart shows CDR-SOB first; the data are unchanged (client approved the swap). In Arabic, the first panel sits on the reading start, the right.
 - **Copy.** Unchanged.
 - **Checked.** Wheel-scrolled at 1440×900, 390×844 and Arabic RTL 1440: everything visible, no horizontal page scroll, no console errors. Reduced motion is settled. Both builds and copy checks pass.
+
+### 2026-12-08 · Science Results: more breathing room between frames
+
+- **Request.** "How far apart are this section's frames? More space would breathe better and give more free space."
+- **Before.** Every frame in the section was 32px from the next: figures, the Alzheimer's row, chart, table, Brain Injury row and sources. The conclusion was 80px below the row above it. Each row's text started 48px under its hairline.
+- **After (Results only, fluid).** `--rs-gap: clamp(3rem, 2rem + 3vw, 5rem)` between frames, about 75px at 1440 and 48px on phones.
+  - Row hairline to label: `clamp(2.5rem, 1.5rem + 2.5vw, 4rem)`, about 61px at 1440 and 41px on phones.
+  - Chart caption to table: the same clamp, about 60px at 1440 and 40px on phones.
+  - Above the conclusion: about 99px at 1440 and 72px on phones.
+  - Kept tight on purpose: the title stays 32px above its figures and the plots stay 16px above their caption, so each heading or caption stays with what it describes. The other sections are unchanged.
+- **Checked.** Measured at 1440×900 and 390×844. Wheel-scrolled at 1440, 390 and Arabic RTL: everything visible, no horizontal page scroll, no console errors. Reduced motion is settled. Both builds and copy checks pass.
