@@ -62,7 +62,7 @@ const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
     ))}
   </div>
   <figcaption class="trial-chart__caption">{caption}</figcaption>
-  <details class="trial-chart__table" open>
+  <details class="trial-chart__table">
     <summary>Chart as a table</summary>
     <table>
       <thead><tr><th scope="col">Measure</th><th scope="col">Group</th><th scope="col">Whiskers</th><th scope="col">Box (Q1 to Q3)</th><th scope="col">Median</th><th scope="col">Mean</th><th scope="col">Outliers</th></tr></thead>
@@ -80,7 +80,9 @@ const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
   .trial-chart { margin: var(--s-4) 0 0; }
   .trial-chart__panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); }
   .trial-chart__panel { min-width: 0; }
-  .trial-chart__svg { display: block; width: 100%; height: auto; font-family: var(--font-body); }
+  /* direction: ltr: the plot's numbers and labels are drawn left to right in every language (in RTL they read "10-"
+     and "™K-Vie"); the panels themselves still follow the page direction. */
+  .trial-chart__svg { display: block; width: 100%; height: auto; font-family: var(--font-body); direction: ltr; }
   .tc-title { font-size: 12px; fill: var(--ink); font-weight: 450; }
   .tc-title-b { font-weight: 700; }
   .tc-grid { stroke: var(--line); stroke-width: 1; }

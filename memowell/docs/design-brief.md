@@ -1492,3 +1492,14 @@ Both builds and both copy checks pass.
   - **Less waiting.** The first box starts after 0.45 (was 0.7) and the four boxes follow 0.24 apart (was 0.32). The chart starts at `top 85%` (was 78%).
   - **Result.** Measured at 1440×900: the boxes begin about 0.4 s after the chart reaches the screen and the stars land by about 1.8 s (was about 2.6 s plus the later start). The sequence is unchanged: zero line, boxes, whiskers, marks, outliers, stars.
   - **Checked.** No console errors; both builds and copy checks pass.
+
+- **2026-12-08 — Science "Results", second half: two study rows and a closing band (client: "too much like an article"; chose «Conclusion on a navy band»).**
+  - **Top.** The headline figures (+3.11, 1.65, 85) and their note are unchanged.
+  - **Row 1, the Alzheimer's study.** The two charts on the start side (7 of 12). On the end side: a label from the studies table (*Alzheimer's & Dementia*, 2023 · 85 patients…) above the body's first two paragraphs.
+  - **Row 2, the Brain Injury study.** Its label set large on the start side (Brain Injury · 80 patients with post-TBI cognitive impairment), with the third paragraph in the same text column as row 1.
+  - **Close.** The fourth paragraph ("Therefore…") is the section's conclusion: large white type on a cyan rule, on a brand-gradient navy band. The sources follow.
+  - **Chart table.** "Chart as a table" is now closed by default (one click away).
+  - **Copy and fallbacks.** Approved copy is verbatim, split on its own paragraph breaks; the labels reuse the studies table's own wording. If the body ever has other than four paragraphs, the previous single-block layout is used. Phones and tablets stack: chart, label, text; label, text; band.
+  - **Motion.** Each row rises in as it arrives (chart side, then label and text); the band rises and its sentence follows a beat later; replays from below. Reduced motion and no-JS: static.
+  - **Arabic chart.** The chart's SVG text is now always drawn left to right (`direction: ltr`). In RTL it read "10-" and "™K-Vie"; the panels still mirror.
+  - **Checked.** 1440×900, 390×844, Arabic 1440 and reduced motion; no overflow or console errors; both builds and copy checks pass.

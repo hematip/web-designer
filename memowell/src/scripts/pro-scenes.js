@@ -59,6 +59,23 @@ mm.add(MQ.motion, () => {
     made.push([tl, st]);
   }
 
+  // Results rows and closing band (client 2026-12-08): each study row rises in as it arrives (label and text after the
+  // chart side); the band rises and its conclusion follows a beat later. Replays on re-entry from below.
+  $$('[data-rs]').forEach((row) => {
+    const tl = gsap.timeline({ paused: true });
+    const kids = [...row.children];
+    tl.from(kids, { opacity: 0, y: 24, duration: 0.7, ease: 'power3.out', stagger: 0.12 }, 0);
+    made.push([tl, replay(tl, row, 'top 85%'), kids]);
+  });
+  const band = $('[data-rs-band]');
+  if (band) {
+    const text = $('.rs-band__text', band);
+    const tl = gsap.timeline({ paused: true });
+    tl.from(band, { opacity: 0, y: 32, duration: 0.8, ease: 'expo.out' }, 0)
+      .from(text, { opacity: 0, x: document.documentElement.dir === 'rtl' ? -24 : 24, duration: 0.8, ease: 'power3.out' }, 0.25);
+    made.push([tl, replay(tl, band, 'top 85%'), [band, text]]);
+  }
+
   // Results: count the figures up.
   const figs = $('[data-dx-figs]');
   if (figs) {
