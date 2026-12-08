@@ -249,7 +249,7 @@ const pw = mechanism?.pathway ?? null;
   /* Arabic preview with the English fallback (client 2026-12-08): the copy keeps its own direction but sits on the
      right, against the mirrored rules, borders and points it belongs to (it read left-aligned beside right-hand rules). */
   :global([dir='rtl'] .fallback-block .dx),
-  :global([dir='rtl'] .fallback-block .dx :is(th, td)) { text-align: right; }
+  :global(html[dir='rtl'] .fallback-block .dx :is(.studies-table, .trial-chart__table) :is(th, td)) { text-align: right; }
 
   /* ---- Dossier grammar: a thin light rule (was 3px ink; client 2026-12-08), then, across the full width (client
      2026-12-08), the eyebrow above a start-aligned title, the key line beside the title, and the content ---- */
