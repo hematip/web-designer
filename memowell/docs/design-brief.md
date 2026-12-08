@@ -1603,3 +1603,4 @@ Both builds and both copy checks pass.
 - Text: name 14/20 bold navy (#243677 = `--navy`), note 14/20 semibold navy at 84%; body font (the Figma file uses Inter; the site keeps its own family).
 - Kept: cyan T-bar down to the enzymes card, 8px dots, plain step cards, RTL mirroring, motion staging.
 - Checked at 1440, 390 and /ar/; all four checks pass.
+- Follow-up (client): keep the Figma card's surface only, not its type or colour. Name: site display face 700 16/20, `--ink`. Note: body face 500 14/21, `--cyan-ink` (#0b6d7c, ~5:1 on the tint), tying the action line to the cyan T-bar that blocks the enzymes.
