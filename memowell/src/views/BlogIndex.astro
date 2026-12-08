@@ -5,7 +5,6 @@
 // Covers: the article's cover image, else the first image in its body, else a brand cover drawn per category.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import ProBand from '../components/ProBand.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import ArticleCover from '../components/ArticleCover.astro';
@@ -98,7 +97,6 @@ const title = category ? `${catLabel(category)} — ${page.meta_title}` : pageNu
     </div>
   </section>
 
-  <ProBand locale={locale} />
 </Base>
 
 <style>
@@ -116,7 +114,7 @@ const title = category ? `${catLabel(category)} — ${page.meta_title}` : pageNu
   .cat-tabs__ink { position: absolute; z-index: 0; top: 0.25rem; bottom: 0.25rem; left: 0; width: 0; border-radius: 8px; background: var(--paper-2); transition: transform 0.5s var(--ease-out), width 0.5s var(--ease-out); }
   :global(html.no-js) .cat-tabs__list a[aria-current='page'] { background: var(--paper-2); }
   .cat-results:focus { outline: none; }
-  .articles { padding-block: var(--sp-48-64-96) 0; }
+  .articles { padding-block: var(--sp-48-64-96) var(--section); }
 
   /* Cards: two columns, 32 between them and 64 between rows. */
   .article-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); margin: 0; padding: 0; list-style: none; }

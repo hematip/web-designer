@@ -8,7 +8,6 @@
 import Base from '../layouts/Base.astro';
 import Action from '../components/Action.astro';
 import Pending from '../components/Pending.astro';
-import ProBand from '../components/ProBand.astro';
 import ArticleCover from '../components/ArticleCover.astro';
 import { getPage, getSite, section, href, md, getArticlesWithFallback, doiUrl, refLabel, formatDate, fill } from '../lib/content.js';
 
@@ -90,7 +89,6 @@ const shares = [
       </footer>
     </div>
   </article>
-  <ProBand locale={locale} />
 </Base>
 
 <style>

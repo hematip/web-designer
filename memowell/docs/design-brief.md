@@ -1807,3 +1807,13 @@ Client: «صفحه داخلی مقاله رو هم مثل این ریدیزای�
 - Checked both the brand-cover article and the photo article. No console errors and no sideways scroll.
 
 **Content note.** In "A family notebook…" the summary repeats the opening paragraph word for word, so the lead now reads twice. This is for the editor to change in the CMS.
+
+### 2026-12-08 — Professional band off Memory health and the article pages
+
+Client: «بنر Are you a doctor, pharmacist or dietitian? رو از بلاگ مقالات و صفحات داخلی مقاله ها حذف کن».
+
+`ProBand` is removed from `BlogIndex.astro`, which covers the list, its category and page views, and from `Article.astro`.
+- The list now ends with the pager and `--section` padding before the footer.
+- The article ends with its footer row.
+
+The band stays on About and Product. Checked at 1440, at 390 and on `/ar/`.
