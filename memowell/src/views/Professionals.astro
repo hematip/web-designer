@@ -406,9 +406,10 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   .pw__blocker { position: relative; justify-self: start; margin-inline-start: calc((100% - 3 * var(--pw-gap)) / 4 + var(--pw-gap)); width: calc((100% - 3 * var(--pw-gap)) / 4 * 2 + var(--pw-gap)); display: grid; gap: 0.25rem; padding: 1rem 1rem; border-radius: var(--r-m); background: var(--navy); color: #fff; margin-block-end: 1.5rem; }
   .pw__blocker-name { font: 700 1rem/1.25 var(--font-display); }
   .pw__blocker-note { font-size: 0.875rem; color: var(--cyan-soft); }
-  /* The T-bar reaches down to the enzymes step's edge (client 2026-12-08: longer, down to the card's border): the
-     blocker's 1.5rem margin plus the panel's row gap, less the 1px the crossbar hangs below the bar. */
-  .pw__bar { position: absolute; inset-inline-start: 1.5rem; top: 100%; width: 2px; height: calc(1.5rem + var(--pw-row) - 1px); background: var(--cyan); }
+  /* The T-bar reaches down to the enzymes step (client 2026-12-08: longer, down to the card's border; then "a little
+     space between the T and the card"): the blocker's 1.5rem margin plus the panel's row gap, less the 1px the crossbar
+     hangs below the bar, less an 8px gap above the card. */
+  .pw__bar { position: absolute; inset-inline-start: 1.5rem; top: 100%; width: 2px; height: calc(1.5rem + var(--pw-row) - 1px - 0.5rem); background: var(--cyan); }
   .pw__bar::after { content: ''; position: absolute; bottom: -1px; inset-inline-start: -0.6rem; width: 1.3rem; height: 3px; border-radius: 2px; background: var(--cyan); }
   /* Blocked, in two beats (client 2026-12-08, option 1): .is-hit as the T-bar reaches the enzymes step (cyan ring),
      then .is-done (the steps after it fade, their arrows turn to dashes). Static and no-JS: .is-done alone shows all. */
