@@ -1590,3 +1590,9 @@ Both builds and both copy checks pass.
 - **Same day: reverted, glass on the compounds box only (client: "That came out badly. Revert it, but keep the circles small; only the Compounds frame should be glass").** The panel is back to its plain pale wash, without the colour fields, and the step cards are white again. The dots stay at 8px with the arrows on their centres. The compounds box alone takes the brand glass (blur 9.879px, white wash 40% → 1% at 122.79°, white hairline rim). Its text is now ink and its note cyan-ink, replacing white on navy. Checked at 1440 with motion; both builds and copy checks pass.
 - **Same day: a halo behind the glass (client: "do it, let's see").** Two small radial colour fields sit in the panel only behind the compounds box, so its glass has colour to read through: cyan at 40% / 3.5rem and blue at 64% / 4.5rem. The rest of the panel and the step cards are unchanged. Checked at 1440 and 390 with motion; both builds and copy checks pass.
 - **Same day: halo inside the box only (client: "the halo should stay inside the frame").** The colour fields moved off the panel and into the compounds box's own background, under the white wash: cyan at 24% / 30% and blue at 72% / 70%. The box's rounded edge clips them, so nothing spills onto the panel. Checked at 1440 and 390 with motion; both builds and copy checks pass.
+- **Same day: navy glass (client: "that didn't work; make it navy glass").** The compounds box is now navy glass, with no inner halo:
+  - navy to navy-deep at 122.79° (92% → 76%);
+  - a faint white wash at the same angle (16% → 1%), plus backdrop blur 9.879px;
+  - a faint white hairline rim (22%);
+  - white title and cyan-soft note.
+  The panel and the step cards are unchanged. Checked at 1440 and 390 with motion; both builds and copy checks pass.

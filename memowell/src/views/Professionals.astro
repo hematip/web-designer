@@ -376,10 +376,10 @@ const pw = mechanism?.pathway ?? null;
   .dx-sheet__note { margin: 0; font-size: 0.9375rem; color: var(--ink-soft); font-style: italic; }
 
   /* ---- Mechanism: the pathway ---- */
-  /* Pathway (client 2026-12-08): dots 8px (were 13px), arrows on their centres. Only the compounds box is glass, in the
-     brand recipe (Bextudio Figma card, node 22877:10373): backdrop blur 9.879px, white wash at 122.79deg from 40% to 1%,
-     white hairline rim; its text in ink. A soft cyan and blue halo lives inside the box only (under the white wash),
-     so the glass has colour without spilling onto the panel. The rest of the panel and the step cards keep their plain look. */
+  /* Pathway (client 2026-12-08): dots 8px (were 13px), arrows on their centres. Only the compounds box is glass: navy glass in
+     the brand recipe's terms (Bextudio Figma card, node 22877:10373): navy to navy-deep at 122.79deg (92% to 76%), a
+     faint white wash at the same angle (16% to 1%), backdrop blur 9.879px, a faint white hairline rim; white text.
+     The panel and the step cards keep their plain look. */
   .pw { margin: var(--s-2) 0; padding: var(--sp-24-40-48); border-radius: var(--r-l); background: linear-gradient(160deg, var(--paper-2), var(--sky)); display: grid; gap: var(--sp-24-24-32); --pw-gap: var(--sp-16-16-32); }
   .pw__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--pw-gap); counter-reset: pw; }
   .pw__step { position: relative; display: grid; align-content: start; gap: 0.5rem; padding: 1rem 1rem 1rem; border-radius: var(--r-m); background: #fff; box-shadow: inset 0 0 0 1px var(--line); transition: opacity 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
@@ -389,9 +389,9 @@ const pw = mechanism?.pathway ?? null;
   .pw__name { font: 700 1.0625rem/1.25 var(--font-display); color: var(--ink); }
   .pw__detail { font-size: 0.8125rem; line-height: 1.45; color: var(--ink-soft); }
   /* The blocker: above the enzymes step, a T-bar down onto it. */
-  .pw__blocker { position: relative; justify-self: start; margin-inline-start: calc((100% - 3 * var(--pw-gap)) / 4 + var(--pw-gap)); width: calc((100% - 3 * var(--pw-gap)) / 4 * 2 + var(--pw-gap)); display: grid; gap: 0.25rem; padding: 1rem 1rem; border-radius: var(--r-m); background: linear-gradient(122.79deg, rgba(255, 255, 255, 0.4) 8.95%, rgba(255, 255, 255, 0.01) 114%), radial-gradient(45% 110% at 24% 30%, rgba(6, 178, 200, 0.3), transparent 72%), radial-gradient(45% 110% at 72% 70%, rgba(18, 74, 149, 0.22), transparent 72%); -webkit-backdrop-filter: blur(9.879px); backdrop-filter: blur(9.879px); box-shadow: inset 0 0 0 1px #fff; color: var(--ink); margin-block-end: 1.5rem; transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+  .pw__blocker { position: relative; justify-self: start; margin-inline-start: calc((100% - 3 * var(--pw-gap)) / 4 + var(--pw-gap)); width: calc((100% - 3 * var(--pw-gap)) / 4 * 2 + var(--pw-gap)); display: grid; gap: 0.25rem; padding: 1rem 1rem; border-radius: var(--r-m); background: linear-gradient(122.79deg, rgba(255, 255, 255, 0.16) 8.95%, rgba(255, 255, 255, 0.01) 60%), linear-gradient(122.79deg, rgba(36, 54, 119, 0.92) 8.95%, rgba(40, 39, 100, 0.76) 114%); -webkit-backdrop-filter: blur(9.879px); backdrop-filter: blur(9.879px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); color: #fff; margin-block-end: 1.5rem; transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
   .pw__blocker-name { font: 700 1rem/1.25 var(--font-display); }
-  .pw__blocker-note { font-size: 0.875rem; color: var(--cyan-ink); }
+  .pw__blocker-note { font-size: 0.875rem; color: var(--cyan-soft); }
   .pw__bar { position: absolute; inset-inline-start: 1.5rem; top: 100%; width: 2px; height: calc(1.25rem + var(--pw-gap) * 0); background: var(--cyan); }
   .pw__bar::after { content: ''; position: absolute; bottom: -1px; inset-inline-start: -0.6rem; width: 1.3rem; height: 3px; border-radius: 2px; background: var(--cyan); }
   /* Done: the enzymes step is blocked (cyan ring), the steps after it fade, their arrows turn to dashes. */
