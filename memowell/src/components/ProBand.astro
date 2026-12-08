@@ -39,8 +39,8 @@ const photo = { src: band.photo?.src ?? '/img/photos/pro-reading', focus: band.p
   /* The copy stays on the photograph's calm side (its left) in every direction, so in RTL it sits at the end. */
   :global([dir='rtl']) .pro-band__copy { justify-self: end; }
   .pro-band__copy { display: grid; gap: var(--s-2); justify-items: start; max-width: 30rem; padding: var(--sp-32-32-56); }
-  .pro-band__lead { margin: 0; font: 700 clamp(1.625rem, 1.2rem + 1.4vw, 2.5rem)/1.12 var(--font-display); letter-spacing: -0.022em; color: #fff; text-wrap: balance; }
-  .pro-band__body { margin: 0; color: rgba(255, 255, 255, 0.85); font-size: var(--fs-lead); line-height: 1.5; }
+  .pro-band__lead { margin: 0; font: var(--t-h2); letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
+  .pro-band__body { margin: 0; font: var(--t-lead); color: var(--on-dark-soft); }
   .pro-band__action { margin-block-start: var(--s-2); }
   /* Phones: the photograph above, the copy on the navy below it (no text over faces). */
   @media (max-width: 47.99rem) {

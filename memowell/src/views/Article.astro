@@ -65,17 +65,24 @@ const title = `${a.title} | Memowell®`;
   .article__head { padding-block: calc(var(--header-h) + var(--sp-48-64-88)) var(--sp-48-56-72); margin: 0; border-radius: 0 0 var(--r-xl) var(--r-xl); }
   .article__head-inner { display: grid; gap: var(--s-3); justify-items: start; max-width: calc(54rem + 2 * var(--gutter)); }
   .article__cat { color: var(--cyan-stripe); }
-  .article h1 { font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.75rem); max-width: 20ch; letter-spacing: -0.028em; line-height: 0.98; }
-  .article__summary { color: var(--on-dark-soft); }
-  .article__meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin: 0; font-size: 1rem; }
+  .article h1 { max-width: 28ch; font: var(--t-h1); letter-spacing: -0.02em; color: #fff; }
+  .article__summary { font: var(--t-lead); color: var(--on-dark-soft); }
+  .article__meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin: 0; font: var(--t-small); }
   .article__meta div { display: flex; gap: 0.5rem; }
   .article__meta dt { font-weight: 700; color: #fff; }
   .article__meta dd { margin: 0; color: var(--on-dark-soft); }
   .article__body { display: grid; gap: var(--s-4); padding-block: var(--section); max-width: calc(48rem + 2 * var(--gutter)); }
-  .article__prose { max-width: var(--measure); font-size: var(--fs-lead); }
+  .article__prose { max-width: var(--measure); font: var(--t-body); color: var(--ink-soft); }
+  .article__prose :global(:is(p, li)) { font: var(--t-body); }
+  .article__prose :global(h2) { font: var(--t-h2); letter-spacing: -0.02em; color: var(--ink); }
+  .article__prose :global(h3) { font: var(--t-h3); letter-spacing: -0.01em; color: var(--ink); }
+  .article__prose :global(h4) { font: var(--t-h4); letter-spacing: 0; color: var(--ink); }
+  /* Arabic: the role tokens name the Latin face; headings keep the global Arabic heading treatment. */
+  .article :global(:is(h1, h2, h3, h4):lang(ar)) { font-family: var(--font-arabic); font-weight: 700; line-height: 1.4; letter-spacing: 0; }
   .article__sources { border-top: 1px solid var(--line); padding-block-start: var(--s-3); display: grid; gap: var(--s-2); }
-  .article__sources ul { margin: 0; padding-inline-start: 1.5rem; }
+  .article__sources ul { margin: 0; padding-inline-start: 1.5rem; font: var(--t-note); color: var(--ink-soft); }
   .article__sources a { overflow-wrap: anywhere; }
-  .h3 { font-size: var(--fs-h3); }
-  .article__fixed { max-width: var(--measure); color: var(--ink-soft); }
+  .h3 { font: var(--t-h3); letter-spacing: -0.01em; color: var(--ink); }
+  .article__fixed { max-width: var(--measure); font: var(--t-body); color: var(--ink-soft); }
+  .article__related { font: var(--t-body); }
 </style>

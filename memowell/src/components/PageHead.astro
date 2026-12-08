@@ -64,9 +64,9 @@ const titleHtml = accent && title.includes(accent) ? title.replace(accent, `<spa
   .page-head--split { padding-block: calc(var(--header-h) + var(--sp-48-64-96)) var(--sp-48-64-96); }
   .page-head--split .page-head__grid { grid-template-columns: minmax(0, 48rem) minmax(20rem, 1fr); column-gap: var(--s-6); row-gap: var(--s-3); justify-items: start; align-items: start; text-align: start; }
   .page-head--split .page-head__copy, .page-head--split .page-head__aside { justify-items: start; }
-  .page-head--split h1, .page-head--split h1.page-head__wide { max-width: none; font-weight: 600; font-size: clamp(2.25rem, 1.8rem + 1.4vw, 3rem); line-height: 1.25; letter-spacing: -0.02em; }
+  .page-head--split h1, .page-head--split h1.page-head__wide { max-width: none; font: var(--t-h1); letter-spacing: -0.02em; }
   .page-head--split .page-head__aside { padding-block-start: var(--s-1); }
-  .page-head--split .page-head__lead { max-width: none; margin-inline: 0; font-size: 1.25rem; line-height: 1.5; }
+  .page-head--split .page-head__lead { max-width: none; margin-inline: 0; font: var(--t-lead); }
   .page-head--split .page-head__top { grid-column: 1 / -1; justify-items: start; }
   .page-head--split.page-head--solo .page-head__grid { grid-template-columns: minmax(0, 48rem); }
   .page-head--split .page-head__aside :global(.btn-row), .page-head--split .page-head__aside :global(ul) { justify-content: flex-start; }

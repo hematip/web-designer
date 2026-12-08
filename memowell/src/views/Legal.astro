@@ -18,5 +18,10 @@ const intro = section(page, 'intro');
 </Base>
 <style>
   .legal { padding-block: var(--section); display: grid; gap: var(--s-4); max-width: calc(52rem + 2 * var(--gutter)); margin-inline-start: 0; }
-  .legal :global(.prose) { max-width: 46rem; font-size: var(--fs-body); }
+  .legal :global(.prose) { max-width: 46rem; font: var(--t-body); color: var(--ink-soft); }
+  .legal :global(.prose :is(p, li)) { font: var(--t-body); }
+  .legal :global(.prose h2) { font: var(--t-h2); letter-spacing: -0.02em; color: var(--ink); }
+  .legal :global(.prose h3) { font: var(--t-h3); letter-spacing: -0.01em; color: var(--ink); }
+  .legal :global(.prose h4) { font: var(--t-h4); letter-spacing: 0; color: var(--ink); }
+  .legal :global(.prose :is(h2, h3, h4):lang(ar)) { font-family: var(--font-arabic); font-weight: 700; line-height: 1.4; letter-spacing: 0; }
 </style>

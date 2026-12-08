@@ -50,18 +50,33 @@
   --glass-line: rgba(255, 255, 255, 0.18);
 
   /* Type */
+  --font-plex: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-arabic: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Geeza Pro', sans-serif;
 
-  --fs-small: 1.0625rem;
-  --fs-body: clamp(1.1875rem, 1.12rem + 0.25vw, 1.25rem);
-  --fs-lead: clamp(1.3125rem, 1.2rem + 0.45vw, 1.5rem);
-  --fs-h3: clamp(1.375rem, 1.25rem + 0.4vw, 1.625rem);
-  --fs-h2: clamp(2.125rem, 1.5rem + 2.4vw, 3.75rem);
-  --fs-h1: clamp(2.625rem, 1.7rem + 3.6vw, 5.25rem);
-  --fs-display: clamp(3rem, 1.6rem + 5.6vw, 7.25rem);
-  --lh-body: 1.62;
+  /* Type scale — one for every page (client 2026-12-08, "headings, body and colours must match on every page"; the
+     Science scale). Desktop size/line-height, one step smaller on phones; all line-heights on the 8px grid where the
+     size allows. Use the role tokens (--t-*) as `font:` shorthands; the --fs-* sizes follow the same scale.
+       H1 page title   48/60 600  (36/44 phones)      H2 section title 36/44 600 (30/38 phones)
+       H3 sub-heading  24/32 600  (20/28 phones)      H4 card / item   20/28 600
+       Lead            20/30 400  (18/28 phones)      Body             18/28 400
+       Note / sources  14/20 400                      Eyebrow          16/24 600, brand blue, sentence case
+       Figure          60/72 600  (44/52 phones)
+     Colours: headings --ink, body/lead --ink-soft, eyebrow and links --blue-bright; on dark #fff and --on-dark-soft. */
+  --fs-h1: clamp(2.25rem, 1.8rem + 1.4vw, 3rem);
+  --fs-h2: clamp(1.875rem, 1.6rem + 0.7vw, 2.25rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --fs-h4: 1.25rem;
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --fs-body: 1.125rem;
+  --fs-note: 0.875rem;
+  --fs-small: 1rem;
+  --fs-eyebrow: 1rem;
+  --fs-figure: clamp(2.75rem, 2rem + 2.5vw, 3.75rem);
+  --fs-display: var(--fs-h1);
+  --lh-body: 1.556;
+  --w-head: 600; --lh-h1: 1.25; --lh-h2: 1.22; --lh-h3: 1.333; --lh-h4: 1.4; --lh-lead: 1.5; --lh-text: 1.556;
 
   /* Space */
   --s-1: 0.5rem; --s-2: 1rem; --s-3: 1.5rem; --s-4: 2rem; --s-5: 3rem; --s-6: 4rem; --s-7: 6rem; --s-8: 8rem;
@@ -77,6 +92,30 @@
   --shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 40px 80px -30px rgba(18, 74, 149, 0.55);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Role tokens are declared on every element with a lang attribute too, so each one resolves with that language's font
+   and metrics: Arabic text takes the Arabic face, weight 700 headings and taller lines; English islands inside /ar/
+   keep IBM Plex. */
+:root, [lang] {
+  --t-h1: var(--w-head) var(--fs-h1)/var(--lh-h1) var(--font-display);
+  --t-h2: var(--w-head) var(--fs-h2)/var(--lh-h2) var(--font-display);
+  --t-h3: var(--w-head) var(--fs-h3)/var(--lh-h3) var(--font-display);
+  --t-h4: var(--w-head) var(--fs-h4)/var(--lh-h4) var(--font-display);
+  --t-lead: 400 var(--fs-lead)/var(--lh-lead) var(--font-body);
+  --t-body: 400 var(--fs-body)/var(--lh-text) var(--font-body);
+  --t-small: 400 var(--fs-small)/1.5 var(--font-body);
+  --t-note: 400 var(--fs-note)/1.43 var(--font-body);
+  --t-eyebrow: 600 var(--fs-eyebrow)/1.5 var(--font-body);
+  --t-figure: 600 var(--fs-figure)/1.2 var(--font-display);
+}
+[lang='ar'] {
+  --font-display: var(--font-arabic); --font-body: var(--font-arabic);
+  --w-head: 700; --lh-h1: 1.4; --lh-h2: 1.4; --lh-h3: 1.5; --lh-h4: 1.6; --lh-lead: 1.75; --lh-text: 1.85;
+}
+[lang='en'], [lang='fr'] {
+  --font-display: var(--font-plex); --font-body: var(--font-plex);
+  --w-head: 600; --lh-h1: 1.25; --lh-h2: 1.22; --lh-h3: 1.333; --lh-h4: 1.4; --lh-lead: 1.5; --lh-text: 1.556;
 }
 
 /* 8px grid, stepped (client 2026-12-08: every spacing value a multiple of 8). Fluid spacing became three steps,
@@ -250,7 +289,7 @@ html.lenis, html.lenis body { height: auto; }
 
 body {
   margin: 0; background: var(--paper); color: var(--ink);
-  font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 450;
+  font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 400;
   font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
@@ -265,9 +304,10 @@ p, ul, ol, dl, figure, blockquote { margin: 0; }
 ul[role='list'], .plain-list { list-style: none; padding: 0; margin: 0; }
 
 h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; margin: 0; color: inherit; text-wrap: balance; }
-h1 { font-size: var(--fs-h1); line-height: 1.02; letter-spacing: -0.022em; }
-h2 { font-size: var(--fs-h2); line-height: 1.05; letter-spacing: -0.02em; }
-h3 { font-size: var(--fs-h3); line-height: 1.22; letter-spacing: -0.015em; }
+h1 { font-size: var(--fs-h1); line-height: 1.25; letter-spacing: -0.02em; }
+h2 { font-size: var(--fs-h2); line-height: 1.22; letter-spacing: -0.02em; }
+h3 { font-size: var(--fs-h3); line-height: 1.333; letter-spacing: -0.01em; }
+h4 { font-size: var(--fs-h4); line-height: 1.4; letter-spacing: -0.005em; }
 strong { font-weight: 700; }
 em { font-style: italic; }
 
@@ -316,16 +356,13 @@ a:hover { color: var(--royal-hover); text-decoration-thickness: 0.14em; }
 .aurora--edge::before { content: none; }
 
 .eyebrow {
-  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem 0.5rem 0.5rem;
-  border-radius: 999px; background: var(--sky); border: 1px solid var(--line);
-  font: 700 1rem/1.2 var(--font-body); color: var(--blue); letter-spacing: 0.01em;
+  display: block; margin: 0; font: var(--t-eyebrow); color: var(--blue-bright); letter-spacing: 0; text-transform: none;
 }
-.eyebrow::before { content: ''; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 4px rgba(6, 178, 200, 0.18); }
-.is-dark .eyebrow { background: var(--glass); border-color: var(--glass-line); color: #fff; }
+.is-dark .eyebrow { color: var(--cyan-stripe); }
 
-.lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--ink-soft); }
+.lead { font: var(--t-lead); color: var(--ink-soft); }
 .muted { color: var(--ink-soft); }
-.small { font-size: var(--fs-small); }
+.small { font: var(--t-small); }
 
 .prose { max-width: var(--measure); color: var(--ink-soft); }
 .prose > * + * { margin-block-start: 1rem; }
@@ -470,7 +507,7 @@ a:hover { color: var(--royal-hover); text-decoration-thickness: 0.14em; }
 .is-light-head .breadcrumb a { background: #fff; border-color: var(--line); color: var(--ink); }
 
 /* ---------- Sources ---------- */
-.sources { font-size: 1rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; align-items: center; }
+.sources { font: var(--t-note); color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; align-items: center; }
 .sources a { color: inherit; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; text-decoration-color: currentColor; }
 .sources__label { font-weight: 700; color: var(--ink); }
 .is-dark .sources { color: var(--on-dark-mute); }
@@ -485,7 +522,7 @@ a:hover { color: var(--royal-hover); text-decoration-thickness: 0.14em; }
    the storage line, a small icon, a hairline frame. */
 .product-disclaimer__box { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; padding: 1rem 1.5rem; border-radius: var(--r-m); background: #fff; border: 1px solid var(--line); }
 .product-disclaimer__box svg { width: 1.125rem; height: 1.125rem; color: var(--cyan-ink); margin-top: 0.25rem; }
-.product-disclaimer__box p { margin: 0; max-width: none; font-size: 0.875rem; line-height: 1.55; color: var(--ink-soft); }
+.product-disclaimer__box p { margin: 0; max-width: none; font: var(--t-note); color: var(--ink-soft); }
 
 /* ---------- Pending / preview markers ---------- */
 .pending { display: block; border: 1px solid var(--line); background: var(--pending-bg); color: var(--ink-soft); border-radius: var(--r-s); padding: 0.5rem 1rem; font-size: 0.9375rem; line-height: 1.5; }
@@ -543,29 +580,29 @@ html[dir='rtl'] :is(.fallback-text, .fallback-block) { text-align: right; }
    Open layouts instead of boxed cards: a kicker, an oversized title with one accented word and a lead; photographs
    with the label's single large corner; numbered entries parted by hairlines; pull statements in the display face;
    key phrases underlined in cyan. See docs/design-brief.md, "Inner pages in the home's language". */
-.ed-kicker { display: block; font: 700 0.875rem/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan-ink); }
+.ed-kicker { display: block; font: var(--t-eyebrow); letter-spacing: 0; text-transform: none; color: var(--blue-bright); }
 .is-dark .ed-kicker, .on-dark .ed-kicker { color: var(--cyan-stripe); }
 [dir='rtl'] .ed-kicker { letter-spacing: 0; text-transform: none; }
 .ed-head { display: grid; gap: var(--s-3); justify-items: start; max-width: 54rem; }
 .ed-head > .ed-kicker { margin-block-end: calc(var(--s-1) * -1); }
-.ed-title { max-width: 16ch; font-size: clamp(2.5rem, 1.4rem + 2.7vw, 4rem); line-height: 1.03; letter-spacing: -0.025em; text-wrap: balance; }
-.ed-title--wide { max-width: 24ch; }
-.ed-title--xl { max-width: 15ch; font-size: clamp(2.75rem, 1rem + 5.2vw, 6.5rem); line-height: 1; letter-spacing: -0.028em; }
+.ed-title { max-width: 30ch; font: var(--t-h2); letter-spacing: -0.02em; text-wrap: balance; }
+.ed-title--wide { max-width: 40ch; }
+.ed-title--xl { max-width: 30ch; }
 .ed-title .accent, .ed-head .accent { color: var(--blue-bright); }
 .is-dark :is(.ed-title, .ed-head) .accent, .on-dark :is(.ed-title, .ed-head) .accent { color: var(--cyan); }
-.ed-lead { max-width: 38rem; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.5; text-wrap: pretty; }
+.ed-lead { max-width: 40rem; color: var(--ink-soft); font: var(--t-lead); text-wrap: pretty; }
 .is-dark .ed-lead { color: var(--on-dark-soft); }
 .ed-photo .photo { border-radius: var(--r-m); border-start-end-radius: clamp(3rem, 6vw, 6rem); box-shadow: none; }
 .ed-photo--start .photo { border-start-end-radius: var(--r-m); border-start-start-radius: clamp(3rem, 6vw, 6rem); }
 .ed-photo--low .photo { border-start-end-radius: var(--r-m); border-end-end-radius: clamp(3rem, 6vw, 6rem); }
-.ed-pull { max-width: 30ch; font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.ed-pull { max-width: 36ch; font: var(--t-h3); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
 .is-dark .ed-pull { color: #fff; }
 .ed-hl { color: var(--ink); font-weight: 600; padding-inline: 0.08em; background: linear-gradient(var(--cyan-soft), var(--cyan-soft)) no-repeat 0 88% / 100% 0.42em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 [dir='rtl'] .ed-hl { background-position: 100% 88%; }
 :is(ul, ol).ed-entries { list-style: none; margin: 0; padding: 0; }
 .ed-entry { position: relative; display: grid; gap: var(--s-3); justify-items: start; padding-block: var(--s-5); border-block-start: 1px solid var(--line-strong); }
-.ed-entry > :is(h2, h3) { max-width: 18ch; font-size: clamp(1.875rem, 1.3rem + 1.8vw, 3rem); line-height: 1.1; letter-spacing: -0.022em; }
-.ed-entry--sm > :is(h2, h3) { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); }
+.ed-entry > :is(h2, h3) { max-width: 30ch; font: var(--t-h3); letter-spacing: -0.01em; }
+.ed-entry--sm > :is(h2, h3) { font: var(--t-h4); }
 .ed-rule { border: 0; height: 1px; margin: 0; background: var(--line-strong); }
 .ed-list { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
 .ed-list li { display: flex; gap: 1rem; align-items: baseline; line-height: 1.45; }
@@ -584,7 +621,7 @@ html[dir='rtl'] :is(.fallback-text, .fallback-block) { text-align: right; }
 /* "On this page": the pill index of the audience page, shared. */
 .ed-index { display: grid; gap: var(--s-2); align-content: start; }
 .ed-index--sticky { position: sticky; top: calc(var(--header-h) + 2rem); }
-.ed-index__title { font-weight: 700; color: var(--ink-soft); font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.ed-index__title { font: var(--t-eyebrow); color: var(--blue-bright); letter-spacing: 0; text-transform: none; }
 [dir='rtl'] .ed-index__title { letter-spacing: 0; text-transform: none; }
 .ed-index ol, .ed-index ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
 .ed-index a {
@@ -599,13 +636,11 @@ html[dir='rtl'] :is(.fallback-text, .fallback-block) { text-align: right; }
 .ed-index--row ol, .ed-index--row ul { display: flex; flex-wrap: wrap; }
 /* A quiet aside: a hairline at the start, no box. */
 .ed-aside { display: grid; gap: var(--s-2); padding-inline-start: var(--s-3); border-inline-start: 2px solid var(--cyan-stripe); }
-.ed-aside > h2, .ed-aside > h3 { font-size: var(--fs-h3); line-height: 1.25; }
+.ed-aside > h2, .ed-aside > h3 { font: var(--t-h4); }
 @media (max-width: 63.99rem) {
   .ed-split__a, .ed-split__b, .ed-split--wide > .ed-split__a, .ed-split--even > .ed-split__a, .ed-split--even > .ed-split__b, .ed-split--narrow > .ed-split__a, .ed-split--narrow > .ed-split__b { grid-column: 1 / -1; }
   .ed-index--sticky { position: static; }
-  .ed-title { max-width: 14ch; }
 }
 @media (max-width: 40rem) {
-  .ed-title--xl { font-size: clamp(2.25rem, 10.5vw, 3rem); }
   .ed-entry { padding-block: var(--s-4); }
 }

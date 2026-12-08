@@ -1694,3 +1694,23 @@ Client: take this design as the model for layout, typography arrangement and tex
     - it fades out toward the text (mask 45% → 0), mirrored in /ar/.
   - Checked at 390, 1024, 1440 and 1920, in /ar/: no horizontal overflow; the stripe ends where the text column ends.
 - **Follow-up (client 2026-12-08): "remove the pattern from the headers entirely."** `.aurora--edge::before { content: none; }`. Every page head (shared `PageHead`, the article head) is now the brand gradient alone. The other brand stages are untouched (Home's closing form panel had no stripe already). Checked at 1440 and in /ar/.
+
+### 2026-12-08 — One type scale on every page (client: "headings, body and colours must match on every page")
+Audit at 1440 before the change: 19 different h2 styles (26–91px), h3 from 13 to 52px, body from 13 to 25px with 9 text colours, eyebrows in five treatments, and the Kondor section of About in the Prompt face. The client approved the Science scale for every page, Home and the Kondor section included (only Home's hero title keeps its display size).
+- **Tokens (global.css):** role shorthands `--t-h1` 48/60, `--t-h2` 36/44, `--t-h3` 24/32, `--t-h4` 20/28, `--t-lead` 20/30, `--t-body` 18/28, `--t-small` 16/24, `--t-note` 14/20, `--t-eyebrow` 16/24 600, `--t-figure` 60/72. Each steps down on phones (h1 36, h2 30, h3 20, lead 18, figure 44). The `--fs-*` sizes follow the same scale, body weight is 400 and `--lh-body` is 1.556.
+- **Colours:** headings `--ink`, body and lead `--ink-soft`, eyebrows `--blue-bright`; on dark grounds `#fff`, `--on-dark-soft` and `--cyan-stripe`. Off-palette text colours are gone: #28303c, Kondor blue on text, and white at 0.8–0.85.
+- **Eyebrows:** sentence case, with no capitals spacing anywhere (kickers, rail labels, chapter numbers, category labels, units).
+- **Arabic:** the role tokens are re-declared on every `[lang]` element, so each element resolves them with its own language:
+  - Arabic text gets IBM Plex Sans Arabic, weight 700 headings, line-heights of 1.4–1.6 for headings and 1.85 for body.
+  - English islands inside /ar/ keep IBM Plex.
+- **Pages converted:** Home, Memowell, Who benefits, Science, Memory health, articles, About, legal pages, plus PageHead, ProBand, Note, StorePicker and TrialChart.
+  - Prompt is removed from text: the `.k-type` class and its `@font-face` are gone. The Kondor logo, green line and blue band stay.
+  - Phone font-size overrides on text roles are removed, and tight `ch` title widths are widened.
+  - Big counters (3.11, 86 billion, results figures) are now the 60/72 figure.
+  - Footer and controls (buttons, nav, form fields, chart axes) are unchanged.
+- **Checked:**
+  - The audit after the change shows section titles at one size (36/44) in ink or white, body at 18/28, leads at 20/30 and eyebrows at 16/24.
+  - The few remaining variants are role-correct: card titles at h4 and sources at note size.
+  - No horizontal overflow at 1440 and 390 on Home, Memowell, Who benefits, Science, About, an article and /ar/.
+  - /ar/privacy renders Arabic headings in IBM Plex Sans Arabic at weight 700; English text in /ar/about stays in Plex.
+  - Both builds and both copy checks pass.

@@ -49,14 +49,14 @@ const n = note.rows.length;
   .note__pdf { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.5rem 0.25rem 0.5rem; border-radius: 999px; background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4); font: 600 0.6875rem/1 var(--font-body); letter-spacing: 0.12em; color: #fff; }
   .note__pdf svg { width: 0.85rem; height: 0.85rem; color: #fff; opacity: 0.85; }
   /* The logo and tag sit high in the card; a wide gap parts them from the title and the list below. */
-  .note__title { margin: 3rem 0 1.5rem; font: 700 1.375rem/1.2 var(--font-display); letter-spacing: -0.02em; color: #fff; }
+  .note__title { margin: 3rem 0 1.5rem; font: var(--t-h4); color: #fff; }
   .note__rows { flex: 1; display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; border-block-start: 1px solid rgba(255, 255, 255, 0.16); }
   .note__row {
     flex: 1; display: grid; grid-template-columns: 1.75rem 1fr auto; align-items: center; column-gap: 0.5rem; min-height: 3.5rem;
-    border-block-end: 1px solid rgba(255, 255, 255, 0.16); font-weight: 500; font-size: 1rem; line-height: 1.3; color: rgba(255, 255, 255, 0.55);
+    border-block-end: 1px solid rgba(255, 255, 255, 0.16); font: var(--t-small); color: rgba(255, 255, 255, 0.55);
     transition: color 0.4s var(--ease);
   }
-  .note__num { font: 600 0.75rem/1 var(--font-body); letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.5); font-variant-numeric: tabular-nums; }
+  .note__num { font: var(--t-note); font-weight: 600; color: rgba(255, 255, 255, 0.5); font-variant-numeric: tabular-nums; }
   /* Checks as small glass discs: a faint frosted ring when open; when ticked a bright frosted disc with a light rim, a
      soft cyan glow and the tick in the label's deep cyan. */
   .note__box { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; color: var(--cyan-ink); background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); transition: background-color 0.35s var(--ease), box-shadow 0.35s var(--ease); }

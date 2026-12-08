@@ -367,13 +367,13 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   .dx > .dx-sec:first-child { padding-block-start: var(--sp-48-64-96); }
   .dx-rail { grid-column: 1 / -1; display: grid; align-content: start; margin-block-end: var(--s-1); }
   /* Eyebrow: 16/24 semibold in the accent ink, sentence case (was 13px spaced capitals). */
-  .dx-rail__label { margin: 0; font: 600 1rem/1.5 var(--font-body); color: var(--cyan-ink); }
+  .dx-rail__label { margin: 0; font: var(--t-eyebrow); color: var(--blue-bright); }
   /* minmax(0, 1fr): a wide child (the chart's table) scrolls in its own box instead of widening the column. */
   .dx-main { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
-  .dx-title { margin: 0; font: 600 clamp(1.875rem, 1.6rem + 0.7vw, 2.25rem)/1.22 var(--font-display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
-  .dx-title--s { font-size: clamp(1.5rem, 1.3rem + 0.5vw, 1.875rem); line-height: 1.27; }
+  .dx-title { margin: 0; font: var(--t-h2); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+  .dx-title--s { font: var(--t-h3); letter-spacing: -0.01em; }
   /* The key line: one sentence of the section as the head's supporting text, 20/30 (was large on a cyan rule). */
-  .dx-key { margin: 0; font: 400 1.25rem/1.5 var(--font-body); color: var(--ink-soft); text-wrap: pretty; }
+  .dx-key { margin: 0; font: var(--t-lead); color: var(--ink-soft); text-wrap: pretty; }
   /* Background, laid out across (client 2026-12-08): label on top, heading and key line side by side, then the three
      paragraphs as numbered steps on one line. The line and its points draw with the scroll (--draw, 1 when static). */
   .dx-head { display: grid; gap: var(--s-3); max-width: 48rem; }
@@ -384,27 +384,27 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   :global([dir='rtl']) .dx-steps::before { transform-origin: 100% 50%; }
   .dx-step { position: relative; display: grid; align-content: start; gap: var(--s-2); padding-block-start: var(--s-4); }
   .dx-step::before { content: ''; position: absolute; top: 0; inset-inline-start: 0; inline-size: var(--dot); block-size: var(--dot); border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--paper); scale: var(--pt, 1); }
-  .dx-step__n { font: 700 clamp(1.5rem, 1.2rem + 0.9vw, 2.125rem)/1 var(--font-display); letter-spacing: -0.02em; color: var(--cyan-ink); font-variant-numeric: tabular-nums; }
-  .dx-step__body { max-width: none; font-size: 1.125rem; line-height: 1.556; }
+  .dx-step__n { font: var(--t-h3); letter-spacing: -0.01em; color: var(--blue-bright); font-variant-numeric: tabular-nums; }
+  .dx-step__body { max-width: none; font: var(--t-body); color: var(--ink-soft); }
   .dx-step__body :global(p) { margin: 0; }
-  .dx-prose { max-width: 48rem; font-size: 1.125rem; line-height: 1.556; color: var(--ink-soft); }
+  .dx-prose { max-width: 48rem; font: var(--t-body); color: var(--ink-soft); }
   .dx-prose :global(p) { margin: 0; }
   .dx-prose :global(p + p) { margin-block-start: 1rem; }
   .dx-prose :global(strong) { color: var(--ink); }
   /* Long text in two columns on wide screens (a dossier page, not a wall). */
   .dx-prose--cols { max-width: none; columns: 2 22rem; column-gap: var(--sp-32-40-64); }
   .dx-prose--cols :global(p) { orphans: 3; widows: 3; }
-  .dx-main :global(.dx-sources) { margin: 0; padding-block-start: var(--s-2); border-block-start: 1px solid var(--line); font-size: 0.875rem; }
+  .dx-main :global(.dx-sources) { margin: 0; padding-block-start: var(--s-2); border-block-start: 1px solid var(--line); font: var(--t-note); color: var(--ink-soft); }
 
   /* ---- Results: the headline figures, then the chart ---- */
   .dx-figs { display: grid; gap: var(--s-2); }
   .dx-figs__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: var(--sp-16-24-40); }
   .dx-fig { display: grid; align-content: start; gap: 0.25rem; padding-block-start: var(--s-3); border-block-start: 1px solid var(--line-strong); }
-  .dx-fig__value { font: 700 clamp(3rem, 1.6rem + 4.8vw, 6.5rem)/0.9 var(--font-display); letter-spacing: -0.05em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .dx-fig:first-child .dx-fig__value { color: var(--blue-bright); background: linear-gradient(120deg, var(--blue-bright), var(--cyan) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: clamp(3.75rem, 1.8rem + 6.5vw, 8.5rem); }
-  .dx-fig__unit { font: 700 1rem/1.3 var(--font-display); color: var(--ink); }
-  .dx-fig__label { font-size: 0.9375rem; line-height: 1.45; color: var(--ink-soft); }
-  .dx-figs__note { margin: 0; font-size: 0.875rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .dx-fig__value { font: var(--t-figure); letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dx-fig:first-child .dx-fig__value { color: var(--blue-bright); background: linear-gradient(120deg, var(--blue-bright), var(--cyan) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .dx-fig__unit { font: var(--t-small); font-weight: 600; color: var(--ink); }
+  .dx-fig__label { font: var(--t-small); color: var(--ink-soft); }
+  .dx-figs__note { margin: 0; font: var(--t-note); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
   .dx-chart { max-width: 62rem; }
   /* Results, second half (client 2026-12-08): each study is a row, its label set large on the start side and its text
      on the end side. The chart and its always-open data table belong to the Alzheimer's study only, so they follow that
@@ -426,25 +426,24 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   .rs-text { display: grid; align-content: start; gap: var(--s-2); min-width: 0; }
   .rs-text.dx-prose, .rs-text :global(.dx-prose) { max-width: 40rem; }
   .rs-label { margin: 0; display: grid; gap: 0.25rem; }
-  .rs-label__study { font: 700 1.0625rem/1.3 var(--font-display); color: var(--ink); }
-  .rs-label__pop { font-size: 0.9375rem; line-height: 1.45; color: var(--ink-soft); }
+  .rs-label__study { font: var(--t-h3); letter-spacing: -0.01em; color: var(--ink); }
+  .rs-label__pop { font: var(--t-small); color: var(--ink-soft); }
   .rs-label--side { gap: 0.5rem; }
-  .rs-label--side .rs-label__study { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); line-height: 1.1; letter-spacing: -0.02em; }
   /* The conclusion (client 2026-12-08: the navy band was too loud for what it says): body-size text in a quiet frame,
      set apart from the study rows by space and a hairline, not by colour or scale. No fill, only the frame's line
      (client 2026-12-08). */
   .rs-band { margin-block-start: var(--s-3); padding: var(--rs-pad); border: 1px solid var(--line-strong); border-radius: var(--r-m); background: transparent; }
   .rs-band__text { max-width: 52rem; }
-  .rs-band__text :global(p) { margin: 0; font-size: 1.125rem; line-height: 1.556; color: var(--ink); text-wrap: pretty; }
+  .rs-band__text :global(p) { margin: 0; font: var(--t-body); color: var(--ink-soft); text-wrap: pretty; }
 
   /* ---- Composition: the figures panel, then the sheet ---- */
   /* Figures panel (client 2026-12-08, the reference's metrics block): a tinted panel, radius 16, padding 64 (32 / 48 /
      64), three equal columns 32 apart, each number 60/72 semibold over its label 18/28; stacked on phones. */
   .cs-metrics { list-style: none; margin: 0; padding: var(--sp-32-40-64); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); border-radius: 16px; background: var(--sky); }
   .cs-metric { display: grid; align-content: start; justify-items: center; gap: var(--s-1); text-align: center; }
-  .cs-metric__value { font: 600 clamp(2.5rem, 1.9rem + 1.9vw, 3.75rem)/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--blue-bright); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cs-metric__value { font: var(--t-figure); letter-spacing: -0.02em; color: var(--blue-bright); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .cs-metric__unit { font-size: 0.5em; letter-spacing: 0; }
-  .cs-metric__label { font: 500 1.125rem/1.556 var(--font-body); color: var(--navy); }
+  .cs-metric__label { font: var(--t-body); font-weight: 500; color: var(--ink); }
   /* The sheet (same reference, its list block): two columns 64 apart, rows 48 apart; each item opens on a hairline,
      24px of air, the label 18/28 semibold, the value 16/24 under it. The hairline draws in (--rule, 1 when static). */
   .dx-sheet-wrap { display: grid; gap: var(--sp-32-32-48); }
@@ -452,11 +451,11 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   .dx-sheet__row { position: relative; display: grid; align-content: start; gap: var(--s-1); padding-block-start: var(--s-3); }
   .dx-sheet__row::before { content: ''; position: absolute; top: 0; inset-inline: 0; height: 1px; background: var(--line); transform-origin: 0 50%; scale: var(--rule, 1) 1; }
   :global([dir='rtl']) .dx-sheet__row::before { transform-origin: 100% 50%; }
-  .dx-sheet dt { font: 600 1.125rem/1.556 var(--font-display); color: var(--ink); }
+  .dx-sheet dt { font: var(--t-body); font-weight: 600; color: var(--ink); }
   /* The approved text keeps its colon ("Active: …"), hidden in the sheet layout. */
   .dx-sheet__colon { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .dx-sheet dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink-soft); }
-  .dx-sheet__note { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink-soft); font-style: italic; }
+  .dx-sheet dd { margin: 0; font: var(--t-small); color: var(--ink-soft); }
+  .dx-sheet__note { margin: 0; font: var(--t-note); color: var(--ink-soft); font-style: italic; }
 
   /* ---- Mechanism: the pathway ---- */
   /* Pathway (client 2026-12-08): dots 8px (were 13px), arrows on their centres. The compounds box is back to its original solid navy
@@ -467,12 +466,12 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   .pw__step:not(:last-child)::after { content: ''; position: absolute; top: calc(1.25rem - 1px); inset-inline-end: calc(-1 * var(--pw-gap)); width: var(--pw-gap); height: 2px; background: var(--ink); }
   .pw__step:not(:last-child)::before { content: ''; position: absolute; z-index: 1; top: calc(1.25rem - 5px); inset-inline-end: calc(-1 * var(--pw-gap) - 1px); width: 0; height: 0; border-block: 5px solid transparent; border-inline-start: 7px solid var(--ink); }
   .pw__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 0.25rem rgba(36, 54, 119, 0.12); }
-  .pw__name { font: 700 1.0625rem/1.25 var(--font-display); color: var(--ink); }
-  .pw__detail { font-size: 0.8125rem; line-height: 1.45; color: var(--ink-soft); }
+  .pw__name { font: var(--t-h4); color: var(--ink); }
+  .pw__detail { font: var(--t-small); color: var(--ink-soft); }
   /* The blocker: above the enzymes step, a T-bar down onto it. */
   .pw__blocker { position: relative; justify-self: start; margin-inline-start: calc((100% - 3 * var(--pw-gap)) / 4 + var(--pw-gap)); width: calc((100% - 3 * var(--pw-gap)) / 4 * 2 + var(--pw-gap)); display: grid; gap: 0.25rem; padding: 1rem 1rem; border-radius: var(--r-m); background: var(--navy); color: #fff; margin-block-end: 1.5rem; }
-  .pw__blocker-name { font: 700 1rem/1.25 var(--font-display); }
-  .pw__blocker-note { font-size: 0.875rem; color: var(--cyan-soft); }
+  .pw__blocker-name { font: var(--t-h4); }
+  .pw__blocker-note { font: var(--t-small); color: var(--cyan-soft); }
   /* The T-bar reaches down to the enzymes step (client 2026-12-08: longer, down to the card's border; then "a little
      space between the T and the card"): the blocker's 1.5rem margin plus the panel's row gap, less the 1px the crossbar
      hangs below the bar, less an 8px gap above the card. */
@@ -498,10 +497,10 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   .fu__stop { position: relative; display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.25rem; }
   .fu__dot { position: relative; z-index: 1; grid-row: 1 / span 2; width: 1.1rem; height: 1.1rem; margin-top: 0.25rem; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 3px var(--cyan); transition: background-color 0.4s var(--ease-out); }
   .fu__stop.is-on .fu__dot, .fu:not(.is-staged) .fu__dot { background: var(--cyan); }
-  .fu__when { font: 600 1rem/1.5 var(--font-body); color: var(--cyan-ink); }
-  .fu__what { font: 600 1.125rem/1.556 var(--font-display); color: var(--ink); }
+  .fu__when { font: var(--t-eyebrow); color: var(--blue-bright); }
+  .fu__what { font: var(--t-h4); color: var(--ink); }
   .fu__panel { display: grid; gap: var(--s-2); padding: var(--sp-24-32-32); border-radius: var(--r-l); background: var(--navy); color: #fff; }
-  .fu__panel-label { margin: 0; font-size: 0.875rem; color: var(--on-dark-soft); }
+  .fu__panel-label { margin: 0; font: var(--t-small); color: var(--on-dark-soft); }
   .fu__markers { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
   /* Marker strips as brand glass on the navy panel (client 2026-12-08): the Bextudio white wash at 122.79deg, toned down
      for small strips (22% to 2%) so the white text keeps its contrast, backdrop blur 9.879px, a white hairline rim. */
@@ -513,7 +512,7 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   .fu__marker--up .fu__arrow { color: var(--cyan-stripe); }
   .fu__marker--down .fu__arrow { color: #ffd34d; }
   .fu__marker--down .fu__arrow svg { transform: rotate(180deg); }
-  .fu__name { font: 700 1rem/1.25 var(--font-display); }
+  .fu__name { font: var(--t-body); font-weight: 600; }
 
   /* ---- Report what you observed (client 2026-12-08, after a split contact reference): the form on six columns, the
      photograph framed in the last five (portrait, the photo system's --r-xl radius, as on the home page), sticky under
@@ -549,7 +548,7 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   .ask { display: grid; padding: var(--sp-32-40-64); border-radius: 16px; background: var(--sky); }
   .ask__head { display: grid; grid-template-columns: minmax(0, 48rem) auto; justify-content: space-between; align-items: end; gap: var(--sp-24-24-40); }
   .ask__text { display: grid; gap: var(--s-1); justify-items: start; }
-  .ask__intro { margin: var(--s-2) 0 0; max-width: 40rem; font: 400 1.125rem/1.556 var(--font-body); color: var(--ink-soft); text-wrap: pretty; }
+  .ask__intro { margin: var(--s-2) 0 0; max-width: 40rem; font: var(--t-lead); color: var(--ink-soft); text-wrap: pretty; }
   .ask__toggle[hidden] { display: none; }
   .ask__label { display: inline-flex; align-items: center; gap: var(--s-1); }
   .ask__label--close, .ask.is-folded .ask__label--open { display: inline-flex; }
@@ -568,18 +567,18 @@ const metrics = (composition.rail ?? []).map((n: string) => {
 
   /* ---- The studies table, as a journal table: heavy rules top and bottom ---- */
   .table-wrap { width: 100%; border-block: 2px solid var(--ink); }
-  .studies-table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; table-layout: fixed; }
+  .studies-table { width: 100%; border-collapse: collapse; font: var(--t-small); table-layout: fixed; }
   .studies-table col.c-study { width: 15%; } .studies-table col.c-pop { width: 16%; } .studies-table col.c-design { width: 19%; }
   .studies-table col.c-find { width: 25%; } .studies-table col.c-src { width: 25%; }
   .studies-table th, .studies-table td { text-align: start; vertical-align: top; padding-block: 1rem; padding-inline: 0 1rem; border-bottom: 1px solid var(--line); }
   :global([dir='rtl']) .studies-table th, :global([dir='rtl']) .studies-table td { padding: 1rem 0 1rem 1rem; }
-  .studies-table thead th { font: 700 0.75rem/1.3 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1px solid var(--ink); }
-  .studies-table tbody th { font-weight: 700; font-family: var(--font-display); font-size: 1.0625rem; color: var(--ink); }
+  .studies-table thead th { font: var(--t-small); font-weight: 600; color: var(--ink-soft); border-bottom: 1px solid var(--ink); }
+  .studies-table tbody th { font: var(--t-small); font-weight: 600; color: var(--ink); }
   .studies-table td { color: var(--ink-soft); }
   .studies-table tbody tr:last-child > * { border-bottom: 0; }
   .doi-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.25rem; }
-  .doi-list a { overflow-wrap: anywhere; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
-  .cite { margin-block-start: 0.5rem; color: var(--ink-soft); font-size: 0.9375rem; }
+  .doi-list a { overflow-wrap: anywhere; font: var(--t-small); font-variant-numeric: tabular-nums; }
+  .cite { margin-block-start: 0.5rem; color: var(--ink-soft); font: var(--t-small); }
 
   @media (max-width: 63.99rem) {
     .rs-row { grid-template-columns: minmax(0, 1fr); }
@@ -620,6 +619,6 @@ const metrics = (composition.rail ?? []).map((n: string) => {
     .studies-table, .studies-table tbody, .studies-table tr, .studies-table th, .studies-table td { display: block; width: auto !important; }
     .studies-table tr { border-block: 2px solid var(--ink); margin-block-end: var(--s-3); padding-block: 0.25rem; }
     .studies-table tbody th, .studies-table td { border-bottom: 1px solid var(--line); padding: 1rem 0; }
-    .studies-table tbody th::before, .studies-table td::before { content: attr(data-label); display: block; font: 700 0.75rem/1.3 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-block-end: 0.25rem; }
+    .studies-table tbody th::before, .studies-table td::before { content: attr(data-label); display: block; font: var(--t-small); font-weight: 600; color: var(--ink-soft); margin-block-end: 0.25rem; }
   }
 </style>

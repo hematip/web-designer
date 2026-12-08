@@ -352,7 +352,7 @@ const caps = [
   /* The heading on one line wherever it fits (client 2026-11-29); phones, where it cannot, wrap it balanced. */
   .p-inside__head .ed-title { max-width: none; text-wrap: balance; }
   @media (min-width: 40rem) { .p-inside__head .ed-title { white-space: nowrap; } }
-  .p-inside__lead { font-size: var(--step-1, 1.125rem); color: var(--ink-soft); max-width: 38rem; }
+  .p-inside__lead { font: var(--t-lead); color: var(--ink-soft); max-width: 38rem; }
   .p-inside__lead :global(p) { margin: 0; }
 
   /* Three columns on wide screens: entries | stage | entries. The list is `display: contents` so its items sit in
@@ -388,18 +388,18 @@ const caps = [
   /* Arabic fallback (2026-12-08): start/end restated in RTL terms (see global.css). */
   :global(html[dir='rtl'] .fallback-block) .formula__item--start { text-align: left; }
   :global(html[dir='rtl'] .fallback-block) .formula__item--end { text-align: right; }
-  .formula__name { display: flex; align-items: center; gap: 0.5rem; margin: 0; font: 700 clamp(1.125rem, 1rem + 0.4vw, 1.375rem)/1.25 var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
+  .formula__name { display: flex; align-items: center; gap: 0.5rem; margin: 0; font: var(--t-h4); letter-spacing: 0; color: var(--ink); }
   .formula__item--start .formula__name { flex-direction: row-reverse; }
   .formula__name :global(em) { font-style: italic; }
   /* The marker, on the side that faces the bottle: one flat element after the client's reference — a solid core in
      the label's cyan inside two paler rings (diameters about 2 : 4 : 7), no glow. */
   .formula__dot { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: radial-gradient(circle closest-side, var(--cyan) 0 27%, rgba(6, 178, 200, 0.3) 29% 56%, rgba(6, 178, 200, 0.11) 58% 99%, transparent 100%); }
-  .formula__note { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-soft); }
+  .formula__note { margin: 0; font: var(--t-body); color: var(--ink-soft); }
 
   /* Under the stage: one row per ingredient, the heading on the start side and its text beside it, on hairlines. */
   .p-details { display: grid; margin-block-start: var(--sp-48-48-88); }
   .p-detail { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--sp-16-24-40); row-gap: var(--s-2); padding-block: var(--s-4); border-block-start: 1px solid var(--line-strong); }
-  .p-detail__title { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0; font: 700 clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem)/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
+  .p-detail__title { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0; font: var(--t-h4); letter-spacing: 0; color: var(--ink); }
   .p-detail__title .formula__dot { margin-block-start: 0.05em; transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out); }
   /* With motion, a row's marker waits unlit until the reading reaches it (as in the gluten beats below). */
   .p-details.is-staged .p-detail:not(.is-lit) .p-detail__dot { opacity: 0.35; transform: scale(0.7); }
@@ -416,7 +416,7 @@ const caps = [
     background: radial-gradient(120% 90% at 100% 0%, rgba(6, 178, 200, 0.16), transparent 55%), var(--brand-gradient-diag);
     color: var(--on-dark);
   }
-  .gluten__title { margin: 0; max-width: 17ch; font: 700 clamp(2.25rem, 1.3rem + 3.4vw, 4.75rem)/1.02 var(--font-display); letter-spacing: -0.035em; color: #fff; text-wrap: balance; }
+  .gluten__title { margin: 0; max-width: 28ch; font: var(--t-h2); letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
   .gluten__title :global(.gluten__word) { color: var(--cyan-stripe); }
   /* The beats: a cyan line with a marker per beat; across on wide screens. --draw (0..1) scales the line in with the
      reading; whole without motion. */
@@ -427,15 +427,14 @@ const caps = [
   :global([dir='rtl']) .gluten__beats::after { transform-origin: 100% 50%; background: linear-gradient(270deg, var(--cyan), var(--cyan-stripe)); }
   .gluten__beat { position: relative; display: grid; align-content: start; gap: 1rem; }
   .gluten__mark { position: relative; z-index: 1; width: var(--mark); height: var(--mark); border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 0.35rem rgba(6, 178, 200, 0.22), 0 0 0 0.75rem rgba(6, 178, 200, 0.08); margin-block-end: 1rem; transition: transform 0.5s var(--ease-out), background-color 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
-  .gluten__label { margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan-stripe); }
-  :global([dir='rtl']) .gluten__label { letter-spacing: 0; text-transform: none; }
-  .gluten__text { margin: 0; font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem); line-height: 1.6; color: var(--on-dark-soft); }
+  .gluten__label { margin: 0; font: var(--t-eyebrow); color: var(--cyan-stripe); }
+  .gluten__text { margin: 0; font: var(--t-body); color: var(--on-dark-soft); }
   .gluten__text :global(.gluten__key) { color: #fff; font-weight: 600; }
   /* With motion, markers wait unlit (hollow) until the line reaches them. */
   .gluten.is-staged .gluten__beat:not(.is-lit) .gluten__mark { transform: scale(0.65); background: var(--navy); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4); }
-  .gluten :global(.gluten__sources) { margin: 0; padding-block-start: var(--s-3); border-block-start: 1px solid rgba(255, 255, 255, 0.14); color: var(--on-dark-mute); font-size: 0.9375rem; }
-  .gluten :global(.gluten__sources a) { color: #fff; }
-  .gluten :global(.gluten__sources .sources__label) { color: var(--on-dark-soft); }
+  .gluten :global(.gluten__sources) { margin: 0; padding-block-start: var(--s-3); border-block-start: 1px solid rgba(255, 255, 255, 0.14); color: var(--on-dark-mute); }
+  .gluten :global(.gluten__sources a) { color: var(--on-dark-soft); }
+  .gluten :global(.gluten__sources .sources__label) { color: #fff; }
   /* The travelling word: copies flown between the row above and the heading (product-scenes.js). */
   .p-inside :global(.gluten-flight) { position: absolute; inset: 0; pointer-events: none; z-index: 4; overflow: clip; }
   .p-inside :global(.gluten-flight span) { position: absolute; left: 0; top: 0; display: block; white-space: nowrap; line-height: normal; transform-origin: 0 0; will-change: transform, opacity; }
@@ -449,7 +448,6 @@ const caps = [
     .gluten__label { grid-column: 2; grid-row: 1; align-self: center; }
     .gluten__text { grid-column: 2; }
     .gluten__beat:not(:last-child)::before { content: ''; position: absolute; inset-inline-start: calc(var(--mark) / 2 - 1px); top: calc(var(--mark) / 2); bottom: calc(-1 * var(--s-4) - var(--mark) / 2); width: 2px; border-radius: 2px; background: linear-gradient(var(--cyan), var(--cyan-stripe)); transform-origin: 50% 0; transform: scaleY(var(--draw, 1)); }
-    .gluten__title { font-size: clamp(2rem, 1.2rem + 4vw, 3rem); }
   }
 
   /* ---- 4 · How to take it: the daily rhythm, the course, the close ---- */
@@ -477,16 +475,16 @@ const caps = [
     background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(22px) saturate(1.15) brightness(1.08); -webkit-backdrop-filter: blur(22px) saturate(1.15) brightness(1.08);
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 52.6C100.3 57.2 99.2 62.4 97.8 66.4C96.4 70.5 93.9 74 91.5 76.7C89 79.3 86.1 80.9 83.1 82.3C80.1 83.6 76.6 84.2 73.5 85C70.4 85.7 67.5 85.9 64.5 86.5C61.5 87.1 58.5 87.7 55.5 88.8C52.4 89.8 49 91.2 46 92.6C43 94 40.3 96 37.3 97.2C34.4 98.4 31.4 99.9 28.5 100C25.5 100.1 22.5 99.5 19.6 97.8C16.7 96.1 13.6 93.1 11.2 89.9C8.8 86.8 6.8 83 5.1 79C3.4 75 2 70.5 1.2 65.7C0.3 60.9 -0 55 0 50C0.1 44.9 0.8 40.1 1.7 35.4C2.5 30.7 3.6 25.9 5 21.6C6.4 17.2 8 12.8 10.2 9.5C12.4 6.1 15.5 3 18.4 1.5C21.2 -0.1 24.4 -0.3 27.3 0.1C30.3 0.4 33.2 1.7 36.1 3.6C38.9 5.5 41.8 9 44.5 11.6C47.2 14.3 49.5 17.1 52.2 19.3C54.9 21.5 57.8 23.3 60.7 24.7C63.6 26.1 66.5 26.9 69.6 27.6C72.7 28.4 76.2 28.5 79.3 29.2C82.4 29.9 85.5 30.2 88.3 31.8C91 33.4 94.1 35.3 96 38.8C98 42.3 99.7 47.9 100 52.6Z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 52.6C100.3 57.2 99.2 62.4 97.8 66.4C96.4 70.5 93.9 74 91.5 76.7C89 79.3 86.1 80.9 83.1 82.3C80.1 83.6 76.6 84.2 73.5 85C70.4 85.7 67.5 85.9 64.5 86.5C61.5 87.1 58.5 87.7 55.5 88.8C52.4 89.8 49 91.2 46 92.6C43 94 40.3 96 37.3 97.2C34.4 98.4 31.4 99.9 28.5 100C25.5 100.1 22.5 99.5 19.6 97.8C16.7 96.1 13.6 93.1 11.2 89.9C8.8 86.8 6.8 83 5.1 79C3.4 75 2 70.5 1.2 65.7C0.3 60.9 -0 55 0 50C0.1 44.9 0.8 40.1 1.7 35.4C2.5 30.7 3.6 25.9 5 21.6C6.4 17.2 8 12.8 10.2 9.5C12.4 6.1 15.5 3 18.4 1.5C21.2 -0.1 24.4 -0.3 27.3 0.1C30.3 0.4 33.2 1.7 36.1 3.6C38.9 5.5 41.8 9 44.5 11.6C47.2 14.3 49.5 17.1 52.2 19.3C54.9 21.5 57.8 23.3 60.7 24.7C63.6 26.1 66.5 26.9 69.6 27.6C72.7 28.4 76.2 28.5 79.3 29.2C82.4 29.9 85.5 30.2 88.3 31.8C91 33.4 94.1 35.3 96 38.8C98 42.3 99.7 47.9 100 52.6Z'/%3E%3C/svg%3E"); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
   :global([dir='rtl']) .dir__daily { padding: 11% 14% 12% 27%; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 52.6C-0.3 57.2 0.8 62.4 2.2 66.4C3.6 70.5 6.1 74 8.5 76.7C11 79.3 13.9 80.9 16.9 82.3C19.9 83.6 23.4 84.2 26.5 85C29.6 85.7 32.5 85.9 35.5 86.5C38.5 87.1 41.5 87.7 44.5 88.8C47.6 89.8 51 91.2 54 92.6C57 94 59.7 96 62.7 97.2C65.6 98.4 68.6 99.9 71.5 100C74.5 100.1 77.5 99.5 80.4 97.8C83.3 96.1 86.4 93.1 88.8 89.9C91.2 86.8 93.2 83 94.9 79C96.6 75 98 70.5 98.8 65.7C99.7 60.9 100 55 100 50C99.9 44.9 99.2 40.1 98.3 35.4C97.5 30.7 96.4 25.9 95 21.6C93.6 17.2 92 12.8 89.8 9.5C87.6 6.1 84.5 3 81.6 1.5C78.8 -0.1 75.6 -0.3 72.7 0.1C69.7 0.4 66.8 1.7 63.9 3.6C61.1 5.5 58.2 9 55.5 11.6C52.8 14.3 50.5 17.1 47.8 19.3C45.1 21.5 42.2 23.3 39.3 24.7C36.4 26.1 33.5 26.9 30.4 27.6C27.3 28.4 23.8 28.5 20.7 29.2C17.6 29.9 14.5 30.2 11.7 31.8C9 33.4 5.9 35.3 4 38.8C2 42.3 0.3 47.9 0 52.6Z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 52.6C-0.3 57.2 0.8 62.4 2.2 66.4C3.6 70.5 6.1 74 8.5 76.7C11 79.3 13.9 80.9 16.9 82.3C19.9 83.6 23.4 84.2 26.5 85C29.6 85.7 32.5 85.9 35.5 86.5C38.5 87.1 41.5 87.7 44.5 88.8C47.6 89.8 51 91.2 54 92.6C57 94 59.7 96 62.7 97.2C65.6 98.4 68.6 99.9 71.5 100C74.5 100.1 77.5 99.5 80.4 97.8C83.3 96.1 86.4 93.1 88.8 89.9C91.2 86.8 93.2 83 94.9 79C96.6 75 98 70.5 98.8 65.7C99.7 60.9 100 55 100 50C99.9 44.9 99.2 40.1 98.3 35.4C97.5 30.7 96.4 25.9 95 21.6C93.6 17.2 92 12.8 89.8 9.5C87.6 6.1 84.5 3 81.6 1.5C78.8 -0.1 75.6 -0.3 72.7 0.1C69.7 0.4 66.8 1.7 63.9 3.6C61.1 5.5 58.2 9 55.5 11.6C52.8 14.3 50.5 17.1 47.8 19.3C45.1 21.5 42.2 23.3 39.3 24.7C36.4 26.1 33.5 26.9 30.4 27.6C27.3 28.4 23.8 28.5 20.7 29.2C17.6 29.9 14.5 30.2 11.7 31.8C9 33.4 5.9 35.3 4 38.8C2 42.3 0.3 47.9 0 52.6Z'/%3E%3C/svg%3E"); }
-  /* Inset into the body of the shape (client 2026-11-30: the text sat against the curve), a size smaller to fit. */
-  .dir__daily .dir__statement { max-width: none; font-size: clamp(1.0625rem, 0.85rem + 0.55vw, 1.4375rem); line-height: 1.25; }
-  .dir__daily .dir__body { font-size: clamp(0.875rem, 0.8rem + 0.2vw, 0.9375rem); line-height: 1.5; }
+  /* Inset into the body of the shape (client 2026-11-30: the text sat against the curve). Type unification
+     2026-12-08: the statement is an h3, its sentence the small role so the pair still fits the glass shape. */
+  .dir__daily .dir__statement { max-width: none; }
   .dir__rim { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .dir__rim--rtl { display: none; }
   :global([dir='rtl']) .dir__rim--ltr { display: none; }
   :global([dir='rtl']) .dir__rim--rtl { display: block; }
   .dir__daily > :not(.dir__rim) { position: relative; }
-  .dir__statement { margin: 0; max-width: 20ch; font: 500 clamp(1.5rem, 1.15rem + 1.1vw, 2.25rem)/1.22 var(--font-display); letter-spacing: -0.018em; color: var(--ink); text-wrap: balance; }
-  .dir__body { margin: 0; max-width: 32rem; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.55; }
+  .dir__statement { margin: 0; max-width: 28ch; font: var(--t-h3); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+  .dir__body { margin: 0; max-width: 32rem; color: var(--ink-soft); font: var(--t-small); }
 
   /* Over the weeks: a vertical line on the start side that fills with the scroll (--course, 0..1; full without motion),
      each mark's dot on it, lit when the fill reaches it; the week, the step and its sentence beside the dot. */
@@ -498,9 +496,9 @@ const caps = [
   .dir__marks::after { content: ''; position: absolute; inset-inline-start: calc(0.8rem - 1px); top: 0.8rem; bottom: 0; width: 2px; border-radius: 2px; background: linear-gradient(var(--cyan), var(--cyan-stripe) 80%, transparent); transform-origin: 50% 0; transform: scaleY(var(--course, 1)); }
   .dir__mark { position: relative; display: grid; gap: var(--s-2); align-content: start; }
   .dir__dot { position: absolute; inset-inline-start: -2.75rem; top: 0.2rem; z-index: 1; transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out); }
-  .dir__when { margin: 0; font: 800 clamp(1.75rem, 1.3rem + 1.4vw, 2.75rem)/1 var(--font-display); letter-spacing: -0.02em; color: var(--blue-bright); transition: color 0.5s var(--ease-out); }
-  .dir__mark-title { margin: 0; font: 700 clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem)/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
-  .dir__mark-body { margin: 0; color: var(--ink-soft); line-height: 1.6; }
+  .dir__when { margin: 0; font: var(--t-h3); letter-spacing: -0.01em; color: var(--blue-bright); transition: color 0.5s var(--ease-out); }
+  .dir__mark-title { margin: 0; font: var(--t-h3); letter-spacing: -0.01em; color: var(--ink); }
+  .dir__mark-body { margin: 0; font: var(--t-body); color: var(--ink-soft); }
   /* With motion, a mark waits unlit until the fill reaches it. */
   .dir__course.is-staged .dir__mark:not(.is-lit) .dir__dot { opacity: 0.35; transform: scale(0.7); }
   .dir__course.is-staged .dir__mark:not(.is-lit) .dir__when { color: rgba(18, 74, 149, 0.35); }
@@ -509,19 +507,19 @@ const caps = [
      small heading and the four facts in one line of small text, each with a small icon; no card. */
   .dir__close { margin-block-start: var(--dir-close); padding-block-start: var(--s-3); border-block-start: 1px solid rgba(36, 54, 119, 0.12); }
   .storage { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem var(--sp-24-24-40); }
-  .storage__title { margin: 0; font: 600 0.875rem/1.3 var(--font-body); color: var(--ink-soft); }
+  .storage__title { margin: 0; font: var(--t-h4); color: var(--ink); }
   .storage__facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem var(--sp-16-24-32); }
   .storage__fact { display: inline-flex; align-items: center; gap: 0.5rem; }
   .storage__icon { flex: none; display: inline-grid; color: var(--cyan-ink); opacity: 0.8; }
   .storage__icon :global(svg) { width: 1rem; height: 1rem; }
-  .storage__text { font-size: 0.875rem; line-height: 1.4; color: var(--ink-soft); }
+  .storage__text { font: var(--t-small); color: var(--ink-soft); }
   /* ---- 3 · Before you start: statement and note beside the consultation, then three things to check ---- */
   .cautions__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sp-16-24-40); row-gap: var(--s-5); align-items: center; }
   .cautions__copy { grid-column: 1 / span 5; display: grid; gap: var(--s-3); justify-items: start; }
-  .cautions__lead { margin: 0; max-width: 22ch; font: 500 clamp(1.5rem, 1.15rem + 1.1vw, 2.25rem)/1.22 var(--font-display); letter-spacing: -0.018em; color: var(--ink); text-wrap: balance; }
+  .cautions__lead { margin: 0; max-width: 36rem; font: var(--t-lead); color: var(--ink-soft); text-wrap: pretty; }
   .cautions__why { display: grid; gap: var(--s-2); margin-block-start: var(--s-2); padding-inline-start: var(--s-3); border-inline-start: 2px solid var(--cyan-stripe); }
-  .cautions__why-title { margin: 0; font: 700 1.0625rem/1.3 var(--font-display); color: var(--ink); }
-  .cautions__why :global(.prose) { max-width: 34rem; font-size: 0.9875rem; }
+  .cautions__why-title { margin: 0; font: var(--t-h4); color: var(--ink); }
+  .cautions__why :global(.prose) { max-width: 34rem; font: var(--t-body); }
   .cautions-wrap { overflow-x: clip; }
   .cautions__media { grid-column: 7 / span 6; position: relative; isolation: isolate; }
   /* The label's main shape in its stripes (client 2026-11-30): larger than the photograph's half and set almost wholly
@@ -535,8 +533,8 @@ const caps = [
   .cautions__point { display: grid; align-content: start; gap: var(--s-2); padding: var(--sp-24-24-32); border-radius: var(--r-m); border-start-start-radius: clamp(1.75rem, 3vw, 2.5rem); background: linear-gradient(165deg, var(--paper-2) 0%, var(--sky) 100%); }
   .cautions__icon { display: grid; place-items: center; width: 3rem; height: 3rem; margin-block-end: var(--s-1); border-radius: 50%; color: var(--cyan-ink); background: #fff; box-shadow: 0 0 0 0.35rem rgba(6, 178, 200, 0.12); }
   .cautions__icon :global(svg) { width: 1.5rem; height: 1.5rem; }
-  .cautions__label { margin: 0; font: 700 clamp(1.125rem, 1rem + 0.35vw, 1.3125rem)/1.25 var(--font-display); letter-spacing: -0.012em; color: var(--ink); }
-  .cautions__text :global(p) { margin: 0; color: var(--ink-soft); line-height: 1.55; }
+  .cautions__label { margin: 0; font: var(--t-h4); letter-spacing: 0; color: var(--ink); }
+  .cautions__text :global(p) { margin: 0; font: var(--t-body); color: var(--ink-soft); }
 
   /* ---- 5 · Taking this to your doctor: the summary as a paper, the five questions large beside it ---- */
   .summary { padding-block: var(--section) 0; }
@@ -559,11 +557,11 @@ const caps = [
   .sum__note { grid-column: 8 / span 5; grid-row: 1 / span 2; align-self: center; display: flex; justify-content: center; }
   .sum__note :global(.note) { width: min(20rem, 100%); }
   .sum__qs { grid-column: 1 / span 6; grid-row: 2; display: grid; gap: var(--s-2); padding-block-start: var(--s-3); border-block-start: 1px solid rgba(255, 255, 255, 0.16); }
-  .sum__qs-title { margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-stripe); }
+  .sum__qs-title { margin: 0; font: var(--t-eyebrow); color: var(--cyan-stripe); }
   .sum__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-8-8-16); counter-reset: none; }
   .sum__q { display: grid; grid-template-columns: 2rem 1fr; column-gap: var(--s-2); align-items: baseline; transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
-  .sum__q-num { font: 700 0.875rem/1 var(--font-body); color: var(--cyan-stripe); font-variant-numeric: tabular-nums; }
-  .sum__q-text { font: 500 clamp(1.0625rem, 0.95rem + 0.3vw, 1.25rem)/1.35 var(--font-display); letter-spacing: -0.008em; color: #fff; }
+  .sum__q-num { font: var(--t-eyebrow); color: var(--cyan-stripe); font-variant-numeric: tabular-nums; }
+  .sum__q-text { font: var(--t-body); color: var(--on-dark-soft); }
   /* With motion, a question waits dim until the reading reaches it. */
   .sum__list.is-staged .sum__q:not(.is-lit) { opacity: 0.18; transform: translateX(-1.25rem); }
   :global([dir='rtl']) .sum__list.is-staged .sum__q:not(.is-lit) { transform: translateX(1.25rem); }
@@ -580,10 +578,10 @@ const caps = [
   .buy__floor { position: absolute; z-index: -1; left: 50%; bottom: 9%; width: 40%; height: 7%; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(27, 42, 90, 0.22), transparent); }
   .buy__copy { grid-column: 7 / span 6; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); justify-items: start; text-align: start; }
   :global(html[dir='rtl'] .fallback-block) .buy__copy { text-align: right; }
-  .buy__copy .ed-title { max-width: 14ch; }
-  .buy__text { max-width: 34rem; margin: 0; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.55; }
+  .buy__copy .ed-title { max-width: 24ch; }
+  .buy__text { max-width: 34rem; margin: 0; color: var(--ink-soft); font: var(--t-lead); }
   .buy__facts { list-style: none; margin: var(--s-1) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-  .buy__fact { display: inline-flex; align-items: center; gap: 0.5rem; font: 600 0.9375rem/1.3 var(--font-body); color: var(--ink); }
+  .buy__fact { display: inline-flex; align-items: center; gap: 0.5rem; font: var(--t-small); color: var(--ink-soft); }
   .buy__dot { flex: none; width: 1.1rem; height: 1.1rem; }
   /* Where to buy: one button for the visitor's market, the other stores under a disclosure (StorePicker). */
   .buy__stores { margin-block-start: var(--s-2); width: 100%; }
