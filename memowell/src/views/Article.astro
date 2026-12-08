@@ -9,7 +9,7 @@ import Base from '../layouts/Base.astro';
 import Action from '../components/Action.astro';
 import Pending from '../components/Pending.astro';
 import ArticleCover from '../components/ArticleCover.astro';
-import { getPage, getSite, section, href, md, getArticlesWithFallback, doiUrl, refLabel, formatDate, fill } from '../lib/content.js';
+import { getPage, getSite, section, href, md, getArticlesWithFallback, doiUrl, refLabel, formatDate, fill, siteBase } from '../lib/content.js';
 
 const { locale, routePath, slug } = Astro.props;
 const { data: blog } = getPage(locale, 'memory-health');
@@ -26,15 +26,15 @@ const leadSrc = lead && (lead[1].match(/src="([^"]+)"/) || lead[1].match(/\]\(([
 const cover = a.cover_own || leadSrc || '';
 const body = !a.cover_own && leadSrc ? a.body.slice(lead[0].length) : a.body;
 // Share: the page's public address.
-const pageUrl = new URL(href(locale, `/memory-health/${a.slug}`), Astro.site).href;
+const pageUrl = new URL(href(locale, `/memory-health/${a.slug}`), siteBase()).href;
 const u = encodeURIComponent(pageUrl);
 const shares = [
-  { name: 'LinkedIn', to: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`, d: 'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z' },
-  { name: 'Facebook', to: `https://www.facebook.com/sharer/sharer.php?u=${u}`, d: 'M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.55V4.45A20.6 20.6 0 0 0 14.3 4.3c-2.24 0-3.8 1.37-3.8 3.88v2.32H8v3h2.5V21h3Z' },
-  { name: 'X', to: `https://x.com/intent/post?url=${u}&text=${encodeURIComponent(a.title)}`, d: 'M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z' },
+  { name: 'LinkedIn', net: 'linkedin', to: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`, d: 'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z' },
+  { name: 'Facebook', net: 'facebook', to: `https://www.facebook.com/sharer/sharer.php?u=${u}`, d: 'M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.55V4.45A20.6 20.6 0 0 0 14.3 4.3c-2.24 0-3.8 1.37-3.8 3.88v2.32H8v3h2.5V21h3Z' },
+  { name: 'X', net: 'x', to: `https://x.com/intent/post?url=${u}&text=${encodeURIComponent(a.title)}`, d: 'M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z' },
 ];
 ---
-<Base locale={locale} routePath={routePath} title={title} description={a.meta_description || a.summary} fallback={fallback} status={a.status}>
+<Base locale={locale} routePath={routePath} title={title} description={a.meta_description || a.summary} fallback={fallback} status={a.status} image={cover || undefined} ogType="article">
   <article class="article">
     <header class="wrap article__head">
       {cat && <p class="article__cat"><span class="visually-hidden">{ui.category}: </span><a href={href(locale, `/memory-health/category/${cat.slug}`)}>{cat.label}</a></p>}
@@ -80,7 +80,7 @@ const shares = [
         <div class="article__share" role="group" aria-label={ui.share}>
           <button type="button" class="article__copy" data-copy-link data-copied={ui.link_copied}><span data-copy-label>{ui.copy_link}</span></button>
           {shares.map((s) => (
-            <a class="article__social" href={s.to} target="_blank" rel="noopener" aria-label={fill(ui.share_on, { name: s.name })}>
+            <a class="article__social" href={s.to} data-share={s.net} data-title={a.title} target="_blank" rel="noopener noreferrer" aria-label={fill(ui.share_on, { name: s.name })}>
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={s.d} /></svg>
             </a>
           ))}
@@ -163,15 +163,40 @@ const shares = [
 </style>
 
 <script>
-  // Copy link: the page's address to the clipboard; the button says so for two seconds (and a status line for
-  // screen readers). Without the clipboard API the button selects nothing and stays as it was.
+  // The address to share: the page as it is actually served (the build bakes in the site's base, which can differ
+  // from where the page is open, e.g. a review build), without query or hash.
+  const here = () => window.location.origin + window.location.pathname;
+  const enc = encodeURIComponent;
+  const shareTo: Record<string, (u: string, t: string) => string> = {
+    linkedin: (u) => `https://www.linkedin.com/sharing/share-offsite/?url=${enc(u)}`,
+    facebook: (u) => `https://www.facebook.com/sharer/sharer.php?u=${enc(u)}`,
+    x: (u, t) => `https://x.com/intent/post?url=${enc(u)}&text=${enc(t)}`,
+  };
+  document.querySelectorAll<HTMLAnchorElement>('[data-share]').forEach((a) => {
+    const to = shareTo[a.dataset.share ?? ''];
+    if (to) a.href = to(here(), a.dataset.title ?? document.title);
+  });
+
+  // Copy link: the clipboard API where allowed, else a hidden-field copy. The button says "Link copied" for two
+  // seconds (and a status line tells screen readers). If both ways fail, the address is selected in a prompt.
+  const copyText = async (text: string) => {
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch { /* fall through */ }
+    const f = document.createElement('textarea');
+    f.value = text; f.setAttribute('readonly', ''); f.style.cssText = 'position:fixed;inset-block-start:-100px;opacity:0;';
+    document.body.append(f); f.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    f.remove();
+    return ok;
+  };
   document.querySelectorAll<HTMLButtonElement>('[data-copy-link]').forEach((btn) => {
     const label = btn.querySelector<HTMLElement>('[data-copy-label]')!;
     const status = btn.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
     const idle = label.textContent;
     let t = 0;
     btn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(window.location.href.split('#')[0]); } catch { return; }
+      const url = here();
+      if (!(await copyText(url))) { window.prompt('', url); return; }
       label.textContent = btn.dataset.copied ?? idle;
       if (status) status.textContent = btn.dataset.copied ?? '';
       clearTimeout(t);

@@ -1858,3 +1858,10 @@ The card band no longer darkens toward the bottom. It now follows OWNER-20261019
 | Brand cover (the band always lies on the dark wave) | The dark-panel glass (white 16→6%, blur 14, brightness 1.08) | White |
 
 Checked at 1440 on both list pages.
+
+### 2026-12-08 — Article share row made operational
+- Share links (LinkedIn, Facebook, X) and Copy link now use the address the page is actually open at: a script rewrites the three share links on load (`location.origin + pathname`, no query or hash); the build-time links stay as the no-JavaScript fallback.
+- The review build's base address is now `https://memowell-preview.vercel.app` (`siteBase()` in `src/lib/content.js`) for canonical, og:url, og:image and the build-time share links; production keeps `site_url` from settings. Before, every link shared from the preview pointed at the production domain, which does not answer yet.
+- Copy link: clipboard API in a secure context, else a hidden-field copy, else the address opens selected in a prompt. "Link copied" for 2 s plus the screen-reader status line, unchanged.
+- Share previews: articles send `og:type=article` and their own photograph as `og:image` when they have one (the bottle otherwise); `twitter:card=summary_large_image` site-wide.
+- Checked at 1440 and 390, /ar/ and reduced motion: share hrefs, clipboard contents, the label reset after 2 s, the no-clipboard fallback and the LinkedIn popup.

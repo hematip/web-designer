@@ -7,7 +7,7 @@ import '@fontsource/ibm-plex-sans-arabic/700.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { IS_PREVIEW, localeInfo, publishedLocales, settings, getSite, DEFAULT_LOCALE } from '../lib/content.js';
+import { IS_PREVIEW, siteBase, localeInfo, publishedLocales, settings, getSite, DEFAULT_LOCALE } from '../lib/content.js';
 import { pathIsLive } from '../lib/routes.js';
 
 interface Props {
@@ -19,12 +19,15 @@ interface Props {
   status?: string;         // content status of the page entry
   noindex?: boolean;
   bodyClass?: string;
+  image?: string;          // share preview picture (site path or URL); the bottle when absent
+  ogType?: string;
 }
-const { locale, routePath, title, description = '', fallback = false, status = 'approved', noindex = false, bodyClass = '' } = Astro.props;
+const { locale, routePath, title, description = '', fallback = false, status = 'approved', noindex = false, bodyClass = '', image = '/img/bottle-820.webp', ogType = 'website' } = Astro.props;
 const info = localeInfo(locale);
 const siteStrings = getSite(locale);
 const ui = siteStrings.data.ui;
-const base = settings.site_url;
+const base = siteBase();
+const ogImage = new URL(image, base).href;
 const prefixed = (l: string, p: string) => (l === DEFAULT_LOCALE ? p : `/${l}${p === '/' ? '/' : p}`);
 const canonical = new URL(prefixed(locale, routePath), base).href;
 const alternates = IS_PREVIEW ? [] : publishedLocales().filter((l) => pathIsLive(l, routePath)).map((l) => ({ l, url: new URL(prefixed(l, routePath), base).href }));
@@ -41,11 +44,12 @@ const robots = IS_PREVIEW || noindex || fallback || status !== 'approved' ? 'noi
     <link rel="canonical" href={canonical} />
     {alternates.length > 1 && alternates.map((a) => <link rel="alternate" hreflang={a.l} href={a.url} />)}
     {alternates.length > 1 && <link rel="alternate" hreflang="x-default" href={new URL(routePath, base).href} />}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/img/bottle-820.webp', base).href} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#243677" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>

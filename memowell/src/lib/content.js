@@ -5,6 +5,10 @@ import { marked } from 'marked';
 
 export const MODE = process.env.SITE_MODE === 'preview' ? 'preview' : 'production';
 export const IS_PREVIEW = MODE === 'preview';
+// The address the build is served from. Canonical, og:url and the article share links use it, so a link shared from
+// the review build opens the review build (the production domain does not answer until launch).
+export const PREVIEW_URL = 'https://memowell-preview.vercel.app';
+export function siteBase() { return IS_PREVIEW ? PREVIEW_URL : settings.site_url; }
 
 export const LOCALES = [
   { code: 'en', name: 'English', short: 'EN', dir: 'ltr' },
