@@ -99,6 +99,7 @@ mm.add(MQ.motion, () => {
     const build = () => {
       if (!tLines || ddLines.some((l) => !l)) return;
       const p = tl ? tl.progress() : 0;
+      const resume = !!tl && !tl.paused() && p < 1; // a re-split mid-play (fonts, width) must not freeze it
       tl?.revert();
       // Pace (client 2026-12-08: "too slow"): the whole sequence plays at 1.8×.
       tl = gsap.timeline({ paused: true }).timeScale(1.8).from(tLines, { yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.09 }, 0);
@@ -122,6 +123,7 @@ mm.add(MQ.motion, () => {
       });
       if (tail.length) tl.from(tail, { opacity: 0, y: 18, duration: 0.6, ease: 'expo.out' }, t + 0.05);
       tl.progress(p);
+      if (resume) tl.play();
     };
     const splits = [
       SplitText.create(title, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (self) => { tLines = self.lines; build(); } }),

@@ -344,6 +344,7 @@ mm.add(MQ.motion, () => {
     const build = () => {
       if (!headLines || ddLines.some((l) => !l)) return;
       const p = tl ? tl.progress() : 0;
+      const resume = !!tl && !tl.paused() && p < 1; // a re-split mid-play (fonts, width) must not freeze it
       tl?.revert(); // undo the old one first, so the new tweens read the real (resting) values
       tl = gsap.timeline({ paused: true })
         .from(headLines, { yPercent: 110, duration: 1.05, ease: 'expo.out', stagger: 0.09 }, 0)
@@ -358,6 +359,7 @@ mm.add(MQ.motion, () => {
       tl.fromTo(sheet, { '--rule-end': 0 }, { '--rule-end': 1, duration: 0.9, ease: 'power3.inOut' }, t - 0.25)
         .from(tail, { opacity: 0, y: 22, duration: 0.9, ease: 'expo.out', stagger: 0.1 }, t + 0.15);
       tl.progress(p);
+      if (resume) tl.play();
     };
     const splits = [
       SplitText.create(heading, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (self) => { headLines = self.lines; build(); } }),
@@ -388,11 +390,13 @@ mm.add(MQ.motion, () => {
     const build = () => {
       if (!tLines || lLines.some((l) => !l)) return;
       const p = tl ? tl.progress() : 0;
+      const resume = !!tl && !tl.paused() && p < 1; // a re-split mid-play (fonts, width) must not freeze it
       tl?.revert();
       tl = gsap.timeline({ paused: true })
         .from(tLines, { yPercent: 110, duration: 1.05, ease: 'expo.out', stagger: 0.09 }, 0)
         .from(lLines.flat(), { opacity: 0, y: 16, duration: 0.8, ease: 'power3.out', stagger: 0.08 }, 0.35);
       tl.progress(p);
+      if (resume) tl.play();
     };
     const splits = [
       SplitText.create(title, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (self) => { tLines = self.lines; build(); } }),
@@ -419,6 +423,7 @@ mm.add(MQ.motion, () => {
     const build = () => {
       if (cLines.some((l) => !l)) return;
       const p = tl ? tl.progress() : 0;
+      const resume = !!tl && !tl.paused() && p < 1; // a re-split mid-play (fonts, width) must not freeze it
       tl?.revert();
       tl = gsap.timeline({ paused: true })
         .fromTo(route, { '--rule-top': 0 }, { '--rule-top': 1, duration: 1, ease: 'power3.inOut' }, 0);
@@ -434,6 +439,7 @@ mm.add(MQ.motion, () => {
         });
       });
       tl.progress(p);
+      if (resume) tl.play();
     };
     const splits = countries.map((c, i) => SplitText.create(c, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (self) => { cLines[i] = self.lines; build(); } }));
     const st = ScrollTrigger.create({

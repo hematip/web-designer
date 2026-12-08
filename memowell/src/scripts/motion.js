@@ -166,7 +166,9 @@ mm.add(MQ.motion, () => {
       const last = footer.querySelector('.site-footer__last');
       if (last) tl.from(last, { opacity: 0, y: 12, duration: 0.6, ease: 'power3.out', immediateRender: true }, 0.6);
       master = tl;
-      if (played) tl.progress(progress || 1);
+      // Rebuilt after it started (a re-split when the web font arrives or the width changes): carry the progress over and
+      // keep playing. Only setting the progress left it frozen mid-way: slogan half risen, columns invisible (client 2026-12-08).
+      if (played) { tl.progress(progress); if (progress < 1) tl.play(); }
     };
     const play = () => { if (!inView || played) return; played = true; master?.restart(); };
     sloganLines.forEach((line, i) => {
