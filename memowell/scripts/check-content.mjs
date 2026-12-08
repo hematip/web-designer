@@ -77,7 +77,8 @@ for (const p of pages) {
 const general = 'This website exists to introduce Memowell® and to provide scientific and educational information';
 const band = 'Are you a doctor, pharmacist or dietitian?';
 // /who-its-for dropped 2026-12-01 at the client's request (the page ends with the "86 billion" band and the product disclaimer).
-const needsBand = ['memowell', 'memory-health', 'about/index'];
+// /memory-health (list and articles) dropped 2026-12-08 at the client's request.
+const needsBand = ['memowell', 'about/index'];
 for (const p of pages) {
   if (!p.text.includes(general)) fail(`general disclaimer missing in ${p.f}`);
   const rel = path.relative(dist, p.f);

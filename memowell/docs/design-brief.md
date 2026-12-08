@@ -1816,4 +1816,4 @@ Client: «بنر Are you a doctor, pharmacist or dietitian? رو از بلاگ �
 - The list now ends with the pager and `--section` padding before the footer.
 - The article ends with its footer row.
 
-The band stays on About and Product. Checked at 1440, at 390 and on `/ar/`.
+The band stays on About and Product. The content check (`scripts/check-content.mjs`) no longer requires the band under `/memory-health`. Checked at 1440, at 390 and on `/ar/`.
