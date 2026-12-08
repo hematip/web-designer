@@ -1693,3 +1693,4 @@ Client: take this design as the model for layout, typography arrangement and tex
     - it fills only the margin beyond the text column for the full head height (`max(clamp(3rem, 8vw, 7rem), (100% − --max)/2 − 0.5rem)`: 48px at 390, 82px at 1024, 112px at 1440, 312px at 1920);
     - it fades out toward the text (mask 45% → 0), mirrored in /ar/.
   - Checked at 390, 1024, 1440 and 1920, in /ar/: no horizontal overflow; the stripe ends where the text column ends.
+- **Follow-up (client 2026-12-08): "remove the pattern from the headers entirely."** `.aurora--edge::before { content: none; }`. Every page head (shared `PageHead`, the article head) is now the brand gradient alone. The other brand stages are untouched (Home's closing form panel had no stripe already). Checked at 1440 and in /ar/.

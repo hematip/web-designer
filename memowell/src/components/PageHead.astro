@@ -1,8 +1,8 @@
 ---
 // Inner-page opening. Every inner page now takes the Science head (client 2026-12-08: "I like this header more and the
 // Science layout is cleaner"): full-bleed brand-gradient stage, start-aligned, the title 48/60 semibold in a 768px
-// column and the intro (plus any actions or links passed in) beside it; stacked under 64rem. The stripe field keeps to
-// the end edge (`.aurora--edge`), clear of the text.
+// column and the intro (plus any actions or links passed in) beside it; stacked under 64rem. No stripe field
+// (`.aurora--edge`, client 2026-12-08): the gradient alone.
 import { getSite, href, md } from '../lib/content.js';
 
 interface Props { locale: string; title: string; body?: string; crumbs?: { label: string; href: string }[]; note?: string; wide?: boolean; accent?: string; kicker?: string; split?: boolean }
@@ -41,7 +41,7 @@ const titleHtml = accent && title.includes(accent) ? title.replace(accent, `<spa
 
 <style>
   /* One text-only hero for every inner page, stacked like the Science and legal heads: optional note, kicker, the
-     oversized title, then the intro and any actions under it. The quiet stripe field sits in the end corner. */
+     oversized title, then the intro and any actions under it. No stripe field (client 2026-12-08). */
   .page-head {
     margin: 0; border-radius: 0 0 var(--r-xl) var(--r-xl);
     padding-block: calc(var(--header-h) + var(--sp-48-64-80)) var(--sp-56-72-88);
