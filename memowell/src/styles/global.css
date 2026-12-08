@@ -311,6 +311,14 @@ a:hover { color: var(--royal-hover); text-decoration-thickness: 0.14em; }
   transition: translate 1.2s var(--ease-out);
 }
 .aurora::after { content: none; }
+/* Page heads (client 2026-12-08: "the pattern behind the text makes it hard to read"): the stripe field is pulled back
+   to the end edge, filling only the margin beyond the text column (at least 3rem on phones to 7rem from 1400) for the head's full height and
+   fading out toward the text, so it never sits behind the words. */
+.aurora--edge::before {
+  width: max(clamp(3rem, 8vw, 7rem), (100% - var(--max)) / 2 - 0.5rem); aspect-ratio: auto; top: 0; bottom: 0; inset-inline-end: 0;
+  -webkit-mask-image: linear-gradient(to left, #000 45%, transparent); mask-image: linear-gradient(to left, #000 45%, transparent);
+}
+[dir='rtl'] .aurora--edge::before { -webkit-mask-image: linear-gradient(to right, #000 45%, transparent); mask-image: linear-gradient(to right, #000 45%, transparent); }
 
 .eyebrow {
   display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem 0.5rem 0.5rem;

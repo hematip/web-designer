@@ -1680,3 +1680,16 @@ Client: take this design as the model for layout, typography arrangement and tex
   - **Question panel:** "it only has an open button, no close." The button is now a toggle. Folded, it reads "Ask your question" (filled). Open, the same button turns into an outlined secondary "✕ Close" (the site's `ui.close` string), so Send stays the only filled action, and pressing it folds the form again. Escape inside the form also closes it and returns focus to the button. `aria-expanded` follows the state. Without JavaScript the form stands open and the button stays hidden; with reduced motion it opens and closes at once.
   - **Background on first arrival:** "a lot of empty space before scrolling." On tall screens the three steps waited for the first scroll (an earlier rule against arriving half-drawn), so a blank block sat under the heading. Now, when any part of the steps is on screen at load, the line and steps play through on their own (2s, after the heading rises) and stay drawn. Below the fold they still follow the scroll, as before. Checked at 1920×1300 and 1440×900 (drawn without scrolling) and at 1440×800, 1280×720 and 390 (scrubbed as before).
   - **Conclusion ("Therefore, …"):** no fill, only the frame. Its line moves from `--line` to `--line-strong`, so the frame still reads on white.
+
+- **One page head for every inner page: the Science head (client 2026-12-08, option B).** Client: "I like this header more; the Science layout is cleaner." `PageHead` now defaults to the split layout. That covers /memowell, /who-its-for, /science, /memory-health, /about, /privacy, /terms and 404, in every locale:
+  - start-aligned title, 48/60 semibold, in a 768px column;
+  - the intro (and About's or 404's actions) beside it, 64px apart;
+  - stacked under 64rem;
+  - a head without an intro (legal pages) keeps the title column alone.
+
+  The earlier rejected split had the title sinking to the bottom. Here both columns hang from the same top line. The intro column never narrows below 320px: at 1024 the old split squeezed Who benefits' intro into 96px and the head ran 888px tall. Now it measures 468px.
+  - **Full bleed:** the head stage no longer stands in from the sides (margin 8/16/24 → 0). The bottom corners keep `--r-xl`. The article head follows suit.
+  - **Stripe field:** the client found the pattern behind the intro hard to read. Shared modifier `.aurora--edge` pulls it back to the end edge:
+    - it fills only the margin beyond the text column for the full head height (`max(clamp(3rem, 8vw, 7rem), (100% − --max)/2 − 0.5rem)`: 48px at 390, 82px at 1024, 112px at 1440, 312px at 1920);
+    - it fades out toward the text (mask 45% → 0), mirrored in /ar/.
+  - Checked at 390, 1024, 1440 and 1920, in /ar/: no horizontal overflow; the stripe ends where the text column ends.

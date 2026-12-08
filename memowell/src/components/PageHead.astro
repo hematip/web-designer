@@ -1,17 +1,17 @@
 ---
-// Inner-page opening (redesign 2026-12-01, client: every page hero without a photograph, sized and laid out like the
-// text-only heads of Science and the legal pages). The brand-gradient stage with the quiet stripe field in the end
-// corner (`.aurora`); stacked: optional breadcrumb and note, the kicker, the oversized title (one accented word), then
-// the approved intro and any actions or links passed in (About's buttons, Memory health's categories).
+// Inner-page opening. Every inner page now takes the Science head (client 2026-12-08: "I like this header more and the
+// Science layout is cleaner"): full-bleed brand-gradient stage, start-aligned, the title 48/60 semibold in a 768px
+// column and the intro (plus any actions or links passed in) beside it; stacked under 64rem. The stripe field keeps to
+// the end edge (`.aurora--edge`), clear of the text.
 import { getSite, href, md } from '../lib/content.js';
 
 interface Props { locale: string; title: string; body?: string; crumbs?: { label: string; href: string }[]; note?: string; wide?: boolean; accent?: string; kicker?: string; split?: boolean }
-const { locale, title, body, crumbs = [], note, wide = false, accent, kicker, split = false } = Astro.props;
+const { locale, title, body, crumbs = [], note, wide = false, accent, kicker, split = true } = Astro.props;
 const ui = getSite(locale).data.ui;
 const hasAside = !!body || Astro.slots.has('default');
 const titleHtml = accent && title.includes(accent) ? title.replace(accent, `<span class="accent">${accent}</span>`) : title;
 ---
-<header class:list={['page-head', 'is-dark', 'aurora', { 'page-head--solo': !hasAside, 'page-head--split': split && hasAside }]} data-pointer>
+<header class:list={['page-head', 'is-dark', 'aurora', 'aurora--edge', { 'page-head--solo': !hasAside, 'page-head--split': split }]} data-pointer>
   <div class="wrap page-head__grid">
     {(crumbs.length > 0 || note) && (
       <div class="page-head__top">
@@ -43,7 +43,7 @@ const titleHtml = accent && title.includes(accent) ? title.replace(accent, `<spa
   /* One text-only hero for every inner page, stacked like the Science and legal heads: optional note, kicker, the
      oversized title, then the intro and any actions under it. The quiet stripe field sits in the end corner. */
   .page-head {
-    margin: 0 var(--sp-8-16-24); border-radius: 0 0 var(--r-xl) var(--r-xl);
+    margin: 0; border-radius: 0 0 var(--r-xl) var(--r-xl);
     padding-block: calc(var(--header-h) + var(--sp-48-64-80)) var(--sp-56-72-88);
   }
   /* Centred (client 2026-12-01): kicker, title, intro and actions on the page's axis. */
@@ -57,15 +57,19 @@ const titleHtml = accent && title.includes(accent) ? title.replace(accent, `<spa
   .page-head h1 :global(.accent) { color: var(--cyan); }
   .page-head__lead { max-width: 40rem; margin-inline: auto; font-size: var(--fs-lead); line-height: 1.55; color: var(--on-dark-soft); }
   .page-head__aside :global(.btn-row), .page-head__aside :global(ul) { margin: 0; justify-content: center; }
-  /* Split (Science, client 2026-12-08, after the reference's header): start-aligned, the title 48/60 semibold in a
+  /* Split (every inner page since 2026-12-08; first on Science, after the reference's header): start-aligned, the title 48/60 semibold in a
      768px column, the intro 20/30 beside it, 64px apart, both from the same top line (the intro 8px down to meet the
-     title's cap height). Stacks under 64rem. */
+     title's cap height). The intro column never narrows below 320px (the title column gives way, e.g. at 1024).
+     Stacks under 64rem. */
   .page-head--split { padding-block: calc(var(--header-h) + var(--sp-48-64-96)) var(--sp-48-64-96); }
-  .page-head--split .page-head__grid { grid-template-columns: minmax(0, 48rem) minmax(0, 1fr); column-gap: var(--s-6); row-gap: var(--s-3); justify-items: start; align-items: start; text-align: start; }
+  .page-head--split .page-head__grid { grid-template-columns: minmax(0, 48rem) minmax(20rem, 1fr); column-gap: var(--s-6); row-gap: var(--s-3); justify-items: start; align-items: start; text-align: start; }
   .page-head--split .page-head__copy, .page-head--split .page-head__aside { justify-items: start; }
   .page-head--split h1, .page-head--split h1.page-head__wide { max-width: none; font-weight: 600; font-size: clamp(2.25rem, 1.8rem + 1.4vw, 3rem); line-height: 1.25; letter-spacing: -0.02em; }
   .page-head--split .page-head__aside { padding-block-start: var(--s-1); }
   .page-head--split .page-head__lead { max-width: none; margin-inline: 0; font-size: 1.25rem; line-height: 1.5; }
+  .page-head--split .page-head__top { grid-column: 1 / -1; justify-items: start; }
+  .page-head--split.page-head--solo .page-head__grid { grid-template-columns: minmax(0, 48rem); }
+  .page-head--split .page-head__aside :global(.btn-row), .page-head--split .page-head__aside :global(ul) { justify-content: flex-start; }
   @media (max-width: 63.99rem) { .page-head--split .page-head__grid { grid-template-columns: minmax(0, 1fr); } .page-head--split .page-head__aside { padding-block-start: 0; } }
   .page-head__note {
     max-width: 46rem; margin: 0; font-style: italic; color: #fff;

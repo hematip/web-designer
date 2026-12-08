@@ -20,7 +20,7 @@ const title = `${a.title} | Memowell®`;
 ---
 <Base locale={locale} routePath={routePath} title={title} description={a.meta_description || a.summary} fallback={fallback} status={a.status}>
   <article class="article">
-    <header class="article__head is-dark aurora" data-pointer><div class="wrap article__head-inner">
+    <header class="article__head is-dark aurora aurora--edge" data-pointer><div class="wrap article__head-inner">
       <nav class="breadcrumb" aria-label={ui.breadcrumb}>
         <ol>
           <li><a href={href(locale, '/')}>{ui.home}</a></li>
@@ -62,7 +62,7 @@ const title = `${a.title} | Memowell®`;
 </Base>
 
 <style>
-  .article__head { padding-block: calc(var(--header-h) + var(--sp-48-64-88)) var(--sp-48-56-72); margin: 0 var(--sp-8-16-24); border-radius: 0 0 var(--r-xl) var(--r-xl); }
+  .article__head { padding-block: calc(var(--header-h) + var(--sp-48-64-88)) var(--sp-48-56-72); margin: 0; border-radius: 0 0 var(--r-xl) var(--r-xl); }
   .article__head-inner { display: grid; gap: var(--s-3); justify-items: start; max-width: calc(54rem + 2 * var(--gutter)); }
   .article__cat { color: var(--cyan-stripe); }
   .article h1 { font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.75rem); max-width: 20ch; letter-spacing: -0.028em; line-height: 0.98; }
