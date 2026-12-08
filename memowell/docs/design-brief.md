@@ -1714,3 +1714,30 @@ Audit at 1440 before the change: 19 different h2 styles (26–91px), h3 from 13 
   - No horizontal overflow at 1440 and 390 on Home, Memowell, Who benefits, Science, About, an article and /ar/.
   - /ar/privacy renders Arabic headings in IBM Plex Sans Arabic at weight 700; English text in /ar/about stays in Plex.
   - Both builds and both copy checks pass.
+
+### 2026-12-08 — Home: the wave no longer climbs over "Give it eight weeks"
+
+Client: «همپوشانی منحنی با متن Give it eight weeks رو درست کن».
+
+**Cause.** The "With your doctor" wave rises `--reach` (clamp 9–15rem, 24vh) above its own section, over the foot of "How to take it". That section ended with only `--section` padding (72/88/120). Once the type scale changed, the course text and its link reached into the crest. Measured with the wave fully risen, the link sat inside it by:
+
+| Width | Overlap |
+|---|---|
+| 1440 | 96px |
+| 1920 | 120px |
+| 390 | 131px |
+
+**Fix.** `--reach` is now declared on both `.h-dir` and `.h-where`. The foot of "How to take it" is padded `calc(var(--reach) + var(--sp-40-48-64))` instead of `--section`. The crest, at any viewport height, therefore stops a fixed gap below the last line of the section. The wave scene and its shape are unchanged.
+
+**Checked**, with the wave at rest, measured as the gap between the course link and the crest:
+
+| Width | Gap |
+|---|---|
+| 1440 | 64px |
+| 1920 | 64px |
+| 1024 | 64px |
+| 390 | 40px |
+| 360 | 40px |
+| 1440, `/ar/` | 64px |
+
+Rendered in motion, reduced motion and RTL.
