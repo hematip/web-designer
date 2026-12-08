@@ -1604,3 +1604,4 @@ Both builds and both copy checks pass.
 - Kept: cyan T-bar down to the enzymes card, 8px dots, plain step cards, RTL mirroring, motion staging.
 - Checked at 1440, 390 and /ar/; all four checks pass.
 - Follow-up (client): keep the Figma card's surface only, not its type or colour. Name: site display face 700 16/20, `--ink`. Note: body face 500 14/21, `--cyan-ink` (#0b6d7c, ~5:1 on the tint), tying the action line to the cyan T-bar that blocks the enzymes.
+- Follow-up (client): all glass variants dropped; the compounds box is back to the original solid navy (`--navy`, white name, `--cyan-soft` note), byte-identical to 09f26cc. Dots stay 8px. Open question to the client: the faded steps 3–4 (meaning "cut off downstream of the block").
