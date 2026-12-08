@@ -1414,3 +1414,18 @@ Both builds and both copy checks pass.
     - Frames: 1440×900 (before, early, mid, settled), 390×844, Arabic RTL 1600, and 1440 reduced motion (static).
     - No overflow and no console errors.
     - Both builds and both copy checks pass.
+- **2026-12-08 (client: "give 'Where to find Memowell' creative text and appear motion for the text and the table"; the proposed "two offices, two addresses" chosen).**
+  - **Head.** The heading's lines rise from a mask and the lead follows line by line.
+  - **Sheet.**
+    1. The heavy top rule opens from the middle and the divider drops from it, splitting the sheet in two.
+    2. In each half the country rises from a mask, then the company and address are written line by line, as on an envelope.
+    3. The contact rows then draw their hairlines from the reading start and fill in, label then value.
+    4. The UAE half runs a beat after Canada.
+    5. The other-markets / Amazon row keeps its rise.
+  - **Timing.** Each part plays once as it reaches the screen and rewinds when scrolled back above.
+  - **Construction.**
+    - The top rule, the divider and the row hairlines are drawn lines (`--rule-top`, `--rule-v` and `--rule`, all 1 by default), so the static, no-JS and reduced-motion sheet is unchanged.
+    - Lines are split with SplitText (whole lines only).
+  - **Not built.** The proposal's small mark under "Memowell®" was dropped: the owner's rule allows no headline underline of any kind.
+  - **Phones and RTL.** On phones the divider is the horizontal rule between the offices, as before. In RTL the hairlines draw from the right.
+  - **Checked.** 1440×900 head and sheet frames, 390×844, Arabic RTL 1600, and 1440 reduced motion. No overflow and no console errors. The preview check passes.

@@ -372,13 +372,77 @@ mm.add(MQ.motion, () => {
     }]);
   }
 
-  // The offices: the two offices rise one after the other.
-  const ends = $$('[data-route-end]');
-  if (ends.length) {
-    // The content of each office rises (not the office itself, which in the halves direction carries its tint).
-    const parts = ends.flatMap((e) => [...e.children]);
-    const tl = gsap.timeline({ paused: true }).fromTo(parts, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.08 });
-    made.push([tl, replay(tl, ends[0].parentElement, 'top 82%'), parts]);
+  // Where to find Memowell®: "two offices, two addresses" (client 2026-12-07). The heading's lines rise from a mask
+  // and the lead follows line by line. Then the sheet: the heavy top rule opens from the middle, the divider drops
+  // from it, and in each half (the second a beat after the first) the country rises from a mask, the address is
+  // written line by line as on an envelope, and the contact rows draw their hairlines and fill in. Once each, as
+  // they reach the screen; rewound when scrolled back above.
+  const lined = (els, onReady) => els.map((el, i) => SplitText.create(el, { type: 'lines', autoSplit: true, onSplit: (self) => onReady(i, self.lines) }));
+  const routeHead = $('[data-route-head]');
+  if (routeHead) {
+    const title = $('.ab-title', routeHead);
+    const leads = $$('.ab-lead > *', routeHead);
+    let tLines = null;
+    const lLines = leads.map(() => null);
+    let tl = null;
+    const build = () => {
+      if (!tLines || lLines.some((l) => !l)) return;
+      const p = tl ? tl.progress() : 0;
+      tl?.revert();
+      tl = gsap.timeline({ paused: true })
+        .from(tLines, { yPercent: 110, duration: 1.05, ease: 'expo.out', stagger: 0.09 }, 0)
+        .from(lLines.flat(), { opacity: 0, y: 16, duration: 0.8, ease: 'power3.out', stagger: 0.08 }, 0.35);
+      tl.progress(p);
+    };
+    const splits = [
+      SplitText.create(title, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (self) => { tLines = self.lines; build(); } }),
+      ...lined(leads, (i, lines) => { lLines[i] = lines; build(); }),
+    ];
+    const st = ScrollTrigger.create({
+      trigger: routeHead, start: 'top 85%', end: 'bottom top',
+      onEnter: () => tl?.restart(), onEnterBack: () => { if (tl && tl.progress() === 0) tl.restart(); }, onLeaveBack: () => tl?.pause(0),
+    });
+    made.push([{ kill() { tl?.kill(); splits.forEach((s) => s.revert()); } }, st, []]);
+  }
+
+  const route = $('[data-route]');
+  if (route) {
+    const ends = $$('[data-route-end]', route);
+    const second = ends[1];
+    const phone = () => window.matchMedia('(max-width: 47.99rem)').matches;
+    const countries = ends.map((e) => $('.office__country', e));
+    const addr = ends.map((e) => [...$$('.office__company, .office__line, .office__npn', e)]);
+    const rows = ends.map((e) => $$('.office__lines > div', e));
+    const cells = rows.map((rs) => rs.map((r) => [...r.children]));
+    let cLines = countries.map(() => null);
+    let tl = null;
+    const build = () => {
+      if (cLines.some((l) => !l)) return;
+      const p = tl ? tl.progress() : 0;
+      tl?.revert();
+      tl = gsap.timeline({ paused: true })
+        .fromTo(route, { '--rule-top': 0 }, { '--rule-top': 1, duration: 1, ease: 'power3.inOut' }, 0);
+      if (second && !phone()) tl.fromTo(second, { '--rule-v': 0 }, { '--rule-v': 1, duration: 1.1, ease: 'power2.inOut' }, 0.55);
+      ends.forEach((e, i) => {
+        const t = 0.45 + i * 0.35;
+        tl.from(cLines[i], { yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.08 }, t)
+          .from(addr[i], { opacity: 0, y: 12, duration: 0.6, ease: 'power3.out', stagger: 0.09 }, t + 0.3);
+        const r0 = t + 0.4 + 0.09 * addr[i].length;
+        rows[i].forEach((r, j) => {
+          tl.fromTo(r, { '--rule': 0 }, { '--rule': 1, duration: 0.6, ease: 'power3.inOut' }, r0 + j * 0.16)
+            .from(cells[i][j], { opacity: 0, x: (document.documentElement.dir === 'rtl' ? 10 : -10), duration: 0.55, ease: 'power3.out', stagger: 0.06 }, r0 + j * 0.16 + 0.15);
+        });
+      });
+      tl.progress(p);
+    };
+    const splits = countries.map((c, i) => SplitText.create(c, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (self) => { cLines[i] = self.lines; build(); } }));
+    const st = ScrollTrigger.create({
+      trigger: route, start: 'top 82%', end: 'bottom top',
+      onEnter: () => tl?.restart(), onEnterBack: () => { if (tl && tl.progress() === 0) tl.restart(); }, onLeaveBack: () => tl?.pause(0),
+    });
+    made.push([{ kill() { tl?.kill(); splits.forEach((s) => s.revert()); } }, st, [], () => {
+      [route, ...ends, ...rows.flat()].forEach((el) => { el.style.removeProperty('--rule-top'); el.style.removeProperty('--rule-v'); el.style.removeProperty('--rule'); });
+    }]);
   }
 
   // Kondor Pharma: the mark and the copy rise (the leaf settles on the mark); then, scrubbed with the scroll, the green

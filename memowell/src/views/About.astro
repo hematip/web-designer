@@ -212,7 +212,7 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
     <section class="ab-route k-chapter" id="availability" aria-labelledby="availability-title" data-text-motion="off">
       <svg class="ab-edge ab-edge--top ab-edge--ice" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V58C1384 34 1300 26 1192 44C1060 66 980 108 820 100C640 92 520 22 360 18C220 15 112 52 0 88Z" /></svg>
       <div class="wrap">
-        <div class="ab-head" data-ab-rise>
+        <div class="ab-head" data-route-head>
           <h2 id="availability-title" class="ab-title k-type" set:html={availIntro.heading.replace('Memowell®', '<span class="accent">Memowell®</span>')} />
           <div class="ab-lead" set:html={md(availIntro.body)} />
         </div>
@@ -437,7 +437,7 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   /* English names and addresses keep their own direction in the Arabic page ("Kondor Pharma Inc.", not ".Kondor Pharma Inc"). */
   .office__company, .office__line, .office__npn, .offices__cell p { unicode-bidi: plaintext; }
   .office__lines { margin: 0; display: grid; align-content: start; }
-  .office__lines div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s-2); align-items: baseline; padding-block: 0.7rem; border-block-start: 1px solid var(--line); }
+  .office__lines div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s-2); align-items: baseline; padding-block: 0.7rem; }
   .office__lines dt { font: 600 0.75rem/1.5 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
   :global([dir='rtl']) .office__lines dt { letter-spacing: 0; text-transform: none; font-size: 0.875rem; }
   .office__lines dd { margin: 0; display: flex; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
@@ -453,10 +453,19 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   /* The sheet: one typographic directory in the wrap — heavy rules top and bottom (as the partners sheet), a hairline
      between the two offices, the market row closing it on the same two columns. Rows line up across columns (subgrid). */
   .offices { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
-  .offices .offices__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto; border-block-start: 2px solid var(--k-ink); }
+  .offices .offices__grid { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto; }
+  /* Drawn rules (client 2026-12-07, "two offices, two addresses"): the heavy top rule opens from the middle
+     (--rule-top), the divider drops from it (--rule-v), each contact row's hairline draws from the reading start
+     (--rule); all 1 without motion. */
+  .offices .offices__grid::before { content: ''; position: absolute; z-index: 1; inset-inline: 0; top: 0; height: 2px; background: var(--k-ink); scale: var(--rule-top, 1) 1; }
+  .offices .office--b { position: relative; }
+  .offices .office--b::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 1px; background: var(--line-strong); transform-origin: 50% 0; scale: 1 var(--rule-v, 1); }
+  .office__lines div { position: relative; }
+  .office__lines div::before { content: ''; position: absolute; top: 0; inset-inline: 0; height: 1px; background: var(--line); transform-origin: 0 50%; scale: var(--rule, 1) 1; }
+  :global([dir='rtl']) .office__lines div::before { transform-origin: 100% 50%; }
   .offices .office { grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--s-3); padding-block: clamp(1.75rem, 1.2rem + 1.5vw, 2.75rem) var(--s-3); }
   .offices .office--a { padding-inline-end: clamp(1.5rem, 1rem + 3vw, 4.5rem); }
-  .offices .office--b { padding-inline-start: clamp(1.5rem, 1rem + 3vw, 4.5rem); border-inline-start: 1px solid var(--line-strong); }
+  .offices .office--b { padding-inline-start: clamp(1.5rem, 1rem + 3vw, 4.5rem); }
   .offices .office__lines { margin-block-start: var(--s-2); }
   .offices .offices__foot-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block-start: 1px solid var(--line-strong); border-block-end: 2px solid var(--k-ink); }
   .offices .offices__cell { padding-block: clamp(1.5rem, 1rem + 1.5vw, 2.25rem); }
@@ -511,7 +520,8 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
     .offices__grid, .offices__foot-in { grid-template-columns: 1fr !important; }
     .office { grid-row: auto !important; grid-template-rows: none !important; }
     .offices .office--a { padding-inline-end: 0; }
-    .offices .office--b { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--line-strong); }
+    .offices .office--b { padding-inline-start: 0; border-block-start: 1px solid var(--line-strong); }
+    .offices .office--b::before { display: none; }
     .offices .offices__cell:first-child { padding-inline-end: 0; }
     .offices .offices__cell + .offices__cell { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--line); }
     .ab-sheet__row { grid-template-columns: 1fr; gap: 0.25rem; }
