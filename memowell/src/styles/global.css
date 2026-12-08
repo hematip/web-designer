@@ -38,8 +38,11 @@
   --midnight: var(--navy);
   --midnight-2: var(--navy-deep);
   --midnight-3: var(--blue);
-  --cyan-ink: #0b6d7c;
-  --cyan-deep: #0b6d7c;
+  /* Accent text on light (client 2026-12-08): the brand's bright blue, the gradient's left end (8.6:1 on white). The
+     old darkened cyan #0b6d7c read as green and was not a brand colour; brand cyan itself is too light for small text
+     (2.6:1). Every eyebrow, kicker, step number and accent icon follows. */
+  --cyan-ink: var(--blue-bright);
+  --cyan-deep: var(--blue-bright);
   --stripe: var(--cyan-stripe);
   --cream: var(--paper-2);
   --amber: var(--cyan);
