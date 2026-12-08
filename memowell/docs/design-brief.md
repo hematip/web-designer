@@ -1605,3 +1605,8 @@ Both builds and both copy checks pass.
 - Checked at 1440, 390 and /ar/; all four checks pass.
 - Follow-up (client): keep the Figma card's surface only, not its type or colour. Name: site display face 700 16/20, `--ink`. Note: body face 500 14/21, `--cyan-ink` (#0b6d7c, ~5:1 on the tint), tying the action line to the cyan T-bar that blocks the enzymes.
 - Follow-up (client): all glass variants dropped; the compounds box is back to the original solid navy (`--navy`, white name, `--cyan-soft` note), byte-identical to 09f26cc. Dots stay 8px. Open question to the client: the faded steps 3–4 (meaning "cut off downstream of the block").
+
+### 2026-12-08 — Science monitoring: timeline line on the dot centres; marker strips as glass
+- The timeline line sat 1px off the dot centres and ran past the last dot. Now one segment per gap on each stop (`::before`): starts at the dot centre (0.8rem), spans the stop plus the 1.5rem gap, `inset-inline-start: calc(0.55rem - 1px)` for the 2px line. Measured 0px offset at 1440, 390, /ar/ and reduced motion. Gradient kept (cyan → mid → navy across the segments).
+- Motion: the single `--fu` line fill replaced by per-segment `--seg`, each segment drawing as the next stop lights.
+- The CBC marker strips on the navy panel are brand glass: the Bextudio white wash at 122.79deg toned to 22% → 2% so white text keeps contrast, backdrop blur 9.879px, 1px white hairline rim at 18%; mirrored angle in RTL.

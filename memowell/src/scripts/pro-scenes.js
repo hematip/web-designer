@@ -176,13 +176,15 @@ mm.add(MQ.motion, () => {
   // Monitoring: the timeline fills, stops light; markers move.
   const fu = $('[data-fu]');
   if (fu) {
-    const line = $('.fu__line', fu);
     const stops = $$('[data-fu-stop]', fu);
     const markers = $$('[data-fu-marker]', fu);
     fu.classList.add('is-staged');
     const tl = gsap.timeline({ paused: true });
-    if (line) tl.fromTo(line, { '--fu': 0 }, { '--fu': 1, duration: 1.4, ease: 'power2.inOut' }, 0);
-    stops.forEach((s, i) => tl.add(() => s.classList.add('is-on'), 0.2 + i * 0.5).from(s, { opacity: 0, x: -14, duration: 0.7, ease: 'power3.out' }, 0.15 + i * 0.5));
+    // Each segment draws from its dot to the next as that next stop lights.
+    stops.forEach((s, i) => {
+      tl.add(() => s.classList.add('is-on'), 0.2 + i * 0.5).from(s, { opacity: 0, x: -14, duration: 0.7, ease: 'power3.out' }, 0.15 + i * 0.5);
+      if (i < stops.length - 1) tl.fromTo(s, { '--seg': 0 }, { '--seg': 1, duration: 0.5, ease: 'power1.inOut', immediateRender: true }, 0.2 + i * 0.5);
+    });
     markers.forEach((m, i) => {
       const up = m.classList.contains('fu__marker--up');
       tl.from(m, { opacity: 0, y: 14, duration: 0.6, ease: 'power3.out' }, 0.4 + i * 0.12)
@@ -191,7 +193,7 @@ mm.add(MQ.motion, () => {
     const st = ScrollTrigger.create({ trigger: fu, start: 'top 80%', end: 'bottom top',
       onEnter: () => tl.restart(), onEnterBack: () => tl.restart(),
       onLeaveBack: () => { tl.pause(0); stops.forEach((s) => s.classList.remove('is-on')); } });
-    made.push([tl, st, [...stops, ...markers, ...markers.map((m) => $('.fu__arrow svg', m))], () => { fu.classList.remove('is-staged'); line?.style.removeProperty('--fu'); }]);
+    made.push([tl, st, [...stops, ...markers, ...markers.map((m) => $('.fu__arrow svg', m))], () => { fu.classList.remove('is-staged'); stops.forEach((s) => s.style.removeProperty('--seg')); }]);
   }
 
   return () => made.forEach(([tl, st, targets, extra]) => { st.kill(); tl.kill(); if (targets?.length) gsap.set(targets.filter(Boolean), { clearProps: 'opacity,transform,--rule' }); extra?.(); });
