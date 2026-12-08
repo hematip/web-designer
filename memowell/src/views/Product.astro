@@ -385,6 +385,9 @@ const caps = [
   .formula__item--start { justify-self: end; justify-items: end; text-align: end; }
   .formula__item--end { justify-self: start; justify-items: start; text-align: start; }
   .formula__mark { display: none; }
+  /* Arabic fallback (2026-12-08): start/end restated in RTL terms (see global.css). */
+  :global(html[dir='rtl'] .fallback-block) .formula__item--start { text-align: left; }
+  :global(html[dir='rtl'] .fallback-block) .formula__item--end { text-align: right; }
   .formula__name { display: flex; align-items: center; gap: 0.7rem; margin: 0; font: 700 clamp(1.125rem, 1rem + 0.4vw, 1.375rem)/1.25 var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
   .formula__item--start .formula__name { flex-direction: row-reverse; }
   .formula__name :global(em) { font-style: italic; }
@@ -571,6 +574,7 @@ const caps = [
   :global([dir='rtl']) .buy__bottle { rotate: 4deg; }
   .buy__floor { position: absolute; z-index: -1; left: 50%; bottom: 9%; width: 40%; height: 7%; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(27, 42, 90, 0.22), transparent); }
   .buy__copy { grid-column: 7 / span 6; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); justify-items: start; text-align: start; }
+  :global(html[dir='rtl'] .fallback-block) .buy__copy { text-align: right; }
   .buy__copy .ed-title { max-width: 14ch; }
   .buy__text { max-width: 34rem; margin: 0; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.55; }
   .buy__facts { list-style: none; margin: var(--s-1) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
@@ -599,6 +603,7 @@ const caps = [
     .formula__stage { grid-column: 1 / -1; grid-row: auto; width: min(19rem, 68%); justify-self: center; margin-block: var(--s-4) var(--s-5); }
     .formula__item:nth-child(n) { grid-column: auto; grid-row: auto; margin: 0; justify-self: stretch; justify-items: start; text-align: start; max-width: none; grid-template-columns: auto 1fr; column-gap: 0.9rem; align-content: start; }
     .formula__item > :not(.formula__mark) { grid-column: 2; }
+    :global(html[dir='rtl'] .fallback-block) .formula__item:nth-child(n) { text-align: right; }
     .formula__mark { display: block; grid-column: 1; grid-row: 1 / span 4; width: 2.6rem; padding-block-start: 0.2rem; }
     .formula__mark :global(.capsule) { display: block; width: 100%; height: auto; rotate: -24deg; }
     .formula__dot { display: none; }

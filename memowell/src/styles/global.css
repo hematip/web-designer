@@ -353,6 +353,10 @@ fieldset:disabled .field input, fieldset:disabled .field textarea { background: 
 .fallback-text :is(p, h1, h2, h3, li, dt, dd, th, td, label, a, button, span, figcaption, div),
 .fallback-block :is(p, h1, h2, h3, li, dt, dd, th, td, label, a, button, span, figcaption, div) { unicode-bidi: plaintext; }
 .fallback-text, .fallback-block { font-family: var(--font-body); }
+/* Arabic preview (client 2026-12-08): the English fallback sits on the right, against the mirrored layout it belongs
+   to; each line still reads left to right. Explicit start/end alignments are restated per view, because under
+   `plaintext` they would resolve against the English text (start = left). */
+html[dir='rtl'] :is(.fallback-text, .fallback-block) { text-align: right; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }

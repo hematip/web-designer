@@ -371,6 +371,7 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   .ab-partners__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
   .ab-partners__copy { display: grid; gap: var(--s-4); justify-items: start; }
   .ab-partners__copy .ab-title { text-align: start; }
+  :global(html[dir='rtl'] .fallback-block) .ab-partners__copy .ab-title { text-align: right; }
   /* The rules are drawn lines (scale from the reading start), so the sheet can draw itself in: --rule-top,
      --rule-end on the sheet and --rule on each row; all 1 without motion. */
   .ab-sheet { position: relative; margin: 0; width: 100%; display: grid; padding-block: 2px; }
@@ -392,6 +393,7 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
   .ab-desk__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
   .ab-desk__intro { display: grid; gap: var(--s-3); position: sticky; top: calc(var(--header-h) + 2rem); }
   .ab-desk__intro .ab-title, .ab-desk__intro .ab-lead { text-align: start; }
+  :global(html[dir='rtl'] .fallback-block) .ab-desk__intro :is(.ab-title, .ab-lead) { text-align: right; }
   .ab-desk__social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .ab-desk__social a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.35rem 1rem; border-radius: 999px; border: 1.5px solid var(--line-strong); color: var(--ink); font-weight: 600; font-size: 0.9375rem; text-decoration: none; transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out); }
   .ab-desk__social a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }

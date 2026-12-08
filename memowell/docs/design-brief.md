@@ -1473,3 +1473,16 @@ Both builds and both copy checks pass.
   - **Fix.** Science page only, RTL fallback only: the copy is right-aligned (still left-to-right inside each line), so titles, key lines, notes, steps, the sheet and both tables sit against their rules, as the Arabic translation will.
   - **Table padding.** The studies table's padding is now logical (`padding-inline: 0 1rem`; was physical right padding). English is unchanged.
   - **Checked.** Every section at Arabic 1440×900 and 390×844; no overflow or console errors; both builds and copy checks pass.
+
+- **2026-12-08 — Whole Arabic site: English fallback aligned with the mirrored layout (client: «برای کل سایت عربی هم همین کار رو بکن»).**
+  - **Global rule.** `html[dir='rtl'] :is(.fallback-text, .fallback-block) { text-align: right; }` (global.css), so header, page and footer copy sit on the right against the mirrored rules, markers and columns; each line still reads left to right (`plaintext` unchanged). The Science-only rule from earlier the same day folded into it.
+  - **Explicit start/end alignments.** These would resolve against the English text under `plaintext`, so they are restated in RTL terms:
+    - the Science studies and chart tables;
+    - Product formula entries (start-side entries hug the capsule from the left, end-side from the right, all right on narrow screens) and the buy copy;
+    - About partners title and contact intro.
+  - **Unchanged.** Centred text and French (LTR).
+  - **Checked.**
+    - An in-browser audit of all nine Arabic pages at 1440 and 390 found no text block left-sitting in a wider box (remaining hits are padding or marker space).
+    - Full-page views of home, product, about, who-it's-for and privacy.
+    - Both builds and copy checks pass.
+  - **Noted, not changed.** The home closing title's `.accent` span ("Where to find") carries a cyan bar under it in every language, which reads as a headline underline (K7); left for the client to decide.
