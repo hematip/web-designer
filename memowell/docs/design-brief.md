@@ -1865,3 +1865,11 @@ Checked at 1440 on both list pages.
 - Copy link: clipboard API in a secure context, else a hidden-field copy, else the address opens selected in a prompt. "Link copied" for 2 s plus the screen-reader status line, unchanged.
 - Share previews: articles send `og:type=article` and their own photograph as `og:image` when they have one (the bottle otherwise); `twitter:card=summary_large_image` site-wide.
 - Checked at 1440 and 390, /ar/ and reduced motion: share hrefs, clipboard contents, the label reset after 2 s, the no-clipboard fallback and the LinkedIn popup.
+
+### 2026-12-08 — Question panel: standard disclosure trigger (bex-web-design, progressive disclosure)
+- Client: the "✕ Close" swap was wrong for an expandable form, and so was the button's place. The ✕ + "Close" pair is a dialog's dismiss control, and the button sat at the far end of the head, away from the form it opened.
+- Now one disclosure trigger, placed in the text column directly under the intro, so the form unfolds right below the control that opened it (start-aligned; mirrored in Arabic).
+- The label stays "Ask your question" in both states. A trailing chevron gives the state (down = folded, up = open, 0.35 s turn, none with reduced motion), and `aria-expanded` follows it.
+- While open the button steps down to outlined, so Send stays the panel's one filled button. The ✕ icon and the "Close" label are gone from the panel.
+- Unchanged: focus moves to Name on opening, Escape inside the form folds it and returns focus, and without JavaScript the form stands open.
+- Checked: 1440 and 390, /ar/, reduced motion; open, close, reopen.

@@ -284,13 +284,12 @@ const metrics = (composition.rail ?? []).map((n: string) => {
               {q.eyebrow && <p class="dx-rail__label">{q.eyebrow}</p>}
               <h2 id="q-title" class="dx-title">{q.heading}</h2>
               <p class="ask__intro" data-reveal set:html={mdInline(q.body)} />
+              {q.open_label && (
+                <button class="btn ask__toggle" type="button" aria-expanded="true" aria-controls="ask-panel" data-ask-toggle hidden>
+                  <span>{q.open_label}</span><Icon name="chevron" class="ask__chev" />
+                </button>
+              )}
             </div>
-            {q.open_label && (
-              <button class="btn ask__toggle" type="button" aria-expanded="true" aria-controls="ask-panel" data-ask-toggle hidden>
-                <span class="ask__label ask__label--open">{q.open_label}</span>
-                <span class="ask__label ask__label--close"><Icon name="close" class="ask__x" />{ui.close}</span>
-              </button>
-            )}
           </div>
           <div class="ask__panel" id="ask-panel" data-ask-panel>
             <div class="ask__inner">
@@ -308,7 +307,9 @@ const metrics = (composition.rail ?? []).map((n: string) => {
 
   // The question panel: with JavaScript the short form folds behind its button. The button toggles it (client
   // 2026-12-08: "it opens but cannot be closed"): "Ask your question" unfolds the form (grid rows) and moves focus to
-  // the first field; the same button, now an outlined "Close", folds it again. Escape inside the form closes it too
+  // the first field; the same button, label unchanged, folds it again: its chevron turns (down folded, up open),
+  // aria-expanded follows, and it steps down to outlined while open so Send stays the panel's one filled button
+  // (2026-12-08: the "✕ Close" swap was a dialog's dismiss, not a disclosure). Escape inside the form closes it too
   // and returns focus to the button. Without JavaScript the form simply stands open.
   const ask = document.querySelector<HTMLElement>('[data-ask]');
   const toggle = ask?.querySelector<HTMLButtonElement>('[data-ask-toggle]');
@@ -546,14 +547,16 @@ const metrics = (composition.rail ?? []).map((n: string) => {
      folded behind the button (grid rows 0fr → 1fr); without JavaScript it stands open. ---- */
   .ask-sec { padding-block: var(--sp-48-64-96) var(--section); }
   .ask { display: grid; padding: var(--sp-32-40-64); border-radius: 16px; background: var(--sky); }
-  .ask__head { display: grid; grid-template-columns: minmax(0, 48rem) auto; justify-content: space-between; align-items: end; gap: var(--sp-24-24-40); }
+  .ask__head { display: grid; }
   .ask__text { display: grid; gap: var(--s-1); justify-items: start; }
   .ask__intro { margin: var(--s-2) 0 0; max-width: 40rem; font: var(--t-lead); color: var(--ink-soft); text-wrap: pretty; }
   .ask__toggle[hidden] { display: none; }
-  .ask__label { display: inline-flex; align-items: center; gap: var(--s-1); }
-  .ask__label--close, .ask.is-folded .ask__label--open { display: inline-flex; }
-  .ask:not(.is-folded) .ask__label--open, .ask.is-folded .ask__label--close { display: none; }
-  .ask :global(.ask__x) { width: 1.1em; height: 1.1em; flex: none; }
+  /* Disclosure trigger (bex-web-design, progressive disclosure): one button that stays where it is, keeps its label and
+     shows its state with a chevron (down = folded, up = open) and aria-expanded; the form unfolds directly below it. */
+  .ask__toggle { margin-block-start: var(--s-3); gap: var(--s-1); }
+  .ask :global(.ask__chev) { width: 1.15em; height: 1.15em; flex: none; transition: rotate 0.35s var(--ease); }
+  .ask:not(.is-folded) :global(.ask__chev) { rotate: 180deg; }
+  @media (prefers-reduced-motion: reduce) { .ask :global(.ask__chev) { transition: none; } }
   /* Open: the button steps back to the outlined secondary style, so Send stays the one filled action. */
   .ask:not(.is-folded) .ask__toggle { --btn-bg: transparent; --btn-fg: var(--ink); --btn-border: var(--line-strong); box-shadow: none; }
   .ask:not(.is-folded) .ask__toggle:hover { --btn-bg: var(--ink); --btn-fg: #fff; --btn-border: var(--ink); }
@@ -563,7 +566,6 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   .ask.is-folded .ask__panel { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.6s var(--ease), visibility 0s linear 0.6s; }
   .ask.is-folded .ask__inner, .ask.is-opening .ask__inner { overflow: hidden; }
   @media (prefers-reduced-motion: reduce) { .ask__panel, .ask.is-folded .ask__panel { transition: none; } }
-  @media (max-width: 47.99rem) { .ask__head { grid-template-columns: minmax(0, 1fr); justify-items: start; align-items: start; } }
 
   /* ---- The studies table, as a journal table: heavy rules top and bottom ---- */
   .table-wrap { width: 100%; border-block: 2px solid var(--ink); }
