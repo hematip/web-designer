@@ -34,4 +34,4 @@ K-Vie™ is Kondor Pharma's answer to that problem. The resin is processed into 
 
 ## What this does and does not tell you
 
-Knowing how a compound works in the laboratory is not the same as knowing what it does for a person. The mechanism above explains why boswellic acids were worth studying in people; the published studies on this site are where the clinical evidence sits, and they are described in plain language on the home page and in detail in the professional section. Whether these mechanisms account for the clinical findings has not been established.
+Knowing how a compound works in the laboratory is not the same as knowing what it does for a person. The mechanism above explains why boswellic acids were worth studying in people; the published studies on this site are where the clinical evidence sits, and they are summarised on the home page and set out in detail in the professional section. Whether these mechanisms account for the clinical findings has not been established.

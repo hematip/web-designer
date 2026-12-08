@@ -26,7 +26,7 @@ sections:
       Researchers have linked persistent inflammation in the nervous system to changes in memory. It disrupts how nerve cells communicate with each other, and the processes behind learning and recall. It is associated with the changes families often notice first: forgetting names, losing the thread of a conversation, repeating a question.
 
       This is an area of active research, not a settled answer.
-    # Plain-language home (client direction 2026-11-08): no DOI or reading link here; the source is cited on
+    # General-audience home (client direction 2026-11-08): no DOI or reading link here; the source is cited on
     # /memory-health (article "inflammation in the nervous system") and /science/professionals.
     # Illustrative photography (2026-11-22, client direction: researchers at work on inflammation, a scientific image;
     # Seedream 5.0 Pro on Higgsfield, the client's "dr" character, official bottle cutout composited on the bench). Needs client approval: see README.
@@ -39,7 +39,7 @@ sections:
       alt: ""
 
   - id: formulation
-    # v7 3D story (K-Vie™ → a look inside at AKBA; the capsule chapter is removed, client direction 2026-11-09). Plain-language labels and bodies for a general
+    # v7 3D story (K-Vie™ → a look inside at AKBA; the capsule chapter is removed, client direction 2026-11-09). Labels and bodies for a general
     # audience (client direction 2026-11-08); the technical terms stay on /memowell and /science/professionals.
     heading: "What's inside Memowell®"
     # Chapters rewritten 2026-11-22 (client direction): one structure per step (what happens, why it matters), the
@@ -67,11 +67,11 @@ sections:
       - { title: "People with mild cognitive impairment", body: "A measurable change in memory or thinking. If you have been told you have MCI, or suspect it, the research on this site is written for you." }
       - { title: "People with Alzheimer's disease", body: "For people living with Alzheimer's disease, keeping cognitive function and day-to-day abilities is an important aim of care." }
     body: |-
-      Five situations come up again and again in research on memory. Find the one closest to yours and read what research says about it, in plain language.
+      Five situations come up again and again in research on memory. Find the one closest to yours and read what research says about it.
     inline_action: { label: "Read about all five", href: "/who-its-for" }
 
   - id: evidence
-    # Plain-language pass (client direction 2026-11-08). The figure keeps its population, duration, comparison and
+    # General-audience pass (client direction 2026-11-08). The figure keeps its population, duration, comparison and
     # source (journal and year, in words) inside the same panel; the DOI and study design live on /science and
     # /science/professionals. MMSE scores run from 0 to 30.
     heading: "What the research found"

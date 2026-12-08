@@ -1,12 +1,12 @@
 # Memory health (blog index) — approved English copy (brief Part 4, MEMORY HEALTH).
 status: approved
 meta_title: "Memory health — articles and research notes | Memowell®"
-meta_description: "Plain-language articles on memory, mild cognitive impairment, inflammation in the nervous system, and caring for someone with Alzheimer's disease."
+meta_description: "Articles on memory, mild cognitive impairment, inflammation in the nervous system, and caring for someone with Alzheimer's disease."
 sections:
   - id: intro
     heading: "Memory health"
     body: |-
-      Plain-language articles on memory, Alzheimer's disease, inflammation and caring for someone with memory loss, each with its sources.
+      Articles on memory, Alzheimer's disease, inflammation and caring for someone with memory loss, each with its sources.
     categories_label: "Categories"
     # Illustrative photography (AI-generated, Kondor Brain + Higgsfield). Needs client approval: see README.
     photo:

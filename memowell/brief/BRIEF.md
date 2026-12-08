@@ -350,7 +350,7 @@ Meta description: `Memowell® is a dietary supplement for memory and cognitive h
 **4. Who it's for (five cards)**
 > ## Who can benefit from taking Memowell®?
 >
-> Five situations come up again and again in research on memory. Find the one closest to yours and read what research says about it, in plain language.
+> Five situations come up again and again in research on memory. Find the one closest to yours and read what research says about it.
 >
 >
 > **People who value better memory** — Keeping the ability to learn, concentrate and recall information is an important part of health and quality of life.
@@ -364,6 +364,8 @@ Meta description: `Memowell® is a dietary supplement for memory and cognitive h
 > **People with Alzheimer's disease** — For people living with Alzheimer's disease, keeping cognitive function and day-to-day abilities is an important aim of care.
 >
 > [Read about all five]
+
+*Client direction 2026-12-08:* "plain language" is removed from the site's copy (it described our writing, not the reader's gain): this line, the Memory health intro and meta, the professional page's pointer to the articles, and two article summaries.
 
 *Note (2026-11-22, client direction):* the cards are the five groups of the client's product document, in its order, matching `/who-its-for`; each card's sentence is taken from that page's published text (the MCI card paraphrases its definition in plain words). Earlier card wording (2026-11-03/08) is in git history.
 
@@ -679,12 +681,12 @@ Meta description: `Who Memowell® is for, in the five groups from Kondor Pharma'
 *Client direction (2026-11-21):* Science is the professional section only; the general audience gets its evidence from the home page (§5). The plain-language page below is no longer built; `/science` now serves the professional page and the old `/science/professionals` address redirects there. The copy is kept as a record (indented, no longer checked) and still feeds the one-page doctor summary.
 
 Meta title: `What the research on Memowell® found | Memowell®`
-Meta description: `Three published studies, in plain language: an 85-patient trial in Alzheimer's disease, blood markers, and 80 people after brain injury. With sources.`
+Meta description: `Three published studies: an 85-patient trial in Alzheimer's disease, blood markers, and 80 people after brain injury. With sources.`
 
 **Introduction**
     # What the research found
     
-    Three published studies sit behind Memowell®. Here they are in plain language, each with the number of people, how long it ran, and where to read it. Nothing on this page is a promise about what will happen to you.
+    Three published studies sit behind Memowell®. Here they are, each with the number of people, how long it ran, and where to read it. Nothing on this page is a promise about what will happen to you.
 
 **Study 1**
     ## 85 people with mild to moderate Alzheimer's disease, six months
@@ -777,7 +779,7 @@ DOIs link to `https://doi.org/<DOI>`. *Client ruling (2026-11-21):* the DOI is s
 >
 > In research published in 2023 in *Alzheimer's & Dementia*, the effect of Memowell® was established in a study with 85 patients with mild to moderate Alzheimer's disease. In this study, the mean MMSE score of patients who had taken Memowell® for six months was far higher than that of patients who had taken placebo. The rise in MMSE score in these patients came from an improvement in their memory and concentration.
 >
-> Another internationally recognised scoring test for diagnosing the progression of Alzheimer's disease is the CDR test. The scores obtained on the CDR test also indicate a slowing of the progression of Alzheimer's disease in these patients. Important proteins such as amyloid-beta and transthyretin (TTR), which are markers of the progression of Alzheimer's disease, had decreased in these patients' blood. This study showed that, besides the effect of Memowell® on patients' memory function, the level of more than five inflammatory compounds in their blood had decreased. A plain-language account of this research is in the Memory health articles on this site.
+> Another internationally recognised scoring test for diagnosing the progression of Alzheimer's disease is the CDR test. The scores obtained on the CDR test also indicate a slowing of the progression of Alzheimer's disease in these patients. Important proteins such as amyloid-beta and transthyretin (TTR), which are markers of the progression of Alzheimer's disease, had decreased in these patients' blood. This study showed that, besides the effect of Memowell® on patients' memory function, the level of more than five inflammatory compounds in their blood had decreased. The Memory health articles on this site cover this research for patients and families.
 >
 > In another clinical study, published in 2022 in the journal *Brain Injury*, the effect of Memowell® was examined in about 80 patients with symptoms of memory deficit and cognitive disorders arising after traumatic brain injury (TBI). The results of this research clearly indicated an improvement in memory and cognitive symptoms in these patients and were assessed as very positive overall. It should be noted that in neither of the two studies mentioned was any side effect observed in the patients. A translated abstract of the results of this research is also in the Memory health articles on this site.
 >
@@ -881,12 +883,12 @@ DOIs link to `https://doi.org/<DOI>`. *Client ruling (2026-11-21):* the DOI is s
 
 ### MEMORY HEALTH (blog) `/memory-health`
 Meta title: `Memory health — articles and research notes | Memowell®`
-Meta description: `Plain-language articles on memory, mild cognitive impairment, inflammation in the nervous system, and caring for someone with Alzheimer's disease.`
+Meta description: `Articles on memory, mild cognitive impairment, inflammation in the nervous system, and caring for someone with Alzheimer's disease.`
 
 **Index page**
 > # Memory health
 >
-> Plain-language articles on memory, Alzheimer's disease, inflammation and caring for someone with memory loss, each with its sources.
+> Articles on memory, Alzheimer's disease, inflammation and caring for someone with memory loss, each with its sources.
 
 *Note (2026-12-01, UX copy review):* new hero description, written from approved facts on the site (replaces the earlier intro). Needs client / scientific-officer approval.
 

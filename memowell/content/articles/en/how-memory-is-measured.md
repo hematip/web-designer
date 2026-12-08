@@ -15,7 +15,7 @@ sources:
   - "10.1080/02699052.2022.2059816"
 related: { label: "What the research found", href: "/#evidence" }
 built_from: "All three studies"
-meta_description: "How memory is measured in research and in the clinic: the MMSE, CDR and RAVLT tests explained in plain language, who administers them and how to read a score."
+meta_description: "How memory is measured in research and in the clinic: what the MMSE, CDR and RAVLT tests measure, who administers them and how to read a score."
 ---
 
 When a study reports that one group "scored 3.11 points higher", the obvious question is: on what? Memory and thinking are measured with standard tests that have been used for decades, so that results from different clinics and different years can be compared. Three of them appear in the published research on Memowell®.

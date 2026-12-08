@@ -1,11 +1,11 @@
 ---
-# Article 3 of the first eight (brief Part 4, MEMORY HEALTH). Title approved. Body drafted 2026-11-21 as the plain-language
+# Article 3 of the first eight (brief Part 4, MEMORY HEALTH). Title approved. Body drafted 2026-11-21 as the general-reader
 # version of the client document's mechanism section (the exact text is on /science); needs scientific-officer approval
 # before status can become "approved".
 status: draft
 order: 3
 title: "What inflammation in the nervous system means"
-summary: "Researchers have linked inflammation in the nervous system to the protein build-up seen in Alzheimer's disease. Here is what that means, in plain language."
+summary: "Researchers have linked inflammation in the nervous system to the protein build-up seen in Alzheimer's disease. Here is what that means."
 category: "inflammation-and-the-nervous-system"
 author: ""
 published: ""

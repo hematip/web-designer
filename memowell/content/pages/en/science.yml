@@ -1,13 +1,13 @@
-# Science (plain language). NOT A PAGE since 2026-11-21 (client direction: Science is the professional section; the general
+# Science (general audience). NOT A PAGE since 2026-11-21 (client direction: Science is the professional section; the general
 # audience reads the home page). Kept as the data source for the one-page doctor summary (scripts/build-summary-pdf.mjs).
 status: retired
 meta_title: "What the research on Memowell® found | Memowell®"
-meta_description: "Three published studies, in plain language: an 85-patient trial in Alzheimer's disease, blood markers, and 80 people after brain injury. With sources."
+meta_description: "Three published studies: an 85-patient trial in Alzheimer's disease, blood markers, and 80 people after brain injury. With sources."
 sections:
   - id: intro
     heading: "What the research found"
     body: |-
-      Three published studies sit behind Memowell®. Here they are in plain language, each with the number of people, how long it ran, and where to read it. Nothing on this page is a promise about what will happen to you.
+      Three published studies sit behind Memowell®. Here they are, each with the number of people, how long it ran, and where to read it. Nothing on this page is a promise about what will happen to you.
 
   - id: study-1
     heading: "85 people with mild to moderate Alzheimer's disease, six months"

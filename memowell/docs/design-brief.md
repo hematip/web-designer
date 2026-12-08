@@ -1828,3 +1828,20 @@ Home, "What the research found":
 - The chart's control-line label reads "Placebo".
 
 The approved copy in `brief/BRIEF.md` is updated with a dated note, so `check:content` checks the new wording. The result sentence (now 36ch) and the facts use `text-wrap: pretty`, so "placebo." does not sit alone on a line. Checked at 1440, 1280 and 390.
+
+### 2026-12-08 — "plain language" removed from the copy (client)
+
+Client approved the proposed replacements («جایگزین‌های plain language اعمال شوند»). The phrase described how we write, not what the reader gets, and read as machine-made.
+
+| Where | Now |
+|---|---|
+| Home, "Who can benefit" | "…read what research says about it." |
+| Memory health intro and meta | "Articles on memory, …" |
+| Professional page, pointer to the articles | "The Memory health articles on this site cover this research for patients and families." |
+| "What inflammation in the nervous system means", summary | "…Here is what that means." |
+| "How memory is measured", meta | "…what the MMSE, CDR and RAVLT tests measure, who administers them…" |
+| "What boswellic acids are", body | "…summarised on the home page and set out in detail in the professional section." |
+
+The retired Science page entry, internal comments and the approved copy in `brief/BRIEF.md` follow suit, with a dated note.
+
+No built page contains the phrase any more. Checked in the build and rendered on Home.
