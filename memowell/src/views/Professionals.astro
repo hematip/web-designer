@@ -36,11 +36,11 @@ const pw = mechanism?.pathway ?? null;
 
   <div class="dx" data-text-motion="off">
     {evidenceIntro?.heading && (
-      <section class="dx-sec dx-sec--row" id="evidence" aria-labelledby="evidence-title" data-dx>
+      <section class="dx-sec" id="evidence" aria-labelledby="evidence-title" data-dx>
         <div class="wrap dx-sec__grid">
           <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{evidenceIntro.eyebrow}</p></aside>
           <div class="dx-main dx-bg">
-            <div class="dx-bg__head">
+            <div class="dx-head">
               <h2 id="evidence-title" class="dx-title">{evidenceIntro.heading}</h2>
               {evidenceIntro.key_line && <p class="dx-key" aria-hidden="true" data-dx-key>{evidenceIntro.key_line}</p>}
             </div>
@@ -120,16 +120,18 @@ const pw = mechanism?.pathway ?? null;
 
     <section class="dx-sec" id="composition" aria-labelledby="comp-title" data-dx>
       <div class="wrap dx-sec__grid">
-        <aside class="dx-rail" aria-hidden="true">
-          <p class="dx-rail__label">{composition.eyebrow}</p>
-          {composition.rail?.length > 0 && <ul class="dx-rail__notes" role="list">{composition.rail.map((n: string) => <li>{n}</li>)}</ul>}
-        </aside>
-        <div class="dx-main">
-          <h2 id="comp-title" class="dx-title">{composition.heading}</h2>
+        <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{composition.eyebrow}</p></aside>
+        <div class="dx-main dx-split">
+          <div class="dx-split__lead">
+            <h2 id="comp-title" class="dx-title">{composition.heading}</h2>
+            {composition.rail?.length > 0 && <ul class="dx-rail__notes" role="list" aria-hidden="true" data-dx-key>{composition.rail.map((n: string) => <li>{n}</li>)}</ul>}
+          </div>
+          <div class="dx-split__body">
           <dl class="dx-sheet">
             {rows.map((r: any) => (<div class="dx-sheet__row" data-dx-row><dt><span set:html={mdInline(r.label)} />{r.colon && <span class="dx-sheet__colon">:</span>}</dt><dd set:html={mdInline(r.value)} /></div>))}
           </dl>
           {sheetNote && <p class="dx-sheet__note" set:html={mdInline(sheetNote)} />}
+          </div>
         </div>
       </div>
     </section>
@@ -139,8 +141,10 @@ const pw = mechanism?.pathway ?? null;
         <div class="wrap dx-sec__grid">
           <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{mechanism.eyebrow}</p></aside>
           <div class="dx-main dx-main--wide">
-            <h2 id="mech-title" class="dx-title">{mechanism.heading}</h2>
-            {mechanism.key_line && <p class="dx-key" aria-hidden="true" data-dx-key>{mechanism.key_line}</p>}
+            <div class="dx-head">
+              <h2 id="mech-title" class="dx-title">{mechanism.heading}</h2>
+              {mechanism.key_line && <p class="dx-key" aria-hidden="true" data-dx-key>{mechanism.key_line}</p>}
+            </div>
             {pw && (
               <figure class="pw is-done" data-pw aria-labelledby="pw-cap">
                 <div class="pw__blocker" data-pw-blocker>
@@ -171,8 +175,10 @@ const pw = mechanism?.pathway ?? null;
       <div class="wrap dx-sec__grid">
         <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{monitoring.eyebrow}</p></aside>
         <div class="dx-main dx-main--wide">
-          <h2 id="mon-title" class="dx-title">{monitoring.heading}</h2>
-          {monitoring.key_line && <p class="dx-key" aria-hidden="true" data-dx-key>{monitoring.key_line}</p>}
+          <div class="dx-head">
+            <h2 id="mon-title" class="dx-title">{monitoring.heading}</h2>
+            {monitoring.key_line && <p class="dx-key" aria-hidden="true" data-dx-key>{monitoring.key_line}</p>}
+          </div>
           <div class="fu" data-fu>
             {monitoring.timeline?.length > 0 && (
               <ol class="fu__line" role="list">
@@ -205,9 +211,11 @@ const pw = mechanism?.pathway ?? null;
         <div class="wrap dx-sec__grid">
           <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{withMeds.eyebrow}</p></aside>
           <div class="dx-main">
-            <h2 id="meds-title" class="dx-title">{withMeds.heading}</h2>
-            {withMeds.key_line && <p class="dx-key" aria-hidden="true" data-dx-key>{withMeds.key_line}</p>}
-            <div class="prose dx-prose" set:html={md(withMeds.body)} />
+            <div class="dx-head">
+              <h2 id="meds-title" class="dx-title">{withMeds.heading}</h2>
+              {withMeds.key_line && <p class="dx-key" aria-hidden="true" data-dx-key>{withMeds.key_line}</p>}
+            </div>
+            <div class="prose dx-prose dx-prose--cols" set:html={md(withMeds.body)} />
           </div>
         </div>
       </section>
@@ -238,7 +246,8 @@ const pw = mechanism?.pathway ?? null;
 </script>
 
 <style>
-  /* ---- Dossier grammar: a thin light rule (was 3px ink; client 2026-12-08), a narrow rail (label, margin notes), the main column ---- */
+  /* ---- Dossier grammar: a thin light rule (was 3px ink; client 2026-12-08), then, across the full width (client
+     2026-12-08), the eyebrow above a start-aligned title, the key line beside the title, and the content ---- */
   .dx { padding-block: clamp(2.5rem, 5vw, 4.5rem) 0; }
   .dx-sec { padding-block: clamp(3rem, 6vw, 5.5rem); scroll-margin-top: calc(var(--header-h) + 1rem); }
   .dx-sec__grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-3); }
@@ -247,24 +256,26 @@ const pw = mechanism?.pathway ?? null;
   /* The rule divides sections: none above the first one, which follows the hero directly (client 2026-12-01). */
   .dx > .dx-sec:first-child .dx-sec__grid::before { content: none; }
   .dx > .dx-sec:first-child { padding-block-start: clamp(1rem, 2.5vw, 2rem); }
-  .dx-rail { grid-column: 1 / span 3; display: grid; align-content: start; gap: var(--s-3); }
+  .dx-rail { grid-column: 1 / -1; display: grid; align-content: start; gap: var(--s-3); }
   .dx-rail__label { margin: 0; font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan-ink); }
   :global([dir='rtl']) .dx-rail__label { letter-spacing: 0; text-transform: none; }
   .dx-rail__notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
   .dx-rail__notes li { padding-inline-start: 0.8rem; border-inline-start: 2px solid var(--cyan); font: 600 0.9375rem/1.35 var(--font-body); color: var(--ink); font-variant-numeric: tabular-nums; }
   /* minmax(0, 1fr): a wide child (the chart's table) scrolls in its own box instead of widening the column. */
-  .dx-main { grid-column: 4 / span 7; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); min-width: 0; }
-  .dx-main--wide { grid-column: 4 / -1; }
+  .dx-main { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); min-width: 0; }
   .dx-title { margin: 0; max-width: 24ch; font: 700 clamp(1.75rem, 1.2rem + 1.9vw, 3rem)/1.08 var(--font-display); letter-spacing: -0.028em; color: var(--ink); text-wrap: balance; }
   .dx-title--s { font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.125rem); }
   /* The key line: one sentence of the section, set large, on a cyan rule. */
   .dx-key { margin: 0; max-width: 40ch; padding-inline-start: clamp(1rem, 2vw, 1.5rem); border-inline-start: 4px solid var(--cyan); font: 500 clamp(1.25rem, 1.05rem + 0.75vw, 1.75rem)/1.35 var(--font-display); letter-spacing: -0.012em; color: var(--ink); text-wrap: pretty; }
   /* Background, laid out across (client 2026-12-08): label on top, heading and key line side by side, then the three
      paragraphs as numbered steps on one line. The line and its points draw with the scroll (--draw, 1 when static). */
-  .dx-sec--row .dx-rail, .dx-sec--row .dx-main { grid-column: 1 / -1; }
   .dx-bg { gap: clamp(2.5rem, 5vw, 4rem); }
-  .dx-bg__head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); row-gap: var(--s-3); align-items: end; }
-  .dx-bg__head .dx-key { max-width: none; }
+  .dx-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); row-gap: var(--s-3); align-items: end; }
+  .dx-head .dx-key { max-width: none; }
+  /* Composition: title and margin notes on the start side, the sheet beside them. */
+  .dx-split { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .dx-split__lead { display: grid; align-content: start; gap: var(--s-4); }
+  .dx-split__body { display: grid; gap: var(--s-3); min-width: 0; }
   .dx-steps { --dot: 0.875rem; list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); column-gap: clamp(1.5rem, 3.5vw, 3.5rem); }
   .dx-steps::before { content: ''; position: absolute; inset-inline: 0; top: calc(var(--dot) / 2 - 1px); height: 2px; background: var(--ink); transform-origin: 0 50%; scale: var(--draw, 1) 1; }
   :global([dir='rtl']) .dx-steps::before { transform-origin: 100% 50%; }
@@ -372,8 +383,7 @@ const pw = mechanism?.pathway ?? null;
   .cite { margin-block-start: 0.5rem; color: var(--ink-soft); font-size: 0.9375rem; }
 
   @media (max-width: 63.99rem) {
-    .dx-bg__head { grid-template-columns: minmax(0, 1fr); align-items: start; }
-    .dx-rail, .dx-main, .dx-main--wide { grid-column: 1 / -1; }
+    .dx-head, .dx-split { grid-template-columns: minmax(0, 1fr); align-items: start; }
     .dx-rail { grid-auto-flow: row; }
     .dx-figs__list { grid-template-columns: 1fr 1fr; }
     .dx-fig:first-child { grid-column: 1 / -1; }

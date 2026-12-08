@@ -1459,3 +1459,11 @@ Both builds and both copy checks pass.
   - **Same day — steps wait for the scroll (client: on a tall screen step 01 showed half-drawn at first view).** Where the steps already sit in the first screen, the scrubbed line now starts at the first scrolled pixel instead of at load; the heading and key line still rise in on load. Checked at 2560×1150 (hidden at load, 01 → 02 → 03 over the first ~320px), 2000×760, 1440×900 and 390×844; no console errors.
 
 - **2026-12-08 — Science section dividers thinner and lighter (client: «خیلی ضخیم و پررنگه»).** The rule between Science sections goes from 3px ink to 1px `--line` (#d6e0ee); it still draws across as each section arrives. The studies table's own top and bottom rules are unchanged. Checked at 1440×900 and 390×844; no overflow or console errors; both builds and copy checks pass.
+
+- **2026-12-08 — Every Science section laid out across, like Background (client: «لی اوت بقیه سکشن ها هم مثل اولین سکشن باشه… تایتل ها چسبیده چپ و eyebrow بالای تایتل»).**
+  - The three-column rail is gone: in every section the eyebrow sits on top, the title below it on the start side, and the content runs the full width of the Background section.
+  - Where a section has a key line (Mechanism, Monitoring, With standard care), it sits beside the title on the end side, as in Background; the shared row is `.dx-head`.
+  - Composition: title and its margin notes on the start side, the specification sheet beside them (`.dx-split`).
+  - With standard care: the body now in two columns, like the other long sections.
+  - Phones and tablets (below 64rem): one column, eyebrow → title → key line → content.
+  - Copy unchanged. Checked each section at 1440×900, 900×1000, 390×844 and Arabic RTL 1440; no overflow or console errors; both builds and copy checks pass.
