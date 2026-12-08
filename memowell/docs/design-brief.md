@@ -1512,3 +1512,4 @@ Both builds and both copy checks pass.
   - **Static states.** The sheet's rules and the notes' bars are now drawable pseudo-element lines (`--rule-top`, `--rule-end`, `--rule`, `--bar`, all 1 when static), so no-JS and reduced motion show the finished sheet. The generic section entrance no longer moves this title or these rows.
   - **Copy.** Unchanged; the counted numbers return to their exact text on cleanup.
   - **Checked.** Frames at 1440×900, Arabic RTL 1440, 390×844, reduced motion; no overflow or console errors; both builds and copy checks pass.
+  - **Same day: faster (client: "too slow to appear").** The composition sequence plays at 1.8× and starts at `top 88%` (was 80%). Measured with wheel scrolling at 1440×900: the whole sheet, closing rule and note included, is done in about 2.3 s (was over 4 s). No console errors; both builds and copy checks pass.

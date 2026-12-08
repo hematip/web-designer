@@ -104,7 +104,8 @@ mm.add(MQ.motion, () => {
       if (!tLines || ddLines.some((l) => !l)) return;
       const p = tl ? tl.progress() : 0;
       tl?.revert();
-      tl = gsap.timeline({ paused: true }).from(tLines, { yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.09 }, 0);
+      // Pace (client 2026-12-08: "too slow"): the whole sequence plays at 1.8×.
+      tl = gsap.timeline({ paused: true }).timeScale(1.8).from(tLines, { yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.09 }, 0);
       notes.forEach((li, i) => {
         const at = 0.35 + i * 0.18;
         tl.fromTo(li, { '--bar': 0 }, { '--bar': 1, duration: 0.45, ease: 'power3.out' }, at)
@@ -132,7 +133,7 @@ mm.add(MQ.motion, () => {
       ...dds.map((dd, i) => SplitText.create(dd, { type: 'lines', autoSplit: true, onSplit: (self) => { ddLines[i] = self.lines; build(); } })),
     ];
     const st = ScrollTrigger.create({
-      trigger: cs, start: 'top 80%', end: 'bottom top',
+      trigger: cs, start: 'top 88%', end: 'bottom top',
       onEnter: () => tl?.restart(), onEnterBack: () => { if (tl && tl.progress() === 0) tl.restart(); }, onLeaveBack: () => tl?.pause(0),
     });
     made.push([{ kill() { tl?.revert(); splits.forEach((s) => s.revert()); counts.forEach((c) => { if (c) c.node.textContent = c.orig; }); } }, st, [...notes, ...dts, ...tail], () => {
