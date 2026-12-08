@@ -1,0 +1,1273 @@
+{
+  "artifact_sha256": "cc779ccdc6a1b56edd2781f0b044685d15194b5ec888382717731c495ec4fe44",
+  "binding_sha256": "27929ba1a724e756d46c0a696c270caf806d570148330ec2c06c94f551d162ec",
+  "knowledge_version": "2026.11.22",
+  "skills": [
+    "creative-brief-lead",
+    "creative-director",
+    "creative-project-strategist"
+  ],
+  "schema": "studio-canvas-decision-review-1",
+  "market_waiver": {
+    "choice": "proceed_without_market",
+    "user_answer": "۱ ادامه بدون دادهٔ بازار"
+  },
+  "decision_evidence": {
+    "DP06": "The brief separates who the reader is (midlife adult, older parent, adult child) from what they need from a cover (recognition without diagnosis), so people appear only in capable everyday roles. / The strategic criterion splits the series by what each article does, people for lived situations and real objects for explanations, so no generated person stands for a condition.",
+    "DP08": "Success is defined as a reader matching each cover to its title and trusting the list, with market evidence explicitly absent and the market check held.",
+    "DP59": "Success is defined as a reader matching each cover to its title and trusting the list, with market evidence explicitly absent and the market check held.",
+    "LS": "The brand's stop rules and its calm, non-dramatic mood are carried into the brief as fixed image rules: no product, no cure or recovery cue, no fear, no glossy finish.",
+    "VS": "The chosen direction is handed to the website designer with realism and asset limits stated: no product or logo, no stripes or glow, faces with real texture, crops checked at card and hero."
+  },
+  "sections": {
+    "persona": {
+      "outcome": "consistent",
+      "fields": [
+        "DP06",
+        "DP08"
+      ],
+      "reason": "The brief separates who the reader is (midlife adult, older parent, adult child) from what they need from a cover (recognition without diagnosis), so people appear only in capable everyday roles. / The strategic criterion splits the series by what each article does, people for lived situations and real objects for explanations, so no generated person stands for a condition. / Success is defined as a reader matching each cover to its title and trusting the list, with market evidence explicitly absent and the market check held."
+    },
+    "priority_touchpoints": {
+      "outcome": "consistent",
+      "fields": [
+        "DP59"
+      ],
+      "reason": "Success is defined as a reader matching each cover to its title and trusting the list, with market evidence explicitly absent and the market check held."
+    },
+    "brand_language": {
+      "outcome": "consistent",
+      "fields": [
+        "LS"
+      ],
+      "reason": "The brand's stop rules and its calm, non-dramatic mood are carried into the brief as fixed image rules: no product, no cure or recovery cue, no fear, no glossy finish."
+    },
+    "aesthetics": {
+      "outcome": "consistent",
+      "fields": [
+        "VS"
+      ],
+      "reason": "The chosen direction is handed to the website designer with realism and asset limits stated: no product or logo, no stripes or glow, faces with real texture, crops checked at card and hero."
+    }
+  },
+  "rules": {},
+  "strategy_catalogues": {
+    "creative-brief-lead": {
+      "catalogue_sha256": "1e3fc04b397910125113d843d5678395641cb6c6b9faec9495d20b98761ba817",
+      "reviewed_section_ids": [
+        "part-audience",
+        "audience-definition",
+        "audience-pain-points",
+        "audience-aspirations",
+        "audience-values",
+        "audience-lifestyle",
+        "audience-decision-logic",
+        "audience-emotion",
+        "audience-trust",
+        "audience-objections",
+        "audience-personas",
+        "audience-journey",
+        "audience-language",
+        "part-company",
+        "company-13",
+        "company-14",
+        "company-15",
+        "company-16",
+        "company-17",
+        "company-18",
+        "company-19",
+        "company-20",
+        "company-21",
+        "company-22",
+        "company-23",
+        "company-24",
+        "company-synthesis",
+        "part-story",
+        "company-story",
+        "part-science",
+        "product-25",
+        "product-26",
+        "product-27",
+        "product-28",
+        "product-29",
+        "product-30",
+        "product-31",
+        "product-32",
+        "product-33",
+        "product-34",
+        "product-35",
+        "portfolio-summary",
+        "science-platform",
+        "inflammation-perspective",
+        "memowell-dossier",
+        "strowell-dossier",
+        "genuwell-dossier",
+        "medical-governance",
+        "part-market",
+        "market-36",
+        "market-37",
+        "market-38",
+        "market-39",
+        "market-40",
+        "market-41",
+        "market-42",
+        "market-43",
+        "market-44",
+        "market-data-validity",
+        "market-synthesis",
+        "part-synthesis",
+        "synthesis-45",
+        "current-market",
+        "audience-handover",
+        "part-brand-world",
+        "world-goal",
+        "world-essence",
+        "world-experience",
+        "world-citizens",
+        "world-culture",
+        "world-selection",
+        "world-enemies",
+        "world-success",
+        "world-daily-behaviors",
+        "world-habits",
+        "world-shared-ritual",
+        "world-boundaries",
+        "world-roles",
+        "world-touchpoints",
+        "world-resources",
+        "world-revenue",
+        "world-method",
+        "world-governance",
+        "part-identity-core",
+        "core-01",
+        "core-02",
+        "core-03",
+        "core-04",
+        "core-05",
+        "core-06",
+        "identity-lock",
+        "part-identity-languages",
+        "language-space",
+        "lang-07",
+        "lang-08",
+        "lang-09",
+        "lang-10",
+        "language-graphic-image",
+        "lang-11",
+        "lang-12",
+        "lang-13",
+        "lang-14",
+        "lang-15",
+        "lang-16",
+        "lang-17",
+        "lang-18",
+        "language-sound",
+        "lang-19",
+        "lang-20",
+        "lang-21",
+        "lang-22",
+        "lang-23",
+        "language-film",
+        "lang-24",
+        "lang-25",
+        "lang-26",
+        "lang-27",
+        "lang-28",
+        "language-verbal",
+        "lang-29",
+        "lang-30",
+        "lang-31",
+        "lang-32",
+        "lang-33",
+        "label-atlas",
+        "photography-examples",
+        "layout-examples",
+        "identity-release",
+        "part-knowledge-control",
+        "source-inventory",
+        "authority",
+        "terminology",
+        "naming",
+        "conflicts",
+        "evidence-classes",
+        "claim-gate",
+        "knowledge-principle"
+      ],
+      "decisions": {
+        "decision-01": {
+          "status": "applied",
+          "reason": "The brief separates who the reader is (midlife adult, older parent, adult child) from what they need from a cover (recognition without diagnosis), so people appear only in capable everyday roles.",
+          "evidence_ids": [
+            "audience-personas/DP06",
+            "audience-trust/passage-1"
+          ]
+        },
+        "decision-02": {
+          "status": "applied",
+          "reason": "The objective is framed as making the right article findable at the discovery step and keeping the next step calm, not as persuading anyone about the product.",
+          "evidence_ids": [
+            "audience-personas/passage-1",
+            "world-touchpoints/passage-1"
+          ]
+        },
+        "decision-03": {
+          "status": "applied",
+          "reason": "The brand's stop rules and its calm, non-dramatic mood are carried into the brief as fixed image rules: no product, no cure or recovery cue, no fear, no glossy finish.",
+          "evidence_ids": [
+            "world-boundaries/passage-1",
+            "core-05/passage-1",
+            "audience-trust/LS"
+          ]
+        },
+        "decision-04": {
+          "status": "applied",
+          "reason": "Success is defined as a reader matching each cover to its title and trusting the list, with market evidence explicitly absent and the market check held.",
+          "evidence_ids": [
+            "audience-trust/DP08",
+            "world-touchpoints/DP59"
+          ]
+        },
+        "current-market-fit": {
+          "status": "held",
+          "held_on": [
+            {
+              "field": "business_stage",
+              "status": "hold",
+              "gap_id": null
+            },
+            {
+              "field": "sales_strategy",
+              "status": "hold",
+              "gap_id": null
+            },
+            {
+              "field": "marketing_strategy",
+              "status": "hold",
+              "gap_id": null
+            },
+            {
+              "field": "competitor_review",
+              "status": "hold",
+              "gap_id": null
+            }
+          ],
+          "reason": "Held: the Brand Brain lacks business_stage, sales_strategy, marketing_strategy, competitor_review"
+        }
+      },
+      "headings": {
+        "audience-personas": {
+          "status": "used",
+          "reason": "Sets who the covers address and at what age range, which decides the ages and roles written into the brief.",
+          "references": [
+            "audience-personas/DP06",
+            "audience-personas/DP08",
+            "audience-personas/DP10",
+            "audience-personas/DP54",
+            "audience-personas/passage-1",
+            "audience-personas/LS",
+            "audience-personas/DP01",
+            "audience-personas/DP55"
+          ],
+          "decisions": [
+            "decision-01",
+            "decision-02"
+          ]
+        },
+        "audience-trust": {
+          "status": "used",
+          "reason": "The trust triggers and objections explain why a cover must never look like a promise and why honesty outranks polish in the acceptance criteria.",
+          "references": [
+            "audience-trust/DP06",
+            "audience-trust/DP08",
+            "audience-trust/DP10",
+            "audience-trust/DP54",
+            "audience-trust/passage-1",
+            "audience-trust/LS",
+            "audience-trust/DP01",
+            "audience-trust/DP55"
+          ],
+          "decisions": [
+            "decision-01",
+            "decision-03",
+            "decision-04"
+          ]
+        },
+        "world-boundaries": {
+          "status": "used",
+          "reason": "The stop rules on cure, recovery, fear and miracle language become the claim checks for every picture in the brief's constraints.",
+          "references": [
+            "world-boundaries/DP57",
+            "world-boundaries/passage-1"
+          ],
+          "decisions": [
+            "decision-03"
+          ]
+        },
+        "world-touchpoints": {
+          "status": "used",
+          "reason": "Places the article list in the discovery and understanding steps, which frames the objective as findability and a calm next step.",
+          "references": [
+            "world-touchpoints/TS",
+            "world-touchpoints/passage-1",
+            "world-touchpoints/DP59"
+          ],
+          "decisions": [
+            "decision-02",
+            "decision-04"
+          ]
+        },
+        "core-05": {
+          "status": "used",
+          "reason": "Quiet confidence without fear or miracle sets the mood bar the acceptance criteria test against.",
+          "references": [
+            "core-05/DP47",
+            "core-05/passage-1",
+            "core-05/DP48",
+            "core-05/DP65",
+            "core-05/DP67",
+            "core-05/VS"
+          ],
+          "decisions": [
+            "decision-03"
+          ]
+        }
+      }
+    },
+    "creative-project-strategist": {
+      "catalogue_sha256": "1e3fc04b397910125113d843d5678395641cb6c6b9faec9495d20b98761ba817",
+      "reviewed_section_ids": [
+        "part-audience",
+        "audience-definition",
+        "audience-pain-points",
+        "audience-aspirations",
+        "audience-values",
+        "audience-lifestyle",
+        "audience-decision-logic",
+        "audience-emotion",
+        "audience-trust",
+        "audience-objections",
+        "audience-personas",
+        "audience-journey",
+        "audience-language",
+        "part-company",
+        "company-13",
+        "company-14",
+        "company-15",
+        "company-16",
+        "company-17",
+        "company-18",
+        "company-19",
+        "company-20",
+        "company-21",
+        "company-22",
+        "company-23",
+        "company-24",
+        "company-synthesis",
+        "part-story",
+        "company-story",
+        "part-science",
+        "product-25",
+        "product-26",
+        "product-27",
+        "product-28",
+        "product-29",
+        "product-30",
+        "product-31",
+        "product-32",
+        "product-33",
+        "product-34",
+        "product-35",
+        "portfolio-summary",
+        "science-platform",
+        "inflammation-perspective",
+        "memowell-dossier",
+        "strowell-dossier",
+        "genuwell-dossier",
+        "medical-governance",
+        "part-market",
+        "market-36",
+        "market-37",
+        "market-38",
+        "market-39",
+        "market-40",
+        "market-41",
+        "market-42",
+        "market-43",
+        "market-44",
+        "market-data-validity",
+        "market-synthesis",
+        "part-synthesis",
+        "synthesis-45",
+        "current-market",
+        "audience-handover",
+        "part-brand-world",
+        "world-goal",
+        "world-essence",
+        "world-experience",
+        "world-citizens",
+        "world-culture",
+        "world-selection",
+        "world-enemies",
+        "world-success",
+        "world-daily-behaviors",
+        "world-habits",
+        "world-shared-ritual",
+        "world-boundaries",
+        "world-roles",
+        "world-touchpoints",
+        "world-resources",
+        "world-revenue",
+        "world-method",
+        "world-governance",
+        "part-identity-core",
+        "core-01",
+        "core-02",
+        "core-03",
+        "core-04",
+        "core-05",
+        "core-06",
+        "identity-lock",
+        "part-identity-languages",
+        "language-space",
+        "lang-07",
+        "lang-08",
+        "lang-09",
+        "lang-10",
+        "language-graphic-image",
+        "lang-11",
+        "lang-12",
+        "lang-13",
+        "lang-14",
+        "lang-15",
+        "lang-16",
+        "lang-17",
+        "lang-18",
+        "language-sound",
+        "lang-19",
+        "lang-20",
+        "lang-21",
+        "lang-22",
+        "lang-23",
+        "language-film",
+        "lang-24",
+        "lang-25",
+        "lang-26",
+        "lang-27",
+        "lang-28",
+        "language-verbal",
+        "lang-29",
+        "lang-30",
+        "lang-31",
+        "lang-32",
+        "lang-33",
+        "label-atlas",
+        "photography-examples",
+        "layout-examples",
+        "identity-release",
+        "part-knowledge-control",
+        "source-inventory",
+        "authority",
+        "terminology",
+        "naming",
+        "conflicts",
+        "evidence-classes",
+        "claim-gate",
+        "knowledge-principle"
+      ],
+      "decisions": {
+        "decision-01": {
+          "status": "applied",
+          "reason": "The shared aim is narrowed to recognition: each cover lets a worried reader find the article about their situation, and the article carries the explanation.",
+          "evidence_ids": [
+            "audience-personas/passage-1",
+            "world-experience/passage-1"
+          ]
+        },
+        "decision-02": {
+          "status": "applied",
+          "reason": "The brand lens is guidance without pressure, which sets the tension: warm human pictures that never read as a promise from a supplement brand.",
+          "evidence_ids": [
+            "world-culture/passage-1",
+            "audience-trust/passage-1"
+          ]
+        },
+        "decision-05": {
+          "status": "applied",
+          "reason": "The documented response for this touchpoint is calm understanding leading to a doctor conversation, written as the desired reader response.",
+          "evidence_ids": [
+            "world-touchpoints/passage-1",
+            "core-05/passage-1"
+          ]
+        },
+        "decision-06": {
+          "status": "applied",
+          "reason": "The strategic criterion splits the series by what each article does, people for lived situations and real objects for explanations, so no generated person stands for a condition.",
+          "evidence_ids": [
+            "world-boundaries/passage-1",
+            "audience-trust/DP06"
+          ]
+        },
+        "decision-03": {
+          "status": "held",
+          "held_on": [
+            {
+              "field": "DP54",
+              "status": "limited",
+              "gap_id": "G1"
+            }
+          ],
+          "reason": "Held: the Brand Brain lacks DP54"
+        },
+        "decision-04": {
+          "status": "held",
+          "held_on": [
+            {
+              "field": "DP55",
+              "status": "limited",
+              "gap_id": "G1"
+            }
+          ],
+          "reason": "Held: the Brand Brain lacks DP55"
+        },
+        "current-market-fit": {
+          "status": "held",
+          "held_on": [
+            {
+              "field": "business_stage",
+              "status": "hold",
+              "gap_id": null
+            },
+            {
+              "field": "sales_strategy",
+              "status": "hold",
+              "gap_id": null
+            },
+            {
+              "field": "marketing_strategy",
+              "status": "hold",
+              "gap_id": null
+            },
+            {
+              "field": "competitor_review",
+              "status": "hold",
+              "gap_id": null
+            }
+          ],
+          "reason": "Held: the Brand Brain lacks business_stage, sales_strategy, marketing_strategy, competitor_review"
+        }
+      },
+      "headings": {
+        "audience-personas": {
+          "status": "used",
+          "reason": "Defines the decision-makers the shared strategy serves and the trigger that brings them to an article.",
+          "references": [
+            "audience-personas/DP06",
+            "audience-personas/passage-1",
+            "audience-personas/DP54",
+            "audience-personas/DP55",
+            "audience-personas/DP08",
+            "audience-personas/DP10",
+            "audience-personas/DP01",
+            "audience-personas/LS"
+          ],
+          "decisions": [
+            "decision-01",
+            "decision-03",
+            "decision-04"
+          ]
+        },
+        "audience-trust": {
+          "status": "used",
+          "reason": "Shows what earns and loses trust with these readers, which sets the tension between warmth and implied promise.",
+          "references": [
+            "audience-trust/DP06",
+            "audience-trust/passage-1",
+            "audience-trust/DP54",
+            "audience-trust/DP55",
+            "audience-trust/DP08",
+            "audience-trust/DP10",
+            "audience-trust/DP01",
+            "audience-trust/LS"
+          ],
+          "decisions": [
+            "decision-02",
+            "decision-03",
+            "decision-04",
+            "decision-06"
+          ]
+        },
+        "world-culture": {
+          "status": "used",
+          "reason": "Reading before reacting and guiding without dominating become the strategic lens: covers point to the subject, they do not push.",
+          "references": [
+            "world-culture/DP50",
+            "world-culture/passage-1"
+          ],
+          "decisions": [
+            "decision-02",
+            "decision-03",
+            "decision-04"
+          ]
+        },
+        "world-experience": {
+          "status": "used",
+          "reason": "The recognise-explain-guide sequence defines the cover's share of the job: recognition, leaving explanation to the article.",
+          "references": [
+            "world-experience/DP46",
+            "world-experience/DP50",
+            "world-experience/TS",
+            "world-experience/passage-1",
+            "world-experience/DP59",
+            "world-experience/DP48"
+          ],
+          "decisions": [
+            "decision-01",
+            "decision-03",
+            "decision-04"
+          ]
+        },
+        "world-touchpoints": {
+          "status": "used",
+          "reason": "Locates the list page in discovery and understanding and sets a calm next step as the response sought.",
+          "references": [
+            "world-touchpoints/TS",
+            "world-touchpoints/passage-1",
+            "world-touchpoints/DP59"
+          ],
+          "decisions": [
+            "decision-03",
+            "decision-04",
+            "decision-05"
+          ]
+        },
+        "world-boundaries": {
+          "status": "used",
+          "reason": "Turns the claim boundaries into the split between people covers and object covers so no person becomes a condition.",
+          "references": [
+            "world-boundaries/DP57",
+            "world-boundaries/passage-1"
+          ],
+          "decisions": [
+            "decision-06"
+          ]
+        },
+        "core-05": {
+          "status": "used",
+          "reason": "The movement from uncertainty to understanding and confidence names the response the strategy wants.",
+          "references": [
+            "core-05/DP67",
+            "core-05/passage-1",
+            "core-05/DP47",
+            "core-05/DP48",
+            "core-05/DP65",
+            "core-05/VS"
+          ],
+          "decisions": [
+            "decision-03",
+            "decision-04",
+            "decision-05"
+          ]
+        }
+      }
+    },
+    "creative-director": {
+      "catalogue_sha256": "1e3fc04b397910125113d843d5678395641cb6c6b9faec9495d20b98761ba817",
+      "reviewed_section_ids": [
+        "part-audience",
+        "audience-definition",
+        "audience-pain-points",
+        "audience-aspirations",
+        "audience-values",
+        "audience-lifestyle",
+        "audience-decision-logic",
+        "audience-emotion",
+        "audience-trust",
+        "audience-objections",
+        "audience-personas",
+        "audience-journey",
+        "audience-language",
+        "part-company",
+        "company-13",
+        "company-14",
+        "company-15",
+        "company-16",
+        "company-17",
+        "company-18",
+        "company-19",
+        "company-20",
+        "company-21",
+        "company-22",
+        "company-23",
+        "company-24",
+        "company-synthesis",
+        "part-story",
+        "company-story",
+        "part-science",
+        "product-25",
+        "product-26",
+        "product-27",
+        "product-28",
+        "product-29",
+        "product-30",
+        "product-31",
+        "product-32",
+        "product-33",
+        "product-34",
+        "product-35",
+        "portfolio-summary",
+        "science-platform",
+        "inflammation-perspective",
+        "memowell-dossier",
+        "strowell-dossier",
+        "genuwell-dossier",
+        "medical-governance",
+        "part-market",
+        "market-36",
+        "market-37",
+        "market-38",
+        "market-39",
+        "market-40",
+        "market-41",
+        "market-42",
+        "market-43",
+        "market-44",
+        "market-data-validity",
+        "market-synthesis",
+        "part-synthesis",
+        "synthesis-45",
+        "current-market",
+        "audience-handover",
+        "part-brand-world",
+        "world-goal",
+        "world-essence",
+        "world-experience",
+        "world-citizens",
+        "world-culture",
+        "world-selection",
+        "world-enemies",
+        "world-success",
+        "world-daily-behaviors",
+        "world-habits",
+        "world-shared-ritual",
+        "world-boundaries",
+        "world-roles",
+        "world-touchpoints",
+        "world-resources",
+        "world-revenue",
+        "world-method",
+        "world-governance",
+        "part-identity-core",
+        "core-01",
+        "core-02",
+        "core-03",
+        "core-04",
+        "core-05",
+        "core-06",
+        "identity-lock",
+        "part-identity-languages",
+        "language-space",
+        "lang-07",
+        "lang-08",
+        "lang-09",
+        "lang-10",
+        "language-graphic-image",
+        "lang-11",
+        "lang-12",
+        "lang-13",
+        "lang-14",
+        "lang-15",
+        "lang-16",
+        "lang-17",
+        "lang-18",
+        "language-sound",
+        "lang-19",
+        "lang-20",
+        "lang-21",
+        "lang-22",
+        "lang-23",
+        "language-film",
+        "lang-24",
+        "lang-25",
+        "lang-26",
+        "lang-27",
+        "lang-28",
+        "language-verbal",
+        "lang-29",
+        "lang-30",
+        "lang-31",
+        "lang-32",
+        "lang-33",
+        "label-atlas",
+        "photography-examples",
+        "layout-examples",
+        "identity-release",
+        "part-knowledge-control",
+        "source-inventory",
+        "authority",
+        "terminology",
+        "naming",
+        "conflicts",
+        "evidence-classes",
+        "claim-gate",
+        "knowledge-principle"
+      ],
+      "decisions": {
+        "decision-01": {
+          "status": "applied",
+          "reason": "Culture becomes a creative criterion: every cover points quietly to its subject under believable daylight, which is written into the fixed elements as the shared world.",
+          "evidence_ids": [
+            "world-culture/passage-1",
+            "lang-10/passage-1"
+          ]
+        },
+        "decision-03": {
+          "status": "applied",
+          "reason": "The existing family-notebook photograph is inherited as the documented reference for this touchpoint, and the selection explains how the chosen route sits beside it.",
+          "evidence_ids": [
+            "world-touchpoints/passage-1",
+            "audience-personas/passage-1"
+          ]
+        },
+        "decision-04": {
+          "status": "applied",
+          "reason": "The audience response is designed as calm recognition: the four lived articles show capable people and the four explanation articles show plain real objects, none promising an outcome.",
+          "evidence_ids": [
+            "audience-trust/passage-1",
+            "core-05/passage-1"
+          ]
+        },
+        "decision-05": {
+          "status": "applied",
+          "reason": "Signals from human presence, visual essence and boundaries are combined to screen all three routes: no passive patients, no disease clichés, no cure or miracle cue.",
+          "evidence_ids": [
+            "lang-16/passage-1",
+            "core-04/passage-1",
+            "world-boundaries/passage-1"
+          ]
+        },
+        "direction-identity-and-touchpoint-fit": {
+          "status": "applied",
+          "reason": "The chosen direction is handed to the website designer with realism and asset limits stated: no product or logo, no stripes or glow, faces with real texture, crops checked at card and hero.",
+          "evidence_ids": [
+            "lang-17/passage-1",
+            "lang-16/VS"
+          ]
+        },
+        "decision-02": {
+          "status": "held",
+          "held_on": [
+            {
+              "field": "DP55",
+              "status": "limited",
+              "gap_id": "G1"
+            }
+          ],
+          "reason": "Held: the Brand Brain lacks DP55"
+        },
+        "current-market-fit": {
+          "status": "held",
+          "held_on": [
+            {
+              "field": "business_stage",
+              "status": "hold",
+              "gap_id": null
+            },
+            {
+              "field": "sales_strategy",
+              "status": "hold",
+              "gap_id": null
+            },
+            {
+              "field": "marketing_strategy",
+              "status": "hold",
+              "gap_id": null
+            },
+            {
+              "field": "competitor_review",
+              "status": "hold",
+              "gap_id": null
+            }
+          ],
+          "reason": "Held: the Brand Brain lacks business_stage, sales_strategy, marketing_strategy, competitor_review"
+        }
+      },
+      "headings": {
+        "audience-personas": {
+          "status": "used",
+          "reason": "Gives the ages, roles and settings the casting lines and scenes are written from.",
+          "references": [
+            "audience-personas/DP06",
+            "audience-personas/passage-1",
+            "audience-personas/DP55",
+            "audience-personas/DP08",
+            "audience-personas/DP10",
+            "audience-personas/DP54",
+            "audience-personas/LS",
+            "audience-personas/DP01"
+          ],
+          "decisions": [
+            "decision-02",
+            "decision-03"
+          ]
+        },
+        "audience-trust": {
+          "status": "used",
+          "reason": "Explains why realistic hope and honest presentation must show in the pictures, which rules out glossy or miraculous imagery.",
+          "references": [
+            "audience-trust/DP06",
+            "audience-trust/passage-1",
+            "audience-trust/DP55",
+            "audience-trust/DP08",
+            "audience-trust/DP10",
+            "audience-trust/DP54",
+            "audience-trust/LS",
+            "audience-trust/DP01"
+          ],
+          "decisions": [
+            "decision-02",
+            "decision-04"
+          ]
+        },
+        "world-culture": {
+          "status": "used",
+          "reason": "Guiding rather than dominating becomes the creative test: each cover points to its subject quietly.",
+          "references": [
+            "world-culture/DP50",
+            "world-culture/passage-1"
+          ],
+          "decisions": [
+            "decision-01",
+            "decision-02"
+          ]
+        },
+        "world-touchpoints": {
+          "status": "used",
+          "reason": "Places the cover at discovery, so the route must make each article identifiable at a glance.",
+          "references": [
+            "world-touchpoints/TS",
+            "world-touchpoints/passage-1",
+            "world-touchpoints/DP59"
+          ],
+          "decisions": [
+            "decision-02",
+            "decision-03"
+          ]
+        },
+        "world-boundaries": {
+          "status": "used",
+          "reason": "The fear, miracle and treatment stop rules screen every subject in the three routes.",
+          "references": [
+            "world-boundaries/DP57",
+            "world-boundaries/passage-1"
+          ],
+          "decisions": [
+            "decision-05"
+          ]
+        },
+        "core-04": {
+          "status": "used",
+          "reason": "The visual essence warns against fire, shields, neon biotech and disease darkness, which removes those clichés from the science covers.",
+          "references": [
+            "core-04/DP67",
+            "core-04/passage-1",
+            "core-04/DP65",
+            "core-04/VS",
+            "core-04/DP47",
+            "core-04/DP48"
+          ],
+          "decisions": [
+            "decision-02",
+            "decision-05"
+          ]
+        },
+        "core-05": {
+          "status": "used",
+          "reason": "Quiet confidence without spectacle sets the mood shared by all eight covers.",
+          "references": [
+            "core-05/DP67",
+            "core-05/passage-1",
+            "core-05/DP65",
+            "core-05/VS",
+            "core-05/DP47",
+            "core-05/DP48"
+          ],
+          "decisions": [
+            "decision-02",
+            "decision-04"
+          ]
+        },
+        "lang-10": {
+          "status": "used",
+          "reason": "Light must have a believable source and keep whites recoverable, which becomes the daylight rule of the shared world.",
+          "references": [
+            "lang-10/TS",
+            "lang-10/passage-1",
+            "lang-10/DP59",
+            "lang-10/VS"
+          ],
+          "decisions": [
+            "decision-01",
+            "decision-02"
+          ]
+        },
+        "lang-16": {
+          "status": "used",
+          "reason": "People shown doing and choosing, never as passive cases, decides how the four people covers are cast and staged.",
+          "references": [
+            "lang-16/VS",
+            "lang-16/passage-1",
+            "lang-16/DP77"
+          ],
+          "decisions": [
+            "decision-05",
+            "direction-identity-and-touchpoint-fit"
+          ]
+        },
+        "lang-17": {
+          "status": "used",
+          "reason": "Physical truth and anti-AI realism decide the finish: real skin, real wear, no glossy or airbrushed look.",
+          "references": [
+            "lang-17/VS",
+            "lang-17/passage-1",
+            "lang-17/DP77"
+          ],
+          "decisions": [
+            "direction-identity-and-touchpoint-fit"
+          ]
+        }
+      }
+    }
+  },
+  "independent_effect_reviews": {
+    "creative-brief-lead": {
+      "method_application": {
+        "version": "1.1.0",
+        "text_sha256": "d832520a24c70d13ed78377e4ee4058e40589b83ab07c7fa9049ba84706f74bc",
+        "checks": [
+          {
+            "section": "persona",
+            "status": "consistent",
+            "interpretation": "The readers are the midlife adult who notices a change in themselves or a parent and the older parent who wants to keep running their own life; they distrust supplement marketing, want realistic hope and one credible next step, so the brief casts them as capable people and frames every cover as a plain, non-diagnostic signpost.",
+            "evidence_ids": [
+              "audience-personas/DP06",
+              "audience-personas/passage-1"
+            ],
+            "decisions": []
+          }
+        ],
+        "market_sha256": null,
+        "market_waiver": {
+          "choice": "proceed_without_market",
+          "user_answer": "۱ ادامه بدون دادهٔ بازار"
+        }
+      },
+      "independent_effect_review": {
+        "body": {
+          "schema": "brand-strategy-effect-review-1",
+          "subject": {
+            "artifact_sha256": "b47580fca75f1c9e7f1bfac43102e01b4a01ff7b9ce83028339d1045a7fa2257",
+            "packet_sha256": "5d3903face2bfced2ceea3b06ba8d7da01062d2ff127d35fea354e178e9ef357",
+            "knowledge_version": "2026.11.22",
+            "brand": "Kondor Pharma",
+            "role": "creative-brief-lead"
+          },
+          "decisions": {
+            "decision-01": {
+              "status": "supported",
+              "effect": "The brief separates who the reader is (midlife adult, older parent, adult child) from what they need from a cover (recognition without diagnosis), so people appear only in capable everyday roles.",
+              "evidence": [
+                "audience-personas/DP06",
+                "audience-trust/passage-1"
+              ],
+              "output": "/strategy/audience_decision"
+            },
+            "decision-02": {
+              "status": "supported",
+              "effect": "The objective is framed as making the right article findable at the discovery step and keeping the next step calm, not as persuading anyone about the product.",
+              "evidence": [
+                "audience-personas/passage-1",
+                "world-touchpoints/passage-1"
+              ],
+              "output": "/strategy/objective"
+            },
+            "decision-03": {
+              "status": "supported",
+              "effect": "The brand's stop rules and its calm, non-dramatic mood are carried into the brief as fixed image rules: no product, no cure or recovery cue, no fear, no glossy finish.",
+              "evidence": [
+                "world-boundaries/passage-1",
+                "core-05/passage-1",
+                "audience-trust/LS"
+              ],
+              "output": "/direction_proposal/fixed_elements"
+            },
+            "decision-04": {
+              "status": "supported",
+              "effect": "Success is defined as a reader matching each cover to its title and trusting the list, with market evidence explicitly absent and the market check held.",
+              "evidence": [
+                "audience-trust/DP08",
+                "world-touchpoints/DP59"
+              ],
+              "output": "/strategy/success_criteria"
+            }
+          }
+        }
+      }
+    },
+    "creative-project-strategist": {
+      "method_application": {
+        "version": "1.1.0",
+        "text_sha256": "d832520a24c70d13ed78377e4ee4058e40589b83ab07c7fa9049ba84706f74bc",
+        "checks": [
+          {
+            "section": "persona",
+            "status": "consistent",
+            "interpretation": "For the strategist the persona matters as a decision-maker: a research-led midlife reader or a parent guarding independence, triggered by a family story or a lapse, who wants the article to help them decide whether to see a doctor; the strategy therefore aims the covers at recognition and calm rather than at the product.",
+            "evidence_ids": [
+              "audience-personas/DP06",
+              "audience-personas/passage-1"
+            ],
+            "decisions": []
+          }
+        ],
+        "market_sha256": null,
+        "market_waiver": {
+          "choice": "proceed_without_market",
+          "user_answer": "۱ ادامه بدون دادهٔ بازار"
+        }
+      },
+      "independent_effect_review": {
+        "body": {
+          "schema": "brand-strategy-effect-review-1",
+          "subject": {
+            "artifact_sha256": "ff9a47849ee7a957442fe63aa911ed68451399257651d23163dc5daab1464a1e",
+            "packet_sha256": "ac4c95cfbc37f3646bb7e8904288a9cbfb3fd8528dbf73f27711fab288012203",
+            "knowledge_version": "2026.11.22",
+            "brand": "Kondor Pharma",
+            "role": "creative-project-strategist"
+          },
+          "decisions": {
+            "decision-01": {
+              "status": "supported",
+              "effect": "The shared aim is narrowed to recognition: each cover lets a worried reader find the article about their situation, and the article carries the explanation.",
+              "evidence": [
+                "audience-personas/passage-1",
+                "world-experience/passage-1"
+              ],
+              "output": "/strategy/objective"
+            },
+            "decision-02": {
+              "status": "supported",
+              "effect": "The brand lens is guidance without pressure, which sets the tension: warm human pictures that never read as a promise from a supplement brand.",
+              "evidence": [
+                "world-culture/passage-1",
+                "audience-trust/passage-1"
+              ],
+              "output": "/strategy/tension"
+            },
+            "decision-05": {
+              "status": "supported",
+              "effect": "The documented response for this touchpoint is calm understanding leading to a doctor conversation, written as the desired reader response.",
+              "evidence": [
+                "world-touchpoints/passage-1",
+                "core-05/passage-1"
+              ],
+              "output": "/strategy/desired_response"
+            },
+            "decision-06": {
+              "status": "supported",
+              "effect": "The strategic criterion splits the series by what each article does, people for lived situations and real objects for explanations, so no generated person stands for a condition.",
+              "evidence": [
+                "world-boundaries/passage-1",
+                "audience-trust/DP06"
+              ],
+              "output": "/direction_proposal/routes/2/creative_decision"
+            }
+          }
+        }
+      }
+    },
+    "creative-director": {
+      "method_application": {
+        "version": "1.1.0",
+        "text_sha256": "d832520a24c70d13ed78377e4ee4058e40589b83ab07c7fa9049ba84706f74bc",
+        "checks": [
+          {
+            "section": "persona",
+            "status": "consistent",
+            "interpretation": "The director reads the persona for casting and setting: educated midlife adults and independent older parents in their own homes and neighbourhoods, proud of staying active and wary of hype, so the people shown are capable, warm and real, and the rooms are lived in rather than staged.",
+            "evidence_ids": [
+              "audience-personas/DP06",
+              "audience-personas/passage-1"
+            ],
+            "decisions": []
+          }
+        ],
+        "market_sha256": null,
+        "market_waiver": {
+          "choice": "proceed_without_market",
+          "user_answer": "۱ ادامه بدون دادهٔ بازار"
+        }
+      },
+      "independent_effect_review": {
+        "body": {
+          "schema": "brand-strategy-effect-review-1",
+          "subject": {
+            "artifact_sha256": "8f980256f176ac678cc25c01d80ceec49c20ec2b99c7af8b8edf08f1b96c1db1",
+            "packet_sha256": "95e17528b219f732aa4af1528d883d54fdce9d0016bd489d5332039f0158ae38",
+            "knowledge_version": "2026.11.22",
+            "brand": "Kondor Pharma",
+            "role": "creative-director"
+          },
+          "decisions": {
+            "decision-01": {
+              "status": "supported",
+              "effect": "Culture becomes a creative criterion: every cover points quietly to its subject under believable daylight, which is written into the fixed elements as the shared world.",
+              "evidence": [
+                "world-culture/passage-1",
+                "lang-10/passage-1"
+              ],
+              "output": "/direction_proposal/fixed_elements"
+            },
+            "decision-03": {
+              "status": "supported",
+              "effect": "The existing family-notebook photograph is inherited as the documented reference for this touchpoint, and the selection explains how the chosen route sits beside it.",
+              "evidence": [
+                "world-touchpoints/passage-1",
+                "audience-personas/passage-1"
+              ],
+              "output": "/direction_proposal/selection_reason"
+            },
+            "decision-04": {
+              "status": "supported",
+              "effect": "The audience response is designed as calm recognition: the four lived articles show capable people and the four explanation articles show plain real objects, none promising an outcome.",
+              "evidence": [
+                "audience-trust/passage-1",
+                "core-05/passage-1"
+              ],
+              "output": "/direction_proposal/routes/2/creative_decision"
+            },
+            "decision-05": {
+              "status": "supported",
+              "effect": "Signals from human presence, visual essence and boundaries are combined to screen all three routes: no passive patients, no disease clichés, no cure or miracle cue.",
+              "evidence": [
+                "lang-16/passage-1",
+                "core-04/passage-1",
+                "world-boundaries/passage-1"
+              ],
+              "output": "/direction_proposal/routes"
+            },
+            "direction-identity-and-touchpoint-fit": {
+              "status": "supported",
+              "effect": "The chosen direction is handed to the website designer with realism and asset limits stated: no product or logo, no stripes or glow, faces with real texture, crops checked at card and hero.",
+              "evidence": [
+                "lang-17/passage-1",
+                "lang-16/VS"
+              ],
+              "output": "/direction_proposal/destination_notes/website"
+            }
+          }
+        }
+      }
+    }
+  }
+}

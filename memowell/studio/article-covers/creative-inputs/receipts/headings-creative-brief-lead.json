@@ -1,0 +1,1882 @@
+{
+ "role": "creative-brief-lead",
+ "brand": "Kondor Pharma",
+ "knowledge_version": "2026.11.22",
+ "market": "hold",
+ "decisions": [
+  {
+   "id": "decision-01",
+   "decision": "Separate persona from observed audience needs",
+   "status": "sources_resolved",
+   "held_on": []
+  },
+  {
+   "id": "decision-02",
+   "decision": "Frame the project objective",
+   "status": "sources_resolved",
+   "held_on": []
+  },
+  {
+   "id": "decision-03",
+   "decision": "Carry the brand boundaries into intake",
+   "status": "sources_resolved",
+   "held_on": []
+  },
+  {
+   "id": "decision-04",
+   "decision": "تعریف مسئله، شواهد بازار و معیار موفقیت",
+   "status": "sources_resolved",
+   "held_on": []
+  },
+  {
+   "id": "current-market-fit",
+   "decision": "Check the design against the current business stage, sales and marketing strategies and recent competitor position and activity.",
+   "status": "hold",
+   "held_on": [
+    {
+     "field": "business_stage",
+     "status": "hold",
+     "gap_id": null
+    },
+    {
+     "field": "sales_strategy",
+     "status": "hold",
+     "gap_id": null
+    },
+    {
+     "field": "marketing_strategy",
+     "status": "hold",
+     "gap_id": null
+    },
+    {
+     "field": "competitor_review",
+     "status": "hold",
+     "gap_id": null
+    }
+   ]
+  }
+ ],
+ "headings": [
+  {
+   "section": "part-audience",
+   "title": "Target Audience Intelligence",
+   "level": 3,
+   "passages": 0,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "audience-definition",
+   "title": "Target Audience Definition",
+   "level": 4,
+   "passages": 8,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP09",
+    "DP12"
+   ]
+  },
+  {
+   "section": "audience-pain-points",
+   "title": "Audience Pain Points",
+   "level": 4,
+   "passages": 8,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP09",
+    "DP12"
+   ]
+  },
+  {
+   "section": "audience-aspirations",
+   "title": "Audience Aspirations",
+   "level": 4,
+   "passages": 8,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP09",
+    "DP12"
+   ]
+  },
+  {
+   "section": "audience-values",
+   "title": "Audience Values",
+   "level": 4,
+   "passages": 8,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP09",
+    "DP12"
+   ]
+  },
+  {
+   "section": "audience-lifestyle",
+   "title": "Audience Lifestyle",
+   "level": 4,
+   "passages": 8,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP09",
+    "DP12"
+   ]
+  },
+  {
+   "section": "audience-decision-logic",
+   "title": "Audience Decision Logic",
+   "level": 4,
+   "passages": 8,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP09",
+    "DP12"
+   ]
+  },
+  {
+   "section": "audience-emotion",
+   "title": "Audience Emotional Triggers",
+   "level": 4,
+   "passages": 8,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP09",
+    "DP12"
+   ]
+  },
+  {
+   "section": "audience-trust",
+   "title": "Audience Trust Triggers",
+   "level": 4,
+   "passages": 8,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP09",
+    "DP12"
+   ]
+  },
+  {
+   "section": "audience-objections",
+   "title": "Audience Objections",
+   "level": 4,
+   "passages": 8,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP09",
+    "DP12"
+   ]
+  },
+  {
+   "section": "audience-personas",
+   "title": "Audience Personas",
+   "level": 4,
+   "passages": 8,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP09",
+    "DP12"
+   ]
+  },
+  {
+   "section": "audience-journey",
+   "title": "Audience Journey",
+   "level": 4,
+   "passages": 8,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP09",
+    "DP12"
+   ]
+  },
+  {
+   "section": "audience-language",
+   "title": "Audience Language",
+   "level": 4,
+   "passages": 8,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP09",
+    "DP12"
+   ]
+  },
+  {
+   "section": "part-company",
+   "title": "Company / Institution Intelligence",
+   "level": 3,
+   "passages": 0,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "company-13",
+   "title": "Company Origin",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP60"
+   ]
+  },
+  {
+   "section": "company-14",
+   "title": "Company Mission",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP60"
+   ]
+  },
+  {
+   "section": "company-15",
+   "title": "Company Vision",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP60"
+   ]
+  },
+  {
+   "section": "company-16",
+   "title": "Company Purpose",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP60"
+   ]
+  },
+  {
+   "section": "company-17",
+   "title": "Company Values",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP60"
+   ]
+  },
+  {
+   "section": "company-18",
+   "title": "Company Beliefs",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP60"
+   ]
+  },
+  {
+   "section": "company-19",
+   "title": "Company Architecture",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP60"
+   ]
+  },
+  {
+   "section": "company-20",
+   "title": "Brand Essence at Company Level",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP60"
+   ]
+  },
+  {
+   "section": "company-21",
+   "title": "Key Success Factors",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP60"
+   ]
+  },
+  {
+   "section": "company-22",
+   "title": "Competitive Advantage",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP60"
+   ]
+  },
+  {
+   "section": "company-23",
+   "title": "Organizational Strengths",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP60"
+   ]
+  },
+  {
+   "section": "company-24",
+   "title": "Organizational Weaknesses and Gaps",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP60"
+   ]
+  },
+  {
+   "section": "company-synthesis",
+   "title": "Strategic Company Synthesis",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP60"
+   ]
+  },
+  {
+   "section": "part-story",
+   "title": "Company Story",
+   "level": 3,
+   "passages": 0,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "company-story",
+   "title": "Company Story · 17 chapters",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "part-science",
+   "title": "Product & Scientific Intelligence",
+   "level": 3,
+   "passages": 0,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "product-25",
+   "title": "Product / Service Portfolio",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "product-26",
+   "title": "Product / Service Positioning",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "product-27",
+   "title": "Product Features",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "product-28",
+   "title": "Product Benefits",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "product-29",
+   "title": "Feature-to-Benefit Logic",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "product-30",
+   "title": "Product Proof Points",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "product-31",
+   "title": "Product Differentiation",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "product-32",
+   "title": "Product SWOT",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "product-33",
+   "title": "Market Problem",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "product-34",
+   "title": "Brand Solution",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "product-35",
+   "title": "Product Development Strategy",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "portfolio-summary",
+   "title": "Strategic Portfolio Summary",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "science-platform",
+   "title": "K-Vie™ Scientific Platform",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "inflammation-perspective",
+   "title": "Inflammation Scientific Perspective",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "memowell-dossier",
+   "title": "Memowell product dossier",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "strowell-dossier",
+   "title": "Strowell product dossier",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "genuwell-dossier",
+   "title": "Genuwell product dossier",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "medical-governance",
+   "title": "Evidence & Claims Governance",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28",
+    "DP60"
+   ]
+  },
+  {
+   "section": "part-market",
+   "title": "Context / Market Intelligence",
+   "level": 3,
+   "passages": 0,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "market-36",
+   "title": "Market Category",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP37",
+    "DP38",
+    "DP39",
+    "DP42",
+    "DP44"
+   ]
+  },
+  {
+   "section": "market-37",
+   "title": "Competitive Landscape",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP37",
+    "DP38",
+    "DP39",
+    "DP42",
+    "DP44"
+   ]
+  },
+  {
+   "section": "market-38",
+   "title": "Positioning",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP37",
+    "DP38",
+    "DP39",
+    "DP42",
+    "DP44"
+   ]
+  },
+  {
+   "section": "market-39",
+   "title": "Communication",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP37",
+    "DP38",
+    "DP39",
+    "DP42",
+    "DP44"
+   ]
+  },
+  {
+   "section": "market-40",
+   "title": "Trends",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP37",
+    "DP38",
+    "DP39",
+    "DP42",
+    "DP44"
+   ]
+  },
+  {
+   "section": "market-41",
+   "title": "Demand Drivers",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP37",
+    "DP38",
+    "DP39",
+    "DP42",
+    "DP44"
+   ]
+  },
+  {
+   "section": "market-42",
+   "title": "Demand Cycles",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP37",
+    "DP38",
+    "DP39",
+    "DP42",
+    "DP44"
+   ]
+  },
+  {
+   "section": "market-43",
+   "title": "Barriers",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP37",
+    "DP38",
+    "DP39",
+    "DP42",
+    "DP44"
+   ]
+  },
+  {
+   "section": "market-44",
+   "title": "Opportunity",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP37",
+    "DP38",
+    "DP39",
+    "DP42",
+    "DP44"
+   ]
+  },
+  {
+   "section": "market-data-validity",
+   "title": "Analysis Framework and Data Validity",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP37",
+    "DP38",
+    "DP39",
+    "DP42",
+    "DP44"
+   ]
+  },
+  {
+   "section": "market-synthesis",
+   "title": "Market Strategic Synthesis",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP37",
+    "DP38",
+    "DP39",
+    "DP42",
+    "DP44"
+   ]
+  },
+  {
+   "section": "part-synthesis",
+   "title": "Strategic Synthesis",
+   "level": 3,
+   "passages": 0,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "synthesis-45",
+   "title": "Strategic Synthesis / Final Diagnosis",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "current-market-fit",
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP34",
+    "DP35",
+    "DP53"
+   ]
+  },
+  {
+   "section": "current-market",
+   "title": "Market Entry Sequence and Professional Infrastructure",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "current-market-fit",
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP34",
+    "DP35",
+    "DP53"
+   ]
+  },
+  {
+   "section": "audience-handover",
+   "title": "Hypotheses and Data Gaps",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "current-market-fit",
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP34",
+    "DP35",
+    "DP53"
+   ]
+  },
+  {
+   "section": "part-brand-world",
+   "title": "Brand World · Sixteen Houses",
+   "level": 3,
+   "passages": 0,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "world-goal",
+   "title": "Goal",
+   "level": 4,
+   "passages": 2,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "world-essence",
+   "title": "Brand Essence",
+   "level": 4,
+   "passages": 2,
+   "feeds_decisions": [
+    "decision-03"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "world-experience",
+   "title": "Experience Concept",
+   "level": 4,
+   "passages": 6,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "world-citizens",
+   "title": "Citizens",
+   "level": 4,
+   "passages": 5,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "world-culture",
+   "title": "Culture",
+   "level": 4,
+   "passages": 2,
+   "feeds_decisions": [
+    "decision-02",
+    "decision-04"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "world-selection",
+   "title": "Selection Logic",
+   "level": 4,
+   "passages": 6,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "world-enemies",
+   "title": "Enemies",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [
+    "decision-02",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP31",
+    "DP52"
+   ]
+  },
+  {
+   "section": "world-success",
+   "title": "Success",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [
+    "decision-02",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP53"
+   ]
+  },
+  {
+   "section": "world-daily-behaviors",
+   "title": "Daily Behaviors",
+   "level": 4,
+   "passages": 2,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-04"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "world-habits",
+   "title": "Habits",
+   "level": 4,
+   "passages": 2,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "world-shared-ritual",
+   "title": "Shared Ritual",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP56"
+   ]
+  },
+  {
+   "section": "world-boundaries",
+   "title": "Boundaries",
+   "level": 4,
+   "passages": 2,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "world-roles",
+   "title": "Roles",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [
+    "decision-02",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP58"
+   ]
+  },
+  {
+   "section": "world-touchpoints",
+   "title": "Touchpoints",
+   "level": 4,
+   "passages": 3,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "world-resources",
+   "title": "Strategic Resources",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [
+    "decision-03"
+   ],
+   "unresolved_fields": [
+    "DP60"
+   ]
+  },
+  {
+   "section": "world-revenue",
+   "title": "Revenue Model",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [
+    "current-market-fit",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP34",
+    "DP61"
+   ]
+  },
+  {
+   "section": "world-method",
+   "title": "Source and evidence method",
+   "level": 4,
+   "passages": 6,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "world-governance",
+   "title": "Brand world governance",
+   "level": 4,
+   "passages": 6,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "part-identity-core",
+   "title": "Core Creative Architecture",
+   "level": 3,
+   "passages": 0,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "core-01",
+   "title": "Governing Big Idea",
+   "level": 4,
+   "passages": 6,
+   "feeds_decisions": [
+    "decision-03"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "core-02",
+   "title": "Brand Essence",
+   "level": 4,
+   "passages": 6,
+   "feeds_decisions": [
+    "decision-03"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "core-03",
+   "title": "Experience Concept",
+   "level": 4,
+   "passages": 6,
+   "feeds_decisions": [
+    "decision-03"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "core-04",
+   "title": "Visual Essence",
+   "level": 4,
+   "passages": 6,
+   "feeds_decisions": [
+    "decision-03"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "core-05",
+   "title": "Emotional World",
+   "level": 4,
+   "passages": 6,
+   "feeds_decisions": [
+    "decision-03"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "core-06",
+   "title": "Archetype Mix",
+   "level": 4,
+   "passages": 6,
+   "feeds_decisions": [
+    "decision-03"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "identity-lock",
+   "title": "Identity cross-layer lock",
+   "level": 4,
+   "passages": 6,
+   "feeds_decisions": [
+    "decision-03"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "part-identity-languages",
+   "title": "Design & Experience Philosophy",
+   "level": 3,
+   "passages": 0,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "language-space",
+   "title": "Space",
+   "level": 4,
+   "passages": 0,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "lang-07",
+   "title": "Spatial Logic",
+   "level": 5,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP68",
+    "DP69",
+    "DP70",
+    "DP71"
+   ]
+  },
+  {
+   "section": "lang-08",
+   "title": "Form Language",
+   "level": 5,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP68",
+    "DP69",
+    "DP70",
+    "DP71"
+   ]
+  },
+  {
+   "section": "lang-09",
+   "title": "Material & Surface",
+   "level": 5,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP68",
+    "DP69",
+    "DP70",
+    "DP71"
+   ]
+  },
+  {
+   "section": "lang-10",
+   "title": "Light & Atmosphere",
+   "level": 5,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP68",
+    "DP69",
+    "DP70",
+    "DP71"
+   ]
+  },
+  {
+   "section": "language-graphic-image",
+   "title": "Graphic & Image",
+   "level": 4,
+   "passages": 0,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "lang-11",
+   "title": "Color Style",
+   "level": 5,
+   "passages": 3,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP72",
+    "DP73",
+    "DP74",
+    "DP75",
+    "DP76",
+    "DP78",
+    "DP86"
+   ]
+  },
+  {
+   "section": "lang-12",
+   "title": "Graphic Language",
+   "level": 5,
+   "passages": 3,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP72",
+    "DP73",
+    "DP74",
+    "DP75",
+    "DP76",
+    "DP78",
+    "DP86"
+   ]
+  },
+  {
+   "section": "lang-13",
+   "title": "Typography",
+   "level": 5,
+   "passages": 3,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP72",
+    "DP73",
+    "DP74",
+    "DP75",
+    "DP76",
+    "DP78",
+    "DP86"
+   ]
+  },
+  {
+   "section": "lang-14",
+   "title": "Logo System",
+   "level": 5,
+   "passages": 3,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP72",
+    "DP73",
+    "DP74",
+    "DP75",
+    "DP76",
+    "DP78",
+    "DP86"
+   ]
+  },
+  {
+   "section": "lang-15",
+   "title": "Pattern System",
+   "level": 5,
+   "passages": 3,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP72",
+    "DP73",
+    "DP74",
+    "DP75",
+    "DP76",
+    "DP78",
+    "DP86"
+   ]
+  },
+  {
+   "section": "lang-16",
+   "title": "Human Presence / Character",
+   "level": 5,
+   "passages": 3,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP72",
+    "DP73",
+    "DP74",
+    "DP75",
+    "DP76",
+    "DP78",
+    "DP86"
+   ]
+  },
+  {
+   "section": "lang-17",
+   "title": "Cinematic Photography",
+   "level": 5,
+   "passages": 3,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP72",
+    "DP73",
+    "DP74",
+    "DP75",
+    "DP76",
+    "DP78",
+    "DP86"
+   ]
+  },
+  {
+   "section": "lang-18",
+   "title": "Motion Graphics",
+   "level": 5,
+   "passages": 3,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP72",
+    "DP73",
+    "DP74",
+    "DP75",
+    "DP76",
+    "DP78",
+    "DP86"
+   ]
+  },
+  {
+   "section": "language-sound",
+   "title": "Sound",
+   "level": 4,
+   "passages": 0,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "lang-19",
+   "title": "Sonic DNA",
+   "level": 5,
+   "passages": 4,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP78"
+   ]
+  },
+  {
+   "section": "lang-20",
+   "title": "Voice",
+   "level": 5,
+   "passages": 4,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP78"
+   ]
+  },
+  {
+   "section": "lang-21",
+   "title": "Music",
+   "level": 5,
+   "passages": 4,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP78"
+   ]
+  },
+  {
+   "section": "lang-22",
+   "title": "Sound Design",
+   "level": 5,
+   "passages": 4,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP78"
+   ]
+  },
+  {
+   "section": "lang-23",
+   "title": "Sonic Signature",
+   "level": 5,
+   "passages": 4,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP78"
+   ]
+  },
+  {
+   "section": "language-film",
+   "title": "Film",
+   "level": 4,
+   "passages": 0,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "lang-24",
+   "title": "Narrative",
+   "level": 5,
+   "passages": 6,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP78"
+   ]
+  },
+  {
+   "section": "lang-25",
+   "title": "World & Play",
+   "level": 5,
+   "passages": 6,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP78"
+   ]
+  },
+  {
+   "section": "lang-26",
+   "title": "Camera",
+   "level": 5,
+   "passages": 6,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP78"
+   ]
+  },
+  {
+   "section": "lang-27",
+   "title": "Editing",
+   "level": 5,
+   "passages": 6,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP78"
+   ]
+  },
+  {
+   "section": "lang-28",
+   "title": "Film Integration",
+   "level": 5,
+   "passages": 6,
+   "feeds_decisions": [],
+   "unresolved_fields": [
+    "DP78"
+   ]
+  },
+  {
+   "section": "language-verbal",
+   "title": "Verbal",
+   "level": 4,
+   "passages": 0,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "lang-29",
+   "title": "Verbal Identity",
+   "level": 5,
+   "passages": 5,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "lang-30",
+   "title": "Tone by Audience",
+   "level": 5,
+   "passages": 5,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "lang-31",
+   "title": "Message & Proof",
+   "level": 5,
+   "passages": 5,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "lang-32",
+   "title": "Content Territories",
+   "level": 5,
+   "passages": 5,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "lang-33",
+   "title": "Language & Naming",
+   "level": 5,
+   "passages": 5,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": []
+  },
+  {
+   "section": "label-atlas",
+   "title": "Locked visual asset atlas",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "photography-examples",
+   "title": "Cinematic evidence records and plates",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "layout-examples",
+   "title": "Campaign Layout Reference (18R)",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "identity-release",
+   "title": "Cross-point integration and release",
+   "level": 4,
+   "passages": 1,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "part-knowledge-control",
+   "title": "Knowledge Control & Reference Index",
+   "level": 3,
+   "passages": 0,
+   "feeds_decisions": [],
+   "unresolved_fields": []
+  },
+  {
+   "section": "source-inventory",
+   "title": "Source Inventory",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28"
+   ]
+  },
+  {
+   "section": "authority",
+   "title": "Source Authority Order",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28"
+   ]
+  },
+  {
+   "section": "terminology",
+   "title": "Terminology Glossary",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28"
+   ]
+  },
+  {
+   "section": "naming",
+   "title": "Product & Trademark Naming Control",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28"
+   ]
+  },
+  {
+   "section": "conflicts",
+   "title": "Source Conflict Register",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28"
+   ]
+  },
+  {
+   "section": "evidence-classes",
+   "title": "Evidence Classification",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28"
+   ]
+  },
+  {
+   "section": "claim-gate",
+   "title": "Claim Review Gate",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28"
+   ]
+  },
+  {
+   "section": "knowledge-principle",
+   "title": "Master Knowledge Control Principle",
+   "level": 4,
+   "passages": 4,
+   "feeds_decisions": [
+    "decision-01",
+    "decision-02",
+    "decision-03",
+    "decision-04"
+   ],
+   "unresolved_fields": [
+    "DP27",
+    "DP28"
+   ]
+  }
+ ],
+ "next": "Pick the headings this output needs (persona is always first) and run read --sections."
+}
