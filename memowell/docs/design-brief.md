@@ -1665,3 +1665,13 @@ Client: take this design as the model for layout, typography arrangement and tex
 - Follow-up (client 2026-12-08): "the photo filling the right half to the browser edge broke the site's order; the photo must sit inside a frame, like the image sections on the home page." The report section is now an ordinary `dx-sec`, with the page's hairline and 12-column grid. The form spans six columns. The photograph sits in columns 8–12 as a Photo `portrait` (4:5, `--r-xl` radius, like Home's "why" photograph) and stays sticky under the header (header + 24px) while the longer form scrolls past. On phones it sits above the form at 4:3. Mirrored in /ar/.
 
 - **Fix: footer frozen mid-motion on load (client 2026-12-08, screenshot).** Under the question panel the footer showed the slogan half risen ("LIVE" cut through) and empty columns. The cause: when the web font arrived (or the width changed) after the footer had started, SplitText re-split its text and the entrance was rebuilt at the same progress but left paused, so it never finished. Reproduced by delaying fonts 1.2s and jumping to the footer: links stuck at opacity 0, slogan 67px down. A rebuilt timeline now resumes when it was playing. The same flaw, and the same fix, applied to the Science Composition sequence and to three About scenes (the details sheet, the "where to find" heading and the route sheet). Checked with fonts delayed 0.9–2s on Science, Home, About and Memowell: every footer completes. Reveals and reduced motion are unchanged.
+
+- **Report form fits one screen (client 2026-12-08, screenshot: "resize the form so the whole of it can be seen without scrolling").** The form ran about 1,190px from heading to the mail note. On desktop (≥64rem) the report section now packs the same fields, in the same order, into a two-column grid:
+  - Name | Profession, Country | Email, the two text boxes side by side, Over what period | Send;
+  - inputs 48px, text boxes 104px, 16px between rows and 8px from label to box;
+  - labels at `--fs-small`, the intro set without a measure cap and balanced;
+  - the form widens to columns 1–7 so every label holds one line from 1280.
+
+  The photograph moves to columns 9–12 and takes the form's height instead of a fixed 4:5, so it is no longer sticky. Heading to mail note now measures about 610px. Phones and tablets below 64rem are unchanged.
+
+  Checked with the heading set just under the header: the whole form, mail note included, is in view at 1440×800, 1536×730 and 1920×1080, in /ar/ (mirrored) and with reduced motion. At 1280×720, Send is in view and only the mail note sits about 28px below.

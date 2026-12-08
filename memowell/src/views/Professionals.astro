@@ -504,6 +504,26 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   .ro__intro { max-width: 32rem; }
   .ro__copy :global(.form) { max-width: none; }
   .ro__media { grid-column: 8 / -1; grid-row: 2; align-self: start; position: sticky; top: calc(var(--header-h) + var(--s-3)); }
+  /* Desktop: the whole form fits one screen (client 2026-12-08, "no scrolling to see the whole form"). Same fields
+     and order, packed into a two-column grid: Name | Profession, Country | Email, the two text boxes side by side,
+     Over what period | Send. Inputs 48px, text boxes 104px, 16px between rows; the form widens to seven columns so
+     labels at the small size (--fs-small) hold one line from 1280. The photograph (last four columns) takes the form's height, so
+     the section reads as one block. */
+  @media (min-width: 64rem) {
+    .ro__copy { grid-column: 1 / span 7; gap: var(--s-4); }
+    .ro__intro { max-width: none; text-wrap: balance; }
+    .ro__copy :global(.field label) { font-size: var(--fs-small); }
+    .ro__copy :global(.form--pairs .field) { grid-template-rows: 1fr auto; align-items: end; }
+    .ro__copy :global(.form fieldset) { row-gap: var(--s-2); }
+    .ro__copy :global(.field) { gap: var(--s-1); }
+    .ro__copy :global(.field input) { min-height: 0; height: 3rem; padding-block: 0; }
+    .ro__copy :global(.field textarea) { min-height: 6.5rem; height: 6.5rem; padding-block: 0.75rem; }
+    .ro__copy :global(.form--pairs .field.field--wide),
+    .ro__copy :global(.form--pairs .field--wide + .field:not(.field--wide)) { grid-column: auto; }
+    .ro__copy :global(.form--pairs .form__submit) { grid-column: auto; align-self: end; }
+    .ro__media { grid-column: 9 / -1; align-self: stretch; position: static; }
+    .ro__media :global(.photo) { aspect-ratio: auto; height: 100%; }
+  }
 
   /* ---- Do you have a scientific question? The closing panel: sky ground, radius 16, no shadow. The short form is
      folded behind the button (grid rows 0fr → 1fr); without JavaScript it stands open. ---- */
