@@ -10,14 +10,16 @@ const { caption } = Astro.props;
 
 type Box = { name: string; lo: number; q1: number; med: number; mean: number; q3: number; hi: number; out?: number[]; star?: boolean };
 type Panel = { id: string; title: string; measure: string; min: number; max: number; step: number; groups: Box[] };
+// MMSE first (client 2026-12-08): the copy explains MMSE before CDR and the headline figure is MMSE, so the panels and
+// the table rows follow that reading order. Kondor's source chart shows CDR-SOB first; the data are unchanged.
 const panels: Panel[] = [
-  { id: 'cdr', title: 'CDR-SOB', measure: 'change from baseline', min: -5, max: 4, step: 1, groups: [
-    { name: 'Placebo', lo: -2, q1: 0, med: 1, mean: 1, q3: 2, hi: 4 },
-    { name: 'K-Vie™', lo: -2, q1: -1.5, med: -1, mean: -0.8, q3: 0, hi: 1, out: [-4, -5], star: true },
-  ] },
   { id: 'mmse', title: 'MMSE', measure: 'change from baseline', min: -10, max: 8, step: 2, groups: [
     { name: 'Placebo', lo: -5, q1: -2, med: -1.5, mean: -1.3, q3: 0, hi: 3, out: [-10] },
     { name: 'K-Vie™', lo: 0, q1: 1, med: 1.5, mean: 1.8, q3: 2, hi: 3, out: [7, -2, -4], star: true },
+  ] },
+  { id: 'cdr', title: 'CDR-SOB', measure: 'change from baseline', min: -5, max: 4, step: 1, groups: [
+    { name: 'Placebo', lo: -2, q1: 0, med: 1, mean: 1, q3: 2, hi: 4 },
+    { name: 'K-Vie™', lo: -2, q1: -1.5, med: -1, mean: -0.8, q3: 0, hi: 1, out: [-4, -5], star: true },
   ] },
 ];
 const COLOURS = ['#2f5fc4', '#06b2c8'];

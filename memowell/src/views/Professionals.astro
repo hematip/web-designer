@@ -116,11 +116,11 @@ const pw = mechanism?.pathway ?? null;
             )}
             {resParas.length === 4 ? (
               <Fragment>
-                {narrative.chart_caption && <div class="dx-chart rs-chart" data-rs><TrialChart caption={narrative.chart_caption} /></div>}
                 <div class="rs-row" data-rs>
                   {resRowA ? <p class="rs-label rs-label--side"><span class="rs-label__study" set:html={mdInline(resRowA.study)} /><span class="rs-label__pop">{resRowA.population}</span></p> : <span />}
                   <div class="prose dx-prose rs-text" set:html={md(resParas[0]) + md(resParas[1])} />
                 </div>
+                {narrative.chart_caption && <div class="dx-chart rs-chart" data-rs><TrialChart caption={narrative.chart_caption} /></div>}
                 <div class="rs-row" data-rs>
                   {resRowB ? <p class="rs-label rs-label--side"><span class="rs-label__study" set:html={mdInline(resRowB.study)} /><span class="rs-label__pop">{resRowB.population}</span></p> : <span />}
                   <div class="prose dx-prose rs-text" set:html={md(resParas[2])} />
@@ -328,9 +328,9 @@ const pw = mechanism?.pathway ?? null;
   .dx-fig__label { font-size: 0.9375rem; line-height: 1.45; color: var(--ink-soft); }
   .dx-figs__note { margin: 0; font-size: 0.875rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
   .dx-chart { max-width: 62rem; }
-  /* Results, second half (client 2026-12-08: "too much like an article", then "chart and table full width, text
-     below"): the chart and its data table across the full frame; then each study as a row, its label set large on the
-     start side and its text on the end side; the conclusion closes the section on a navy band in large type. */
+  /* Results, second half (client 2026-12-08): each study is a row, its label set large on the start side and its text
+     on the end side. The chart and its always-open data table belong to the Alzheimer's study only, so they follow that
+     study's text across the full frame, before the Brain Injury study; the quiet conclusion frame closes the section. */
   .rs-chart { max-width: none; }
   .rs-chart :global(.trial-chart) { margin: 0; }
   .rs-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); row-gap: var(--s-3); align-items: start; padding-block-start: var(--s-5); border-block-start: 1px solid var(--line); }

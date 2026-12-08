@@ -1522,3 +1522,11 @@ Both builds and both copy checks pass.
 - **Conclusion.** The navy gradient band, display-size type and cyan bar are gone. The paragraph sits at body size (1.0625rem/1.7, `--ink`) in a quiet panel: `--paper-2` fill, 1px `--line` frame, `--r-m` corners, `--s-5` above it. Motion is a gentle 16px fade-up only.
 - **Copy.** Unchanged.
 - **Checked.** Wheel-scrolled at 1440×900, 390×844 and Arabic RTL 1440 (table and rows visible, no `details`, no horizontal page scroll, no console errors); reduced motion shows everything settled. Both builds and copy checks pass.
+
+### 2026-12-08 · Science Results: reading order follows the evidence
+
+- **Question.** How do the text, chart and table relate, and which order reads best? The headline figures, the chart (DOI 10.1002/alz.063660) and its table all belong to the *Alzheimer's & Dementia, 2023* study. Its first paragraph explains MMSE and its second CDR. The *Brain Injury* study has no chart. With the chart above both studies, it read as a summary of both, and it came before the reader knew what MMSE and CDR measure.
+- **Order (client approved).** Alzheimer's study (label | text), then its chart across the full frame, then "Chart as a table" directly under it. A divider follows, then the Brain Injury study (label | text), then the quiet conclusion frame, which covers both studies.
+- **Panels.** MMSE first, then CDR-SOB, in the chart and in the table rows. This matches the copy's order and the headline figure (+3.11 MMSE). Kondor's source chart shows CDR-SOB first; the data are unchanged (client approved the swap). In Arabic, the first panel sits on the reading start, the right.
+- **Copy.** Unchanged.
+- **Checked.** Wheel-scrolled at 1440×900, 390×844 and Arabic RTL 1440: everything visible, no horizontal page scroll, no console errors. Reduced motion is settled. Both builds and copy checks pass.
