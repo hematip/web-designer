@@ -114,16 +114,18 @@ mm.add(MQ.motion, () => {
           tl.fromTo(o, { v: 0 }, { v: c.n, duration: 0.9, ease: 'power2.out', onUpdate: () => { c.node.textContent = Math.round(o.v) + c.rest; } }, at + 0.12);
         }
       });
-      tl.fromTo(sheet, { '--rule-top': 0 }, { '--rule-top': 1, duration: 0.9, ease: 'power3.inOut' }, 0.3);
-      let t = 0.8;
+      // The sheet (client 2026-12-08, second "faster"): rows follow each other about twice as tightly as before
+      // (step 0.16 + 0.035 per value line, was 0.32 + 0.07; rules 0.45, was 0.7–0.9; first row at 0.55, was 0.8).
+      tl.fromTo(sheet, { '--rule-top': 0 }, { '--rule-top': 1, duration: 0.6, ease: 'power3.inOut' }, 0.25);
+      let t = 0.55;
       rows.forEach((row, i) => {
-        if (i) { tl.fromTo(row, { '--rule': 0 }, { '--rule': 1, duration: 0.7, ease: 'power3.inOut' }, t - 0.15); t += 0.18; }
-        tl.from(dts[i], { opacity: 0, x: rtl ? 14 : -14, duration: 0.6, ease: 'power3.out' }, t)
-          .from(ddLines[i], { opacity: 0, y: 14, duration: 0.65, ease: 'power3.out', stagger: 0.07 }, t + 0.12);
-        t += 0.32 + 0.07 * ddLines[i].length;
+        if (i) { tl.fromTo(row, { '--rule': 0 }, { '--rule': 1, duration: 0.45, ease: 'power3.inOut' }, t - 0.1); t += 0.1; }
+        tl.from(dts[i], { opacity: 0, x: rtl ? 14 : -14, duration: 0.45, ease: 'power3.out' }, t)
+          .from(ddLines[i], { opacity: 0, y: 12, duration: 0.5, ease: 'power3.out', stagger: 0.035 }, t + 0.06);
+        t += 0.16 + 0.035 * ddLines[i].length;
       });
-      tl.fromTo(sheet, { '--rule-end': 0 }, { '--rule-end': 1, duration: 0.9, ease: 'power3.inOut' }, t - 0.25);
-      if (tail.length) tl.from(tail, { opacity: 0, y: 18, duration: 0.8, ease: 'expo.out' }, t + 0.1);
+      tl.fromTo(sheet, { '--rule-end': 0 }, { '--rule-end': 1, duration: 0.6, ease: 'power3.inOut' }, t - 0.15);
+      if (tail.length) tl.from(tail, { opacity: 0, y: 18, duration: 0.6, ease: 'expo.out' }, t + 0.05);
       tl.progress(p);
     };
     const splits = [

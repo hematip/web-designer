@@ -1610,3 +1610,7 @@ Both builds and both copy checks pass.
 - The timeline line sat 1px off the dot centres and ran past the last dot. Now one segment per gap on each stop (`::before`): starts at the dot centre (0.8rem), spans the stop plus the 1.5rem gap, `inset-inline-start: calc(0.55rem - 1px)` for the 2px line. Measured 0px offset at 1440, 390, /ar/ and reduced motion. Gradient kept (cyan → mid → navy across the segments).
 - Motion: the single `--fu` line fill replaced by per-segment `--seg`, each segment drawing as the next stop lights.
 - The CBC marker strips on the navy panel are brand glass: the Bextudio white wash at 122.79deg toned to 22% → 2% so white text keeps contrast, backdrop blur 9.879px, 1px white hairline rim at 18%; mirrored angle in RTL.
+
+### 2026-12-08 — Science composition: the sheet plays faster
+- Client: speed up the table motion. Sheet timing tightened inside the existing 1.8× timeline: row step 0.16 + 0.035/line (was 0.32 + 0.07), rule draws 0.45–0.6s (was 0.7–0.9), first row at 0.55 (was 0.8), label/value fades 0.45/0.5s, note under the sheet 0.6s.
+- Measured from trigger to last value fully in: ~1.3s desktop / ~1.5s phone (was ~2.5s / ~2.7s). End state fully visible; same choreography, title and notes unchanged.
