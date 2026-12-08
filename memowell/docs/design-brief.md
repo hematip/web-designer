@@ -1467,3 +1467,9 @@ Both builds and both copy checks pass.
   - With standard care: the body now in two columns, like the other long sections.
   - Phones and tablets (below 64rem): one column, eyebrow → title → key line → content.
   - Copy unchanged. Checked each section at 1440×900, 900×1000, 390×844 and Arabic RTL 1440; no overflow or console errors; both builds and copy checks pass.
+
+- **2026-12-08 — Arabic Science: fallback copy aligned with its mirrored layout (client: «اون مشکل نسخه عربی رو هم درست کن»).**
+  - **Cause.** On `/ar/` the English fallback keeps its own direction (`unicode-bidi: plaintext`, site-wide rule), so it sat on the left while the layout, rules, borders and points were mirrored to the right. The composition notes and key lines read with their cyan rule on the far side of the text.
+  - **Fix.** Science page only, RTL fallback only: the copy is right-aligned (still left-to-right inside each line), so titles, key lines, notes, steps, the sheet and both tables sit against their rules, as the Arabic translation will.
+  - **Table padding.** The studies table's padding is now logical (`padding-inline: 0 1rem`; was physical right padding). English is unchanged.
+  - **Checked.** Every section at Arabic 1440×900 and 390×844; no overflow or console errors; both builds and copy checks pass.
