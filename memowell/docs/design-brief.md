@@ -1845,3 +1845,16 @@ Client approved the proposed replacements («جایگزین‌های plain langu
 The retired Science page entry, internal comments and the approved copy in `brief/BRIEF.md` follow suit, with a dated note.
 
 No built page contains the phrase any more. Checked in the build and rendered on Home.
+
+### 2026-12-08 — Memory health cards: the band in the brand's glass
+
+Client: «فریم شیشه ای چرا تیره ست؟ باید با استایل شیشه ای برند هماهنگ باشه».
+
+The card band no longer darkens toward the bottom. It now follows OWNER-20261019-GLASS: a neutral white wash over a real frost, a thin light rim brightest along the top, no tint and no shadow.
+
+| Cover | Glass | Type |
+|---|---|---|
+| Photograph | The site header's light glass (white 72→56%, blur 18, saturate 1.6), because a picture's light can fall anywhere | Ink; date in ink-soft |
+| Brand cover (the band always lies on the dark wave) | The dark-panel glass (white 16→6%, blur 14, brightness 1.08) | White |
+
+Checked at 1440 on both list pages.
