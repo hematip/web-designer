@@ -1596,3 +1596,10 @@ Both builds and both copy checks pass.
   - a faint white hairline rim (22%);
   - white title and cyan-soft note.
   The panel and the step cards are unchanged. Checked at 1440 and 390 with motion; both builds and copy checks pass.
+
+### 2026-12-08 — Science pathway: compounds box per the client's Figma card
+- Client sent Figma node 8661:75772 ("Attribution card") as the target for "Compounds in the Memowell® capsule"; it replaces the navy glass.
+- `.pw__blocker`: vertical gradient rgba(41,198,211,0.11) 2.165% → rgba(255,255,255,0.18) 140.79%, backdrop blur 12px, 1px solid white rim, radius 22px (`--r-m`), padding 16/24 (8-grid), gap 4px.
+- Text: name 14/20 bold navy (#243677 = `--navy`), note 14/20 semibold navy at 84%; body font (the Figma file uses Inter; the site keeps its own family).
+- Kept: cyan T-bar down to the enzymes card, 8px dots, plain step cards, RTL mirroring, motion staging.
+- Checked at 1440, 390 and /ar/; all four checks pass.
