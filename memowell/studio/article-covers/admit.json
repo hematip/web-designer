@@ -1,0 +1,29 @@
+{
+  "status": "awaiting_creative_direction",
+  "mode": "new_direction",
+  "roundtable": true,
+  "creative_work": "/home/user/web-designer/memowell/studio/article-covers/creative/memowell-article-covers/article-covers/1",
+  "replayed": false,
+  "production_authorized": false,
+  "formal_review": {
+    "status": "configured",
+    "mode": "author_review_and_chat_approval",
+    "dependent_operation": "formal_approval",
+    "reason": null,
+    "flow": "brief -> council -> user approves the direction in chat -> execution"
+  },
+  "design_review": {
+    "status": "hold",
+    "code": "design_market_evidence_missing",
+    "missing": [
+      "business_stage",
+      "sales_strategy",
+      "marketing_strategy",
+      "competitor_review"
+    ],
+    "reason": "Owner-reviewed current context is missing from the bound Brand Brain inventory.",
+    "binding_sha256": "27929ba1a724e756d46c0a696c270caf806d570148330ec2c06c94f551d162ec",
+    "required_for": "creative_council_design_review",
+    "production_authorized": false
+  }
+}

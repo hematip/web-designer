@@ -1,0 +1,30 @@
+{
+  "schema": "creative-request-admission-1",
+  "request": {
+    "instruction": {
+      "project_id": "memowell-article-covers",
+      "request_id": "article-covers",
+      "revision": 1,
+      "user_request": "خودت برای همه مقالات تصویر کاور جنریت کن بذار. (Website Memowell, /memory-health: one cover photograph for each of the 8 draft articles — What is mild cognitive impairment; Forgetting names: when to mention it; Inflammation in the nervous system; How memory is measured; Family history of Alzheimer's; Brain fog; Talking to a parent about memory; What boswellic acids are. One master per article serves the list card (592:280) and the article hero (12:7). Ideas shown to the client before any generation. User answer on market data: «۱ ادامه بدون دادهٔ بازار». Form Language: brand working default.)",
+      "destinations": [
+        {
+          "capability": "website",
+          "expected_output": "Eight article cover photographs (wide master cropped to 592:280 card and 12:7 hero) for the Memowell Memory health articles",
+          "contract": "creative-specialist-handoff-1"
+        }
+      ]
+    },
+    "project_paths": {
+      "website": "/home/user/web-designer/memowell/studio/article-covers/website/project.json"
+    }
+  },
+  "request_sha256": "ff98d7f1b2ccc7147aefbe25a497d6c8e938ea242a43ecbd8dd3f9c21d9c9c1b",
+  "mode": "new_direction",
+  "brand_binding": {
+    "brand": "Kondor Pharma",
+    "knowledge_version": "2026.11.22",
+    "binding_sha256": "27929ba1a724e756d46c0a696c270caf806d570148330ec2c06c94f551d162ec"
+  },
+  "knowledge_root": "/root/.claude/plugins/synced/cb671b66-03b3-42a4-81d6-eee63edd72ba_b02b78b1-e2a7-4012-ab68-a7addfdfce84/kondor-studio/skills/kondor-knowledge",
+  "owner": "creative-studio"
+}
