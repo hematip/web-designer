@@ -568,7 +568,7 @@ mm.add(MQ.motion, () => {
 });
 
 // ---------------------------------------------------------------- Evidence: the measured gap
-// As the chart scrolls in, the Memowell line rises from the dummy-capsule line to its place, the bracket grows with it
+// As the chart scrolls in, the Memowell line rises from the placebo line to its place, the bracket grows with it
 // and the figure counts to the published difference. One value (--rise) drives the line, the bracket and the
 // figure's opacity in CSS; the count is written into the decorative figure only. Reduced motion: the resolved chart.
 mm.add(MQ.motion, () => {

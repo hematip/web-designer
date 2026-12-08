@@ -81,7 +81,7 @@ sections:
     highlight: "3.11"
     unit: "points higher on a memory test"
     body: |-
-      After six months, people who took Memowell® alongside their usual treatment scored 3.11 points higher on a 30-point memory test than people who took a dummy capsule.
+      After six months, people who took Memowell® alongside their usual treatment scored 3.11 points higher on a 30-point memory test than people who took a placebo.
 
       The test, called the MMSE, is one doctors use to check memory and orientation.
 
@@ -89,7 +89,7 @@ sections:
     items:
       - { title: "85 people", body: "with mild to moderate Alzheimer's disease" }
       - { title: "6 months", body: "alongside their usual treatment" }
-      - { title: "A fair test", body: "chance decided who took Memowell® and who took a dummy capsule" }
+      - { title: "A fair test", body: "chance decided who took Memowell® and who took a placebo" }
       - { title: "Published", body: "in the journal Alzheimer's & Dementia, 2023" }
     actions:
       - { label: "Read all three studies", href: "/science" }

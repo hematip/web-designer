@@ -1817,3 +1817,14 @@ Client: «بنر Are you a doctor, pharmacist or dietitian? رو از بلاگ �
 - The article ends with its footer row.
 
 The band stays on About and Product. The content check (`scripts/check-content.mjs`) no longer requires the band under `/memory-health`. Checked at 1440, at 390 and on `/ar/`.
+
+### 2026-12-08 — "placebo" instead of "dummy capsule" (client)
+
+Client: «به جای dummy capsule بنویسید placebo».
+
+Home, "What the research found":
+- The result sentence now ends "…than people who took a placebo."
+- "A fair test" reads "chance decided who took Memowell® and who took a placebo".
+- The chart's control-line label reads "Placebo".
+
+The approved copy in `brief/BRIEF.md` is updated with a dated note, so `check:content` checks the new wording. The result sentence (now 36ch) and the facts use `text-wrap: pretty`, so "placebo." does not sit alone on a line. Checked at 1440, 1280 and 390.

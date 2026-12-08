@@ -382,7 +382,7 @@ Meta description: `Memowell® is a dietary supplement for memory and cognitive h
 >
 > The main result
 >
-> After six months, people who took Memowell® alongside their usual treatment scored 3.11 points higher on a 30-point memory test than people who took a dummy capsule.
+> After six months, people who took Memowell® alongside their usual treatment scored 3.11 points higher on a 30-point memory test than people who took a placebo.
 >
 > The test, called the MMSE, is one doctors use to check memory and orientation.
 >
@@ -390,13 +390,15 @@ Meta description: `Memowell® is a dietary supplement for memory and cognitive h
 >
 > **6 months** — alongside their usual treatment
 >
-> **A fair test** — chance decided who took Memowell® and who took a dummy capsule
+> **A fair test** — chance decided who took Memowell® and who took a placebo
 >
 > **Published** — in the journal Alzheimer's & Dementia, 2023
 >
 > Two more studies looked at blood tests, and at 80 people with memory problems after a brain injury.
 >
 > [Read all three studies]
+
+*Client direction 2026-12-08:* "placebo" replaces "dummy capsule" in both lines and in the chart label.
 
 *Note:* source DOI 10.1002/alz.063660 (shown on `/science` and `/science/professionals`). "3.11" is displayed large inside one panel that also carries the population, duration, comparison with placebo and the source in words (journal and year). Plain-language pass 2026-11-08 (client direction: the home page is for a general audience): "placebo" → "dummy capsule", "randomised" → "a fair test: chance decided…", MMSE explained as a 30-point memory test; the "For healthcare professionals" button and the DOI line moved off the home page.
 

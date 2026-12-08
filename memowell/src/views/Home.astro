@@ -222,7 +222,7 @@ const chapters: { label: string; body?: string }[] = formulation.chapters ?? [];
 
   <!-- 5 · Evidence: the catalogue's own result chart, made plain, on the navy ground of its divider pages. Two lines
        stand for the two groups after six months and the gap between them is the result: as the chart scrolls in, the
-       Memowell line rises above the dummy-capsule line and the figure counts up beside the bracket. Only the difference is
+       Memowell line rises above the placebo line and the figure counts up beside the bracket. Only the difference is
        drawn (no axis values, no baseline scores), so nothing beyond the published sentence is implied; the chart is
        decorative and the sentence carries the result for screen readers. No panel, no frame. -->
   <section class="h-evidence is-dark" id="evidence" aria-labelledby="evidence-title">
@@ -244,7 +244,7 @@ const chapters: { label: string; body?: string }[] = formulation.chapters ?? [];
           <div class="h-gap" aria-hidden="true" data-gap style={`--gap: ${parseFloat(evidence.highlight) || 3}`}>
             <span class="h-gap__axis"></span>
             <span class="h-gap__fill"></span>
-            <span class="h-gap__line h-gap__line--control"><span class="h-gap__label">Dummy capsule</span></span>
+            <span class="h-gap__line h-gap__line--control"><span class="h-gap__label">Placebo</span></span>
             <span class="h-gap__line h-gap__line--product"><span class="h-gap__label">Memowell®</span></span>
             <span class="h-gap__bracket"></span>
             <p class="h-gap__figure">
@@ -644,14 +644,14 @@ const chapters: { label: string; body?: string }[] = formulation.chapters ?? [];
   .h-evidence__more p { max-width: 30rem; color: var(--on-dark-soft); font: var(--t-body); }
   .h-evidence__main { grid-column: 7 / span 6; display: grid; gap: var(--s-3); min-width: 0; }
   .h-evidence__kicker { font: var(--t-eyebrow); letter-spacing: 0; text-transform: none; color: var(--cyan-stripe); }
-  .h-evidence__result { max-width: 34ch; color: var(--on-dark-soft); font: var(--t-lead); }
+  .h-evidence__result { max-width: 36ch; text-wrap: pretty; color: var(--on-dark-soft); font: var(--t-lead); }
   .h-evidence__result :global(mark.figure) { background: none; color: var(--cyan); font-weight: 700; }
   .h-evidence__explain { max-width: 44ch; color: var(--on-dark-soft); font: var(--t-body); }
   .h-evidence__facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4) var(--sp-16-24-40); margin: 0; padding-block-start: var(--s-4); border-block-start: 1px solid rgba(255, 255, 255, 0.22); }
   .h-evidence__facts dt { font: var(--t-h4); letter-spacing: 0; color: #fff; }
-  .h-evidence__facts dd { max-width: 24ch; margin: 0.5rem 0 0; color: var(--on-dark-soft); font: var(--t-body); }
+  .h-evidence__facts dd { max-width: 24ch; text-wrap: pretty; margin: 0.5rem 0 0; color: var(--on-dark-soft); font: var(--t-body); }
   .h-evidence__source { grid-column: 1 / -1; margin-block-start: calc(var(--s-4) * -1); overflow-wrap: anywhere; }
-  /* The chart. --u is one point of the test; --base lifts the dummy-capsule line off the floor; --gap is the published
+  /* The chart. --u is one point of the test; --base lifts the placebo line off the floor; --gap is the published
      difference; --rise (0…1, motion) raises the Memowell line from the other line to its place. Only the difference is
      drawn: no axis values, no baseline scores. Logical properties, so RTL mirrors it. */
   .h-gap { --u: clamp(2.6rem, 1.6rem + 2.6vw, 3.75rem); --base: 1.1; --lw: 50%; position: relative; height: calc(var(--u) * 6.2); margin-block: var(--s-1) var(--s-2); }
@@ -669,7 +669,7 @@ const chapters: { label: string; body?: string }[] = formulation.chapters ?? [];
   .h-gap__line--product { bottom: calc(var(--u) * (var(--base) + var(--gap) * var(--rise, 1))); height: 4px; background: #fff; box-shadow: 0 0 22px rgba(94, 207, 217, 0.55); }
   .h-gap__label { position: absolute; inset-inline-start: 0; bottom: 0.8rem; white-space: nowrap; font: var(--t-eyebrow); letter-spacing: 0; text-transform: none; color: var(--cyan-stripe); }
   .h-gap__line--product .h-gap__label { color: #fff; }
-  /* The dummy-capsule label sits inside the striped gap: a navy chip keeps it readable over the stripes. */
+  /* The placebo label sits inside the striped gap: a navy chip keeps it readable over the stripes. */
   .h-gap__line--control .h-gap__label { z-index: 1; padding: 0.25rem 0.5rem; margin-inline-start: -0.5rem; border-radius: 6px; background: var(--navy); color: var(--on-dark-soft); }
   .h-gap__bracket { position: absolute; inset-inline-start: calc(1.5rem + var(--lw) + 0.75rem); bottom: calc(var(--u) * var(--base)); width: 0.85rem; height: calc(var(--u) * var(--gap));
     border: 2px solid var(--cyan); border-inline-start: 0; border-start-end-radius: 6px; border-end-end-radius: 6px; transform-origin: 50% 100%; transform: scaleY(var(--rise, 1)); }
