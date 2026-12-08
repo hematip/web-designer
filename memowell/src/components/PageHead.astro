@@ -5,13 +5,13 @@
 // the approved intro and any actions or links passed in (About's buttons, Memory health's categories).
 import { getSite, href, md } from '../lib/content.js';
 
-interface Props { locale: string; title: string; body?: string; crumbs?: { label: string; href: string }[]; note?: string; wide?: boolean; accent?: string; kicker?: string }
-const { locale, title, body, crumbs = [], note, wide = false, accent, kicker } = Astro.props;
+interface Props { locale: string; title: string; body?: string; crumbs?: { label: string; href: string }[]; note?: string; wide?: boolean; accent?: string; kicker?: string; split?: boolean }
+const { locale, title, body, crumbs = [], note, wide = false, accent, kicker, split = false } = Astro.props;
 const ui = getSite(locale).data.ui;
 const hasAside = !!body || Astro.slots.has('default');
 const titleHtml = accent && title.includes(accent) ? title.replace(accent, `<span class="accent">${accent}</span>`) : title;
 ---
-<header class:list={['page-head', 'is-dark', 'aurora', { 'page-head--solo': !hasAside }]} data-pointer>
+<header class:list={['page-head', 'is-dark', 'aurora', { 'page-head--solo': !hasAside, 'page-head--split': split && hasAside }]} data-pointer>
   <div class="wrap page-head__grid">
     {(crumbs.length > 0 || note) && (
       <div class="page-head__top">
@@ -57,6 +57,16 @@ const titleHtml = accent && title.includes(accent) ? title.replace(accent, `<spa
   .page-head h1 :global(.accent) { color: var(--cyan); }
   .page-head__lead { max-width: 40rem; margin-inline: auto; font-size: var(--fs-lead); line-height: 1.55; color: var(--on-dark-soft); }
   .page-head__aside :global(.btn-row), .page-head__aside :global(ul) { margin: 0; justify-content: center; }
+  /* Split (Science, client 2026-12-08, after the reference's header): start-aligned, the title 48/60 semibold in a
+     768px column, the intro 20/30 beside it, 64px apart, both from the same top line (the intro 8px down to meet the
+     title's cap height). Stacks under 64rem. */
+  .page-head--split { padding-block: calc(var(--header-h) + var(--sp-48-64-96)) var(--sp-48-64-96); }
+  .page-head--split .page-head__grid { grid-template-columns: minmax(0, 48rem) minmax(0, 1fr); column-gap: var(--s-6); row-gap: var(--s-3); justify-items: start; align-items: start; text-align: start; }
+  .page-head--split .page-head__copy, .page-head--split .page-head__aside { justify-items: start; }
+  .page-head--split h1, .page-head--split h1.page-head__wide { max-width: none; font-weight: 600; font-size: clamp(2.25rem, 1.8rem + 1.4vw, 3rem); line-height: 1.25; letter-spacing: -0.02em; }
+  .page-head--split .page-head__aside { padding-block-start: var(--s-1); }
+  .page-head--split .page-head__lead { max-width: none; margin-inline: 0; font-size: 1.25rem; line-height: 1.5; }
+  @media (max-width: 63.99rem) { .page-head--split .page-head__grid { grid-template-columns: minmax(0, 1fr); } .page-head--split .page-head__aside { padding-block-start: 0; } }
   .page-head__note {
     max-width: 46rem; margin: 0; font-style: italic; color: #fff;
     padding: 1rem 1.5rem; border-radius: var(--r-m); background: rgba(6, 178, 200, 0.14); border: 1px solid rgba(6, 178, 200, 0.45);

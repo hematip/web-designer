@@ -74,24 +74,22 @@ mm.add(MQ.motion, () => {
     made.push([tl, replay(tl, band, 'top 85%'), [band]]);
   }
 
-  // Composition: the sheet writes itself (client 2026-12-08, same grammar as About's partners sheet). The title's lines
-  // rise from a mask; each note's cyan bar grows down, its text steps in and its number counts up (333, 40, 90); the
-  // sheet's top rule draws from the reading start, then row by row the hairline draws, the label steps in and the
-  // value follows line by line; the closing rule draws and the note under the sheet rises. Once, as it reaches 80% of
+  // Composition (layout after the client's reference, 2026-12-08): the title's lines rise from a mask; the figures
+  // panel's three numbers rise in turn and count up (333, 40, 90); then the sheet, item by item, its hairline draws,
+  // the label steps in and the value follows line by line; the note under the sheet rises. Once, as it reaches 88% of
   // the screen; rewinds when scrolled back above it.
   const cs = $('[data-cs]');
   if (cs) {
     const rtl = document.documentElement.dir === 'rtl';
     const title = $('.dx-title', cs);
     const notes = $$('[data-cs-notes] li', cs);
-    const sheet = $('[data-cs-sheet]', cs);
     const rows = $$('[data-cs-row]', cs);
     const dts = rows.map((r) => $('dt', r));
     const dds = rows.map((r) => $('dd', r));
     const tail = [$('.dx-sheet__note', cs)].filter(Boolean);
     // The notes' leading numbers, counted up in their own text node (restored on cleanup).
     const counts = notes.map((li) => {
-      const node = li.firstChild;
+      const node = $('[data-cs-count]', li)?.firstChild;
       const m = node && node.nodeType === 3 ? node.textContent.match(/^(\d+)(.*)$/s) : null;
       return m ? { node, orig: node.textContent, n: +m[1], rest: m[2] } : null;
     });
@@ -106,25 +104,22 @@ mm.add(MQ.motion, () => {
       tl = gsap.timeline({ paused: true }).timeScale(1.8).from(tLines, { yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.09 }, 0);
       notes.forEach((li, i) => {
         const at = 0.35 + i * 0.18;
-        tl.fromTo(li, { '--bar': 0 }, { '--bar': 1, duration: 0.45, ease: 'power3.out' }, at)
-          .from(li, { opacity: 0, x: rtl ? 10 : -10, duration: 0.5, ease: 'power3.out' }, at + 0.12);
+        tl.from(li, { opacity: 0, y: 16, duration: 0.6, ease: 'power3.out' }, at);
         const c = counts[i];
         if (c) {
           const o = { v: 0 };
           tl.fromTo(o, { v: 0 }, { v: c.n, duration: 0.9, ease: 'power2.out', onUpdate: () => { c.node.textContent = Math.round(o.v) + c.rest; } }, at + 0.12);
         }
       });
-      // The sheet (client 2026-12-08, second "faster"): rows follow each other about twice as tightly as before
-      // (step 0.16 + 0.035 per value line, was 0.32 + 0.07; rules 0.45, was 0.7–0.9; first row at 0.55, was 0.8).
-      tl.fromTo(sheet, { '--rule-top': 0 }, { '--rule-top': 1, duration: 0.6, ease: 'power3.inOut' }, 0.25);
-      let t = 0.55;
+      // The sheet (client 2026-12-08, second "faster"): items follow each other tightly (step 0.16 + 0.035 per value
+      // line; hairlines 0.45), after the figures.
+      let t = 0.35 + notes.length * 0.18 + 0.2;
       rows.forEach((row, i) => {
-        if (i) { tl.fromTo(row, { '--rule': 0 }, { '--rule': 1, duration: 0.45, ease: 'power3.inOut' }, t - 0.1); t += 0.1; }
+        tl.fromTo(row, { '--rule': 0 }, { '--rule': 1, duration: 0.45, ease: 'power3.inOut' }, t - 0.1); t += 0.1;
         tl.from(dts[i], { opacity: 0, x: rtl ? 14 : -14, duration: 0.45, ease: 'power3.out' }, t)
           .from(ddLines[i], { opacity: 0, y: 12, duration: 0.5, ease: 'power3.out', stagger: 0.035 }, t + 0.06);
         t += 0.16 + 0.035 * ddLines[i].length;
       });
-      tl.fromTo(sheet, { '--rule-end': 0 }, { '--rule-end': 1, duration: 0.6, ease: 'power3.inOut' }, t - 0.15);
       if (tail.length) tl.from(tail, { opacity: 0, y: 18, duration: 0.6, ease: 'expo.out' }, t + 0.05);
       tl.progress(p);
     };
@@ -137,7 +132,7 @@ mm.add(MQ.motion, () => {
       onEnter: () => tl?.restart(), onEnterBack: () => { if (tl && tl.progress() === 0) tl.restart(); }, onLeaveBack: () => tl?.pause(0),
     });
     made.push([{ kill() { tl?.revert(); splits.forEach((s) => s.revert()); counts.forEach((c) => { if (c) c.node.textContent = c.orig; }); } }, st, [...notes, ...dts, ...tail], () => {
-      [sheet, ...rows, ...notes].forEach((el) => { for (const k of ['--rule-top', '--rule-end', '--rule', '--bar']) el.style.setProperty(k, ''); });
+      rows.forEach((el) => el.style.setProperty('--rule', ''));
     }]);
   }
 

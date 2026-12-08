@@ -1614,3 +1614,14 @@ Both builds and both copy checks pass.
 ### 2026-12-08 — Science composition: the sheet plays faster
 - Client: speed up the table motion. Sheet timing tightened inside the existing 1.8× timeline: row step 0.16 + 0.035/line (was 0.32 + 0.07), rule draws 0.45–0.6s (was 0.7–0.9), first row at 0.55 (was 0.8), label/value fades 0.45/0.5s, note under the sheet 0.6s.
 - Measured from trigger to last value fully in: ~1.3s desktop / ~1.5s phone (was ~2.5s / ~2.7s). End state fully visible; same choreography, title and notes unchanged.
+
+### 2026-12-08 — Science: layout and type after the client's reference (Untitled UI "About", Figma 8663:75810)
+Client: take this design as the model for layout, typography arrangement and text-frame alignment; Science first; apply the metrics panel too. Site fonts and colours kept (client: earlier, not from Figma).
+- One start edge: everything sits on the container's start edge; no centred text in the sections.
+- Section frame: hairline divider, then 96px (48 / 64 / 96) to the eyebrow; 96px under the section; the first section 96px under the hero.
+- Head: eyebrow 16/24 semibold cyan-ink, sentence case (was 13px spaced capitals); 8px; title 36/44 semibold, −2% (30 on phones); 24px; the key line as supporting text 20/30 regular ink-soft (was large on a cyan rule beside the title). Head block max 768px. Head to content 64px (40 / 48 / 64). Figma's 12 and 20 rounded to 8 and 24 for the 8-grid.
+- Hero (Science only, PageHead `split`): start-aligned, title 48/60 semibold in a 768px column, intro 20/30 beside it 64px apart, 8px down to meet the cap height; stacks under 64rem; 96px top and bottom inside the navy stage.
+- Body text 18/28 (steps, prose, conclusion band), long text in two columns 64px apart.
+- Composition: the three rail amounts became the reference's metrics panel — sky tint, radius 16, padding 64 (32 / 40 / 64), three columns 32 apart, number 60/72 semibold blue-bright with a half-size "mg", label 18/28 medium navy; stacked on phones; numbers rise and count up. The sheet became the reference's list block: two columns 64 apart, rows 48 apart (32 on phones/tablets), each item a hairline then 24px, label 18/28 semibold, value 16/24; the heavy top/bottom rules dropped. Text unchanged (rail strings split only into spans).
+- Monitoring timeline: "when" 16/24 semibold sentence case, "what" 18/28 semibold. Forms' titles 30/38.
+- Checked 1440, 390, /ar/ and reduced motion; no overflow; all checks pass.

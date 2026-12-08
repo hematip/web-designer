@@ -34,9 +34,14 @@ const sheet = String(composition.body ?? '').split(/\n\s*\n/).map((p: string) =>
 const rows = sheet.filter((r: any) => r.label);
 const sheetNote = sheet.filter((r: any) => !r.label).map((r: any) => r.value).join(' ');
 const pw = mechanism?.pathway ?? null;
+// "333 mg K-Vie™ per capsule" → value 333, unit mg, label; "40% boswellic acids" → value 40%, label.
+const metrics = (composition.rail ?? []).map((n: string) => {
+  const m = String(n).match(/^(\d+%?)\s*(mg\b)?\s*([\s\S]*)$/);
+  return m ? { value: m[1], unit: m[2] ?? '', label: m[3] } : { value: '', unit: '', label: n };
+});
 ---
 <Base locale={locale} routePath={routePath} title={page.meta_title} description={page.meta_description} fallback={fallback} status={page.status} bodyClass="page-pro">
-  <PageHead locale={locale} title={entrance.heading} body={entrance.body} accent="Memowell®" wide />
+  <PageHead locale={locale} title={entrance.heading} body={entrance.body} accent="Memowell®" wide split />
 
   <div class="dx" data-text-motion="off">
     {evidenceIntro?.heading && (
@@ -66,7 +71,7 @@ const pw = mechanism?.pathway ?? null;
       <div class="wrap dx-sec__grid">
         <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{studies.eyebrow}</p></aside>
         <div class="dx-main dx-main--wide">
-          <h2 id="studies-title" class="dx-title">{studies.heading}</h2>
+          <div class="dx-head"><h2 id="studies-title" class="dx-title">{studies.heading}</h2></div>
           <div class="table-wrap">
             <table class="studies-table">
               <caption id="studies-caption" class="visually-hidden">{studies.columns.join(', ')}</caption>
@@ -99,7 +104,7 @@ const pw = mechanism?.pathway ?? null;
         <div class="wrap dx-sec__grid">
           <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{narrative.eyebrow}</p></aside>
           <div class="dx-main dx-main--wide">
-            <h2 id="narrative-title" class="dx-title">{narrative.heading}</h2>
+            <div class="dx-head"><h2 id="narrative-title" class="dx-title">{narrative.heading}</h2></div>
             {narrative.figures?.length > 0 && (
               <div class="dx-figs" data-dx-figs>
                 <ul class="dx-figs__list" role="list">
@@ -142,16 +147,25 @@ const pw = mechanism?.pathway ?? null;
     <section class="dx-sec" id="composition" aria-labelledby="comp-title" data-dx>
       <div class="wrap dx-sec__grid">
         <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{composition.eyebrow}</p></aside>
-        <div class="dx-main dx-split" data-cs>
-          <div class="dx-split__lead">
-            <h2 id="comp-title" class="dx-title" data-own>{composition.heading}</h2>
-            {composition.rail?.length > 0 && <ul class="dx-rail__notes" role="list" aria-hidden="true" data-cs-notes>{composition.rail.map((n: string) => <li>{n}</li>)}</ul>}
-          </div>
-          <div class="dx-split__body">
-          <dl class="dx-sheet" data-cs-sheet>
-            {rows.map((r: any) => (<div class="dx-sheet__row" data-cs-row><dt><span set:html={mdInline(r.label)} />{r.colon && <span class="dx-sheet__colon">:</span>}</dt><dd set:html={mdInline(r.value)} /></div>))}
-          </dl>
-          {sheetNote && <p class="dx-sheet__note" set:html={mdInline(sheetNote)} />}
+        <div class="dx-main dx-main--wide" data-cs>
+          <div class="dx-head"><h2 id="comp-title" class="dx-title" data-own>{composition.heading}</h2></div>
+          {/* The three headline amounts as a figures panel (client 2026-12-08, from the Untitled UI About page): the number
+              set large, its unit and label under it. The text stays the approved rail string. */}
+          {metrics.length > 0 && (
+            <ul class="cs-metrics" role="list" data-cs-notes>
+              {metrics.map((m: any) => (
+                <li class="cs-metric">
+                  {m.value ? <span class="cs-metric__value"><span data-cs-count>{m.value}</span>{m.unit && <span class="cs-metric__unit"> {m.unit}</span>}</span> : null}
+                  <span class="cs-metric__label">{m.label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div class="dx-sheet-wrap">
+            <dl class="dx-sheet" data-cs-sheet>
+              {rows.map((r: any) => (<div class="dx-sheet__row" data-cs-row><dt><span set:html={mdInline(r.label)} />{r.colon && <span class="dx-sheet__colon">:</span>}</dt><dd set:html={mdInline(r.value)} /></div>))}
+            </dl>
+            {sheetNote && <p class="dx-sheet__note" set:html={mdInline(sheetNote)} />}
           </div>
         </div>
       </div>
@@ -273,47 +287,46 @@ const pw = mechanism?.pathway ?? null;
 
   /* ---- Dossier grammar: a thin light rule (was 3px ink; client 2026-12-08), then, across the full width (client
      2026-12-08), the eyebrow above a start-aligned title, the key line beside the title, and the content ---- */
-  .dx { padding-block: var(--sp-40-40-72) 0; }
-  .dx-sec { padding-block: var(--sp-48-48-88); scroll-margin-top: calc(var(--header-h) + 1rem); }
-  .dx-sec__grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sp-16-24-40); row-gap: var(--s-3); }
-  .dx-sec__grid::before { content: ''; grid-column: 1 / -1; height: 1px; margin-block-end: var(--sp-24-24-32); background: var(--line); transform-origin: 0 50%; transform: scaleX(var(--rule, 1)); }
+  /* Layout and type after the client's reference (Untitled UI "About" page, Figma 8663:75810; client 2026-12-08): one
+     start edge for everything; each section a hairline divider, 96px of air (48 / 64 / 96), then the head (eyebrow 8px
+     above a 36/44 semibold title, one supporting sentence 24px under it, the block at most 768px wide), 64px (40 / 48 /
+     64) to the content; body text 18/28 in two columns 64px apart. Site fonts and colours kept. */
+  .dx { padding-block: 0; }
+  .dx-sec { padding-block: 0 var(--sp-48-64-96); scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .dx-sec__grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sp-16-24-40); row-gap: 0; }
+  .dx-sec__grid::before { content: ''; grid-column: 1 / -1; height: 1px; margin-block-end: var(--sp-48-64-96); background: var(--line); transform-origin: 0 50%; transform: scaleX(var(--rule, 1)); }
   :global([dir='rtl']) .dx-sec__grid::before { transform-origin: 100% 50%; }
   /* The rule divides sections: none above the first one, which follows the hero directly (client 2026-12-01). */
   .dx > .dx-sec:first-child .dx-sec__grid::before { content: none; }
-  .dx > .dx-sec:first-child { padding-block-start: var(--sp-16-24-32); }
-  .dx-rail { grid-column: 1 / -1; display: grid; align-content: start; gap: var(--s-3); }
-  .dx-rail__label { margin: 0; font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan-ink); }
-  :global([dir='rtl']) .dx-rail__label { letter-spacing: 0; text-transform: none; }
-  .dx-rail__notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
-  .dx-rail__notes li { position: relative; padding-inline-start: 1rem; font: 600 0.9375rem/1.35 var(--font-body); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dx > .dx-sec:first-child { padding-block-start: var(--sp-48-64-96); }
+  .dx-rail { grid-column: 1 / -1; display: grid; align-content: start; margin-block-end: var(--s-1); }
+  /* Eyebrow: 16/24 semibold in the accent ink, sentence case (was 13px spaced capitals). */
+  .dx-rail__label { margin: 0; font: 600 1rem/1.5 var(--font-body); color: var(--cyan-ink); }
   /* minmax(0, 1fr): a wide child (the chart's table) scrolls in its own box instead of widening the column. */
   .dx-main { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
-  .dx-title { margin: 0; max-width: 24ch; font: 700 clamp(1.75rem, 1.2rem + 1.9vw, 3rem)/1.08 var(--font-display); letter-spacing: -0.028em; color: var(--ink); text-wrap: balance; }
-  .dx-title--s { font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.125rem); }
-  /* The key line: one sentence of the section, set large, on a cyan rule. */
-  .dx-key { margin: 0; max-width: 40ch; padding-inline-start: var(--sp-16-16-24); border-inline-start: 4px solid var(--cyan); font: 500 clamp(1.25rem, 1.05rem + 0.75vw, 1.75rem)/1.35 var(--font-display); letter-spacing: -0.012em; color: var(--ink); text-wrap: pretty; }
+  .dx-title { margin: 0; font: 600 clamp(1.875rem, 1.6rem + 0.7vw, 2.25rem)/1.22 var(--font-display); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+  .dx-title--s { font-size: clamp(1.5rem, 1.3rem + 0.5vw, 1.875rem); line-height: 1.27; }
+  /* The key line: one sentence of the section as the head's supporting text, 20/30 (was large on a cyan rule). */
+  .dx-key { margin: 0; font: 400 1.25rem/1.5 var(--font-body); color: var(--ink-soft); text-wrap: pretty; }
   /* Background, laid out across (client 2026-12-08): label on top, heading and key line side by side, then the three
      paragraphs as numbered steps on one line. The line and its points draw with the scroll (--draw, 1 when static). */
-  .dx-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: var(--sp-32-40-72); row-gap: var(--s-3); align-items: end; }
-  .dx-head .dx-key { max-width: none; }
+  .dx-head { display: grid; gap: var(--s-3); max-width: 48rem; }
+
   /* Composition: title and margin notes on the start side, the sheet beside them. */
-  .dx-split { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: var(--sp-32-40-72); align-items: start; }
-  .dx-split__lead { display: grid; align-content: start; gap: var(--s-4); }
-  .dx-split__body { display: grid; gap: var(--s-3); min-width: 0; }
   .dx-steps { --dot: 0.875rem; list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); column-gap: var(--sp-24-32-48); }
   .dx-steps::before { content: ''; position: absolute; inset-inline: 0; top: calc(var(--dot) / 2 - 1px); height: 2px; background: var(--ink); transform-origin: 0 50%; scale: var(--draw, 1) 1; }
   :global([dir='rtl']) .dx-steps::before { transform-origin: 100% 50%; }
   .dx-step { position: relative; display: grid; align-content: start; gap: var(--s-2); padding-block-start: var(--s-4); }
   .dx-step::before { content: ''; position: absolute; top: 0; inset-inline-start: 0; inline-size: var(--dot); block-size: var(--dot); border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--paper); scale: var(--pt, 1); }
   .dx-step__n { font: 700 clamp(1.5rem, 1.2rem + 0.9vw, 2.125rem)/1 var(--font-display); letter-spacing: -0.02em; color: var(--cyan-ink); font-variant-numeric: tabular-nums; }
-  .dx-step__body { max-width: none; font-size: 1.0625rem; line-height: 1.7; }
+  .dx-step__body { max-width: none; font-size: 1.125rem; line-height: 1.556; }
   .dx-step__body :global(p) { margin: 0; }
-  .dx-prose { max-width: 42rem; font-size: 1.0625rem; line-height: 1.7; color: var(--ink-soft); }
+  .dx-prose { max-width: 48rem; font-size: 1.125rem; line-height: 1.556; color: var(--ink-soft); }
   .dx-prose :global(p) { margin: 0; }
   .dx-prose :global(p + p) { margin-block-start: 1rem; }
   .dx-prose :global(strong) { color: var(--ink); }
   /* Long text in two columns on wide screens (a dossier page, not a wall). */
-  .dx-prose--cols { max-width: none; columns: 2 22rem; column-gap: var(--sp-24-24-40); }
+  .dx-prose--cols { max-width: none; columns: 2 22rem; column-gap: var(--sp-32-40-64); }
   .dx-prose--cols :global(p) { orphans: 3; widows: 3; }
   .dx-main :global(.dx-sources) { margin: 0; padding-block-start: var(--s-2); border-block-start: 1px solid var(--line); font-size: 0.875rem; }
 
@@ -339,7 +352,7 @@ const pw = mechanism?.pathway ?? null;
   .dx-main { --rs-gap: var(--s-5); --rs-inner: 2.5rem; --rs-pad: var(--s-3); gap: var(--rs-gap); }
   @media (min-width: 40rem) { .dx-main { --rs-gap: var(--s-6); --rs-inner: var(--s-5); --rs-pad: var(--s-4); } }
   @media (min-width: 64rem) { .dx-main { --rs-gap: 5rem; --rs-inner: var(--s-6); --rs-pad: 2.5rem; } }
-  .dx-main > .dx-title + * { margin-block-start: calc(var(--s-4) - var(--rs-gap)); }
+  .dx-main > .dx-head + * { margin-block-start: calc(var(--sp-40-48-64) - var(--rs-gap)); }
   .rs-chart :global(.trial-chart__table) { margin-block-start: var(--rs-inner); }
   .rs-chart { max-width: none; }
   .rs-chart :global(.trial-chart) { margin: 0; }
@@ -355,25 +368,28 @@ const pw = mechanism?.pathway ?? null;
      set apart from the study rows by space and a hairline, not by colour or scale. */
   .rs-band { margin-block-start: var(--s-3); padding: var(--rs-pad); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--paper-2); }
   .rs-band__text { max-width: 52rem; }
-  .rs-band__text :global(p) { margin: 0; font-size: 1.0625rem; line-height: 1.7; color: var(--ink); text-wrap: pretty; }
+  .rs-band__text :global(p) { margin: 0; font-size: 1.125rem; line-height: 1.556; color: var(--ink); text-wrap: pretty; }
 
-  /* ---- Composition: a product-information sheet ---- */
-  /* The sheet's rules and the notes' bars are drawn lines, so the Composition scene can draw them in (client
-     2026-12-08): --rule-top / --rule-end (sheet), --rule (row hairlines), --bar (notes); all 1 when static. */
-  .dx-rail__notes li::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 2px; background: var(--cyan); transform-origin: 50% 0; scale: 1 var(--bar, 1); }
-  .dx-sheet { position: relative; margin: 0; display: grid; padding-block: 0.25rem; }
-  .dx-sheet::before, .dx-sheet::after { content: ''; position: absolute; inset-inline: 0; height: 2px; background: var(--ink); transform-origin: 0 50%; }
-  .dx-sheet::before { top: 0; scale: var(--rule-top, 1) 1; }
-  .dx-sheet::after { bottom: 0; scale: var(--rule-end, 1) 1; }
-  .dx-sheet__row { position: relative; display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); gap: var(--s-3); padding-block: 1rem; }
-  .dx-sheet__row + .dx-sheet__row::before { content: ''; position: absolute; top: 0; inset-inline: 0; height: 1px; background: var(--line); transform-origin: 0 50%; scale: var(--rule, 1) 1; }
-  :global([dir='rtl']) .dx-sheet::before, :global([dir='rtl']) .dx-sheet::after, :global([dir='rtl']) .dx-sheet__row + .dx-sheet__row::before { transform-origin: 100% 50%; }
-  .dx-sheet dt { font: 700 0.8125rem/1.5 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
-  :global([dir='rtl']) .dx-sheet dt { letter-spacing: 0; text-transform: none; }
+  /* ---- Composition: the figures panel, then the sheet ---- */
+  /* Figures panel (client 2026-12-08, the reference's metrics block): a tinted panel, radius 16, padding 64 (32 / 48 /
+     64), three equal columns 32 apart, each number 60/72 semibold over its label 18/28; stacked on phones. */
+  .cs-metrics { list-style: none; margin: 0; padding: var(--sp-32-40-64); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); border-radius: 16px; background: var(--sky); }
+  .cs-metric { display: grid; align-content: start; justify-items: center; gap: var(--s-1); text-align: center; }
+  .cs-metric__value { font: 600 clamp(2.5rem, 1.9rem + 1.9vw, 3.75rem)/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--blue-bright); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cs-metric__unit { font-size: 0.5em; letter-spacing: 0; }
+  .cs-metric__label { font: 500 1.125rem/1.556 var(--font-body); color: var(--navy); }
+  /* The sheet (same reference, its list block): two columns 64 apart, rows 48 apart; each item opens on a hairline,
+     24px of air, the label 18/28 semibold, the value 16/24 under it. The hairline draws in (--rule, 1 when static). */
+  .dx-sheet-wrap { display: grid; gap: var(--sp-32-32-48); }
+  .dx-sheet { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-32-40-64); row-gap: var(--sp-32-32-48); }
+  .dx-sheet__row { position: relative; display: grid; align-content: start; gap: var(--s-1); padding-block-start: var(--s-3); }
+  .dx-sheet__row::before { content: ''; position: absolute; top: 0; inset-inline: 0; height: 1px; background: var(--line); transform-origin: 0 50%; scale: var(--rule, 1) 1; }
+  :global([dir='rtl']) .dx-sheet__row::before { transform-origin: 100% 50%; }
+  .dx-sheet dt { font: 600 1.125rem/1.556 var(--font-display); color: var(--ink); }
   /* The approved text keeps its colon ("Active: …"), hidden in the sheet layout. */
   .dx-sheet__colon { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .dx-sheet dd { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--ink-soft); }
-  .dx-sheet__note { margin: 0; font-size: 0.9375rem; color: var(--ink-soft); font-style: italic; }
+  .dx-sheet dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink-soft); }
+  .dx-sheet__note { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink-soft); font-style: italic; }
 
   /* ---- Mechanism: the pathway ---- */
   /* Pathway (client 2026-12-08): dots 8px (were 13px), arrows on their centres. The compounds box is back to its original solid navy
@@ -412,9 +428,8 @@ const pw = mechanism?.pathway ?? null;
   .fu__stop { position: relative; display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.25rem; }
   .fu__dot { position: relative; z-index: 1; grid-row: 1 / span 2; width: 1.1rem; height: 1.1rem; margin-top: 0.25rem; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 3px var(--cyan); transition: background-color 0.4s var(--ease-out); }
   .fu__stop.is-on .fu__dot, .fu:not(.is-staged) .fu__dot { background: var(--cyan); }
-  .fu__when { font: 700 0.8125rem/1.3 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-ink); }
-  :global([dir='rtl']) .fu__when { letter-spacing: 0; text-transform: none; }
-  .fu__what { font: 700 1.125rem/1.3 var(--font-display); color: var(--ink); }
+  .fu__when { font: 600 1rem/1.5 var(--font-body); color: var(--cyan-ink); }
+  .fu__what { font: 600 1.125rem/1.556 var(--font-display); color: var(--ink); }
   .fu__panel { display: grid; gap: var(--s-2); padding: var(--sp-24-32-32); border-radius: var(--r-l); background: var(--navy); color: #fff; }
   .fu__panel-label { margin: 0; font-size: 0.875rem; color: var(--on-dark-soft); }
   .fu__markers { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
@@ -454,7 +469,6 @@ const pw = mechanism?.pathway ?? null;
 
   @media (max-width: 63.99rem) {
     .rs-row { grid-template-columns: minmax(0, 1fr); }
-    .dx-head, .dx-split { grid-template-columns: minmax(0, 1fr); align-items: start; }
     .dx-rail { grid-auto-flow: row; }
     .dx-figs__list { grid-template-columns: 1fr 1fr; }
     .dx-fig:first-child { grid-column: 1 / -1; }
@@ -472,7 +486,7 @@ const pw = mechanism?.pathway ?? null;
     .pw__step:not(:last-child)::before { top: auto; bottom: calc(-1 * var(--pw-gap) - 1px); inset-inline-end: auto; inset-inline-start: calc(1.25rem - 5px); border-inline: 5px solid transparent; border-block-start: 7px solid var(--ink); border-block-end: 0; }
     .pw.is-done .pw__step:nth-child(2)::after, .pw.is-done .pw__step:nth-child(3)::after { background: repeating-linear-gradient(180deg, var(--ink) 0 4px, transparent 4px 8px); }
     .pw__blocker { margin-inline-start: 0; width: auto; justify-self: stretch; }
-    .dx-sheet__row { grid-template-columns: 1fr; gap: 0.25rem; }
+    .dx-sheet, .cs-metrics { grid-template-columns: minmax(0, 1fr); }
     .dx-figs__list { grid-template-columns: 1fr; }
   }
   @media (max-width: 52rem) {
