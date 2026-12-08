@@ -1449,3 +1449,10 @@ Both builds and both copy checks pass.
     - Load, tab switch, sticky, page 2, and two Back steps at 1440×900 and 390×844 (one page load throughout); Arabic RTL 1440; no-JS category page.
     - No overflow and no console errors.
     - Both builds and both copy checks pass.
+
+- **2026-12-08 — Science "Background" laid out across (client: «سه مرحله کنار هم»).**
+  - **Layout.** The label sits on top; the heading and the large key line share one row (heading on the start side). The three body paragraphs become three numbered steps (01–03) side by side, joined by one ink line with a point at each step: ancient medical texts → frankincense → clinical proof. Below 48rem the steps stack and the line runs down the points.
+  - **Copy.** Unchanged: the approved body is split on its paragraph breaks; only the step numbers (aria-hidden) are added.
+  - **Motion.** The line draws with the scroll (scrubbed, both ways); each step's point, number and paragraph arrive as the line reaches it. Across on wide screens, down on phones; drawn from the right in RTL.
+  - **No JS / reduced motion.** The line and points stand complete (`--draw` and `--pt` default to 1).
+  - **Checked.** Scroll frames at 1440×900, 900×1000 and 390×844, Arabic RTL 1440, reduced motion; no overflow and no console errors. Both builds and both copy checks pass.

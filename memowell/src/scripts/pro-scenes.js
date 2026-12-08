@@ -31,6 +31,27 @@ mm.add(MQ.motion, () => {
     made.push([tl, replay(tl, sec, 'top 82%'), [grid, ...parts, ...rows]]);
   });
 
+  // Background steps: the line draws with the scroll; each step (point, number, paragraph) arrives as the line reaches
+  // it. Across on wide screens, down the points on phones. Scrubbed, so it follows the scroll both ways.
+  const steps = $('[data-dx-steps]');
+  if (steps) {
+    const items = $$('[data-dx-step]', steps);
+    const stack = !window.matchMedia('(min-width: 48rem)').matches;
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(steps, { '--draw': 0 }, { '--draw': 1, duration: 1, ease: 'none' }, 0);
+    items.forEach((it, i) => {
+      const at = (i / items.length) * 0.92;
+      tl.fromTo(it, { '--pt': 0 }, { '--pt': 1, duration: 0.08, ease: 'back.out(3)' }, at)
+        .from($('.dx-step__n', it), { opacity: 0, y: 14, duration: 0.16, ease: 'power2.out' }, at + 0.02)
+        .from($('.dx-step__body', it), { opacity: 0, y: 18, duration: 0.22, ease: 'power2.out' }, at + 0.05);
+    });
+    const st = ScrollTrigger.create({
+      trigger: steps, animation: tl, scrub: 0.6,
+      start: stack ? 'top 82%' : 'top 85%', end: stack ? 'bottom 70%' : 'top 40%',
+    });
+    made.push([tl, st]);
+  }
+
   // Results: count the figures up.
   const figs = $('[data-dx-figs]');
   if (figs) {

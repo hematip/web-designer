@@ -21,6 +21,7 @@ const ui = site.ui;
 const navLabel = site.nav.find((n: any) => n.href === '/science')?.label;
 const s = (id: string) => section(page, id);
 const entrance = s('entrance'), evidenceIntro = s('evidence-intro'), studies = s('studies'), narrative = s('studies-narrative'), composition = s('composition'), monitoring = s('monitoring'), mechanism = s('mechanism'), withMeds = s('with-medicines'), q = s('question-form'), fb = s('feedback-form');
+const bgSteps: string[] = String(evidenceIntro?.body ?? '').split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
 // Composition as a sheet: each "**Label:** value" paragraph becomes a row; the closing paragraph stays a note.
 const sheet = String(composition.body ?? '').split(/\n\s*\n/).map((p: string) => {
   const m = p.match(/^\*\*(.+?)\*\*:?\s*([\s\S]*)$/);
@@ -35,13 +36,23 @@ const pw = mechanism?.pathway ?? null;
 
   <div class="dx" data-text-motion="off">
     {evidenceIntro?.heading && (
-      <section class="dx-sec" id="evidence" aria-labelledby="evidence-title" data-dx>
+      <section class="dx-sec dx-sec--row" id="evidence" aria-labelledby="evidence-title" data-dx>
         <div class="wrap dx-sec__grid">
           <aside class="dx-rail" aria-hidden="true"><p class="dx-rail__label">{evidenceIntro.eyebrow}</p></aside>
-          <div class="dx-main">
-            <h2 id="evidence-title" class="dx-title">{evidenceIntro.heading}</h2>
-            {evidenceIntro.key_line && <p class="dx-key" aria-hidden="true" data-dx-key>{evidenceIntro.key_line}</p>}
-            <div class="prose dx-prose" set:html={md(evidenceIntro.body)} />
+          <div class="dx-main dx-bg">
+            <div class="dx-bg__head">
+              <h2 id="evidence-title" class="dx-title">{evidenceIntro.heading}</h2>
+              {evidenceIntro.key_line && <p class="dx-key" aria-hidden="true" data-dx-key>{evidenceIntro.key_line}</p>}
+            </div>
+            {/* The background as three steps on one line (client 2026-12-08): texts → frankincense → proof. */}
+            <ol class="dx-steps" style={`--n:${bgSteps.length}`} data-dx-steps>
+              {bgSteps.map((para: string, i: number) => (
+                <li class="dx-step" data-dx-step>
+                  <span class="dx-step__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <div class="prose dx-step__body" set:html={md(para)} />
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
@@ -248,6 +259,20 @@ const pw = mechanism?.pathway ?? null;
   .dx-title--s { font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.125rem); }
   /* The key line: one sentence of the section, set large, on a cyan rule. */
   .dx-key { margin: 0; max-width: 40ch; padding-inline-start: clamp(1rem, 2vw, 1.5rem); border-inline-start: 4px solid var(--cyan); font: 500 clamp(1.25rem, 1.05rem + 0.75vw, 1.75rem)/1.35 var(--font-display); letter-spacing: -0.012em; color: var(--ink); text-wrap: pretty; }
+  /* Background, laid out across (client 2026-12-08): label on top, heading and key line side by side, then the three
+     paragraphs as numbered steps on one line. The line and its points draw with the scroll (--draw, 1 when static). */
+  .dx-sec--row .dx-rail, .dx-sec--row .dx-main { grid-column: 1 / -1; }
+  .dx-bg { gap: clamp(2.5rem, 5vw, 4rem); }
+  .dx-bg__head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); row-gap: var(--s-3); align-items: end; }
+  .dx-bg__head .dx-key { max-width: none; }
+  .dx-steps { --dot: 0.875rem; list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); column-gap: clamp(1.5rem, 3.5vw, 3.5rem); }
+  .dx-steps::before { content: ''; position: absolute; inset-inline: 0; top: calc(var(--dot) / 2 - 1px); height: 2px; background: var(--ink); transform-origin: 0 50%; scale: var(--draw, 1) 1; }
+  :global([dir='rtl']) .dx-steps::before { transform-origin: 100% 50%; }
+  .dx-step { position: relative; display: grid; align-content: start; gap: var(--s-2); padding-block-start: calc(var(--dot) + 1.25rem); }
+  .dx-step::before { content: ''; position: absolute; top: 0; inset-inline-start: 0; inline-size: var(--dot); block-size: var(--dot); border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--paper); scale: var(--pt, 1); }
+  .dx-step__n { font: 700 clamp(1.5rem, 1.2rem + 0.9vw, 2.125rem)/1 var(--font-display); letter-spacing: -0.02em; color: var(--cyan-ink); font-variant-numeric: tabular-nums; }
+  .dx-step__body { max-width: none; font-size: 1.0625rem; line-height: 1.7; }
+  .dx-step__body :global(p) { margin: 0; }
   .dx-prose { max-width: 42rem; font-size: 1.0625rem; line-height: 1.7; color: var(--ink-soft); }
   .dx-prose :global(p) { margin: 0; }
   .dx-prose :global(p + p) { margin-block-start: 1.1em; }
@@ -347,6 +372,7 @@ const pw = mechanism?.pathway ?? null;
   .cite { margin-block-start: 0.5rem; color: var(--ink-soft); font-size: 0.9375rem; }
 
   @media (max-width: 63.99rem) {
+    .dx-bg__head { grid-template-columns: minmax(0, 1fr); align-items: start; }
     .dx-rail, .dx-main, .dx-main--wide { grid-column: 1 / -1; }
     .dx-rail { grid-auto-flow: row; }
     .dx-figs__list { grid-template-columns: 1fr 1fr; }
@@ -355,6 +381,11 @@ const pw = mechanism?.pathway ?? null;
     .dx-desk__forms { grid-template-columns: 1fr; row-gap: var(--s-5); }
   }
   @media (max-width: 47.99rem) {
+    /* Steps stack; the line turns vertical along the points. */
+    .dx-steps { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
+    .dx-steps::before { inset-inline: calc(var(--dot) / 2 - 1px) auto; top: calc(var(--dot) / 2); bottom: 0; width: 2px; height: auto; transform-origin: 50% 0; scale: 1 var(--draw, 1); }
+    :global([dir='rtl']) .dx-steps::before { transform-origin: 50% 0; }
+    .dx-step { padding-block-start: 0; padding-inline-start: calc(var(--dot) + 1.25rem); gap: var(--s-1); }
     .pw__steps { grid-template-columns: 1fr; }
     .pw__step:not(:last-child)::after { top: auto; bottom: calc(-1 * var(--pw-gap)); inset-inline-end: auto; inset-inline-start: 1.45rem; width: 2px; height: var(--pw-gap); }
     .pw__step:not(:last-child)::before { top: auto; bottom: calc(-1 * var(--pw-gap) - 1px); inset-inline-end: auto; inset-inline-start: calc(1.45rem - 4px); border-inline: 5px solid transparent; border-block-start: 7px solid var(--ink); border-block-end: 0; }
