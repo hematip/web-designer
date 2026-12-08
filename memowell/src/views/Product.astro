@@ -357,7 +357,7 @@ const caps = [
 
   /* Three columns on wide screens: entries | stage | entries. The list is `display: contents` so its items sit in
      the stage's grid; reading order stays row by row (start, end, start, end), as it is seen. */
-  .formula { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, min(28rem, 38vw)) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: clamp(2rem, 6.5vw, 5.5rem); align-items: center; margin-block-start: clamp(2.5rem, 5vw, 4.5rem); }
+  .formula { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, min(28rem, 38vw)) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--sp-32-56-88); align-items: center; margin-block-start: var(--sp-40-40-72); }
   .formula__list { display: contents; list-style: none; margin: 0; padding: 0; }
   /* The stage is the bottle plus a little air (the bottle is 62% of its width, as large against the page as in the
      reference: about 280px wide at 1440); the capsules reach past it. */
@@ -377,18 +377,18 @@ const caps = [
   /* Capsules lying in front of the bottle's foot stay in front of it. */
   .formula__cap:nth-child(n + 4) { z-index: 2; }
 
-  .formula__item { display: grid; gap: 0.45rem; max-width: 19rem; }
+  .formula__item { display: grid; gap: 0.5rem; max-width: 19rem; }
   .formula__item:nth-child(1) { grid-column: 1; grid-row: 1; }
-  .formula__item:nth-child(2) { grid-column: 3; grid-row: 1; margin-block-start: clamp(2rem, 5vw, 4rem); }
+  .formula__item:nth-child(2) { grid-column: 3; grid-row: 1; margin-block-start: var(--sp-32-40-64); }
   .formula__item:nth-child(3) { grid-column: 1; grid-row: 2; }
-  .formula__item:nth-child(4) { grid-column: 3; grid-row: 2; margin-block-start: clamp(2rem, 5vw, 4rem); }
+  .formula__item:nth-child(4) { grid-column: 3; grid-row: 2; margin-block-start: var(--sp-32-40-64); }
   .formula__item--start { justify-self: end; justify-items: end; text-align: end; }
   .formula__item--end { justify-self: start; justify-items: start; text-align: start; }
   .formula__mark { display: none; }
   /* Arabic fallback (2026-12-08): start/end restated in RTL terms (see global.css). */
   :global(html[dir='rtl'] .fallback-block) .formula__item--start { text-align: left; }
   :global(html[dir='rtl'] .fallback-block) .formula__item--end { text-align: right; }
-  .formula__name { display: flex; align-items: center; gap: 0.7rem; margin: 0; font: 700 clamp(1.125rem, 1rem + 0.4vw, 1.375rem)/1.25 var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
+  .formula__name { display: flex; align-items: center; gap: 0.5rem; margin: 0; font: 700 clamp(1.125rem, 1rem + 0.4vw, 1.375rem)/1.25 var(--font-display); letter-spacing: -0.01em; color: var(--ink); }
   .formula__item--start .formula__name { flex-direction: row-reverse; }
   .formula__name :global(em) { font-style: italic; }
   /* The marker, on the side that faces the bottle: one flat element after the client's reference — a solid core in
@@ -397,9 +397,9 @@ const caps = [
   .formula__note { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-soft); }
 
   /* Under the stage: one row per ingredient, the heading on the start side and its text beside it, on hairlines. */
-  .p-details { display: grid; margin-block-start: clamp(3rem, 6vw, 5.5rem); }
-  .p-detail { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-2); padding-block: var(--s-4); border-block-start: 1px solid var(--line-strong); }
-  .p-detail__title { display: flex; align-items: flex-start; gap: 0.7rem; margin: 0; font: 700 clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem)/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
+  .p-details { display: grid; margin-block-start: var(--sp-48-48-88); }
+  .p-detail { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--sp-16-24-40); row-gap: var(--s-2); padding-block: var(--s-4); border-block-start: 1px solid var(--line-strong); }
+  .p-detail__title { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0; font: 700 clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem)/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--ink); }
   .p-detail__title .formula__dot { margin-block-start: 0.05em; transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out); }
   /* With motion, a row's marker waits unlit until the reading reaches it (as in the gluten beats below). */
   .p-details.is-staged .p-detail:not(.is-lit) .p-detail__dot { opacity: 0.35; transform: scale(0.7); }
@@ -408,10 +408,10 @@ const caps = [
 
   /* ---- Why gluten-free (redesign 2026-11-30): a deep-navy sheet with the label's arched corner ---- */
   .p-inside { position: relative; }
-  .gluten { margin-block-start: clamp(4rem, 8vw, 7rem); }
+  .gluten { margin-block-start: var(--sp-64-64-112); }
   .gluten__sheet {
-    position: relative; overflow: hidden; display: grid; gap: clamp(2.5rem, 5vw, 4.5rem);
-    padding: clamp(2.5rem, 2rem + 4vw, 6rem) clamp(1.5rem, 1rem + 4vw, 6rem);
+    position: relative; overflow: hidden; display: grid; gap: var(--sp-40-40-72);
+    padding: var(--sp-48-64-88) var(--sp-32-48-72);
     border-radius: var(--r-l, 32px); border-start-end-radius: clamp(4rem, 10vw, 10rem);
     background: radial-gradient(120% 90% at 100% 0%, rgba(6, 178, 200, 0.16), transparent 55%), var(--brand-gradient-diag);
     color: var(--on-dark);
@@ -420,13 +420,13 @@ const caps = [
   .gluten__title :global(.gluten__word) { color: var(--cyan-stripe); }
   /* The beats: a cyan line with a marker per beat; across on wide screens. --draw (0..1) scales the line in with the
      reading; whole without motion. */
-  .gluten__beats { --mark: 1.25rem; position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 3.5rem); }
+  .gluten__beats { --mark: 1.25rem; position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--sp-24-24-40); }
   .gluten__beats::before, .gluten__beats::after { content: ''; position: absolute; inset-inline: 0; top: calc(var(--mark) / 2 - 1px); height: 2px; border-radius: 2px; }
   .gluten__beats::before { background: rgba(255, 255, 255, 0.14); }
   .gluten__beats::after { background: linear-gradient(90deg, var(--cyan), var(--cyan-stripe)); transform-origin: 0 50%; transform: scaleX(var(--draw, 1)); }
   :global([dir='rtl']) .gluten__beats::after { transform-origin: 100% 50%; background: linear-gradient(270deg, var(--cyan), var(--cyan-stripe)); }
-  .gluten__beat { position: relative; display: grid; align-content: start; gap: 0.75rem; }
-  .gluten__mark { position: relative; z-index: 1; width: var(--mark); height: var(--mark); border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 0.35rem rgba(6, 178, 200, 0.22), 0 0 0 0.75rem rgba(6, 178, 200, 0.08); margin-block-end: 0.75rem; transition: transform 0.5s var(--ease-out), background-color 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
+  .gluten__beat { position: relative; display: grid; align-content: start; gap: 1rem; }
+  .gluten__mark { position: relative; z-index: 1; width: var(--mark); height: var(--mark); border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 0.35rem rgba(6, 178, 200, 0.22), 0 0 0 0.75rem rgba(6, 178, 200, 0.08); margin-block-end: 1rem; transition: transform 0.5s var(--ease-out), background-color 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
   .gluten__label { margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan-stripe); }
   :global([dir='rtl']) .gluten__label { letter-spacing: 0; text-transform: none; }
   .gluten__text { margin: 0; font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem); line-height: 1.6; color: var(--on-dark-soft); }
@@ -455,11 +455,16 @@ const caps = [
   /* ---- 4 · How to take it: the daily rhythm, the course, the close ---- */
   /* Its own chapter: a pale sky sheet across the full width, its top corners rounded, set apart from the white
      "Before you start" above and the dark summary panel below; rounded at both ends so it reads as one sheet. */
-  .directions { overflow-x: clip; margin-block-start: var(--section); min-height: 100svh; display: grid; align-content: center; padding-block: clamp(2.5rem, 5svh, 3.5rem); background: linear-gradient(180deg, var(--sky) 0%, var(--paper-2) 100%); border-radius: clamp(2.5rem, 7vw, 6rem); }
-  .dir__head { display: flex; align-items: end; justify-content: space-between; gap: var(--s-4); margin-block-end: clamp(1.25rem, 3svh, 2rem); }
+  /* The pinned directions scene fits the screen's height in 8px steps (was 3-5svh): short screens (up to 50rem
+     tall), the default, tall screens (from 68.75rem). */
+  .directions { --dir-pad: var(--s-5); --dir-head: var(--s-3); --dir-close: 2.5rem; }
+  @media (max-height: 50rem) { .directions { --dir-pad: 2.5rem; --dir-close: var(--s-4); } }
+  @media (min-height: 68.75rem) { .directions { --dir-pad: 3.5rem; --dir-head: var(--s-4); --dir-close: var(--s-5); } }
+  .directions { overflow-x: clip; margin-block-start: var(--section); min-height: 100svh; display: grid; align-content: center; padding-block: var(--dir-pad); background: linear-gradient(180deg, var(--sky) 0%, var(--paper-2) 100%); border-radius: clamp(2.5rem, 7vw, 6rem); }
+  .dir__head { display: flex; align-items: end; justify-content: space-between; gap: var(--s-4); margin-block-end: var(--dir-head); }
   /* One frame, two halves side by side (client 2026-11-30): on the start side every day (the meal photograph with the
      glass card over its foot), on the end side over the weeks (the vertical timeline). They stack under 64rem. */
-  .dir__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2rem, 6vw, 6rem); row-gap: clamp(3rem, 6vw, 4.5rem); align-items: stretch; }
+  .dir__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--sp-32-48-88); row-gap: var(--sp-48-48-72); align-items: stretch; }
   .dir__hero { position: relative; display: grid; }
   /* The photograph's height follows the viewport so the whole chapter fits one screen. */
   .dir__photo :global(.photo) { aspect-ratio: auto; height: clamp(17rem, calc(100svh - 27rem), 34rem); border-radius: var(--r-m); box-shadow: none; }
@@ -468,7 +473,7 @@ const caps = [
      calm tail toward the end side, wider than tall (1.64 : 1). On wide screens the card keeps that proportion and the
      text sits in the body of the shape, clear of the tail; mirrored in RTL. White frost at 30% (OWNER-20261019-GLASS),
      a thin white rim brightest at the upper left, no drop shadow. */
-  .dir__daily { position: relative; z-index: 1; display: grid; gap: var(--s-2); justify-items: start; align-content: center; aspect-ratio: 1.64; width: 80%; margin: clamp(-11rem, -12vw, -6rem) 0 0 clamp(-1.5rem, -2vw, 0rem); padding: 11% 27% 12% 14%; gap: var(--s-1);
+  .dir__daily { position: relative; z-index: 1; display: grid; gap: var(--s-2); justify-items: start; align-content: center; aspect-ratio: 1.64; width: 80%; margin: var(--sp-n96-n96-n176) 0 0 var(--sp-n8-n16-n24); padding: 11% 27% 12% 14%; gap: var(--s-1);
     background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(22px) saturate(1.15) brightness(1.08); -webkit-backdrop-filter: blur(22px) saturate(1.15) brightness(1.08);
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 52.6C100.3 57.2 99.2 62.4 97.8 66.4C96.4 70.5 93.9 74 91.5 76.7C89 79.3 86.1 80.9 83.1 82.3C80.1 83.6 76.6 84.2 73.5 85C70.4 85.7 67.5 85.9 64.5 86.5C61.5 87.1 58.5 87.7 55.5 88.8C52.4 89.8 49 91.2 46 92.6C43 94 40.3 96 37.3 97.2C34.4 98.4 31.4 99.9 28.5 100C25.5 100.1 22.5 99.5 19.6 97.8C16.7 96.1 13.6 93.1 11.2 89.9C8.8 86.8 6.8 83 5.1 79C3.4 75 2 70.5 1.2 65.7C0.3 60.9 -0 55 0 50C0.1 44.9 0.8 40.1 1.7 35.4C2.5 30.7 3.6 25.9 5 21.6C6.4 17.2 8 12.8 10.2 9.5C12.4 6.1 15.5 3 18.4 1.5C21.2 -0.1 24.4 -0.3 27.3 0.1C30.3 0.4 33.2 1.7 36.1 3.6C38.9 5.5 41.8 9 44.5 11.6C47.2 14.3 49.5 17.1 52.2 19.3C54.9 21.5 57.8 23.3 60.7 24.7C63.6 26.1 66.5 26.9 69.6 27.6C72.7 28.4 76.2 28.5 79.3 29.2C82.4 29.9 85.5 30.2 88.3 31.8C91 33.4 94.1 35.3 96 38.8C98 42.3 99.7 47.9 100 52.6Z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 52.6C100.3 57.2 99.2 62.4 97.8 66.4C96.4 70.5 93.9 74 91.5 76.7C89 79.3 86.1 80.9 83.1 82.3C80.1 83.6 76.6 84.2 73.5 85C70.4 85.7 67.5 85.9 64.5 86.5C61.5 87.1 58.5 87.7 55.5 88.8C52.4 89.8 49 91.2 46 92.6C43 94 40.3 96 37.3 97.2C34.4 98.4 31.4 99.9 28.5 100C25.5 100.1 22.5 99.5 19.6 97.8C16.7 96.1 13.6 93.1 11.2 89.9C8.8 86.8 6.8 83 5.1 79C3.4 75 2 70.5 1.2 65.7C0.3 60.9 -0 55 0 50C0.1 44.9 0.8 40.1 1.7 35.4C2.5 30.7 3.6 25.9 5 21.6C6.4 17.2 8 12.8 10.2 9.5C12.4 6.1 15.5 3 18.4 1.5C21.2 -0.1 24.4 -0.3 27.3 0.1C30.3 0.4 33.2 1.7 36.1 3.6C38.9 5.5 41.8 9 44.5 11.6C47.2 14.3 49.5 17.1 52.2 19.3C54.9 21.5 57.8 23.3 60.7 24.7C63.6 26.1 66.5 26.9 69.6 27.6C72.7 28.4 76.2 28.5 79.3 29.2C82.4 29.9 85.5 30.2 88.3 31.8C91 33.4 94.1 35.3 96 38.8C98 42.3 99.7 47.9 100 52.6Z'/%3E%3C/svg%3E"); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
   :global([dir='rtl']) .dir__daily { padding: 11% 14% 12% 27%; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 52.6C-0.3 57.2 0.8 62.4 2.2 66.4C3.6 70.5 6.1 74 8.5 76.7C11 79.3 13.9 80.9 16.9 82.3C19.9 83.6 23.4 84.2 26.5 85C29.6 85.7 32.5 85.9 35.5 86.5C38.5 87.1 41.5 87.7 44.5 88.8C47.6 89.8 51 91.2 54 92.6C57 94 59.7 96 62.7 97.2C65.6 98.4 68.6 99.9 71.5 100C74.5 100.1 77.5 99.5 80.4 97.8C83.3 96.1 86.4 93.1 88.8 89.9C91.2 86.8 93.2 83 94.9 79C96.6 75 98 70.5 98.8 65.7C99.7 60.9 100 55 100 50C99.9 44.9 99.2 40.1 98.3 35.4C97.5 30.7 96.4 25.9 95 21.6C93.6 17.2 92 12.8 89.8 9.5C87.6 6.1 84.5 3 81.6 1.5C78.8 -0.1 75.6 -0.3 72.7 0.1C69.7 0.4 66.8 1.7 63.9 3.6C61.1 5.5 58.2 9 55.5 11.6C52.8 14.3 50.5 17.1 47.8 19.3C45.1 21.5 42.2 23.3 39.3 24.7C36.4 26.1 33.5 26.9 30.4 27.6C27.3 28.4 23.8 28.5 20.7 29.2C17.6 29.9 14.5 30.2 11.7 31.8C9 33.4 5.9 35.3 4 38.8C2 42.3 0.3 47.9 0 52.6Z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 52.6C-0.3 57.2 0.8 62.4 2.2 66.4C3.6 70.5 6.1 74 8.5 76.7C11 79.3 13.9 80.9 16.9 82.3C19.9 83.6 23.4 84.2 26.5 85C29.6 85.7 32.5 85.9 35.5 86.5C38.5 87.1 41.5 87.7 44.5 88.8C47.6 89.8 51 91.2 54 92.6C57 94 59.7 96 62.7 97.2C65.6 98.4 68.6 99.9 71.5 100C74.5 100.1 77.5 99.5 80.4 97.8C83.3 96.1 86.4 93.1 88.8 89.9C91.2 86.8 93.2 83 94.9 79C96.6 75 98 70.5 98.8 65.7C99.7 60.9 100 55 100 50C99.9 44.9 99.2 40.1 98.3 35.4C97.5 30.7 96.4 25.9 95 21.6C93.6 17.2 92 12.8 89.8 9.5C87.6 6.1 84.5 3 81.6 1.5C78.8 -0.1 75.6 -0.3 72.7 0.1C69.7 0.4 66.8 1.7 63.9 3.6C61.1 5.5 58.2 9 55.5 11.6C52.8 14.3 50.5 17.1 47.8 19.3C45.1 21.5 42.2 23.3 39.3 24.7C36.4 26.1 33.5 26.9 30.4 27.6C27.3 28.4 23.8 28.5 20.7 29.2C17.6 29.9 14.5 30.2 11.7 31.8C9 33.4 5.9 35.3 4 38.8C2 42.3 0.3 47.9 0 52.6Z'/%3E%3C/svg%3E"); }
@@ -488,7 +493,7 @@ const caps = [
   /* The course runs the full height of the start side: week 8 level with the photograph's top, the last line
      level with the glass card's foot. */
   .dir__course { display: grid; }
-  .dir__marks { position: relative; list-style: none; margin: 0; padding: 0 0 0 0; padding-inline-start: 2.75rem; display: grid; align-content: space-between; row-gap: clamp(2rem, 4vw, 3rem); }
+  .dir__marks { position: relative; list-style: none; margin: 0; padding: 0 0 0 0; padding-inline-start: 3rem; display: grid; align-content: space-between; row-gap: var(--sp-32-32-48); }
   .dir__marks::before { content: ''; position: absolute; inset-inline-start: calc(0.8rem - 1px); top: 0.8rem; bottom: 0; width: 2px; border-radius: 2px; background: rgba(36, 54, 119, 0.12); }
   .dir__marks::after { content: ''; position: absolute; inset-inline-start: calc(0.8rem - 1px); top: 0.8rem; bottom: 0; width: 2px; border-radius: 2px; background: linear-gradient(var(--cyan), var(--cyan-stripe) 80%, transparent); transform-origin: 50% 0; transform: scaleY(var(--course, 1)); }
   .dir__mark { position: relative; display: grid; gap: var(--s-2); align-content: start; }
@@ -502,16 +507,16 @@ const caps = [
 
   /* The close: storage as a quiet footnote (client 2026-11-30: secondary information, kept small) — a hairline, a
      small heading and the four facts in one line of small text, each with a small icon; no card. */
-  .dir__close { margin-block-start: clamp(1.75rem, 4svh, 2.75rem); padding-block-start: var(--s-3); border-block-start: 1px solid rgba(36, 54, 119, 0.12); }
-  .storage { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem clamp(1.25rem, 3vw, 2.5rem); }
+  .dir__close { margin-block-start: var(--dir-close); padding-block-start: var(--s-3); border-block-start: 1px solid rgba(36, 54, 119, 0.12); }
+  .storage { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem var(--sp-24-24-40); }
   .storage__title { margin: 0; font: 600 0.875rem/1.3 var(--font-body); color: var(--ink-soft); }
-  .storage__facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem clamp(1rem, 2.5vw, 2rem); }
-  .storage__fact { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .storage__facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem var(--sp-16-24-32); }
+  .storage__fact { display: inline-flex; align-items: center; gap: 0.5rem; }
   .storage__icon { flex: none; display: inline-grid; color: var(--cyan-ink); opacity: 0.8; }
   .storage__icon :global(svg) { width: 1rem; height: 1rem; }
   .storage__text { font-size: 0.875rem; line-height: 1.4; color: var(--ink-soft); }
   /* ---- 3 · Before you start: statement and note beside the consultation, then three things to check ---- */
-  .cautions__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-5); align-items: center; }
+  .cautions__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sp-16-24-40); row-gap: var(--s-5); align-items: center; }
   .cautions__copy { grid-column: 1 / span 5; display: grid; gap: var(--s-3); justify-items: start; }
   .cautions__lead { margin: 0; max-width: 22ch; font: 500 clamp(1.5rem, 1.15rem + 1.1vw, 2.25rem)/1.22 var(--font-display); letter-spacing: -0.018em; color: var(--ink); text-wrap: balance; }
   .cautions__why { display: grid; gap: var(--s-2); margin-block-start: var(--s-2); padding-inline-start: var(--s-3); border-inline-start: 2px solid var(--cyan-stripe); }
@@ -526,8 +531,8 @@ const caps = [
   :global([dir='rtl']) .cautions__pattern svg { transform: scaleX(-1); }
   .cautions__photo :global(.photo) { aspect-ratio: 4 / 3; border-radius: var(--r-m); border-start-start-radius: clamp(4rem, 9vw, 9rem); box-shadow: none; }
   /* Three things to check: pale cards in the label's sky, an icon in a cyan ring, a label, the approved sentence. */
-  .cautions__points { list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
-  .cautions__point { display: grid; align-content: start; gap: var(--s-2); padding: clamp(1.25rem, 2vw, 1.75rem); border-radius: var(--r-m); border-start-start-radius: clamp(1.75rem, 3vw, 2.5rem); background: linear-gradient(165deg, var(--paper-2) 0%, var(--sky) 100%); }
+  .cautions__points { list-style: none; margin: var(--sp-40-40-64) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-16-16-24); }
+  .cautions__point { display: grid; align-content: start; gap: var(--s-2); padding: var(--sp-24-24-32); border-radius: var(--r-m); border-start-start-radius: clamp(1.75rem, 3vw, 2.5rem); background: linear-gradient(165deg, var(--paper-2) 0%, var(--sky) 100%); }
   .cautions__icon { display: grid; place-items: center; width: 3rem; height: 3rem; margin-block-end: var(--s-1); border-radius: 50%; color: var(--cyan-ink); background: #fff; box-shadow: 0 0 0 0.35rem rgba(6, 178, 200, 0.12); }
   .cautions__icon :global(svg) { width: 1.5rem; height: 1.5rem; }
   .cautions__label { margin: 0; font: 700 clamp(1.125rem, 1rem + 0.35vw, 1.3125rem)/1.25 var(--font-display); letter-spacing: -0.012em; color: var(--ink); }
@@ -536,7 +541,7 @@ const caps = [
   /* ---- 5 · Taking this to your doctor: the summary as a paper, the five questions large beside it ---- */
   .summary { padding-block: var(--section) 0; }
   /* A tighter panel (client 2026-11-30: less height): smaller paddings and row gap, the questions a size down. */
-  .sum__panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: clamp(1.75rem, 3vw, 2.5rem); align-items: start; padding-block: clamp(2.25rem, 1.75rem + 2.5vw, 3.75rem); }
+  .sum__panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sp-16-24-40); row-gap: var(--sp-32-32-40); align-items: start; padding-block: var(--sp-40-48-64); }
   /* The label's main shape (the same outline as the bottle's large blob, Blob.astro MAIN) in the label's stripes, large,
      wrapping the panel's top end corner completely and running down behind the glass card, whose frost reduces it to a
      haze (client 2026-11-30). */
@@ -555,7 +560,7 @@ const caps = [
   .sum__note :global(.note) { width: min(20rem, 100%); }
   .sum__qs { grid-column: 1 / span 6; grid-row: 2; display: grid; gap: var(--s-2); padding-block-start: var(--s-3); border-block-start: 1px solid rgba(255, 255, 255, 0.16); }
   .sum__qs-title { margin: 0; font: 700 0.8125rem/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan-stripe); }
-  .sum__list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(0.55rem, 1vw, 0.8rem); counter-reset: none; }
+  .sum__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-8-8-16); counter-reset: none; }
   .sum__q { display: grid; grid-template-columns: 2rem 1fr; column-gap: var(--s-2); align-items: baseline; transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
   .sum__q-num { font: 700 0.875rem/1 var(--font-body); color: var(--cyan-stripe); font-variant-numeric: tabular-nums; }
   .sum__q-text { font: 500 clamp(1.0625rem, 0.95rem + 0.3vw, 1.25rem)/1.35 var(--font-display); letter-spacing: -0.008em; color: #fff; }
@@ -565,7 +570,7 @@ const caps = [
 
   /* ---- 6 · Where to find it: the bottle on its shelf, the line, the facts and two store tiles ---- */
   .buy { padding-block: var(--section) 0; }
-  .buy__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-5); align-items: center; }
+  .buy__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sp-16-24-40); row-gap: var(--s-5); align-items: center; }
   /* The shelf: the label's shape in its pale tint, the bottle standing on a soft floor shadow. */
   .buy__shelf { grid-column: 1 / span 5; position: relative; isolation: isolate; display: grid; place-items: center; aspect-ratio: 1; }
   .buy__shape { position: absolute; z-index: -1; inset: 4% 0 10%; display: grid; place-items: center; }
@@ -577,8 +582,8 @@ const caps = [
   :global(html[dir='rtl'] .fallback-block) .buy__copy { text-align: right; }
   .buy__copy .ed-title { max-width: 14ch; }
   .buy__text { max-width: 34rem; margin: 0; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.55; }
-  .buy__facts { list-style: none; margin: var(--s-1) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
-  .buy__fact { display: inline-flex; align-items: center; gap: 0.55rem; font: 600 0.9375rem/1.3 var(--font-body); color: var(--ink); }
+  .buy__facts { list-style: none; margin: var(--s-1) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .buy__fact { display: inline-flex; align-items: center; gap: 0.5rem; font: 600 0.9375rem/1.3 var(--font-body); color: var(--ink); }
   .buy__dot { flex: none; width: 1.1rem; height: 1.1rem; }
   /* Where to buy: one button for the visitor's market, the other stores under a disclosure (StorePicker). */
   .buy__stores { margin-block-start: var(--s-2); width: 100%; }
@@ -601,10 +606,10 @@ const caps = [
     /* Narrow screens: the stage on its own, then the entries in two columns (one on phones), each led by its capsule. */
     .formula { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; column-gap: var(--s-4); row-gap: var(--s-4); }
     .formula__stage { grid-column: 1 / -1; grid-row: auto; width: min(19rem, 68%); justify-self: center; margin-block: var(--s-4) var(--s-5); }
-    .formula__item:nth-child(n) { grid-column: auto; grid-row: auto; margin: 0; justify-self: stretch; justify-items: start; text-align: start; max-width: none; grid-template-columns: auto 1fr; column-gap: 0.9rem; align-content: start; }
+    .formula__item:nth-child(n) { grid-column: auto; grid-row: auto; margin: 0; justify-self: stretch; justify-items: start; text-align: start; max-width: none; grid-template-columns: auto 1fr; column-gap: 1rem; align-content: start; }
     .formula__item > :not(.formula__mark) { grid-column: 2; }
     :global(html[dir='rtl'] .fallback-block) .formula__item:nth-child(n) { text-align: right; }
-    .formula__mark { display: block; grid-column: 1; grid-row: 1 / span 4; width: 2.6rem; padding-block-start: 0.2rem; }
+    .formula__mark { display: block; grid-column: 1; grid-row: 1 / span 4; width: 2.6rem; padding-block-start: 0.25rem; }
     .formula__mark :global(.capsule) { display: block; width: 100%; height: auto; rotate: -24deg; }
     .formula__dot { display: none; }
     .gluten__dot, .dir__dot, .buy__dot { display: block; }
@@ -612,8 +617,8 @@ const caps = [
   }
   @media (max-width: 47.99rem) {
     .dir__photo :global(.photo) { height: auto; aspect-ratio: 4 / 3; }
-    .dir__daily { aspect-ratio: auto; width: auto; margin: -3.5rem 0 0; padding: 2.6rem 18% 2.8rem 2rem; }
-    :global([dir='rtl']) .dir__daily { padding: 2.6rem 2rem 2.8rem 18%; }
+    .dir__daily { aspect-ratio: auto; width: auto; margin: -3.5rem 0 0; padding: 2.5rem 18% 3rem 2rem; }
+    :global([dir='rtl']) .dir__daily { padding: 2.5rem 2rem 3rem 18%; }
   }
   @media (max-width: 40rem) {
     .formula { grid-template-columns: 1fr; }

@@ -1551,3 +1551,28 @@ Both builds and both copy checks pass.
   | Above the conclusion (between-frames + 24) | 72 | 88 | 104 |
 
   Unchanged: the title stays 32 above its figures and the plots 16 above their caption. Measured at 390, 800, 1440 and 1920. Both builds and copy checks pass.
+
+### 2026-12-08 · Whole site on the 8px grid; Science sections share the Results rhythm
+
+- **Request.** "Put the whole site on the 8 scale, and make the other sections like this one."
+- **Rule.** Every margin, padding and gap is a multiple of 8. A 4px half-step is used only for micro offsets that were under 6px before, such as small label gaps and hairline room.
+- **Fixed values.** Rounded to the nearest 8, ties up (for example 0.75rem → 1rem, 1.25rem → 1.5rem, 0.55rem → 0.5rem). Paragraph and icon gaps in em were converted per use.
+- **Fluid values.** Every spacing `clamp()` / `vw` value became three steps, each sampled from the old curve and rounded to 8: phone (under 40rem, sampled at 390), tablet (40–64rem, at 800) and desktop (64rem and up, at 1440). The look at common widths stays close to before, with no in-between values.
+  - The steps are generated tokens `--sp-PHONE-TABLET-DESKTOP` (px) in `global.css`.
+  - `--section` is now 72 / 88 / 120 and `--gutter` 24 / 32 / 48.
+  - The tight and pro-band sections and the curve edges on About (`--edge-h`) use their own stepped tokens.
+- **Height-fitted scenes.** These were tied to the screen's height (svh) and now use 8px steps by height: Product's pinned directions scene and the Home hero's answer and meta lines. There are three steps: up to 50rem tall, default, and from 68.75rem tall.
+- **Science rhythm.** Every Science section now uses the Results spacing: frames 48 / 64 / 80 apart, and a section title 32 above the frame it introduces.
+- **Deliberate exceptions.** These are not layout spacing:
+  - glyph offsets in em under 0.1em (® mark, descender room on masked words);
+  - the link underline's 2px offset;
+  - `.visually-hidden` -1px;
+  - the course calendar's dot grid (sized from its dot);
+  - the percentage padding that fits text inside the hand-drawn daily note;
+  - the hero's header + 36vh offset;
+  - the full-bleed `.to-bar` calc.
+- **Checked.**
+  - A runtime audit of every element's computed margin, padding and gap on 8 pages at 390, 800 and 1440: everything is on the grid except the exceptions above.
+  - Before/after full-page shots at 1440 and 390 against the live site: page heights within ±50px except Science (+430, the new rhythm) and the phone pages (+150 to 210, from the 24px gutter and 72px section steps).
+  - Every page wheel-scrolled with motion on at 1440 and 390, including Arabic and French: no horizontal scroll, no console errors.
+  - Both builds and copy checks pass.

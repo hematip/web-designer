@@ -18,7 +18,7 @@ const { locale, heading, body, actions = [], id, tone = 'lead' } = Astro.props;
 </section>
 <style>
   .closing-cta { padding-block: var(--section) 0; }
-  .closing-cta__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: var(--s-4); align-items: start; padding-block-start: var(--s-5); border-block-start: 1px solid var(--line-strong); }
+  .closing-cta__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sp-16-24-40); row-gap: var(--s-4); align-items: start; padding-block-start: var(--s-5); border-block-start: 1px solid var(--line-strong); }
   .closing-cta h2 { grid-column: 1 / span 5; max-width: 14ch; }
   .closing-cta .prose { grid-column: 7 / span 6; max-width: 40rem; }
   .closing-cta .prose.ed-pull { max-width: 30ch; }

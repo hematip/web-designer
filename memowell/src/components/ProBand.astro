@@ -30,7 +30,7 @@ const photo = { src: band.photo?.src ?? '/img/photos/pro-reading', focus: band.p
 </aside>
 
 <style>
-  .pro-band { position: relative; padding-block: calc(var(--section) * 0.55); background: var(--paper); }
+  .pro-band { position: relative; padding-block: var(--sp-40-48-64); background: var(--paper); }
   /* The whole band is the photograph (client 2026-11-30, after a reference): the copy and the action sit on it, on the
      side the photograph leaves calm, over a soft brand-navy shade that keeps the white type legible. */
   .pro-band__card { position: relative; isolation: isolate; overflow: clip; display: grid; align-items: center; min-height: clamp(20rem, 30vw, 26rem); border-radius: var(--r-xl); border-start-start-radius: clamp(3rem, 6vw, 5rem); background: var(--navy); }
@@ -38,7 +38,7 @@ const photo = { src: band.photo?.src ?? '/img/photos/pro-reading', focus: band.p
   .pro-band__card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20, 30, 80, 0.86) 0%, rgba(20, 30, 80, 0.62) 38%, rgba(20, 30, 80, 0) 66%); }
   /* The copy stays on the photograph's calm side (its left) in every direction, so in RTL it sits at the end. */
   :global([dir='rtl']) .pro-band__copy { justify-self: end; }
-  .pro-band__copy { display: grid; gap: var(--s-2); justify-items: start; max-width: 30rem; padding: clamp(2rem, 4vw, 3.75rem); }
+  .pro-band__copy { display: grid; gap: var(--s-2); justify-items: start; max-width: 30rem; padding: var(--sp-32-32-56); }
   .pro-band__lead { margin: 0; font: 700 clamp(1.625rem, 1.2rem + 1.4vw, 2.5rem)/1.12 var(--font-display); letter-spacing: -0.022em; color: #fff; text-wrap: balance; }
   .pro-band__body { margin: 0; color: rgba(255, 255, 255, 0.85); font-size: var(--fs-lead); line-height: 1.5; }
   .pro-band__action { margin-block-start: var(--s-2); }
