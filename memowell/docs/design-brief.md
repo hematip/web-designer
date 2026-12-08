@@ -1486,3 +1486,9 @@ Both builds and both copy checks pass.
     - Full-page views of home, product, about, who-it's-for and privacy.
     - Both builds and copy checks pass.
   - **Noted, not changed.** The home closing title's `.accent` span ("Where to find") carries a cyan bar under it in every language, which reads as a headline underline (K7); left for the client to decide.
+
+- **2026-12-08 — Science trial charts build faster, with less waiting (client: «سرعت motion appear شون رو کمی بیشتر کن و تاخیر رو هم کمی کمتر کن»).**
+  - **Speed.** The whole build plays at 1.25×.
+  - **Less waiting.** The first box starts after 0.45 (was 0.7) and the four boxes follow 0.24 apart (was 0.32). The chart starts at `top 85%` (was 78%).
+  - **Result.** Measured at 1440×900: the boxes begin about 0.4 s after the chart reaches the screen and the stars land by about 1.8 s (was about 2.6 s plus the later start). The sequence is unchanged: zero line, boxes, whiskers, marks, outliers, stars.
+  - **Checked.** No console errors; both builds and copy checks pass.

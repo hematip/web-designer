@@ -132,8 +132,11 @@ mm.add(MQ.motion, () => {
     onEnter: () => tl.restart(), onEnterBack: () => tl.restart(), onLeaveBack: () => tl.pause(0),
   });
 
+  // Pace (client 2026-12-08: a little faster, less waiting): the whole build plays at 1.25×, the boxes start sooner
+  // after the zero line and follow each other more closely, and it starts a little earlier on the scroll.
+  const TC_START = 0.45, TC_STEP = 0.24;
   $$('[data-tc]').forEach((chart) => {
-    const tl = gsap.timeline({ paused: true });
+    const tl = gsap.timeline({ paused: true }).timeScale(1.25);
     const zero = $$('[data-tc-line="zero"]', chart);
     const grid = $$('[data-tc-line="grid"]', chart);
     tl.fromTo(zero, { attr: { 'stroke-dasharray': '0 400' } }, { attr: { 'stroke-dasharray': '400 0' }, duration: 0.9, ease: 'power2.inOut' }, 0)
@@ -141,7 +144,7 @@ mm.add(MQ.motion, () => {
     const groups = $$('[data-tc-group]', chart);
     const order = [...groups.filter((_, i) => i % 2 === 0), ...groups.filter((_, i) => i % 2 === 1)];
     order.forEach((g, k) => {
-      const at = 0.7 + k * 0.32;
+      const at = TC_START + k * TC_STEP;
       // Attributes, not transforms, so every mark lands exactly on its drawn value.
       const zeroY = +g.dataset.zero;
       const box = $('[data-tc-box]', g), up = $('[data-tc-wh="up"]', g), down = $('[data-tc-wh="down"]', g);
@@ -156,10 +159,10 @@ mm.add(MQ.motion, () => {
         .from($$('[data-tc-out]', g), { opacity: 0, y: -14, duration: 0.6, ease: 'bounce.out', stagger: 0.06 }, at + 0.85);
     });
     const stars = $$('[data-tc-star]', chart);
-    if (stars.length) tl.from(stars, { opacity: 0, scale: 0, transformOrigin: '50% 50%', duration: 0.6, ease: 'back.out(3)', stagger: 0.1 }, 0.7 + order.length * 0.32 + 0.6);
+    if (stars.length) tl.from(stars, { opacity: 0, scale: 0, transformOrigin: '50% 50%', duration: 0.6, ease: 'back.out(3)', stagger: 0.1 }, TC_START + order.length * TC_STEP + 0.5);
     const cells = $$('[data-tc-row]', chart).flatMap((r) => [...r.children]);
     if (cells.length) tl.fromTo(cells, { clipPath: wipeFrom }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power2.out', stagger: 0.025, clearProps: 'clipPath' }, 1.2);
-    made.push([tl, replay(tl, chart, 'top 78%')]);
+    made.push([tl, replay(tl, chart, 'top 85%')]);
   });
 
   const studies = $('#studies .studies-table');
