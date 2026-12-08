@@ -1429,3 +1429,23 @@ Both builds and both copy checks pass.
   - **Not built.** The proposal's small mark under "Memowell®" was dropped: the owner's rule allows no headline underline of any kind.
   - **Phones and RTL.** On phones the divider is the horizontal rule between the offices, as before. In RTL the hairlines draw from the right.
   - **Checked.** 1440×900 head and sheet frames, 390×844, Arabic RTL 1600, and 1440 reduced motion. No overflow and no console errors. The preview check passes.
+- **2026-12-08 (client: "on /memory-health the categories must not be in the hero; redesign the blog page so the Categories tabs sit right there"; the proposed sticky tab bar chosen).**
+  - **Head.** The page head now carries only the title and the approved intro.
+  - **Tab bar.**
+    - The categories are one white pill tab bar above the articles, with the article count on each tab ("All articles 8, Memory health 3, …").
+    - A navy ink slides under the current tab.
+    - It sticks under the site header while the list scrolls.
+    - On phones it scrolls sideways and keeps the current tab in view.
+  - **Switching.**
+    - Each tab is still a real link to its category page.
+    - With JS, a tab or a pager link fetches that page and swaps the list in place: no reload and no jump to the top.
+    - The address, title, history (Back/Forward) and language links stay in step.
+    - The old list fades down, then the new cards rise one after another.
+    - If the list's top has scrolled under the bar, it is brought back just below it (through Lenis).
+    - After a pager step, focus moves to the list, and a hidden status line names the category and page.
+    - Any failure falls back to ordinary navigation.
+  - **No JS / reduced motion.** Without JS the current tab is filled navy. Under reduced motion the swap is instant.
+  - **Checked.**
+    - Load, tab switch, sticky, page 2, and two Back steps at 1440×900 and 390×844 (one page load throughout); Arabic RTL 1440; no-JS category page.
+    - No overflow and no console errors.
+    - Both builds and both copy checks pass.
