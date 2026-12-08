@@ -153,21 +153,38 @@ mm.add(MQ.motion, () => {
     made.push([tl, replay(tl, figs, 'top 80%'), [...els.map((e) => e.closest('.dx-fig'))], () => els.forEach((e, i) => { e.textContent = orig[i]; })]);
   }
 
-  // Mechanism: the pathway builds with the scroll.
+  // Mechanism: the pathway builds with the scroll; then the block plays as one sequence (client 2026-12-08, option 1:
+  // "land and lock"). Once the four steps are lit (72% of the range), the Memowell® compounds box drops in from above
+  // and settles; the T-bar draws down onto the enzymes step; as it lands the step takes its cyan ring (.is-hit); a beat
+  // later the steps after it fade and their arrows turn to dashes (.is-done). It plays once and holds (no flicker when
+  // the scroll hovers near the threshold); it resets only when the pathway is scrolled back below the screen.
   const pw = $('[data-pw]');
   if (pw) {
     const steps = $$('[data-pw-step]', pw);
+    const blocker = $('[data-pw-blocker]', pw);
+    const bar = $('.pw__bar', pw);
     pw.classList.add('is-staged');
     pw.classList.remove('is-done');
-    const set = (p) => {
+    const shut = 'inset(0% -1rem 100% -1rem)', open = 'inset(0% -1rem -0.5rem -1rem)';
+    const block = gsap.timeline({ paused: true })
+      .fromTo(blocker, { opacity: 0, y: -48 }, { opacity: 1, y: 0, duration: 0.75, ease: 'back.out(1.3)', immediateRender: true }, 0)
+      .fromTo(bar, { clipPath: shut }, { clipPath: open, duration: 0.35, ease: 'power2.in', immediateRender: true }, 0.6)
+      .add(() => pw.classList.add('is-hit'), 0.95)
+      .add(() => pw.classList.add('is-done'), 1.2);
+    // Reversing through the class callbacks must take the classes off again.
+    block.eventCallback('onReverseComplete', () => pw.classList.remove('is-hit', 'is-done'));
+    let played = false;
+    const reset = () => { played = false; block.pause(0); pw.classList.remove('is-hit', 'is-done'); };
+    const set = (p, jump) => {
       const n = steps.length;
-      // four steps light in the first 60% of the range, the blocker arrives at 72% and holds
+      // the four steps light in the first 60% of the range; the block plays once at 72%
       steps.forEach((s, i) => s.classList.toggle('is-on', p >= 0.04 + (i / n) * 0.56));
-      pw.classList.toggle('is-done', p >= 0.72);
+      if (!played && p >= 0.72) { played = true; if (jump) { block.progress(1); pw.classList.add('is-hit', 'is-done'); } else block.restart(); }
     };
     set(0);
-    const st = ScrollTrigger.create({ trigger: pw, start: wide ? 'top 85%' : 'top 90%', end: wide ? 'center 40%' : 'center 45%', onUpdate: (self) => set(self.progress), onRefresh: (self) => set(self.progress) });
-    made.push([{ kill() {} }, st, [], () => { pw.classList.remove('is-staged'); pw.classList.add('is-done'); steps.forEach((s) => s.classList.remove('is-on')); }]);
+    const st = ScrollTrigger.create({ trigger: pw, start: wide ? 'top 85%' : 'top 90%', end: wide ? 'center 40%' : 'center 45%',
+      onUpdate: (self) => set(self.progress), onRefresh: (self) => set(self.progress, true), onLeaveBack: reset });
+    made.push([{ kill() { block.kill(); } }, st, [blocker, bar].filter(Boolean), () => { gsap.set([blocker, bar].filter(Boolean), { clearProps: 'opacity,transform,clipPath' }); pw.classList.remove('is-staged', 'is-hit'); pw.classList.add('is-done'); steps.forEach((s) => s.classList.remove('is-on')); }]);
   }
 
   // Monitoring: the timeline fills, stops light; markers move.

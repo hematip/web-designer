@@ -394,7 +394,7 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   /* ---- Mechanism: the pathway ---- */
   /* Pathway (client 2026-12-08): dots 8px (were 13px), arrows on their centres. The compounds box is back to its original solid navy
      with white name and cyan-soft note (client preferred it over every glass variant). The panel and the step cards keep their plain look. */
-  .pw { margin: var(--s-2) 0; padding: var(--sp-24-40-48); border-radius: var(--r-l); background: linear-gradient(160deg, var(--paper-2), var(--sky)); display: grid; gap: var(--sp-24-24-32); --pw-gap: var(--sp-16-16-32); }
+  .pw { margin: var(--s-2) 0; padding: var(--sp-24-40-48); border-radius: var(--r-l); background: linear-gradient(160deg, var(--paper-2), var(--sky)); display: grid; --pw-gap: var(--sp-16-16-32); --pw-row: var(--sp-24-24-32); gap: var(--pw-row); }
   .pw__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--pw-gap); counter-reset: pw; }
   .pw__step { position: relative; display: grid; align-content: start; gap: 0.5rem; padding: 1rem 1rem 1rem; border-radius: var(--r-m); background: #fff; box-shadow: inset 0 0 0 1px var(--line); transition: opacity 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
   .pw__step:not(:last-child)::after { content: ''; position: absolute; top: calc(1.25rem - 1px); inset-inline-end: calc(-1 * var(--pw-gap)); width: var(--pw-gap); height: 2px; background: var(--ink); }
@@ -403,18 +403,20 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   .pw__name { font: 700 1.0625rem/1.25 var(--font-display); color: var(--ink); }
   .pw__detail { font-size: 0.8125rem; line-height: 1.45; color: var(--ink-soft); }
   /* The blocker: above the enzymes step, a T-bar down onto it. */
-  .pw__blocker { position: relative; justify-self: start; margin-inline-start: calc((100% - 3 * var(--pw-gap)) / 4 + var(--pw-gap)); width: calc((100% - 3 * var(--pw-gap)) / 4 * 2 + var(--pw-gap)); display: grid; gap: 0.25rem; padding: 1rem 1rem; border-radius: var(--r-m); background: var(--navy); color: #fff; margin-block-end: 1.5rem; transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+  .pw__blocker { position: relative; justify-self: start; margin-inline-start: calc((100% - 3 * var(--pw-gap)) / 4 + var(--pw-gap)); width: calc((100% - 3 * var(--pw-gap)) / 4 * 2 + var(--pw-gap)); display: grid; gap: 0.25rem; padding: 1rem 1rem; border-radius: var(--r-m); background: var(--navy); color: #fff; margin-block-end: 1.5rem; }
   .pw__blocker-name { font: 700 1rem/1.25 var(--font-display); }
   .pw__blocker-note { font-size: 0.875rem; color: var(--cyan-soft); }
-  .pw__bar { position: absolute; inset-inline-start: 1.5rem; top: 100%; width: 2px; height: calc(1.25rem + var(--pw-gap) * 0); background: var(--cyan); }
+  /* The T-bar reaches down to the enzymes step's edge (client 2026-12-08: longer, down to the card's border): the
+     blocker's 1.5rem margin plus the panel's row gap, less the 1px the crossbar hangs below the bar. */
+  .pw__bar { position: absolute; inset-inline-start: 1.5rem; top: 100%; width: 2px; height: calc(1.5rem + var(--pw-row) - 1px); background: var(--cyan); }
   .pw__bar::after { content: ''; position: absolute; bottom: -1px; inset-inline-start: -0.6rem; width: 1.3rem; height: 3px; border-radius: 2px; background: var(--cyan); }
-  /* Done: the enzymes step is blocked (cyan ring), the steps after it fade, their arrows turn to dashes. */
-  .pw.is-done .pw__step:nth-child(2) { box-shadow: inset 0 0 0 2px var(--cyan); }
+  /* Blocked, in two beats (client 2026-12-08, option 1): .is-hit as the T-bar reaches the enzymes step (cyan ring),
+     then .is-done (the steps after it fade, their arrows turn to dashes). Static and no-JS: .is-done alone shows all. */
+  .pw.is-hit .pw__step:nth-child(2), .pw.is-done .pw__step:nth-child(2) { box-shadow: inset 0 0 0 2px var(--cyan); }
   .pw.is-done .pw__step--after { opacity: 0.38; }
   .pw.is-done .pw__step:nth-child(2)::after, .pw.is-done .pw__step:nth-child(3)::after { background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 8px); }
-  /* Building (motion): steps wait unlit; the blocker waits above. */
+  /* Building (motion): steps wait unlit; the blocker's entrance is played by pro-scenes.js. */
   .pw.is-staged .pw__step:not(.is-on) { opacity: 0.18; transform: translateY(12px); }
-  .pw.is-staged:not(.is-done) .pw__blocker { opacity: 0; transform: translateY(-16px); }
 
   /* ---- Monitoring: the follow-up timeline and the CBC markers ---- */
   .fu { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--sp-24-24-40); align-items: start; }
@@ -486,6 +488,15 @@ const metrics = (composition.rail ?? []).map((n: string) => {
     .pw__step:not(:last-child)::before { top: auto; bottom: calc(-1 * var(--pw-gap) - 1px); inset-inline-end: auto; inset-inline-start: calc(1.25rem - 5px); border-inline: 5px solid transparent; border-block-start: 7px solid var(--ink); border-block-end: 0; }
     .pw.is-done .pw__step:nth-child(2)::after, .pw.is-done .pw__step:nth-child(3)::after { background: repeating-linear-gradient(180deg, var(--ink) 0 4px, transparent 4px 8px); }
     .pw__blocker { margin-inline-start: 0; width: auto; justify-self: stretch; }
+    /* Phones: the steps stack, so the blocker moves between the first step and the enzymes step and its T-bar lands on
+       the enzymes card (it pointed at the first card before). The first step's arrow would run into the blocker, so it
+       is dropped here; the blocker stands in its place in the chain. */
+    .pw { --pw-row: var(--pw-gap); }
+    .pw__steps { display: contents; }
+    .pw__step:first-child { order: 0; }
+    .pw__blocker { order: 1; }
+    .pw__step:nth-child(n + 2) { order: 2; }
+    .pw__step:first-child::after, .pw__step:first-child::before { content: none; }
     .dx-sheet, .cs-metrics { grid-template-columns: minmax(0, 1fr); }
     .dx-figs__list { grid-template-columns: 1fr; }
   }
