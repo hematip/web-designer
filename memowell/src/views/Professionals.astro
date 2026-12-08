@@ -332,14 +332,17 @@ const pw = mechanism?.pathway ?? null;
      on the end side. The chart and its always-open data table belong to the Alzheimer's study only, so they follow that
      study's text across the full frame, before the Brain Injury study; the quiet conclusion frame closes the section. */
   /* Breathing room (client 2026-12-08: "more space between the frames"): the frames of this section stand further
-     apart (32px before; about 48px on phones, 75px at 1440). The title stays with its figures and the chart's caption
-     with its plots; the conclusion gets a little more air above it. */
-  .dx-sec--results .dx-main { --rs-gap: clamp(3rem, 2rem + 3vw, 5rem); gap: var(--rs-gap); }
+     apart (32px before). Stepped on the 8px grid, not fluid: frames 48 / 64 / 80, row hairline to label and caption to
+     table 40 / 48 / 64, conclusion padding 24 / 32 / 40 (phone / tablet from 40rem / desktop from 64rem). The title
+     stays 32px above its figures and the plots 16px above their caption; the conclusion gets 24px more above it. */
+  .dx-sec--results .dx-main { --rs-gap: var(--s-5); --rs-inner: 2.5rem; --rs-pad: var(--s-3); gap: var(--rs-gap); }
+  @media (min-width: 40rem) { .dx-sec--results .dx-main { --rs-gap: var(--s-6); --rs-inner: var(--s-5); --rs-pad: var(--s-4); } }
+  @media (min-width: 64rem) { .dx-sec--results .dx-main { --rs-gap: 5rem; --rs-inner: var(--s-6); --rs-pad: 2.5rem; } }
   .dx-sec--results .dx-title + .dx-figs { margin-block-start: calc(var(--s-4) - var(--rs-gap)); }
-  .rs-chart :global(.trial-chart__table) { margin-block-start: clamp(2.5rem, 1.5rem + 2.5vw, 4rem); }
+  .rs-chart :global(.trial-chart__table) { margin-block-start: var(--rs-inner); }
   .rs-chart { max-width: none; }
   .rs-chart :global(.trial-chart) { margin: 0; }
-  .rs-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); row-gap: var(--s-3); align-items: start; padding-block-start: clamp(2.5rem, 1.5rem + 2.5vw, 4rem); border-block-start: 1px solid var(--line); }
+  .rs-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 4.5vw, 4.5rem); row-gap: var(--s-3); align-items: start; padding-block-start: var(--rs-inner); border-block-start: 1px solid var(--line); }
   .rs-text { display: grid; align-content: start; gap: var(--s-2); min-width: 0; }
   .rs-text.dx-prose, .rs-text :global(.dx-prose) { max-width: 40rem; }
   .rs-label { margin: 0; display: grid; gap: 0.2rem; }
@@ -349,7 +352,7 @@ const pw = mechanism?.pathway ?? null;
   .rs-label--side .rs-label__study { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); line-height: 1.1; letter-spacing: -0.02em; }
   /* The conclusion (client 2026-12-08: the navy band was too loud for what it says): body-size text in a quiet frame,
      set apart from the study rows by space and a hairline, not by colour or scale. */
-  .rs-band { margin-block-start: var(--s-3); padding: clamp(1.25rem, 0.9rem + 1.6vw, 2.25rem); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--paper-2); }
+  .rs-band { margin-block-start: var(--s-3); padding: var(--rs-pad); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--paper-2); }
   .rs-band__text { max-width: 52rem; }
   .rs-band__text :global(p) { margin: 0; font-size: 1.0625rem; line-height: 1.7; color: var(--ink); text-wrap: pretty; }
 

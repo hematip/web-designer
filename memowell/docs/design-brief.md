@@ -1541,3 +1541,13 @@ Both builds and both copy checks pass.
   - Above the conclusion: about 99px at 1440 and 72px on phones.
   - Kept tight on purpose: the title stays 32px above its figures and the plots stay 16px above their caption, so each heading or caption stays with what it describes. The other sections are unchanged.
 - **Checked.** Measured at 1440×900 and 390×844. Wheel-scrolled at 1440, 390 and Arabic RTL: everything visible, no horizontal page scroll, no console errors. Reduced motion is settled. Both builds and copy checks pass.
+- **Same day: on the 8px grid (client: "why 75? shouldn't it be a multiple of 8?").** The fluid clamps gave in-between values (75, 61, 99). Spacing now steps at two breakpoints instead of scaling continuously, so every value is a multiple of 8 at every width:
+
+  | Space | Phone | Tablet (from 40rem) | Desktop (from 64rem) |
+  |---|---|---|---|
+  | Between frames | 48 | 64 | 80 |
+  | Row hairline to label, chart caption to table | 40 | 48 | 64 |
+  | Conclusion padding | 24 | 32 | 40 |
+  | Above the conclusion (between-frames + 24) | 72 | 88 | 104 |
+
+  Unchanged: the title stays 32 above its figures and the plots 16 above their caption. Measured at 390, 800, 1440 and 1920. Both builds and copy checks pass.
