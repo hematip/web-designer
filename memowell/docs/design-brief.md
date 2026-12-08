@@ -1513,3 +1513,12 @@ Both builds and both copy checks pass.
   - **Copy.** Unchanged; the counted numbers return to their exact text on cleanup.
   - **Checked.** Frames at 1440×900, Arabic RTL 1440, 390×844, reduced motion; no overflow or console errors; both builds and copy checks pass.
   - **Same day: faster (client: "too slow to appear").** The composition sequence plays at 1.8× and starts at `top 88%` (was 80%). Measured with wheel scrolling at 1440×900: the whole sheet, closing rule and note included, is done in about 2.3 s (was over 4 s). No console errors; both builds and copy checks pass.
+
+### 2026-12-08 · Science Results: chart and table across the frame, quiet conclusion
+
+- **Request.** "Chart and the table under it full frame, texts go below; the table is not collapsible, always shown." Then: "The *Therefore* banner is too big and loud; this information does not warrant that visual. Same text size as the texts above; only separate it with a gentle frame and some space."
+- **Order.** Both chart panels, their caption and the data table span the full content width. Below them, each study is one row: its label set large on the start side (*Alzheimer's & Dementia, 2023* with its population; *Brain Injury* with its population), its paragraphs on the end side (5/7 grid, one column on phones). The conclusion closes the section.
+- **Chart table.** No longer a `<details>`: always shown, with "Chart as a table" as the table's `<caption>` (small caps label; plain in Arabic). This replaces the earlier "closed by default (one click away)" decision. On phones the cells keep to one line and the table scrolls sideways inside its own box. The plot SVGs cap at 25rem tall so the wide panels do not grow oversized.
+- **Conclusion.** The navy gradient band, display-size type and cyan bar are gone. The paragraph sits at body size (1.0625rem/1.7, `--ink`) in a quiet panel: `--paper-2` fill, 1px `--line` frame, `--r-m` corners, `--s-5` above it. Motion is a gentle 16px fade-up only.
+- **Copy.** Unchanged.
+- **Checked.** Wheel-scrolled at 1440×900, 390×844 and Arabic RTL 1440 (table and rows visible, no `details`, no horizontal page scroll, no console errors); reduced motion shows everything settled. Both builds and copy checks pass.

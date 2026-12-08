@@ -62,9 +62,9 @@ const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
     ))}
   </div>
   <figcaption class="trial-chart__caption">{caption}</figcaption>
-  <details class="trial-chart__table">
-    <summary>Chart as a table</summary>
+  <div class="trial-chart__table">
     <table>
+      <caption>Chart as a table</caption>
       <thead><tr><th scope="col">Measure</th><th scope="col">Group</th><th scope="col">Whiskers</th><th scope="col">Box (Q1 to Q3)</th><th scope="col">Median</th><th scope="col">Mean</th><th scope="col">Outliers</th></tr></thead>
       <tbody>
         {panels.map((p) => p.groups.map((g) => (
@@ -73,7 +73,7 @@ const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
       </tbody>
     </table>
     <p class="trial-chart__note">Values read from the chart in Kondor Pharma's product document; approximate.</p>
-  </details>
+  </div>
 </figure>
 
 <style>
@@ -82,7 +82,7 @@ const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
   .trial-chart__panel { min-width: 0; }
   /* direction: ltr: the plot's numbers and labels are drawn left to right in every language (in RTL they read "10-"
      and "™K-Vie"); the panels themselves still follow the page direction. */
-  .trial-chart__svg { display: block; width: 100%; height: auto; font-family: var(--font-body); direction: ltr; }
+  .trial-chart__svg { display: block; width: 100%; height: auto; font-family: var(--font-body); direction: ltr; max-height: 25rem; }
   .tc-title { font-size: 12px; fill: var(--ink); font-weight: 450; }
   .tc-title-b { font-weight: 700; }
   .tc-grid { stroke: var(--line); stroke-width: 1; }
@@ -99,13 +99,17 @@ const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
   .tc-group:hover .tc-box, .tc-group:focus-within .tc-box { fill-opacity: 1; }
   .trial-chart__caption { margin-block-start: var(--s-2); font-size: 0.875rem; line-height: 1.5; color: var(--ink-soft); max-width: var(--measure); }
   .trial-chart__table { margin-block-start: var(--s-2); font-size: 0.875rem; }
-  .trial-chart__table summary { cursor: pointer; color: var(--blue); font-weight: 600; }
-  .trial-chart__table table { width: 100%; border-collapse: collapse; margin-block-start: var(--s-2); }
+  /* Always shown (client 2026-12-08: not a disclosure); its label is the table's caption. */
+  .trial-chart__table { margin-block-start: var(--s-4); overflow-x: auto; }
+  .trial-chart__table caption { caption-side: top; text-align: start; padding-block-end: var(--s-1); color: var(--ink); font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  :global([dir='rtl']) .trial-chart__table caption { letter-spacing: 0; text-transform: none; }
+  :global(html[dir='rtl'] .fallback-block) .trial-chart__table caption { text-align: right; }
+  .trial-chart__table table { width: 100%; border-collapse: collapse; }
   .trial-chart__table th, .trial-chart__table td { text-align: start; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
   .trial-chart__table thead th { color: var(--ink-soft); font-weight: 600; font-size: 0.8125rem; }
   .trial-chart__note { margin-block-start: var(--s-2); color: var(--ink-soft); font-size: 0.8125rem; }
   @media (max-width: 40rem) {
     .trial-chart__panels { grid-template-columns: minmax(0, 1fr); }
-    .trial-chart__table { overflow-x: auto; }
+    .trial-chart__table th, .trial-chart__table td { white-space: nowrap; }
   }
 </style>
