@@ -1873,3 +1873,22 @@ Checked at 1440 on both list pages.
 - While open the button steps down to outlined, so Send stays the panel's one filled button. The ✕ icon and the "Close" label are gone from the panel.
 - Unchanged: focus moves to Name on opening, Escape inside the form folds it and returns focus, and without JavaScript the form stands open.
 - Checked: 1440 and 390, /ar/, reduced motion; open, close, reopen.
+
+### 2026-12-08 — Who benefits: editorial rows (client: cards and motion looked "AI" and unprofessional; option A)
+- Diagnosis of the 2026-12-01 build:
+  - **Cards:** a heavy drop shadow; one oversized arched corner switching sides from card to card; cards wider than the content grid.
+  - **Decoration:** a glowing dot with a halo before each label; the Alzheimer's list as small tiles.
+  - **Scroll motion:** a scrubbed reveal stacking rise, scale, a clip-path window and a 122% image zoom.
+  - **Closing:** a particle field ("neurons as stars") and a counter.
+- **Now:** the five groups are editorial rows on the 12-column grid, in the Science page's language:
+  - a hairline between rows;
+  - a rail with the group number (01–05, `--t-h3`, blue-bright) and its stage label, sticky beside the text on wide screens;
+  - heading `--t-h2`, the approved text and sources in six columns;
+  - the photograph in four columns, plain frame (`--r-m`, no shadow, 4:5; 4:3 above the text on narrower screens), always on the end side.
+- **Read more** keeps the site's outlined disclosure with a turning chevron. The six difficulties are a plain list with the site's slanted bullet, two across on wide screens.
+- **Motion:** only the site-wide text motion and the standard `data-reveal` rise for each photograph. Nothing is scrubbed, scaled, clipped or zoomed. `who-scenes.js` was removed.
+- **Closing:** a navy panel inside the grid (`--r-xl` on all corners, brand gradient, no glow, no particle canvas). "86 billion" is a still figure; the approved text sits beside it.
+- **Unchanged:** copy, sources, photographs and anchors (group ids).
+- **Checked:**
+  - 1440 and 390, /ar/ with reduced motion, no horizontal overflow;
+  - sticky rail and photo stay inside their row.
