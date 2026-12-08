@@ -243,10 +243,10 @@ const metrics = (composition.rail ?? []).map((n: string) => {
     </section>
 
     <!-- Report what you observed (client 2026-12-08): its own section after Monitoring, where the prescriber's follow-up
-         leads; the form on the start half, a photograph filling the far half to the screen edge (on top on phones). -->
-    <section class="ro" id="report-observation" aria-labelledby="fb-title">
-      {fb.photo && <div class="ro__media" aria-hidden="true"><Photo photo={fb.photo} variant="fill" sizes="(min-width: 64rem) 50vw, 100vw" /></div>}
-      <div class="wrap ro__grid">
+         leads. The form on the start columns; the photograph framed in the grid beside it (rounded, like the home page's
+         photographs; the full-bleed half was rejected), held in view while the form scrolls. Phones: the photo above. -->
+    <section class="dx-sec ro" id="report-observation" aria-labelledby="fb-title">
+      <div class="wrap dx-sec__grid">
         <div class="ro__copy">
           <div class="dx-head">
             <h2 id="fb-title" class="dx-title">{fb.heading}</h2>
@@ -254,6 +254,7 @@ const metrics = (composition.rail ?? []).map((n: string) => {
           </div>
           <Form form={fb.form} locale={locale} labelledby="fb-title" layout="pairs" omit={fb.omit_fields ?? []} />
         </div>
+        {fb.photo && <div class="ro__media" aria-hidden="true"><Photo photo={fb.photo} variant="portrait" sizes="(min-width: 80rem) 520px, (min-width: 64rem) 40vw, 92vw" /></div>}
       </div>
     </section>
 
@@ -496,16 +497,13 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   .fu__marker--down .fu__arrow svg { transform: rotate(180deg); }
   .fu__name { font: 700 1rem/1.25 var(--font-display); }
 
-  /* ---- Report what you observed (client 2026-12-08, after a split contact reference): the form on the start half,
-     a photograph filling the far half to the screen edge, square-cut. Phones: the photograph above as a 16:9 band. ---- */
-  .ro { position: relative; }
-  .ro__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sp-16-24-40); padding-block: var(--sp-48-64-96); }
-  .ro__copy { grid-column: 1 / span 5; display: grid; gap: var(--sp-32-32-48); align-content: start; }
+  /* ---- Report what you observed (client 2026-12-08, after a split contact reference): the form on six columns, the
+     photograph framed in the last five (portrait, the photo system's --r-xl radius, as on the home page), sticky under
+     the header while the longer form scrolls past. Phones: the photograph above the form, 4:3. ---- */
+  .ro__copy { grid-column: 1 / span 6; grid-row: 2; display: grid; gap: var(--sp-32-32-48); align-content: start; }
   .ro__intro { max-width: 32rem; }
   .ro__copy :global(.form) { max-width: none; }
-  .ro__media { position: absolute; inset-block: 0; inset-inline-end: 0; width: 50%; }
-  .ro__media :global(.photo) { height: 100%; border-radius: 0; }
-  .ro + .dx-sec { padding-block-start: var(--sp-48-64-96); }
+  .ro__media { grid-column: 8 / -1; grid-row: 2; align-self: start; position: sticky; top: calc(var(--header-h) + var(--s-3)); }
 
   /* ---- Do you have a scientific question? The closing panel: sky ground, radius 16, no shadow. The short form is
      folded behind the button (grid rows 0fr → 1fr); without JavaScript it stands open. ---- */
@@ -546,8 +544,9 @@ const metrics = (composition.rail ?? []).map((n: string) => {
     .dx-figs__list { grid-template-columns: 1fr 1fr; }
     .dx-fig:first-child { grid-column: 1 / -1; }
     .fu { grid-template-columns: 1fr; }
-    .ro__media { position: relative; width: 100%; aspect-ratio: 16 / 9; }
-    .ro__copy { grid-column: 1 / -1; max-width: 40rem; }
+    .ro__media { grid-column: 1 / -1; grid-row: 2; position: static; margin-block-end: var(--sp-32-32-48); }
+    .ro__media :global(.photo) { aspect-ratio: 4 / 3; }
+    .ro__copy { grid-column: 1 / -1; grid-row: 3; max-width: 40rem; }
   }
   @media (max-width: 47.99rem) {
     /* Steps stack; the line turns vertical along the points. */

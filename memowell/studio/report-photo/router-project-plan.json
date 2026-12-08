@@ -1,0 +1,213 @@
+{
+  "schema": "creative-first-route-plan-1",
+  "next": "creative_brief",
+  "brand": "kondor",
+  "creative": {
+    "entry_skill": "/root/.claude/plugins/synced/cb671b66-03b3-42a4-81d6-eee63edd72ba_b02b78b1-e2a7-4012-ab68-a7addfdfce84/creative-studio/skills/creative-studio/SKILL.md",
+    "version": "0.7.3",
+    "runtime": "/root/.claude/plugins/synced/cb671b66-03b3-42a4-81d6-eee63edd72ba_b02b78b1-e2a7-4012-ab68-a7addfdfce84/creative-studio/skills/creative-studio/scripts/project_flow.py",
+    "intake": {
+      "request_schema": "creative-project-request-4",
+      "knowledge_root": "/root/.claude/plugins/synced/cb671b66-03b3-42a4-81d6-eee63edd72ba_b02b78b1-e2a7-4012-ab68-a7addfdfce84/kondor-studio/skills/kondor-knowledge",
+      "brand_binding": {
+        "brand": "Kondor Pharma",
+        "knowledge_version": "2026.11.22",
+        "binding_sha256": "27929ba1a724e756d46c0a696c270caf806d570148330ec2c06c94f551d162ec"
+      },
+      "identity_root": "/root/.claude/plugins/synced/cb671b66-03b3-42a4-81d6-eee63edd72ba_b02b78b1-e2a7-4012-ab68-a7addfdfce84/identity-studio~g2",
+      "identity_version": "0.15.50",
+      "production_authorized": false
+    }
+  },
+  "targets": [
+    {
+      "target": "website-studio",
+      "version": "1.2.41",
+      "entry_skill": "/root/.claude/plugins/synced/cb671b66-03b3-42a4-81d6-eee63edd72ba_b02b78b1-e2a7-4012-ab68-a7addfdfce84/website-studio~g2/skills/website-studio-orchestrator/SKILL.md",
+      "status": "local_target_inspected",
+      "installation_verified": false,
+      "executed": false,
+      "creative_checkpoint": {
+        "schema": "studio-creative-routing-1",
+        "capability": "website",
+        "role": "website-strategist",
+        "checkpoint": "communication_plan",
+        "allow_direct": false
+      },
+      "registry_layout": "explicitly-mounted-packages",
+      "brand_binding": {
+        "registry_key": "kondor",
+        "integration_root": "/root/.claude/plugins/synced/cb671b66-03b3-42a4-81d6-eee63edd72ba_b02b78b1-e2a7-4012-ab68-a7addfdfce84/kondor-studio",
+        "knowledge_skill": "kondor-knowledge",
+        "adapter_skill": "kondor-website",
+        "brand": "Kondor Pharma",
+        "knowledge_version": "2026.11.22",
+        "binding_sha256": "27929ba1a724e756d46c0a696c270caf806d570148330ec2c06c94f551d162ec"
+      },
+      "generation_contract_present": true,
+      "generation_ready": false,
+      "generation_contract_valid": true,
+      "brand_generation": {
+        "binding": "/root/.claude/plugins/synced/cb671b66-03b3-42a4-81d6-eee63edd72ba_b02b78b1-e2a7-4012-ab68-a7addfdfce84/kondor-studio/brand-generation.json",
+        "binding_sha256": "9b6ac934cdcbc332762a15d8da1e4ab5bf0e6b6987b322caa4ee0988ce1bb80b",
+        "generators": {
+          "image": {
+            "skill": "kondor-image-generator",
+            "entry_sha256": "9305dfa355ccb54d2010a54f5db4bcdf53c7ab6b1a06ca36da7284519ac0bc41",
+            "capability": "requires_live_verification",
+            "instructions": {
+              "path": "references/generator-instructions/image.md",
+              "sha256": "58de90cab027ae53f6d1daca3b9b80334b429f41b7ad59818cce5fac9d3dae7c"
+            }
+          },
+          "video": {
+            "skill": "kondor-video-generator",
+            "entry_sha256": "46c991f048fb2d94285eecb11983b7c9d829b72cf10b648673b02d1b77c8ad62",
+            "capability": "requires_live_verification",
+            "instructions": {
+              "path": "references/generator-instructions/video.md",
+              "sha256": "203f8f279d44063706d21544007608208e121c6e8ea7f828b1dabf2b17bd5409"
+            }
+          }
+        }
+      },
+      "generation_gap": "Live provider verification is required before a production order"
+    }
+  ],
+  "executed": false,
+  "production_authorized": false,
+  "formal_review": {
+    "status": "configured",
+    "mode": "author_review_and_chat_approval",
+    "dependent_operation": "formal_approval",
+    "reason": null,
+    "flow": "brief -> council -> user approves the direction in chat -> execution"
+  },
+  "design_review": {
+    "status": "hold",
+    "code": "design_market_evidence_missing",
+    "missing": [
+      "business_stage",
+      "sales_strategy",
+      "marketing_strategy",
+      "competitor_review"
+    ],
+    "reason": "Owner-reviewed current context is missing from the bound Brand Brain inventory.",
+    "binding_sha256": "27929ba1a724e756d46c0a696c270caf806d570148330ec2c06c94f551d162ec",
+    "required_for": "creative_council_design_review",
+    "production_authorized": false
+  },
+  "intake_questions": {
+    "schema": "creative-intake-questions-1",
+    "read_from_knowledge": [
+      {
+        "id": "DP06",
+        "name": "Personas",
+        "status": "filled",
+        "source": "references/sources/rev03/audience.md",
+        "locator": "## Rev03 page 0010"
+      },
+      {
+        "id": "DP46",
+        "name": "Goal / City Purpose",
+        "status": "filled",
+        "source": "references/sources/rev03/brand-world.md",
+        "locator": "## Rev03 page 0555"
+      },
+      {
+        "id": "DP50",
+        "name": "Culture",
+        "status": "filled",
+        "source": "references/sources/rev03/brand-world.md",
+        "locator": "## Rev03 page 0564"
+      },
+      {
+        "id": "DP54",
+        "name": "Daily Behaviors / Day in the Life",
+        "status": "filled",
+        "source": "references/sources/rev03/brand-world.md",
+        "locator": "## Rev03 page 0573"
+      },
+      {
+        "id": "DP55",
+        "name": "Habit",
+        "status": "filled",
+        "source": "references/sources/rev03/brand-world.md",
+        "locator": "## Rev03 page 0575"
+      },
+      {
+        "id": "DP57",
+        "name": "Boundaries",
+        "status": "filled",
+        "source": "references/sources/rev03/brand-world.md",
+        "locator": "## Rev03 page 0579"
+      },
+      {
+        "id": "DP59",
+        "name": "Touchpoints",
+        "status": "filled",
+        "source": "references/sources/rev03/brand-world.md",
+        "locator": "## Rev03 page 0584"
+      },
+      {
+        "id": "DP62",
+        "name": "Big Idea",
+        "status": "filled",
+        "source": "references/sources/kondor-brain/skills/kondor-copywriter/SOURCE-SKILL.md",
+        "locator": "## Authority system"
+      },
+      {
+        "id": "DP66",
+        "name": "Emotional World",
+        "status": "filled",
+        "source": "references/sources/kondor-brain/skills/kondor-copywriter/SOURCE-SKILL.md",
+        "locator": "## Authority system"
+      },
+      {
+        "id": "DP67",
+        "name": "Archetype Mix",
+        "status": "filled",
+        "source": "references/sources/kondor-brain/skills/kondor-copywriter/SOURCE-SKILL.md",
+        "locator": "- Archetype: **THE SCIENTIFIC GUIDE.**"
+      },
+      {
+        "id": "LS",
+        "name": "Language Style",
+        "status": "filled",
+        "source": "references/external-skills/kondor-copywriter/references/brand-audience-product.md",
+        "locator": "### Voice contract"
+      },
+      {
+        "id": "TS",
+        "name": "Touchpoint System",
+        "status": "filled",
+        "source": "references/sources/rev03/brand-world.md",
+        "locator": "## Rev03 page 0584"
+      },
+      {
+        "id": "VS",
+        "name": "Visual System",
+        "status": "filled",
+        "source": "references/external-skills/kondor-brand-creative/references/visual-style-system.md",
+        "locator": "## Reference hierarchy"
+      }
+    ],
+    "ask_user": [
+      {
+        "gap_id": "G1",
+        "issue": "This field has not been mapped from the supplied package; this is not a claim that the package lacks the information.",
+        "working_default": "Read the unchanged authoritative Kondor source for the exact task; leave unmapped facts unknown. Do not invent claims, market permissions, fonts, provider IDs, or approvals.",
+        "decisions": [
+          {
+            "id": "DP69",
+            "name": "Form Language"
+          }
+        ],
+        "needed_by": [
+          "creative-director"
+        ]
+      }
+    ],
+    "rule": "Ask the ask_user items once, together, before the brief, each with the option to keep the brand's working default. Never ask the user anything answered by read_from_knowledge. Later stages do not ask again; the user agrees only to the direction and the final artwork."
+  }
+}

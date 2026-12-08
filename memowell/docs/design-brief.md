@@ -1662,3 +1662,4 @@ Client: take this design as the model for layout, typography arrangement and tex
     - focus lands on Name after opening;
     - the gap between the text and the first field is 32px;
     - no reveal stays stuck.
+- Follow-up (client 2026-12-08): "the photo filling the right half to the browser edge broke the site's order; the photo must sit inside a frame, like the image sections on the home page." The report section is now an ordinary `dx-sec`, with the page's hairline and 12-column grid. The form spans six columns. The photograph sits in columns 8–12 as a Photo `portrait` (4:5, `--r-xl` radius, like Home's "why" photograph) and stays sticky under the header (header + 24px) while the longer form scrolls past. On phones it sits above the form at 4:3. Mirrored in /ar/.
