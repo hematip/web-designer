@@ -1778,3 +1778,32 @@ Client: «صفحه مقالات رو مثل این فایل فیگما ریدی�
 **Checked**
 - Rendered at 1440, at 390 and on `/ar/` (RTL).
 - Tab swap, page swap and card link work, with no console errors.
+
+### 2026-12-08 — Article page after the client's reference (Untitled UI blog post, Figma 1735:449499)
+
+Client: «صفحه داخلی مقاله رو هم مثل این ریدیزاین کن». The layout follows the reference. Fonts and text colours stay the site's own. The eight template parts of brief Part 4 are all kept.
+
+**Head**
+- No dark stage. It is centred on the page's white under the floating header: category (linked to its page), title (`--t-h1`), summary (`--t-lead`), author, then "Published … · Last reviewed …" in the new date format (8 Dec 2026).
+- Phones align it to the start.
+- The breadcrumb is dropped, as in the reference. The category link and the header's Memory health item lead back.
+
+**Cover**
+- 960px wide at 12:7 (4:3 on phones), radius `--r-s`.
+- Source: the article's cover field. Otherwise, a picture that opens the body moves up into the cover and leaves the body; "A family notebook…" works this way. Otherwise, the category's brand cover.
+- The brand cover is now shared by the cards and the page: `components/ArticleCover.astro` and `lib/covers.js`.
+
+**Reading column**
+- 720px wide. The opening paragraph reads as the lead, closed by a hairline.
+- `h2`, `h3` and `h4` on the shared scale. In-text pictures are rounded with a small caption. Quotations are centred and italic, upright in Arabic.
+
+**Close**
+- A quiet `--paper-2` panel holds Sources (DOI links) and the fixed line ("general information, not medical advice…"). Then the Related link.
+- After a hairline, a footer row: the category as a tag at the start; at the end, Copy link (confirms "Link copied" for two seconds, with a status line for screen readers) and share links for LinkedIn, Facebook and X, which open the page's public address.
+- New interface strings in `strings.yml` and the CMS, for agency approval and translation: `share`, `copy_link`, `link_copied`, `share_on`.
+
+**Checked**
+- Rendered at 1440 and 390, and at 390 on `/ar/` (RTL).
+- Checked both the brand-cover article and the photo article. No console errors and no sideways scroll.
+
+**Content note.** In "A family notebook…" the summary repeats the opening paragraph word for word, so the lead now reads twice. This is for the editor to change in the CMS.

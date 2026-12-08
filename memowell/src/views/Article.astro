@@ -2,12 +2,15 @@
 // Article template — the eight parts from brief Part 4 (MEMORY HEALTH):
 // 1 title · 2 one-sentence summary · 3 category · 4 published + last-reviewed dates · 5 body
 // 6 Sources with DOIs · 7 fixed line · 8 related page link. Plus author (brief Part 7).
+// Layout (2026-12-08, client's reference: Untitled UI blog post, Figma 1735:449499): a centred head on the page's
+// white (category, title, summary, author and dates), a wide cover below it, then one 720px reading column ending in
+// a quiet panel (sources and the fixed line) and a footer row (category tag; copy link and share).
 import Base from '../layouts/Base.astro';
-import Sources from '../components/Sources.astro';
 import Action from '../components/Action.astro';
 import Pending from '../components/Pending.astro';
 import ProBand from '../components/ProBand.astro';
-import { getPage, getSite, section, href, md, getArticlesWithFallback, doiUrl, refLabel } from '../lib/content.js';
+import ArticleCover from '../components/ArticleCover.astro';
+import { getPage, getSite, section, href, md, getArticlesWithFallback, doiUrl, refLabel, formatDate, fill } from '../lib/content.js';
 
 const { locale, routePath, slug } = Astro.props;
 const { data: blog } = getPage(locale, 'memory-health');
@@ -17,72 +20,164 @@ const a = list.find((x: any) => x.slug === slug);
 const cat = (blog.categories ?? []).find((c: any) => c.slug === a.category);
 const fixedLine = section(blog, 'article-template').fixed_line;
 const title = `${a.title} | Memowell®`;
+// The cover: the article's own cover image; else a picture that opens the body moves up into the cover (and leaves
+// the body); else the brand cover for the category.
+const lead = (a.body ?? '').match(/^\s*(<figure[\s\S]*?<\/figure>|<img[^>]*>|!\[[^\]]*\]\([^)\s]+\))\s*/);
+const leadSrc = lead && (lead[1].match(/src="([^"]+)"/) || lead[1].match(/\]\(([^)\s]+)\)/))?.[1];
+const cover = a.cover_own || leadSrc || '';
+const body = !a.cover_own && leadSrc ? a.body.slice(lead[0].length) : a.body;
+// Share: the page's public address.
+const pageUrl = new URL(href(locale, `/memory-health/${a.slug}`), Astro.site).href;
+const u = encodeURIComponent(pageUrl);
+const shares = [
+  { name: 'LinkedIn', to: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`, d: 'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z' },
+  { name: 'Facebook', to: `https://www.facebook.com/sharer/sharer.php?u=${u}`, d: 'M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.55V4.45A20.6 20.6 0 0 0 14.3 4.3c-2.24 0-3.8 1.37-3.8 3.88v2.32H8v3h2.5V21h3Z' },
+  { name: 'X', to: `https://x.com/intent/post?url=${u}&text=${encodeURIComponent(a.title)}`, d: 'M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z' },
+];
 ---
 <Base locale={locale} routePath={routePath} title={title} description={a.meta_description || a.summary} fallback={fallback} status={a.status}>
   <article class="article">
-    <header class="article__head is-dark aurora aurora--edge" data-pointer><div class="wrap article__head-inner">
-      <nav class="breadcrumb" aria-label={ui.breadcrumb}>
-        <ol>
-          <li><a href={href(locale, '/')}>{ui.home}</a></li>
-          <li><a href={href(locale, '/memory-health')}>{blog.sections[0].heading}</a></li>
-          {cat && <li><a href={href(locale, `/memory-health/category/${cat.slug}`)}>{cat.label}</a></li>}
-        </ol>
-      </nav>
-      {cat && <p class="ed-kicker article__cat"><span class="visually-hidden">{ui.category}: </span>{cat.label}</p>}
+    <header class="wrap article__head">
+      {cat && <p class="article__cat"><span class="visually-hidden">{ui.category}: </span><a href={href(locale, `/memory-health/category/${cat.slug}`)}>{cat.label}</a></p>}
       <h1 data-split="load">{a.title}</h1>
-      {a.summary ? <p class="lead article__summary">{a.summary}</p> : <Pending label="one-sentence summary" />}
-      <dl class="article__meta">
-        {a.author ? <div><dt>{ui.author}</dt><dd>{a.author}</dd></div> : null}
-        {a.published ? <div><dt>{ui.published}</dt><dd><time datetime={a.published}>{a.published}</time></dd></div> : null}
-        {a.last_reviewed ? <div><dt>{ui.last_reviewed}</dt><dd><time datetime={a.last_reviewed}>{a.last_reviewed}</time></dd></div> : null}
-      </dl>
+      {a.summary ? <p class="article__summary">{a.summary}</p> : <Pending label="one-sentence summary" />}
+      {(a.author || a.published || a.last_reviewed) && (
+        <div class="article__by">
+          {a.author && <p class="article__author"><span class="visually-hidden">{ui.author}: </span>{a.author}</p>}
+          {(a.published || a.last_reviewed) && (
+            <p class="article__dates">
+              {a.published && <span>{ui.published} <time datetime={a.published}>{formatDate(locale, a.published)}</time></span>}
+              {a.last_reviewed && <span>{ui.last_reviewed} <time datetime={a.last_reviewed}>{formatDate(locale, a.last_reviewed)}</time></span>}
+            </p>
+          )}
+        </div>
+      )}
       {(!a.author || !a.published || !a.last_reviewed) && <Pending label="author, published date and last-reviewed date" />}
-    </div></header>
+    </header>
+
+    <div class="wrap"><figure class="article__cover"><ArticleCover src={cover} alt={a.cover_alt} category={a.category} eager /></figure></div>
 
     <div class="wrap article__body">
-      {a.body
-        ? <div class="prose article__prose" set:html={md(a.body)} />
+      {body
+        ? <div class="prose article__prose" set:html={md(body)} />
         : <Pending label="article body" detail={`Not written — must not be invented. Built from: ${a.built_from}. Needs scientific-officer approval before publication.`} />}
 
-      {a.sources?.length > 0 && (
-        <section class="article__sources" aria-labelledby="sources-title">
-          <h2 id="sources-title" class="h3">{ui.sources_heading}</h2>
-          <ul>{a.sources.map((d: string) => <li><a href={doiUrl(d)} rel="noopener">{refLabel(d)}</a></li>)}</ul>
-        </section>
-      )}
-
-      <p class="article__fixed ed-aside"><em>{fixedLine}</em></p>
+      <aside class="article__panel" aria-labelledby={a.sources?.length ? 'sources-title' : undefined}>
+        {a.sources?.length > 0 && (
+          <section class="article__sources">
+            <h2 id="sources-title">{ui.sources_heading}</h2>
+            <ul>{a.sources.map((d: string) => <li><a href={doiUrl(d)} rel="noopener">{refLabel(d)}</a></li>)}</ul>
+          </section>
+        )}
+        <p class="article__fixed">{fixedLine}</p>
+      </aside>
 
       {a.related && (
-        <p class="article__related"><span class="muted">{ui.related}: </span><Action action={a.related} locale={locale} variant="link" /></p>
+        <p class="article__related"><span>{ui.related}: </span><Action action={a.related} locale={locale} variant="link" /></p>
       )}
+
+      <footer class="article__foot">
+        {cat && <p class="article__tags"><span class="visually-hidden">{ui.category}: </span><a class="article__tag" href={href(locale, `/memory-health/category/${cat.slug}`)}>{cat.label}</a></p>}
+        <div class="article__share" role="group" aria-label={ui.share}>
+          <button type="button" class="article__copy" data-copy-link data-copied={ui.link_copied}><span data-copy-label>{ui.copy_link}</span></button>
+          {shares.map((s) => (
+            <a class="article__social" href={s.to} target="_blank" rel="noopener" aria-label={fill(ui.share_on, { name: s.name })}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={s.d} /></svg>
+            </a>
+          ))}
+          <span class="visually-hidden" role="status" data-copy-status></span>
+        </div>
+      </footer>
     </div>
   </article>
   <ProBand locale={locale} />
 </Base>
 
 <style>
-  .article__head { padding-block: calc(var(--header-h) + var(--sp-48-64-88)) var(--sp-48-56-72); margin: 0; border-radius: 0 0 var(--r-xl) var(--r-xl); }
-  .article__head-inner { display: grid; gap: var(--s-3); justify-items: start; max-width: calc(54rem + 2 * var(--gutter)); }
-  .article__cat { color: var(--cyan-stripe); }
-  .article h1 { max-width: 28ch; font: var(--t-h1); letter-spacing: -0.02em; color: #fff; }
-  .article__summary { font: var(--t-lead); color: var(--on-dark-soft); }
-  .article__meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin: 0; font: var(--t-small); }
-  .article__meta div { display: flex; gap: 0.5rem; }
-  .article__meta dt { font-weight: 700; color: #fff; }
-  .article__meta dd { margin: 0; color: var(--on-dark-soft); }
-  .article__body { display: grid; gap: var(--s-4); padding-block: var(--section); max-width: calc(48rem + 2 * var(--gutter)); }
-  .article__prose { max-width: var(--measure); font: var(--t-body); color: var(--ink-soft); }
+  /* Head: centred on the page's white, under the floating site header. */
+  .article__head { display: grid; justify-items: center; gap: var(--s-2); padding-block: calc(var(--header-h) + var(--sp-48-64-96)) 0; text-align: center; }
+  .article__cat { font: var(--t-eyebrow); }
+  .article__cat a { color: var(--blue-bright); text-decoration: none; }
+  .article__cat a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .article h1 { max-width: 45rem; margin-block-start: var(--s-1); font: var(--t-h1); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+  .article__summary { max-width: 45rem; margin-block-start: var(--s-1); color: var(--ink-soft); font: var(--t-lead); text-wrap: balance; }
+  .article__by { display: grid; gap: 0.125rem; margin-block-start: var(--s-4); }
+  .article__author { color: var(--ink); font: var(--t-small); font-weight: 600; }
+  .article__dates { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s-3); color: var(--ink-soft); font: var(--t-small); }
+
+  /* Cover: as wide as the head's frame (960px), 12:7; the picture or the category's brand cover. */
+  .article__cover { position: relative; max-width: 60rem; aspect-ratio: 12 / 7; margin: var(--s-6) auto 0; overflow: hidden; border-radius: var(--r-s); background: var(--paper-2); }
+
+  /* Reading column: 720px, centred. */
+  .article__body { display: grid; gap: var(--s-5); max-width: calc(45rem + 2 * var(--gutter)); padding-block: var(--s-6) var(--section); }
+  .article__prose { max-width: none; color: var(--ink-soft); font: var(--t-body); }
   .article__prose :global(:is(p, li)) { font: var(--t-body); }
-  .article__prose :global(h2) { font: var(--t-h2); letter-spacing: -0.02em; color: var(--ink); }
-  .article__prose :global(h3) { font: var(--t-h3); letter-spacing: -0.01em; color: var(--ink); }
-  .article__prose :global(h4) { font: var(--t-h4); letter-spacing: 0; color: var(--ink); }
-  /* Arabic: the role tokens name the Latin face; headings keep the global Arabic heading treatment. */
+  .article__prose > :global(* + *) { margin-block-start: var(--s-2); }
+  /* The opening paragraph reads as the lead, closed by a hairline. */
+  .article__prose > :global(p:first-child) { padding-block-end: var(--s-4); border-block-end: 1px solid var(--line); font: var(--t-lead); }
+  .article__prose > :global(p:first-child + *) { margin-block-start: var(--s-5); }
+  .article__prose :global(:is(h2, h3, h4)) { color: var(--ink); text-wrap: balance; }
+  .article__prose :global(h2) { font: var(--t-h2); letter-spacing: -0.02em; }
+  .article__prose > :global(* + h2) { margin-block-start: var(--s-5); }
+  .article__prose :global(h3) { font: var(--t-h3); letter-spacing: -0.01em; }
+  .article__prose > :global(* + :is(h3, h4)) { margin-block-start: var(--s-4); }
+  .article__prose :global(h4) { font: var(--t-h4); letter-spacing: 0; }
+  .article__prose :global(:is(h2, h3, h4) + *) { margin-block-start: var(--s-2); }
+  .article__prose :global(li + li) { margin-block-start: var(--s-1); }
+  /* Pictures in the text: rounded, full column, caption in small type. */
+  .article__prose :global(figure) { margin-block: var(--s-5); }
+  .article__prose :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-s); }
+  .article__prose :global(figcaption) { margin-block-start: var(--s-2); color: var(--ink-soft); font: var(--t-note); }
+  /* A quotation: centred, larger and in italic (upright in Arabic). */
+  .article__prose :global(blockquote) { margin-block: var(--s-5); text-align: center; color: var(--ink); font: var(--t-h3); font-weight: 500; font-style: italic; text-wrap: balance; }
+  .article__prose :global(blockquote:lang(ar)) { font-style: normal; }
+  .article__prose :global(blockquote p) { font: inherit; }
   .article :global(:is(h1, h2, h3, h4):lang(ar)) { font-family: var(--font-arabic); font-weight: 700; line-height: 1.4; letter-spacing: 0; }
-  .article__sources { border-top: 1px solid var(--line); padding-block-start: var(--s-3); display: grid; gap: var(--s-2); }
-  .article__sources ul { margin: 0; padding-inline-start: 1.5rem; font: var(--t-note); color: var(--ink-soft); }
+
+  /* Closing panel: sources and the fixed line on a quiet ground. */
+  .article__panel { display: grid; gap: var(--s-3); padding: var(--s-4); border-radius: var(--r-m); background: var(--paper-2); }
+  .article__sources { display: grid; gap: var(--s-2); }
+  .article__sources h2 { color: var(--ink); font: var(--t-h3); letter-spacing: -0.01em; }
+  .article__sources ul { margin: 0; padding-inline-start: 1.5rem; color: var(--ink-soft); font: var(--t-small); }
+  .article__sources li + li { margin-block-start: var(--s-1); }
   .article__sources a { overflow-wrap: anywhere; }
-  .h3 { font: var(--t-h3); letter-spacing: -0.01em; color: var(--ink); }
-  .article__fixed { max-width: var(--measure); font: var(--t-body); color: var(--ink-soft); }
-  .article__related { font: var(--t-body); }
+  .article__sources + .article__fixed { padding-block-start: var(--s-3); border-block-start: 1px solid var(--line); }
+  .article__fixed { color: var(--ink-soft); font: var(--t-body); }
+  .article__related { color: var(--ink-soft); font: var(--t-body); }
+
+  /* Footer row: the category tag at the start; copy link and share at the end. */
+  .article__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-3); padding-block-start: var(--s-3); border-block-start: 1px solid var(--line); }
+  .article__tag { display: inline-flex; align-items: center; min-height: 2rem; padding: 0.25rem 0.75rem; border-radius: 8px; background: var(--cyan-soft); color: var(--blue-bright); font: var(--t-note); font-weight: 600; text-decoration: none; }
+  .article__tag:hover { background: var(--paper-2); }
+  .article__share { display: flex; align-items: center; gap: var(--s-1); }
+  .article__copy, .article__social { display: inline-grid; place-items: center; min-height: 2.75rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); text-decoration: none; transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease); }
+  .article__copy { padding: 0.5rem 1rem; font: var(--t-eyebrow); cursor: pointer; }
+  .article__social { width: 2.75rem; color: var(--ink-soft); }
+  .article__social svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+  .article__copy:hover, .article__social:hover { background: var(--paper-2); border-color: var(--ink-soft); color: var(--ink); }
+  .article__copy:focus-visible, .article__social:focus-visible, .article__tag:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  @media (max-width: 40rem) {
+    .article__head { justify-items: start; text-align: start; }
+    .article__dates { justify-content: flex-start; }
+    .article__cover { aspect-ratio: 4 / 3; border-radius: var(--r-s); }
+    .article__panel { padding: var(--s-3); }
+  }
 </style>
+
+<script>
+  // Copy link: the page's address to the clipboard; the button says so for two seconds (and a status line for
+  // screen readers). Without the clipboard API the button selects nothing and stays as it was.
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-link]').forEach((btn) => {
+    const label = btn.querySelector<HTMLElement>('[data-copy-label]')!;
+    const status = btn.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
+    const idle = label.textContent;
+    let t = 0;
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(window.location.href.split('#')[0]); } catch { return; }
+      label.textContent = btn.dataset.copied ?? idle;
+      if (status) status.textContent = btn.dataset.copied ?? '';
+      clearTimeout(t);
+      t = window.setTimeout(() => { label.textContent = idle; if (status) status.textContent = ''; }, 2000);
+    });
+  });
+</script>

@@ -8,7 +8,8 @@ import PageHead from '../components/PageHead.astro';
 import ProBand from '../components/ProBand.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
-import { getPage, getSite, section, href, getArticlesWithFallback, fill, IS_PREVIEW, photoOf } from '../lib/content.js';
+import ArticleCover from '../components/ArticleCover.astro';
+import { getPage, getSite, section, href, getArticlesWithFallback, fill, IS_PREVIEW, photoOf, formatDate } from '../lib/content.js';
 
 const { locale, routePath, pageNumber = 1, category } = Astro.props;
 const { data: page, fallback } = getPage(locale, 'memory-health');
@@ -26,7 +27,7 @@ const total = Math.max(1, Math.ceil(list.length / size));
 const items = list.slice((pageNumber - 1) * size, pageNumber * size);
 const base = category ? `/memory-health/category/${category}` : '/memory-health';
 const pageHref = (n: number) => href(locale, n === 1 ? base : `${base}/page/${n}`);
-const fmtDate = (d: string) => { try { return new Intl.DateTimeFormat(`${locale === 'en' ? 'en-GB' : locale}-u-nu-latn`, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(d)); } catch { return d; } };
+const fmtDate = (d: string) => formatDate(locale, d);
 // Numbered pages: all of them up to seven, else the ends and the current page's neighbours with gaps between.
 const pages = (() => {
   if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
@@ -35,15 +36,6 @@ const pages = (() => {
   [...keep].sort((a, b) => a - b).forEach((n, i, arr) => { if (i && n - arr[i - 1] > 1) out.push(null); out.push(n); });
   return out;
 })();
-// Brand covers, one per category: the label's wave (a blue body under a cyan rim) on the brand ground, placed
-// differently for each category so neighbouring cards do not repeat. viewBox 592 × 280, the cover's own ratio.
-const COVERS: Record<string, { ground: string; rim: string; wave: string }> = {
-  'memory-health': { ground: 'a', rim: 'M0 132C150 44 352 52 592 168V280H0Z', wave: 'M0 160C162 76 360 88 592 200V280H0Z' },
-  'alzheimers-and-mci': { ground: 'b', rim: 'M592 0V150C450 196 300 150 218 0Z', wave: 'M592 0V124C468 166 334 128 262 0Z' },
-  'inflammation-and-the-nervous-system': { ground: 'c', rim: 'M84 280C182 160 382 118 592 92V280Z', wave: 'M140 280C228 182 410 146 592 128V280Z' },
-  'for-caregivers': { ground: 'd', rim: 'M0 106C176 52 372 178 592 116V280H0Z', wave: 'M0 136C186 86 380 210 592 148V280H0Z' },
-};
-const coverOf = (cat: string) => COVERS[cat] ?? COVERS['memory-health'];
 const title = category ? `${catLabel(category)} — ${page.meta_title}` : pageNumber > 1 ? `${page.meta_title} (${fill(ui.page_of, { n: pageNumber, total })})` : page.meta_title;
 ---
 <Base locale={locale} routePath={routePath} title={title} description={page.meta_description} fallback={fallback} status={page.status}>
@@ -71,18 +63,10 @@ const title = category ? `${catLabel(category)} — ${page.meta_title}` : pageNu
     ) : (
       <ul class="article-grid" role="list">
         {items.map((a: any, i: number) => {
-          const c = coverOf(a.category);
           return (
           <li class="article-card" data-reveal>
             <div class="article-card__cover">
-              {a.cover ? (
-                <img src={a.cover} alt={a.cover_alt ?? ''} loading="lazy" decoding="async" />
-              ) : (
-                <svg class:list={['article-card__brand', `article-card__brand--${c.ground}`, { 'article-card__brand--flip': i % 2 === 1 }]} viewBox="0 0 592 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-                  <path class="article-card__rim" d={c.rim} />
-                  <path class="article-card__wave" d={c.wave} />
-                </svg>
-              )}
+              <ArticleCover src={a.cover} alt={a.cover_alt} category={a.category} flip={i % 2 === 1} />
               <div class="article-card__band">
                 <p class="article-card__by">
                   {a.author && <span class="article-card__author">{a.author}</span>}
@@ -138,25 +122,8 @@ const title = category ? `${catLabel(category)} — ${page.meta_title}` : pageNu
   .article-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); margin: 0; padding: 0; list-style: none; }
   .article-card { position: relative; display: grid; align-content: start; gap: var(--s-1); min-width: 0; }
   .article-card__cover { position: relative; aspect-ratio: 592 / 280; margin-block-end: var(--s-2); overflow: hidden; border-radius: var(--r-s); background: var(--paper-2); isolation: isolate; }
-  .article-card__cover img, .article-card__brand { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease-out); }
-  .article-card:hover :is(.article-card__cover img, .article-card__brand) { transform: scale(1.03); }
-  /* Brand covers: four grounds, the wave's body in the label's navy and its rim in cyan. */
-  .article-card__brand--a { background: linear-gradient(160deg, var(--paper-2) 0%, var(--cyan-soft) 100%); }
-  .article-card__brand--b { background: linear-gradient(200deg, var(--navy) 0%, var(--navy-deep) 100%); }
-  .article-card__brand--c { background: linear-gradient(118deg, var(--cyan) 0%, var(--blue-bright) 62%, var(--navy) 100%); }
-  .article-card__brand--d { background: linear-gradient(118deg, var(--cyan-soft) 0%, #fff 100%); }
-  .article-card__rim { fill: var(--cyan); }
-  .article-card__wave { fill: var(--navy-deep); }
-  .article-card__brand--b .article-card__rim { fill: var(--cyan-stripe); opacity: 0.9; }
-  .article-card__brand--b .article-card__wave { fill: var(--blue-bright); }
-  .article-card__brand--c .article-card__rim { fill: var(--cyan-stripe); }
-  .article-card__brand--a .article-card__wave { fill: var(--navy); }
-  .article-card__brand--d .article-card__rim { fill: var(--cyan-stripe); }
-  .article-card__brand--d .article-card__wave { fill: var(--blue-bright); }
-  /* Alternate cards mirror their cover, so two cards of one category side by side do not repeat (and RTL mirrors). */
-  .article-card__brand--flip { scale: -1 1; }
-  :global([dir='rtl']) .article-card__brand { scale: -1 1; }
-  :global([dir='rtl']) .article-card__brand--flip { scale: 1 1; }
+  .article-card__cover :global(.acover) { position: absolute; inset: 0; transition: transform 0.7s var(--ease-out); }
+  .article-card:hover .article-card__cover :global(.acover) { transform: scale(1.03); }
   /* The band: frosted over the cover's foot, darker toward the bottom edge so white text holds on any picture. */
   .article-card__band { position: absolute; z-index: 1; inset-inline: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-2); min-height: 5.5rem; padding: var(--s-3);
     color: #fff; background: linear-gradient(to bottom, rgba(16, 24, 64, 0.08), rgba(16, 24, 64, 0.42)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-block-start: 1px solid rgba(255, 255, 255, 0.3); }

@@ -344,6 +344,10 @@ collections:
           - { name: page_of, label: "Page n of total ({n}, {total})", widget: string, i18n: true }
           - { name: no_articles, label: "No articles yet", widget: string, i18n: true }
           - { name: related, label: "Related", widget: string, i18n: true }
+          - { name: share, label: "Share (article footer)", widget: string, i18n: true }
+          - { name: copy_link, label: "Copy link (article footer)", widget: string, i18n: true }
+          - { name: link_copied, label: "Link copied", widget: string, i18n: true }
+          - { name: share_on, label: "Share on {name}", widget: string, i18n: true }
           - { name: not_found_title, label: "404 title", widget: string, i18n: true }
           - { name: not_found_body, label: "404 text", widget: string, i18n: true }
 

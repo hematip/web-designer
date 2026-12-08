@@ -89,7 +89,7 @@ export function getArticles(locale) {
     if (!isVisible(data)) continue;
     // The card cover: the article's own cover image, else the first image in its body (none: a brand cover is drawn).
     const inBody = body.match(/<img[^>]+src="([^"]+)"/) || body.match(/!\[[^\]]*\]\(([^)\s]+)/);
-    out.push({ ...data, cover: data.cover || inBody?.[1] || '', slug: file, body, locale: loc });
+    out.push({ ...data, cover_own: data.cover || '', cover: data.cover || inBody?.[1] || '', slug: file, body, locale: loc });
   }
   // Newest first by published date, then the editorial order.
   return out.sort((a, b) => (b.published || '').localeCompare(a.published || '') || (a.order ?? 99) - (b.order ?? 99));
@@ -132,4 +132,9 @@ export const refLabel = (ref) => {
 
 export function fill(template, vars) {
   return String(template).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+}
+
+/** A date as "8 Dec 2026" (day, short month, year; Latin digits), in the page's language. */
+export function formatDate(locale, d) {
+  try { return new Intl.DateTimeFormat(`${locale === 'en' ? 'en-GB' : locale}-u-nu-latn`, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(d)); } catch { return d; }
 }
