@@ -32,7 +32,7 @@ BOTTLE="x,y,h" node scripts/prepare-photo.mjs <src.png> <name>       # export a 
 BOTTLE_BOX="x0,y0,x1,y1" node scripts/prepare-photo.mjs <src.png> <name>   # same, but fitting the cutout to a bottle already in the frame (packshots)
 ```
 
-**Review preview.** Every push to `claude/Memowell-Kondor` (or `main`) that touches `memowell/` runs `.github/workflows/memowell-preview.yml`: it builds `dist-preview`, runs `check:preview`, and deploys to production of the Vercel project `memowell-preview` in the account the repository secret `VERCEL_TOKEN` belongs to (the project is created on the first run), so the review URL stays the same (https://memowell-preview.vercel.app since 2026-12-07); the job summary prints it. Moving the preview to another Vercel account only means replacing that token. Without the secret the deploy is skipped. (Until 2026-12-07 it went to `memowell-preview-site` in the Bextudio team, which is overdue.)
+**Review preview.** Since 2026-12-09 the review site is https://memowell.netlify.app. Netlify is connected to the repository, so every push to `claude/Memowell-Kondor` builds the preview: all locales, drafts marked Pending, `noindex`, and `robots.txt` disallowing everything. It publishes automatically. The build settings live in the Netlify UI (base `memowell`, `SITE_MODE=preview`, output `dist-preview`); the repository has no `netlify.toml`. `PREVIEW_URL` in `src/lib/content.js` gives the canonical, og and share links that address. The old Vercel workflow (`.github/workflows/memowell-preview.yml`) no longer runs on push, because the Vercel team is overdue; it can still be run by hand (Actions → Run workflow) once `VERCEL_TOKEN` points to an account in good standing.
 
 ## How content works
 

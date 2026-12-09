@@ -1921,3 +1921,9 @@ Client: «فایل PDF رو ری دیزاین کن… تمام CTA BUTTON ها �
   - Buttons: every `type=button` and `summary` clicked at 1440 and 390 on 9 pages; all change state, with no JS errors.
   - Form flow tested against a mocked service: empty and no-consent submissions are blocked; success, and failure with the mailto fallback, both work.
 - **Fixed in passing:** the empty status box rendered because `display:grid` beat `[hidden]`; its corner radii are now logical (RTL).
+
+## 2026-12-09 — Review site moved to Netlify
+
+The client moved the preview to Netlify: https://memowell.netlify.app, built on every push to `claude/Memowell-Kondor`.
+- `PREVIEW_URL` in `src/lib/content.js` now names that address, so canonical, og:url, og:image and the share links point to Netlify. Before this change they still pointed to the old Vercel address.
+- The Vercel workflow no longer runs on push (the team is overdue), so pushes stop leaving a failed check. It can still be run by hand.

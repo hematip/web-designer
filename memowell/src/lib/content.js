@@ -7,7 +7,8 @@ export const MODE = process.env.SITE_MODE === 'preview' ? 'preview' : 'productio
 export const IS_PREVIEW = MODE === 'preview';
 // The address the build is served from. Canonical, og:url and the article share links use it, so a link shared from
 // the review build opens the review build (the production domain does not answer until launch).
-export const PREVIEW_URL = 'https://memowell-preview.vercel.app';
+// The review build's public address (2026-12-09: Netlify, deployed on every push to claude/Memowell-Kondor).
+export const PREVIEW_URL = 'https://memowell.netlify.app';
 export function siteBase() { return IS_PREVIEW ? PREVIEW_URL : settings.site_url; }
 
 export const LOCALES = [

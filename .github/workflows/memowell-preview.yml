@@ -7,10 +7,9 @@
 # Without the secret the deploy job is skipped, not failed.
 name: Memowell preview → Vercel
 
+# 2026-12-09: the review site moved to Netlify (https://memowell.netlify.app, built by Netlify on every push), so this
+# workflow no longer runs on push; it stays available by hand (Actions → Run workflow).
 on:
-  push:
-    branches: [claude/Memowell-Kondor, main]
-    paths: ['memowell/**', '.github/workflows/memowell-preview.yml']
   workflow_dispatch:
 
 concurrency:
