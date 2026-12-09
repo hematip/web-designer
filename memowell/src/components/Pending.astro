@@ -1,10 +1,10 @@
 ---
-// Visible only in preview builds: marks an open gap from brief Part 9 without inventing content.
-import { IS_PREVIEW } from '../lib/content.js';
+// Hidden on every build since 2026-12-09 (SHOW_REVIEW_NOTES); was visible only in preview builds: marks an open gap from brief Part 9 without inventing content.
+import { SHOW_REVIEW_NOTES } from '../lib/content.js';
 interface Props { label: string; detail?: string; inline?: boolean }
 const { label, detail, inline = false } = Astro.props;
 ---
-{IS_PREVIEW && (
+{SHOW_REVIEW_NOTES && (
   inline
     ? <span class="pending" style="display:inline-block"><strong>Pending:</strong> {label}</span>
     : <p class="pending"><strong>Pending — {label}.</strong>{detail && <> {detail}</>}</p>

@@ -1,24 +1,39 @@
 # Memory Corner (new page, owner's request 2026-12-09): two memory games, a sudoku, food for memory with recipes, and
 # the podcast gallery. ALL COPY ON THIS PAGE IS NEW and pending agency approval; the food section's research summary
 # also needs scientific-officer approval. Draft: shown on the review build only until approved.
+# Revised 2026-12-09 after the client's UX/UI report (hero, quick cards, game cards with Human Benchmark links, research
+# cards, recipe cards, podcast featured episode and empty state; no internal notes shown to visitors).
 status: draft
 meta_title: "Memory Corner: memory games, sudoku, food and podcast | Memowell®"
-meta_description: "Two short memory games, a daily sudoku, everyday recipes built on what research says about food and memory, and the Memowell® podcast."
+meta_description: "Short memory games, a sudoku, everyday recipes built on what research says about food and memory, and the Memowell® podcast."
 sections:
   - id: intro
-    heading: "Memory Corner"
+    # Hero rewritten after the client's UX/UI report (2026-12-09): the page promise as the title.
+    heading: "A little time for your mind"
     body: |-
-      A few minutes for your mind: two short memory games, a sudoku, food ideas drawn from the research, and our podcast.
+      Play, explore and find simple ways to look after your memory: short memory games, a sudoku break, simple recipes, and our podcast.
+    actions:
+      - { label: "Explore memory games", href: "#games" }
+      - { label: "Discover food for memory", href: "#food" }
     jump_label: "On this page"
 
   # ---------- 1. Memory games (built for this site; scores stay on the visitor's own device) ----------
   - id: games
     nav: "Memory games"
+    card_line: "Challenge your memory"
     kicker: "Memory games"
-    heading: "Two short games for your memory"
+    heading: "Challenge your memory"
     body: |-
-      Each takes two or three minutes. Play them as often as you like and try to beat your own best score.
-    note: "These are games, not medical tests. A score here says nothing about your health. If changes in your memory worry you, talk to your doctor."
+      Short games for recall, attention and pattern recognition. Play two of them here, or try two more on Human Benchmark.
+    note: "These games are for fun and self-exploration. They are not medical or diagnostic tests. Your scores stay on this device and are not collected. If changes in your memory worry you, talk to your doctor."
+    picker_label: "Choose a game"
+    play_here: "Play here"
+    playing: "Playing now"
+    external_note: "Human Benchmark challenges open humanbenchmark.com in a new tab. It is a separate website with its own terms and privacy policy."
+    new_tab: "(opens in a new tab)"
+    external:
+      - { name: "Visual Memory", detail: "Human Benchmark's squares challenge, on its own website.", href: "https://humanbenchmark.com/tests/memory", action: "Open challenge" }
+      - { name: "Verbal Memory", detail: "Human Benchmark's seen-or-new words challenge, on its own website.", href: "https://humanbenchmark.com/tests/verbal-memory", action: "Open challenge" }
     best_label: "Your best"
     score_label: "Score"
     level_label: "Level"
@@ -27,6 +42,7 @@ sections:
     again: "Play again"
     pattern:
       tab: "Pattern memory"
+      card: "Remember which squares light up, one more each level."
       title: "Pattern memory"
       how: "Some squares light up for a moment. When they go dark, tap the same squares. Each level adds one more square. Three wrong taps in a level cost a life; you have three lives."
       watch: "Watch the squares"
@@ -38,6 +54,7 @@ sections:
       tile_label: "Square {n}"
     words:
       tab: "Word memory"
+      card: "Say whether you have seen each word before."
       title: "Word memory"
       how: "Words appear one at a time. If the word has already appeared in this game, choose Seen. If it is new, choose New. Three wrong answers end the game."
       seen: "Seen"
@@ -50,17 +67,21 @@ sections:
   # ---------- 2. Sudoku (generated in the browser; every puzzle has one solution) ----------
   - id: sudoku
     nav: "Sudoku"
+    card_line: "Take a puzzle break"
     kicker: "Sudoku"
-    heading: "A sudoku for today"
+    heading: "Take a sudoku break"
     body: |-
-      Fill the grid so that every row, every column and every 3×3 box holds the numbers 1 to 9 once. Choose a level and start; a new puzzle is a tap away.
+      A familiar puzzle for a calm few minutes. Fill the grid so that every row, every column and every 3×3 box holds the numbers 1 to 9 once.
     levels: { easy: "Easy", medium: "Medium", hard: "Hard" }
     level_label: "Level"
     new_game: "New puzzle"
     erase: "Erase"
     notes: "Notes"
     notes_on: "Notes on"
-    check: "Check"
+    check: "Check answers"
+    progress: "{n} squares to fill"
+    progress_one: "One square to fill"
+    tap_hint: "Tap a square, then a number below."
     check_ok: "So far, so good: no mistakes."
     check_bad: "{n} squares need another look. They are marked."
     check_bad_one: "One square needs another look. It is marked."
@@ -71,18 +92,14 @@ sections:
     empty: "empty"
     given: "given"
 
-  # ---------- 3. Food for memory (research summary needs scientific-officer approval) ----------
+  # ---------- 3. Food for memory: recipes only (owner 2026-12-09: "a recipe here, not an article"; no sources) ----------
   - id: food
     nav: "Food for memory"
+    card_line: "Simple recipes"
     kicker: "Food for memory"
-    heading: "Food for memory: what the research says, and what to cook"
+    heading: "Eat well, live well"
     body: |-
-      No single food protects memory. Researchers have looked instead at whole eating patterns. The best studied for the brain is the MIND diet, which draws on the Mediterranean diet and the DASH diet for blood pressure.
-
-      In a US study that followed about 900 older adults for four to five years, people whose meals were closest to the MIND pattern had lower rates of Alzheimer's disease and slower memory decline. Leafy greens stood out: in the same group, people who ate about one serving a day had slower memory decline than those who rarely ate them. Studies like these show a link, not proof that the food was the cause.
-
-      In 2023 a three-year trial of 604 older adults compared the MIND diet with their usual diet, both with a small cut in calories. Memory and thinking scores improved in both groups, and the difference between them was small. Eating well remains good for the heart and blood vessels, which the brain depends on.
-    sources: ["10.1016/j.jalz.2014.11.009", "10.1016/j.jalz.2015.04.011", "10.1212/WNL.0000000000004815", "10.1056/NEJMoa2302368"]
+      Simple everyday dishes made with leafy greens, berries, nuts, beans, fish and olive oil. Open a recipe for the ingredients and the steps.
     photo:
       src: "/img/photos/wellness-lunch"
       width: 1600
@@ -90,35 +107,19 @@ sections:
       widths: [640, 1024, 1600]
       focus: "50% 40%"
       alt: "Two people setting a garden table for a shared meal"
-    more_title: "Often"
-    more:
-      - { name: "Green leafy vegetables", detail: "Spinach, kale, lettuce: most days" }
-      - { name: "Other vegetables", detail: "At least once a day" }
-      - { name: "Berries", detail: "Two or more times a week" }
-      - { name: "Nuts", detail: "A handful, most days" }
-      - { name: "Beans and lentils", detail: "Three or more times a week" }
-      - { name: "Whole grains", detail: "Every day" }
-      - { name: "Fish", detail: "At least once a week" }
-      - { name: "Poultry", detail: "Twice a week" }
-      - { name: "Olive oil", detail: "Your main cooking fat" }
-    less_title: "Less often"
-    less:
-      - { name: "Red and processed meat" }
-      - { name: "Butter and margarine" }
-      - { name: "Cheese" }
-      - { name: "Pastries and sweets" }
-      - { name: "Fried and fast food" }
     caution: "If you take a blood thinner such as warfarin, keep the amount of leafy greens you eat steady, and ask your doctor before changing your diet."
-    recipes_title: "Four everyday recipes"
-    recipes_body: "Simple dishes built from the foods above."
     time_label: "Time"
     serves_label: "Serves"
     ingredients_label: "Ingredients"
     method_label: "Method"
-    open_label: "Show the recipe"
-    close_label: "Hide the recipe"
+    open_label: "View recipe"
+    close_label: "Hide recipe"
+    mind_label: "Made with"
     recipes:
       - name: "Berry and walnut overnight oats"
+        icon: "bowl"
+        intro: "A make-ahead breakfast of oats, berries and walnuts."
+        mind: "Berries, nuts, whole grains"
         meal: "Breakfast"
         time: "10 minutes, plus a night in the fridge"
         serves: "2"
@@ -134,6 +135,9 @@ sections:
           - "Cover and leave in the fridge overnight."
           - "In the morning, top with the berries and walnuts, and a little honey if you like."
       - name: "Spinach, chickpea and lemon salad"
+        icon: "leaf"
+        intro: "A bright lunch of leafy greens, chickpeas and olive oil."
+        mind: "Leafy greens, vegetables, beans, nuts, olive oil"
         meal: "Lunch"
         time: "15 minutes"
         serves: "2"
@@ -150,6 +154,9 @@ sections:
           - "Toss the spinach, chickpeas, cucumber, tomatoes and onion with the dressing."
           - "Scatter the almonds on top and serve."
       - name: "Baked salmon with lentils and greens"
+        icon: "fish"
+        intro: "Fish on warm lentils and wilted greens, ready in half an hour."
+        mind: "Fish, beans and lentils, leafy greens, olive oil"
         meal: "Dinner"
         time: "30 minutes"
         serves: "2"
@@ -166,6 +173,9 @@ sections:
           - "Add the lentils and a squeeze of lemon, heat through and season."
           - "Serve the salmon on the lentils and greens."
       - name: "Lentil and vegetable soup"
+        icon: "pot"
+        intro: "A pot of red lentils and vegetables that keeps for days."
+        mind: "Beans and lentils, vegetables, leafy greens, olive oil"
         meal: "Any time"
         time: "40 minutes"
         serves: "4"
@@ -186,14 +196,19 @@ sections:
   # ---------- 4. Podcast (YouTube). Add each episode in the CMS: paste the YouTube link and the title. ----------
   - id: podcast
     nav: "Podcast"
-    kicker: "Podcast"
-    heading: "The Memowell® podcast"
+    card_line: "Watch and listen"
+    kicker: "Memowell® podcast"
+    heading: "Conversations worth your time"
     body: |-
-      Conversations about memory, ageing well and caring for someone you love. New episodes appear here as they are published on our YouTube channel.
+      Conversations about memory, ageing well and caring for someone you love, from the Memowell® podcast on YouTube.
+    featured_label: "Featured episode"
+    empty_title: "The first episodes are on their way"
+    empty_body: "They will appear here as soon as they are published on our YouTube channel."
     channel_label: "Watch on YouTube"
     channel_url: ""
     play_label: "Play"
     now_playing: "Now playing"
     episodes_label: "Episodes"
-    # Each video: { youtube: "https://www.youtube.com/watch?v=…" (or the 11-character ID), title: "…", date: "2026-12-01" }
+    # Each video: { youtube: "https://www.youtube.com/watch?v=…" (or the 11-character ID), title: "…", description: "…",
+    # duration: "32:10", date: "2026-12-01" }. The first one is the featured episode.
     videos: []

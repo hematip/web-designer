@@ -2,7 +2,7 @@
 // One action (button-styled link). Handles locale paths, external links, unpublished targets
 // and pending downloads, so no button ever leads to a dead link.
 import Icon from './Icon.astro';
-import { href as localHref, settings, getSite, IS_PREVIEW } from '../lib/content.js';
+import { href as localHref, settings, getSite, SHOW_REVIEW_NOTES } from '../lib/content.js';
 import { pathIsLive } from '../lib/routes.js';
 
 interface Props {
@@ -51,6 +51,6 @@ const cls = variant === 'link' ? 'text-link' : `btn${variant !== 'primary' ? ` b
       {isDownload && <Icon name="download" class="arrow" />}
     </a>
     <span class="action-status">{pendingText}</span>
-    {IS_PREVIEW && showPendingNote && pendingNote && <span class="pending small" style="margin-top:.5rem">{pendingNote}</span>}
+    {SHOW_REVIEW_NOTES && showPendingNote && pendingNote && <span class="pending small" style="margin-top:.5rem">{pendingNote}</span>}
   </span>
 )}

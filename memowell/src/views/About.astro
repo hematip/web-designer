@@ -23,7 +23,7 @@ import Pending from '../components/Pending.astro';
 import ProBand from '../components/ProBand.astro';
 import Icon from '../components/Icon.astro';
 import kondorLogo from '../assets/brand/kondor-pharma-logo.svg?raw';
-import { getPage, getSite, section, md, mdInline, href, settings, photoOf, IS_PREVIEW } from '../lib/content.js';
+import { getPage, getSite, section, md, mdInline, href, settings, photoOf, SHOW_REVIEW_NOTES } from '../lib/content.js';
 
 const { locale, routePath } = Astro.props;
 const { data: page, fallback } = getPage(locale, 'about');
@@ -218,7 +218,7 @@ const sheet = String(partnersIntro?.body ?? '').split(/\n\s*\n/).map((p: string)
           <div class="ab-lead" set:html={md(availIntro.body)} />
         </div>
       </div>
-      {!filled && IS_PREVIEW && <div class="wrap"><p class="pending">[offices] — not supplied</p></div>}
+      {!filled && SHOW_REVIEW_NOTES && <div class="wrap"><p class="pending">[offices] — not supplied</p></div>}
 
       <div class="offices" data-offices>
         {filled && (

@@ -5,6 +5,10 @@ import { marked } from 'marked';
 
 export const MODE = process.env.SITE_MODE === 'preview' ? 'preview' : 'production';
 export const IS_PREVIEW = MODE === 'preview';
+// Internal review notes (Pending markers, "not supplied" slots, unpublished/draft labels, CMS notes) are no longer shown
+// on any build (owner 2026-12-09: «Pending ها و cms message ها رو روی سایت نمایش نده»). The gaps stay listed in the
+// brief (Part 9) and docs/design-brief.md. Set to true only for a local audit of open gaps.
+export const SHOW_REVIEW_NOTES = false;
 // The address the build is served from. Canonical, og:url and the article share links use it, so a link shared from
 // the review build opens the review build (the production domain does not answer until launch).
 // The review build's public address (2026-12-09: Netlify, deployed on every push to claude/Memowell-Kondor).

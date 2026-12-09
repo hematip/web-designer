@@ -262,6 +262,7 @@ function initSudoku(root) {
   const grid = root.querySelector('[data-grid]');
   const status = root.querySelector('[data-status]');
   const notesBtn = root.querySelector('[data-notes]');
+  const progress = root.querySelector('[data-progress]');
   const levels = [...root.querySelectorAll('[data-level]')];
   let s = store.get('sudoku');
   let sel = 40, notesMode = false, cells = [];
@@ -306,6 +307,11 @@ function initSudoku(root) {
       c.setAttribute('aria-label', label(i));
     });
     levels.forEach((b) => { const on = b.dataset.level === s.level; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
+    // Visible progress (client's UX/UI report): squares still empty; hidden once the puzzle is solved.
+    if (progress) {
+      const empty = s.vals.filter((x) => !x).length;
+      progress.textContent = s.solved || !empty ? '' : empty === 1 && T.progress_one ? T.progress_one : fill(T.progress, { n: empty });
+    }
   };
   const build = () => {
     cells = [];
@@ -405,6 +411,9 @@ function initSudoku(root) {
 function initPodcast(root) {
   const stage = root.querySelector('[data-stage]');
   const eps = [...root.querySelectorAll('[data-ep]')];
+  const featTitle = root.querySelector('[data-feat-title]');
+  const featDesc = root.querySelector('[data-feat-desc]');
+  const featLink = root.querySelector('[data-feat-link]');
   const play = (id, title) => {
     const f = document.createElement('iframe');
     f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
@@ -424,6 +433,10 @@ function initPodcast(root) {
     e.preventDefault();
     eps.forEach((x) => x.removeAttribute('aria-current'));
     a.setAttribute('aria-current', 'true');
+    // The caption under the stage follows the chosen episode.
+    if (featTitle) featTitle.textContent = a.dataset.title;
+    if (featDesc) { featDesc.textContent = a.dataset.desc || ''; featDesc.hidden = !a.dataset.desc; }
+    if (featLink) featLink.href = `https://www.youtube.com/watch?v=${a.dataset.id}`;
     play(a.dataset.id, a.dataset.title);
     const top = stage.getBoundingClientRect().top;
     if (top < 0 || top > window.innerHeight * 0.5) stage.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'center' });

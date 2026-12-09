@@ -3,19 +3,19 @@
 // 1. memory games — one dark brand-gradient "table" holding two games built for this site (pattern memory, word
 //    memory), switched by tabs; the board is the scene; scores stay on the visitor's device;
 // 2. sudoku — a puzzle generated in the browser (one solution each), on the quiet paper ground, board beside its controls;
-// 3. food for memory — the research in plain words with its sources, the MIND pattern as two lists, and four recipes
-//    that open in place;
+// 3. food for memory — recipe cards only (owner 2026-12-09: a recipe here, not an article; no research or sources);
 // 4. podcast — the YouTube episodes as a gallery: one stage and a row of episodes; nothing loads from YouTube until a
 //    visitor presses play (privacy-enhanced embed).
 // All copy is new (content/pages/en/memory-corner.yml) and pending approval; the page is a draft (review build only).
+// Revised 2026-12-09 after the client's UX/UI report and prototype, in the site's own tokens: the promise as the hero
+// title with two actions, four quick-entry cards, four game cards (two played here, two Human Benchmark links), the
+// sudoku in its own panel with progress, recipe cards (no research or sources), a featured episode beside the
+// list, and a visitor-facing empty state. No internal or approval notes, and no professional band (owner 2026-12-09).
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Photo from '../components/Photo.astro';
-import Sources from '../components/Sources.astro';
-import Pending from '../components/Pending.astro';
-import ProBand from '../components/ProBand.astro';
 import Icon from '../components/Icon.astro';
-import { getPage, section, md, photoOf, formatDate, IS_PREVIEW } from '../lib/content.js';
+import { getPage, section, md, photoOf, formatDate } from '../lib/content.js';
 
 const { locale, routePath } = Astro.props;
 const { data: page, fallback } = getPage(locale, 'memory-corner');
@@ -35,7 +35,8 @@ const ytId = (v: string) => {
 };
 const videos = (podcast.videos ?? []).map((v: any) => ({ ...v, id: ytId(v.youtube) })).filter((v: any) => v.id);
 const first = videos[0];
-const showPodcast = videos.length > 0 || IS_PREVIEW;
+// Always shown: before the first episode, a visitor-facing empty state (client's UX/UI report, 2026-12-09).
+const showPodcast = true;
 
 const chapters = [games, sudoku, food, ...(showPodcast ? [podcast] : [])].filter((s: any) => s?.id);
 // Strings the scripts need, in the page's language.
@@ -43,15 +44,33 @@ const gameText = JSON.stringify({ ...games, pattern: games.pattern, words: { ...
 const wordList = String(games.words?.list ?? '').split(/\s+/).filter(Boolean);
 const sudokuText = JSON.stringify(sudoku);
 const fill9 = Array.from({ length: 9 }, (_, i) => i + 1);
+const chapterIcons: Record<string, string> = { games: 'tiles', sudoku: 'grid', food: 'bowl', podcast: 'play' };
+// Recipe tiles take the catalogue's pale washes in turn (no food photography yet: see the brief).
+const tones = ['--sky', '--cyan-soft', '--paper-2', '--sky'];
 ---
 <Base locale={locale} routePath={routePath} title={page.meta_title} description={page.meta_description} fallback={fallback} status={page.status}>
   <PageHead locale={locale} title={intro.heading} body={intro.body}>
-    <nav class="mc-jumps" aria-label={intro.jump_label}>
-      <ul role="list">
-        {chapters.map((c: any, i: number) => <li><a href={`#${c.id}`}><span class="mc-jumps__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{c.nav}</a></li>)}
-      </ul>
-    </nav>
+    <div class="btn-row mc-hero-actions">
+      {(intro.actions ?? []).map((a: any, i: number) => (
+        <a class:list={['btn', i === 0 ? 'btn--light' : 'btn--secondary']} href={a.href}>{a.label}<Icon name="arrow" class="arrow mc-down" /></a>
+      ))}
+    </div>
   </PageHead>
+
+  <!-- Quick entry (client's UX/UI report, 2026-12-09): the four chapters as cards, one way in to each. -->
+  <nav class="wrap mc-quick" aria-label={intro.jump_label}>
+    <ul role="list">
+      {chapters.map((c: any, i: number) => (
+        <li>
+          <a class="mc-quick__card" href={`#${c.id}`}>
+            <span class="mc-quick__icon" aria-hidden="true"><Icon name={chapterIcons[c.id]} class={c.id === 'podcast' ? 'mc-fill' : ''} /></span>
+            <span class="mc-quick__text"><span class="mc-quick__title">{c.nav}</span><span class="mc-quick__line">{c.card_line}</span></span>
+            <span class="mc-quick__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 
   <!-- 1 · Memory games -->
   <section class="section mc-games" id="games" aria-labelledby="games-title">
@@ -62,48 +81,73 @@ const fill9 = Array.from({ length: 9 }, (_, i) => i + 1);
         <div class="ed-lead" set:html={md(games.body)} />
       </header>
 
-      <div class="mc-table" data-games data-text={gameText} data-words={JSON.stringify(wordList)} data-text-motion="off">
-        <div class="mc-tabs" role="tablist" aria-label={games.kicker}>
-          <button type="button" role="tab" id="tab-pattern" aria-controls="panel-pattern" aria-selected="true" data-tab>{games.pattern.tab}</button>
-          <button type="button" role="tab" id="tab-words" aria-controls="panel-words" aria-selected="false" tabindex="-1" data-tab>{games.words.tab}</button>
+      <div data-games data-text={gameText} data-words={JSON.stringify(wordList)} data-text-motion="off">
+        <!-- Four game cards: the two played here switch the table below (tabs); the two Human Benchmark challenges open
+             their own website in a new tab (embedding it would bring its ads and tracking into the page). -->
+        <div class="mc-picker">
+          <div class="mc-picker__tabs" role="tablist" aria-label={games.picker_label}>
+            {(['pattern', 'words'] as const).map((g, i) => (
+              <button type="button" class="mc-game-card" role="tab" id={`tab-${g}`} aria-controls={`panel-${g}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab>
+                <span class="mc-game-card__icon" aria-hidden="true"><Icon name={g === 'pattern' ? 'tiles' : 'words'} /></span>
+                <span class="mc-game-card__title">{games[g].tab}</span>
+                <span class="mc-game-card__line">{games[g].card}</span>
+                <span class="mc-game-card__cta"><span class="mc-game-card__off">{games.play_here}</span><span class="mc-game-card__on">{games.playing}</span></span>
+              </button>
+            ))}
+          </div>
+          <ul class="mc-picker__links" role="list">
+            {(games.external ?? []).map((x: any) => (
+              <li>
+                <a class="mc-game-card mc-game-card--ext" href={x.href} target="_blank" rel="noopener">
+                  <span class="mc-game-card__icon" aria-hidden="true"><Icon name="external" /></span>
+                  <span class="mc-game-card__title">{x.name}</span>
+                  <span class="mc-game-card__line">{x.detail}</span>
+                  <span class="mc-game-card__cta">{x.action}<span class="visually-hidden"> {games.new_tab}</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+        <p class="mc-ext-note">{games.external_note}</p>
 
-        <!-- Pattern memory -->
-        <div class="mc-game" role="tabpanel" id="panel-pattern" aria-labelledby="tab-pattern" data-game="pattern">
-          <div class="mc-game__side">
-            <h3 class="mc-game__title">{games.pattern.title}</h3>
-            <p class="mc-game__how">{games.pattern.how}</p>
-            <dl class="mc-stats">
-              <div><dt>{games.level_label}</dt><dd data-stat="level">1</dd></div>
-              <div><dt>{games.lives_label}</dt><dd data-stat="lives" aria-label="3"><span class="mc-lives" aria-hidden="true"><i></i><i></i><i></i></span></dd></div>
-              <div><dt>{games.best_label}</dt><dd data-stat="best">–</dd></div>
-            </dl>
-            <button type="button" class="btn btn--light" data-start><Icon name="play" class="mc-fill" /><span data-start-label>{games.start}</span></button>
-            <p class="mc-status" role="status" aria-live="polite" data-status></p>
+        <div class="mc-table">
+          <!-- Pattern memory -->
+          <div class="mc-game" role="tabpanel" id="panel-pattern" aria-labelledby="tab-pattern" data-game="pattern">
+            <div class="mc-game__side">
+              <h3 class="mc-game__title">{games.pattern.title}</h3>
+              <p class="mc-game__how">{games.pattern.how}</p>
+              <dl class="mc-stats">
+                <div><dt>{games.level_label}</dt><dd data-stat="level">1</dd></div>
+                <div><dt>{games.lives_label}</dt><dd data-stat="lives" aria-label="3"><span class="mc-lives" aria-hidden="true"><i></i><i></i><i></i></span></dd></div>
+                <div><dt>{games.best_label}</dt><dd data-stat="best">–</dd></div>
+              </dl>
+              <button type="button" class="btn btn--light" data-start><Icon name="play" class="mc-fill" /><span data-start-label>{games.start}</span></button>
+              <p class="mc-status" role="status" aria-live="polite" data-status></p>
+            </div>
+            <div class="mc-board-wrap">
+              <div class="mc-board" role="group" aria-label={games.pattern.board_label} data-board style="--n:3"></div>
+            </div>
           </div>
-          <div class="mc-board-wrap">
-            <div class="mc-board" role="group" aria-label={games.pattern.board_label} data-board style="--n:3"></div>
-          </div>
-        </div>
 
-        <!-- Word memory -->
-        <div class="mc-game" role="tabpanel" id="panel-words" aria-labelledby="tab-words" data-game="words" hidden>
-          <div class="mc-game__side">
-            <h3 class="mc-game__title">{games.words.title}</h3>
-            <p class="mc-game__how">{games.words.how}</p>
-            <dl class="mc-stats">
-              <div><dt>{games.score_label}</dt><dd data-stat="score">0</dd></div>
-              <div><dt>{games.lives_label}</dt><dd data-stat="lives" aria-label="3"><span class="mc-lives" aria-hidden="true"><i></i><i></i><i></i></span></dd></div>
-              <div><dt>{games.best_label}</dt><dd data-stat="best">–</dd></div>
-            </dl>
-            <button type="button" class="btn btn--light" data-start><Icon name="play" class="mc-fill" /><span data-start-label>{games.start}</span></button>
-            <p class="mc-status" role="status" aria-live="polite" data-status></p>
-          </div>
-          <div class="mc-words">
-            <p class="mc-words__word" data-word aria-live="polite" lang="en">…</p>
-            <div class="mc-words__answers">
-              <button type="button" class="btn btn--light" data-answer="seen" disabled>{games.words.seen}</button>
-              <button type="button" class="btn btn--secondary" data-answer="new" disabled>{games.words.new}</button>
+          <!-- Word memory -->
+          <div class="mc-game" role="tabpanel" id="panel-words" aria-labelledby="tab-words" data-game="words" hidden>
+            <div class="mc-game__side">
+              <h3 class="mc-game__title">{games.words.title}</h3>
+              <p class="mc-game__how">{games.words.how}</p>
+              <dl class="mc-stats">
+                <div><dt>{games.score_label}</dt><dd data-stat="score">0</dd></div>
+                <div><dt>{games.lives_label}</dt><dd data-stat="lives" aria-label="3"><span class="mc-lives" aria-hidden="true"><i></i><i></i><i></i></span></dd></div>
+                <div><dt>{games.best_label}</dt><dd data-stat="best">–</dd></div>
+              </dl>
+              <button type="button" class="btn btn--light" data-start><Icon name="play" class="mc-fill" /><span data-start-label>{games.start}</span></button>
+              <p class="mc-status" role="status" aria-live="polite" data-status></p>
+            </div>
+            <div class="mc-words">
+              <p class="mc-words__word" data-word aria-live="polite" lang="en">…</p>
+              <div class="mc-words__answers">
+                <button type="button" class="btn btn--light" data-answer="seen" disabled>{games.words.seen}</button>
+                <button type="button" class="btn btn--secondary" data-answer="new" disabled>{games.words.new}</button>
+              </div>
             </div>
           </div>
         </div>
@@ -114,90 +158,71 @@ const fill9 = Array.from({ length: 9 }, (_, i) => i + 1);
 
   <!-- 2 · Sudoku -->
   <section class="section mc-sudoku" id="sudoku" aria-labelledby="sudoku-title">
-    <div class="wrap mc-sudoku__grid" data-sudoku data-text={sudokuText}>
-      <div class="mc-sudoku__side">
-        <header class="ed-head mc-head">
-          <span class="ed-kicker">{sudoku.kicker}</span>
-          <h2 class="ed-title" id="sudoku-title">{sudoku.heading}</h2>
-          <div class="ed-lead" set:html={md(sudoku.body)} />
-        </header>
-        <div class="mc-level" role="radiogroup" aria-label={sudoku.level_label}>
-          {(['easy', 'medium', 'hard'] as const).map((k, i) => (
-            <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-level={k}>{sudoku.levels[k]}</button>
-          ))}
+    <div class="wrap">
+      <header class="ed-head mc-head">
+        <span class="ed-kicker">{sudoku.kicker}</span>
+        <h2 class="ed-title" id="sudoku-title">{sudoku.heading}</h2>
+        <div class="ed-lead" set:html={md(sudoku.body)} />
+      </header>
+      <div class="mc-sudoku__panel" data-sudoku data-text={sudokuText}>
+        <div class="mc-sudoku__side">
+          <div class="mc-field">
+            <span class="mc-field__label" id="sudoku-level">{sudoku.level_label}</span>
+            <div class="mc-level" role="radiogroup" aria-labelledby="sudoku-level">
+              {(['easy', 'medium', 'hard'] as const).map((k, i) => (
+                <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-level={k}>{sudoku.levels[k]}</button>
+              ))}
+            </div>
+          </div>
+          <p class="mc-progress" data-progress></p>
+          <div class="btn-row">
+            <button type="button" class="btn" data-new><Icon name="refresh" />{sudoku.new_game}</button>
+            <button type="button" class="btn btn--secondary" data-check>{sudoku.check}</button>
+          </div>
+          <p class="mc-status mc-status--light" role="status" aria-live="polite" data-status></p>
+          <p class="mc-hint mc-hint--keys">{sudoku.keys_hint}</p>
+          <p class="mc-hint mc-hint--touch">{sudoku.tap_hint}</p>
         </div>
-        <div class="btn-row">
-          <button type="button" class="btn" data-new><Icon name="refresh" />{sudoku.new_game}</button>
-          <button type="button" class="btn btn--secondary" data-check>{sudoku.check}</button>
-        </div>
-        <p class="mc-status mc-status--light" role="status" aria-live="polite" data-status></p>
-        <p class="mc-hint">{sudoku.keys_hint}</p>
-      </div>
 
-      <div class="mc-sudoku__play" data-text-motion="off">
-        <div class="mc-grid" role="grid" aria-label={sudoku.board_label} data-grid dir="ltr"></div>
-        <div class="mc-pad" data-pad dir="ltr">
-          {fill9.map((n) => <button type="button" data-digit={n} aria-label={String(n)}>{n}</button>)}
-          <button type="button" class="mc-pad__tool" data-notes aria-pressed="false"><Icon name="pencil" /><span>{sudoku.notes}</span></button>
-          <button type="button" class="mc-pad__tool" data-erase><Icon name="erase" /><span>{sudoku.erase}</span></button>
+        <div class="mc-sudoku__play" data-text-motion="off">
+          <div class="mc-grid" role="grid" aria-label={sudoku.board_label} data-grid dir="ltr"></div>
+          <div class="mc-pad" data-pad dir="ltr">
+            {fill9.map((n) => <button type="button" data-digit={n} aria-label={String(n)}>{n}</button>)}
+            <button type="button" class="mc-pad__tool" data-notes aria-pressed="false"><Icon name="pencil" /><span>{sudoku.notes}</span></button>
+            <button type="button" class="mc-pad__tool" data-erase><Icon name="erase" /><span>{sudoku.erase}</span></button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3 · Food for memory -->
+  <!-- 3 · Food for memory: recipes only (owner 2026-12-09: "a recipe here, not an article"; no research or sources). -->
   <section class="section mc-food" id="food" aria-labelledby="food-title">
     <div class="wrap">
-      <Pending label="Food for memory: research summary and recipes" detail="New copy; needs scientific-officer and agency approval." />
       <div class="mc-food__top">
         <header class="ed-head mc-head">
           <span class="ed-kicker">{food.kicker}</span>
           <h2 class="ed-title" id="food-title">{food.heading}</h2>
+          <div class="ed-lead" set:html={md(food.body)} />
         </header>
-        <div class="mc-food__story">
-          {foodPhoto && <div class="ed-photo mc-food__photo"><Photo photo={foodPhoto} variant="landscape" sizes="(min-width: 64rem) 560px, 92vw" /></div>}
-          <div class="mc-food__prose">
-            <div class="prose" set:html={md(food.body)} />
-            <Sources dois={food.sources} locale={locale} />
-          </div>
-        </div>
+        {foodPhoto && <div class="ed-photo mc-food__photo"><Photo photo={foodPhoto} variant="landscape" sizes="(min-width: 64rem) 480px, 92vw" /></div>}
       </div>
 
-      <div class="mc-plate">
-        <div class="mc-plate__more">
-          <h3 class="mc-plate__title">{food.more_title}</h3>
-          <ul role="list">
-            {(food.more ?? []).map((f: any) => <li><span class="mc-plate__name">{f.name}</span><span class="mc-plate__detail">{f.detail}</span></li>)}
-          </ul>
-        </div>
-        <div class="mc-plate__less">
-          <h3 class="mc-plate__title">{food.less_title}</h3>
-          <ul role="list">{(food.less ?? []).map((f: any) => <li>{f.name}</li>)}</ul>
-          <p class="mc-caution"><Icon name="info" />{food.caution}</p>
-        </div>
-      </div>
-
-      <div class="mc-recipes">
-        <div class="mc-recipes__head">
-          <h3 class="mc-recipes__title">{food.recipes_title}</h3>
-          <p class="mc-recipes__body">{food.recipes_body}</p>
-        </div>
-        <ol class="mc-recipes__list" role="list">
-          {(food.recipes ?? []).map((r: any, i: number) => (
-            <li class="mc-recipe">
-              <details>
-                <summary>
-                  <span class="mc-recipe__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="mc-recipe__head">
-                    <span class="mc-recipe__meal">{r.meal}</span>
-                    <span class="mc-recipe__name">{r.name}</span>
-                    <span class="mc-recipe__meta">
-                      <span><Icon name="clock" /><span class="visually-hidden">{food.time_label}: </span>{r.time}</span>
-                      <span><Icon name="people" />{food.serves_label} {r.serves}</span>
-                    </span>
-                  </span>
-                  <span class="mc-recipe__toggle" aria-hidden="true"><Icon name="chevron" /></span>
-                </summary>
+      <ul class="mc-recipes" role="list">
+        {(food.recipes ?? []).map((r: any, i: number) => (
+          <li class="mc-recipe" style={`--tone: var(${tones[i % tones.length]})`}>
+            <div class="mc-recipe__tile" aria-hidden="true"><Icon name={r.icon ?? 'bowl'} /></div>
+            <div class="mc-recipe__card">
+              <p class="mc-recipe__meta">
+                <span class="mc-recipe__meal">{r.meal}</span>
+                <span><Icon name="clock" /><span class="visually-hidden">{food.time_label}: </span>{r.time}</span>
+                <span><Icon name="people" />{food.serves_label} {r.serves}</span>
+              </p>
+              <h3 class="mc-recipe__name">{r.name}</h3>
+              {r.intro && <p class="mc-recipe__intro">{r.intro}</p>}
+              {r.mind && <p class="mc-recipe__mind"><span>{food.mind_label}:</span> {r.mind}</p>}
+              <details class="mc-recipe__more">
+                <summary><span class="mc-recipe__open">{food.open_label}</span><span class="mc-recipe__close">{food.close_label}</span><Icon name="chevron" /></summary>
                 <div class="mc-recipe__body">
                   <div>
                     <h4>{food.ingredients_label}</h4>
@@ -209,14 +234,15 @@ const fill9 = Array.from({ length: 9 }, (_, i) => i + 1);
                   </div>
                 </div>
               </details>
-            </li>
-          ))}
-        </ol>
-      </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {food.caution && <p class="mc-caution"><Icon name="info" />{food.caution}</p>}
     </div>
   </section>
 
-  <!-- 4 · Podcast -->
+  <!-- 4 · Podcast: a featured episode beside the list; before the first episode, a plain empty state for visitors. -->
   {showPodcast && (
     <section class="section mc-podcast is-dark" id="podcast" aria-labelledby="podcast-title">
       <div class="wrap">
@@ -226,30 +252,38 @@ const fill9 = Array.from({ length: 9 }, (_, i) => i + 1);
             <h2 class="ed-title" id="podcast-title">{podcast.heading}</h2>
             <div class="ed-lead" set:html={md(podcast.body)} />
           </header>
-          {podcast.channel_url
-            ? <a class="btn btn--light" href={podcast.channel_url} rel="noopener"><Icon name="external" />{podcast.channel_label}</a>
-            : <Pending label="YouTube channel link" detail="Add it in the CMS: Memory Corner → Podcast → channel link." />}
+          {podcast.channel_url && <a class="btn btn--light" href={podcast.channel_url} target="_blank" rel="noopener"><Icon name="external" />{podcast.channel_label}<span class="visually-hidden"> {games.new_tab}</span></a>}
         </div>
 
         {first ? (
-          <div class="mc-show" data-podcast data-text-motion="off">
-            <div class="mc-stage" data-stage>
-              <a class="mc-stage__poster" href={`https://www.youtube.com/watch?v=${first.id}`} rel="noopener" data-play data-id={first.id} data-title={first.title}>
-                <img src={`https://i.ytimg.com/vi/${first.id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" data-poster />
-                <span class="mc-stage__btn"><Icon name="play" class="mc-fill" /><span class="visually-hidden">{podcast.play_label}: </span></span>
-                <span class="mc-stage__cap"><span class="mc-stage__now">{podcast.now_playing}</span><span data-stage-title>{first.title}</span></span>
-              </a>
+          <div class:list={['mc-show', { 'mc-show--solo': videos.length === 1 }]} data-podcast data-text-motion="off">
+            <div class="mc-featured">
+              <div class="mc-stage" data-stage>
+                <a class="mc-stage__poster" href={`https://www.youtube.com/watch?v=${first.id}`} target="_blank" rel="noopener" data-play data-id={first.id} data-title={first.title}>
+                  <img src={`https://i.ytimg.com/vi/${first.id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" data-poster />
+                  <span class="mc-stage__btn"><Icon name="play" class="mc-fill" /><span class="visually-hidden">{podcast.play_label}: {first.title}</span></span>
+                  {first.duration && <span class="mc-dur">{first.duration}</span>}
+                </a>
+              </div>
+              <div class="mc-featured__cap">
+                <span class="mc-featured__label">{podcast.featured_label}</span>
+                <h3 class="mc-featured__title" data-feat-title>{first.title}</h3>
+                <p class="mc-featured__desc" data-feat-desc hidden={!first.description}>{first.description}</p>
+                <a class="mc-featured__yt" href={`https://www.youtube.com/watch?v=${first.id}`} target="_blank" rel="noopener" data-feat-link>{podcast.channel_label}<Icon name="external" /><span class="visually-hidden"> {games.new_tab}</span></a>
+              </div>
             </div>
             {videos.length > 1 && (
               <div class="mc-eps">
-                <h3 class="visually-hidden">{podcast.episodes_label}</h3>
+                <h3 class="mc-eps__title">{podcast.episodes_label}</h3>
                 <ul role="list">
                   {videos.map((v: any, i: number) => (
                     <li>
-                      <a class="mc-ep" href={`https://www.youtube.com/watch?v=${v.id}`} rel="noopener" data-ep data-id={v.id} data-title={v.title} aria-current={i === 0 ? 'true' : undefined}>
-                        <span class="mc-ep__thumb"><img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" width="320" height="180" loading="lazy" /></span>
-                        <span class="mc-ep__title">{v.title}</span>
-                        {v.date && <span class="mc-ep__date">{formatDate(locale, v.date)}</span>}
+                      <a class="mc-ep" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener" data-ep data-id={v.id} data-title={v.title} data-desc={v.description ?? ''} aria-current={i === 0 ? 'true' : undefined}>
+                        <span class="mc-ep__thumb"><img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" width="320" height="180" loading="lazy" />{v.duration && <span class="mc-dur">{v.duration}</span>}</span>
+                        <span class="mc-ep__text">
+                          <span class="mc-ep__title">{v.title}</span>
+                          {v.date && <span class="mc-ep__date">{formatDate(locale, v.date)}</span>}
+                        </span>
                       </a>
                     </li>
                   ))}
@@ -258,13 +292,18 @@ const fill9 = Array.from({ length: 9 }, (_, i) => i + 1);
             )}
           </div>
         ) : (
-          <Pending label="Podcast episodes" detail="No videos yet. Add each episode in the CMS: Memory Corner → Podcast → videos (YouTube link and title)." />
+          <div class="mc-empty">
+            <span class="mc-empty__icon" aria-hidden="true"><Icon name="calendar" /></span>
+            <div>
+              <h3 class="mc-empty__title">{podcast.empty_title}</h3>
+              <p class="mc-empty__body">{podcast.empty_body}</p>
+            </div>
+          </div>
         )}
       </div>
     </section>
   )}
 
-  <ProBand locale={locale} />
 </Base>
 
 <script>
@@ -272,23 +311,53 @@ const fill9 = Array.from({ length: 9 }, (_, i) => i + 1);
 </script>
 
 <style>
-  /* ---------- Head: chapter links ---------- */
-  .mc-jumps ul { display: flex; flex-wrap: wrap; gap: var(--s-1); margin: var(--s-3) 0 0; padding: 0; list-style: none; }
-  .mc-jumps a {
-    display: inline-flex; align-items: center; gap: var(--s-1); min-height: 3rem; padding: 0.5rem 1rem 0.5rem 0.5rem; border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.28); color: #fff; font: 600 1rem/1.2 var(--font-body); text-decoration: none;
-    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  /* ---------- Hero actions and quick entry ---------- */
+  .mc-hero-actions :global(svg) { width: 1.25rem; height: 1.25rem; }
+  .mc-quick { padding-block-start: var(--sp-32-40-56); }
+  .mc-quick ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+  .mc-quick__card {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-2); align-items: center; height: 100%; padding: var(--s-2) var(--s-3) var(--s-2) var(--s-2);
+    border: 1px solid var(--line); border-radius: var(--r-m); background: #fff; color: var(--ink); text-decoration: none;
+    transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
   }
-  :global([dir='rtl']) .mc-jumps a { padding: 0.5rem 0.5rem 0.5rem 1rem; }
-  .mc-jumps a:hover { background: #fff; color: var(--navy); }
-  .mc-jumps__n { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: rgba(255, 255, 255, 0.14); font: 600 0.875rem/1 var(--font-body); }
-  .mc-jumps a:hover .mc-jumps__n { background: var(--sky); }
+  :global([dir='rtl']) .mc-quick__card { padding: var(--s-2) var(--s-2) var(--s-2) var(--s-3); }
+  .mc-quick__card:hover { border-color: var(--navy); }
+  .mc-quick__icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: var(--r-s); background: var(--sky); color: var(--navy); transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
+  .mc-quick__icon :global(svg) { width: 1.5rem; height: 1.5rem; }
+  .mc-quick__card:hover .mc-quick__icon { background: var(--navy); color: #fff; }
+  .mc-quick__text { display: grid; gap: 0.125rem; min-width: 0; }
+  .mc-quick__title { font: var(--t-h4); color: var(--ink); }
+  .mc-quick__line { font: var(--t-small); color: var(--ink-soft); }
+  .mc-quick__n { align-self: start; font: var(--t-note); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 
   .mc-head { margin-block-end: var(--sp-32-40-56); }
   section[id] { scroll-margin-top: calc(var(--header-h) + 1rem); }
   :global(.mc-fill) { fill: currentColor; }
 
-  /* ---------- 1 · Games: the table ---------- */
+  /* ---------- 1 · Games: four cards, then the table ---------- */
+  .mc-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
+  .mc-picker__tabs, .mc-picker__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+  .mc-picker__links li { display: grid; }
+  .mc-game-card {
+    display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-1); justify-items: start; width: 100%; height: 100%; padding: var(--s-3);
+    border: 1px solid var(--line-strong); border-radius: var(--r-m); background: #fff; color: var(--ink); font: inherit; text-align: start; text-decoration: none; cursor: pointer;
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .mc-game-card:hover { border-color: var(--navy); }
+  .mc-game-card__icon { display: grid; place-items: center; width: 3rem; height: 3rem; margin-block-end: var(--s-1); border-radius: var(--r-s); background: var(--sky); color: var(--navy); }
+  .mc-game-card__icon :global(svg) { width: 1.5rem; height: 1.5rem; }
+  .mc-game-card__title { font: var(--t-h4); color: var(--ink); }
+  .mc-game-card__line { font: var(--t-small); color: var(--ink-soft); }
+  .mc-game-card__cta { display: inline-flex; align-items: center; gap: 0.5rem; margin-block-start: var(--s-1); font: 600 1rem/1.5 var(--font-body); color: var(--blue-bright); }
+  .mc-game-card__on { display: none; }
+  .mc-game-card[aria-selected='true'] { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+  .mc-game-card[aria-selected='true'] .mc-game-card__icon { background: var(--navy); color: #fff; }
+  .mc-game-card[aria-selected='true'] .mc-game-card__off { display: none; }
+  .mc-game-card[aria-selected='true'] .mc-game-card__on { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--navy); }
+  .mc-game-card__on::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--cyan-stripe); }
+  .mc-game-card--ext { background: var(--paper-2); border-color: var(--line); }
+  .mc-ext-note { margin-block: var(--s-2) var(--s-3); font: var(--t-note); color: var(--ink-soft); }
+
   .mc-table {
     position: relative; isolation: isolate; overflow: clip; border-radius: var(--r-xl); background: var(--brand-gradient-diag); color: var(--on-dark);
     padding: var(--sp-24-32-48);
@@ -299,14 +368,7 @@ const fill9 = Array.from({ length: 9 }, (_, i) => i + 1);
     opacity: 0.16; mix-blend-mode: screen; background: repeating-linear-gradient(-38deg, var(--cyan-stripe) 0 4px, transparent 4px 12px);
     -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
   }
-  .mc-tabs { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; border-radius: 999px; background: rgba(255, 255, 255, 0.1); margin-block-end: var(--sp-24-32-48); }
-  .mc-tabs button {
-    min-height: 3rem; padding: 0.5rem 1.5rem; border: 0; border-radius: 999px; background: none; color: #fff; font: 600 1.0625rem/1.2 var(--font-body); cursor: pointer;
-    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
-  }
-  .mc-tabs button:hover { background: rgba(255, 255, 255, 0.12); }
-  .mc-tabs button[aria-selected='true'] { background: #fff; color: var(--navy); }
-  .mc-tabs button:focus-visible, .mc-table :is(button, [tabindex]):focus-visible { outline: 3px solid var(--focus-on-dark); outline-offset: 3px; }
+  .mc-table :is(button, [tabindex]):focus-visible { outline: 3px solid var(--focus-on-dark); outline-offset: 3px; }
 
   .mc-game { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-32-40-64); align-items: center; }
   .mc-game[hidden] { display: none; }
@@ -356,19 +418,26 @@ const fill9 = Array.from({ length: 9 }, (_, i) => i + 1);
   .mc-note { display: flex; gap: var(--s-1); align-items: flex-start; max-width: 48rem; margin-block-start: var(--s-3); font: var(--t-small); color: var(--ink-soft); }
   .mc-note :global(svg), .mc-caution :global(svg) { flex: none; width: 1.25rem; height: 1.25rem; margin-block-start: 0.125rem; color: var(--blue-bright); }
 
-  /* ---------- 2 · Sudoku ---------- */
+  /* ---------- 2 · Sudoku: one white panel on the paper ground ---------- */
   .mc-sudoku { background: var(--paper-2); }
-  .mc-sudoku__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-32-40-64); align-items: start; }
+  .mc-sudoku__panel {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-32-40-64); align-items: start;
+    padding: var(--sp-24-32-48); border: 1px solid var(--line); border-radius: var(--r-xl); background: #fff;
+  }
   .mc-sudoku__side { display: grid; gap: var(--s-3); justify-items: start; }
-  .mc-sudoku__side .mc-head { margin-block-end: var(--s-1); }
-  .mc-level { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+  .mc-field { display: grid; gap: var(--s-1); }
+  .mc-field__label { font: var(--t-eyebrow); color: var(--ink); }
+  .mc-level { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--line); }
   .mc-level button { min-height: 3rem; padding: 0.5rem 1.25rem; border: 0; border-radius: 999px; background: none; color: var(--ink); font: 600 1rem/1.2 var(--font-body); cursor: pointer; }
   .mc-level button:hover { background: var(--sky); }
   .mc-level button[aria-checked='true'] { background: var(--navy); color: #fff; }
+  .mc-progress { min-height: 2rem; font: var(--t-h4); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .mc-progress:empty { display: none; }
   .mc-table .btn :global(svg), .mc-sudoku .btn :global(svg) { width: 1.25rem; height: 1.25rem; flex: none; }
   .mc-hint { font: var(--t-note); color: var(--ink-soft); }
+  .mc-hint--touch { display: none; }
+  @media (hover: none) and (pointer: coarse) { .mc-hint--keys { display: none; } .mc-hint--touch { display: block; } }
   .mc-status--light:empty { display: none; }
-  @media (hover: none) and (pointer: coarse) { .mc-hint { display: none; } }
   .mc-sudoku__play { display: grid; gap: var(--s-3); justify-items: center; }
 
   .mc-grid {
@@ -411,98 +480,106 @@ const fill9 = Array.from({ length: 9 }, (_, i) => i + 1);
   .mc-pad__tool[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
   .mc-pad__tool[aria-pressed='true']:hover { background: var(--blue); }
 
-  /* ---------- 3 · Food ---------- */
-  .mc-food__story { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--sp-32-40-64); align-items: start; }
-  .mc-food__prose { display: grid; gap: var(--s-3); }
-  .mc-food__prose .prose { font: var(--t-body); }
-
-  .mc-plate { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--sp-32-40-64); margin-block-start: var(--sp-48-64-80, 4rem); padding-block-start: var(--sp-32-40-56); border-block-start: 1px solid var(--line); }
-  .mc-plate__title { font: var(--t-h3); color: var(--ink); margin-block-end: var(--s-3); }
-  .mc-plate ul { margin: 0; padding: 0; list-style: none; }
-  .mc-plate__more ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-4); }
-  .mc-plate__more li { display: grid; gap: 0.25rem; padding-block: var(--s-2); border-block-start: 1px solid var(--line); }
-  .mc-plate__name { font: var(--t-h4); color: var(--ink); }
-  .mc-plate__detail { font: var(--t-small); color: var(--ink-soft); }
-  .mc-plate__less ul { display: flex; flex-wrap: wrap; gap: var(--s-1); }
-  .mc-plate__less li { padding: 0.5rem 1rem; border-radius: 999px; background: var(--paper-2); color: var(--ink); font: 600 1rem/1.5 var(--font-body); }
-  .mc-caution { display: flex; gap: var(--s-1); align-items: flex-start; margin-block-start: var(--s-4); padding: var(--s-2); border-radius: var(--r-s); background: var(--sky); font: var(--t-small); color: var(--ink); }
-
-  .mc-recipes { margin-block-start: var(--sp-48-64-80, 4rem); }
-  .mc-recipes__head { display: grid; gap: var(--s-1); margin-block-end: var(--s-4); }
-  .mc-recipes__title { font: var(--t-h3); color: var(--ink); }
-  .mc-recipes__body { font: var(--t-body); color: var(--ink-soft); }
-  .mc-recipes__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin: 0; padding: 0; list-style: none; align-items: start; }
-  .mc-recipe details { border: 1px solid var(--line); border-radius: var(--r-m); background: #fff; transition: border-color 0.2s var(--ease); }
-  .mc-recipe details[open] { border-color: var(--line-strong); }
-  .mc-recipe summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-2); align-items: start; padding: var(--s-3); cursor: pointer; list-style: none; border-radius: var(--r-m); }
-  .mc-recipe summary::-webkit-details-marker { display: none; }
-  .mc-recipe summary:hover .mc-recipe__name { color: var(--blue-bright); }
-  .mc-recipe summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .mc-recipe__n { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--navy); color: #fff; font: 600 0.9375rem/1 var(--font-display); }
-  .mc-recipe__head { display: grid; gap: 0.25rem; }
-  .mc-recipe__meal { font: var(--t-eyebrow); color: var(--blue-bright); }
-  .mc-recipe__name { font: var(--t-h4); color: var(--ink); transition: color 0.2s var(--ease); }
-  .mc-recipe__meta { display: flex; flex-wrap: wrap; gap: 0.25rem var(--s-3); margin-block-start: 0.5rem; font: var(--t-small); color: var(--ink-soft); }
-  .mc-recipe__meta > span { display: inline-flex; gap: 0.5rem; align-items: center; }
-  .mc-recipe__meta :global(svg) { width: 1.125rem; height: 1.125rem; color: var(--blue-bright); }
-  .mc-recipe__toggle { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--paper-2); color: var(--ink); }
-  .mc-recipe__toggle :global(svg) { width: 1.25rem; height: 1.25rem; transition: transform 0.3s var(--ease); }
-  .mc-recipe details[open] .mc-recipe__toggle :global(svg) { transform: rotate(180deg); }
-  .mc-recipe__body { display: grid; gap: var(--s-3); padding: 0 var(--s-3) var(--s-3); padding-inline-start: calc(var(--s-3) + 2.5rem + var(--s-2)); }
+  /* ---------- 3 · Food: recipes only ---------- */
+  .mc-food__top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-32-40-64); align-items: center; margin-block-end: var(--sp-32-40-56); }
+  .mc-food__top .mc-head { margin: 0; }
+  .mc-recipes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin: 0; padding: 0; list-style: none; align-items: start; }
+  .mc-recipe { display: grid; grid-template-columns: 8rem minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; background: #fff; }
+  .mc-recipe__tile { display: grid; place-items: start center; padding-block-start: var(--s-4); background: var(--tone); color: var(--navy); }
+  .mc-recipe__tile :global(svg) { width: 3rem; height: 3rem; }
+  .mc-recipe__card { display: grid; gap: var(--s-1); align-content: start; padding: var(--s-3) var(--s-3) var(--s-2); min-width: 0; }
+  .mc-recipe__meta { display: flex; flex-wrap: wrap; gap: 0.25rem var(--s-2); align-items: center; font: var(--t-note); color: var(--ink-soft); }
+  .mc-recipe__meta > span { display: inline-flex; gap: 0.375rem; align-items: center; }
+  .mc-recipe__meta :global(svg) { width: 1rem; height: 1rem; color: var(--blue-bright); }
+  .mc-recipe__meal { padding: 0.125rem 0.75rem; border-radius: 999px; background: var(--sky); color: var(--navy); font-weight: 600; }
+  .mc-recipe__name { font: var(--t-h4); color: var(--ink); text-wrap: balance; }
+  .mc-recipe__intro { font: var(--t-small); color: var(--ink-soft); }
+  .mc-recipe__mind { font: var(--t-small); color: var(--ink-soft); }
+  .mc-recipe__mind span { font-weight: 600; color: var(--ink); }
+  .mc-recipe__more { margin-block-start: var(--s-1); border-block-start: 1px solid var(--line); }
+  .mc-recipe__more summary {
+    display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); min-height: 3rem; padding-block: 0.5rem;
+    font: 600 1rem/1.5 var(--font-body); color: var(--blue-bright); cursor: pointer; list-style: none;
+  }
+  .mc-recipe__more summary::-webkit-details-marker { display: none; }
+  .mc-recipe__more summary:hover { color: var(--navy); }
+  .mc-recipe__more summary :global(svg) { width: 1.25rem; height: 1.25rem; transition: transform 0.3s var(--ease); }
+  .mc-recipe__more[open] summary :global(svg) { transform: rotate(180deg); }
+  .mc-recipe__close, .mc-recipe__more[open] .mc-recipe__open { display: none; }
+  .mc-recipe__more[open] .mc-recipe__close { display: inline; }
+  .mc-recipe__body { display: grid; gap: var(--s-3); padding-block: var(--s-1) var(--s-2); }
   .mc-recipe__body h4 { font: var(--t-eyebrow); color: var(--ink); margin-block-end: var(--s-1); }
   .mc-recipe__body :is(ul, ol) { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: 0.5rem; font: var(--t-small); color: var(--ink-soft); }
+  .mc-caution { display: flex; gap: var(--s-1); align-items: flex-start; max-width: 48rem; margin-block-start: var(--s-4); padding: var(--s-2); border-radius: var(--r-s); background: var(--sky); font: var(--t-small); color: var(--ink); }
 
-  /* ---------- 4 · Podcast ---------- */
+  /* ---------- 4 · Podcast: featured episode beside the list ---------- */
   .mc-podcast { border-radius: var(--r-xl) var(--r-xl) 0 0; }
   .mc-podcast__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-3); margin-block-end: var(--sp-32-40-56); }
   .mc-podcast__head .mc-head { margin: 0; }
   .mc-podcast .ed-title { color: #fff; }
-  .mc-podcast :global(.pending), .mc-podcast :global(.pending strong) { color: var(--ink); background: #fff; border-color: #fff; }
-  .mc-food :global(.pending) { margin-block-end: var(--s-4); }
-  .mc-show { display: grid; gap: var(--s-4); }
+  .mc-show { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-32-40-64); align-items: start; }
+  .mc-show--solo { grid-template-columns: minmax(0, 1fr); max-width: 56rem; }
   .mc-stage { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-l); overflow: hidden; background: rgba(10, 18, 64, 0.4); }
   .mc-stage :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .mc-stage__poster { position: absolute; inset: 0; display: block; color: #fff; text-decoration: none; }
   .mc-stage__poster img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-out); }
-  .mc-stage__poster::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 18, 64, 0.85) 0%, rgba(10, 18, 64, 0) 55%); }
   .mc-stage__poster:hover img { transform: scale(1.03); }
-  .mc-stage__btn { position: absolute; z-index: 1; inset: 50% auto auto 50%; translate: -50% -50%; display: grid; place-items: center; width: clamp(4rem, 8vw, 6rem); aspect-ratio: 1; border-radius: 50%; background: #fff; color: var(--navy); transition: transform 0.3s var(--ease-out); }
+  .mc-stage__btn { position: absolute; z-index: 1; inset: 50% auto auto 50%; translate: -50% -50%; display: grid; place-items: center; width: clamp(4rem, 8vw, 5.5rem); aspect-ratio: 1; border-radius: 50%; background: #fff; color: var(--navy); transition: transform 0.3s var(--ease-out); }
   .mc-stage__btn :global(svg) { width: 40%; height: 40%; margin-inline-start: 8%; }
   .mc-stage__poster:hover .mc-stage__btn { transform: scale(1.06); }
   .mc-stage__poster:focus-visible { outline: 3px solid var(--focus-on-dark); outline-offset: -3px; }
-  .mc-stage__cap { position: absolute; z-index: 1; inset: auto var(--sp-24-32-48) var(--sp-24-32-48); display: grid; gap: 0.25rem; font: var(--t-h3); text-wrap: balance; }
-  .mc-stage__now { font: var(--t-eyebrow); color: var(--cyan-stripe); }
-  .mc-eps ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(14rem, 1fr); gap: var(--s-3); margin: 0; padding: 0 0 var(--s-1); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .mc-eps li { scroll-snap-align: start; }
-  .mc-ep { display: grid; gap: var(--s-1); color: #fff; text-decoration: none; }
-  .mc-ep__thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--r-m); overflow: hidden; }
-  .mc-ep__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-out); }
-  .mc-ep:hover img { transform: scale(1.04); }
-  .mc-ep[aria-current='true'] .mc-ep__thumb { box-shadow: inset 0 0 0 3px var(--cyan-stripe); }
-  .mc-ep[aria-current='true'] .mc-ep__thumb img { opacity: 0.6; }
-  .mc-ep__title { font: 600 1.0625rem/1.5 var(--font-body); }
+  .mc-dur { position: absolute; z-index: 1; inset-block-end: 0.5rem; inset-inline-end: 0.5rem; padding: 0 0.5rem; border-radius: 6px; background: rgba(10, 18, 64, 0.82); color: #fff; font: 600 0.875rem/1.5rem var(--font-body); font-variant-numeric: tabular-nums; }
+  .mc-featured__cap { display: grid; gap: var(--s-1); justify-items: start; margin-block-start: var(--s-3); }
+  .mc-featured__label { font: var(--t-eyebrow); color: var(--cyan-stripe); }
+  .mc-featured__title { font: var(--t-h3); color: #fff; text-wrap: balance; }
+  .mc-featured__desc { font: var(--t-body); color: var(--on-dark-soft); max-width: 40rem; }
+  .mc-featured__yt { display: inline-flex; gap: 0.5rem; align-items: center; color: var(--on-dark-soft); font: 600 1rem/1.5 var(--font-body); }
+  .mc-featured__yt :global(svg) { width: 1rem; height: 1rem; }
+  .mc-eps__title { font: var(--t-eyebrow); color: var(--on-dark-mute); margin-block-end: var(--s-2); }
+  .mc-eps ul { display: grid; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
+  .mc-ep { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--s-2); align-items: center; padding: var(--s-1); border-radius: var(--r-m); color: #fff; text-decoration: none; transition: background-color 0.2s var(--ease); }
+  .mc-ep:hover { background: rgba(255, 255, 255, 0.06); }
+  .mc-ep[aria-current='true'] { background: rgba(255, 255, 255, 0.1); }
+  .mc-ep__thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--r-s); overflow: hidden; }
+  .mc-ep__thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .mc-ep__thumb .mc-dur { inset-block-end: 0.25rem; inset-inline-end: 0.25rem; font-size: 0.75rem; line-height: 1.25rem; }
+  .mc-ep__text { display: grid; gap: 0.25rem; min-width: 0; }
+  .mc-ep .mc-ep__title { font: 600 1rem/1.5 var(--font-body); color: #fff; }
   .mc-ep__date { font: var(--t-note); color: var(--on-dark-mute); }
-  .mc-ep:focus-visible { outline: 3px solid var(--focus-on-dark); outline-offset: 4px; border-radius: var(--r-m); }
+  .mc-ep:focus-visible { outline: 3px solid var(--focus-on-dark); outline-offset: 2px; }
+  .mc-empty {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-4); align-items: center; max-width: 48rem; padding: var(--sp-32-40-56);
+    border: 1px solid rgba(255, 255, 255, 0.16); border-radius: var(--r-xl); background: rgba(255, 255, 255, 0.06);
+  }
+  .mc-empty__icon { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: var(--r-m); background: rgba(255, 255, 255, 0.12); color: var(--cyan-stripe); }
+  .mc-empty__icon :global(svg) { width: 1.75rem; height: 1.75rem; }
+  .mc-empty__title { font: var(--t-h3); color: #fff; }
+  .mc-empty__body { margin-block-start: var(--s-1); font: var(--t-body); color: var(--on-dark-soft); }
 
   /* ---------- Narrow screens ---------- */
+  @media (max-width: 74.99rem) {
+    .mc-quick ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 63.99rem) {
-    .mc-game, .mc-sudoku__grid, .mc-food__story, .mc-plate { grid-template-columns: minmax(0, 1fr); }
-    .mc-plate__more ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .mc-recipes__list { grid-template-columns: minmax(0, 1fr); }
+    .mc-picker, .mc-game, .mc-sudoku__panel, .mc-food__top, .mc-show, .mc-recipes { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 39.99rem) {
-    .mc-tabs { display: flex; width: 100%; }
-    .mc-tabs button { flex: 1; padding-inline: 0.5rem; font-size: 1rem; white-space: nowrap; }
+    .mc-quick ul { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
+    .mc-quick__icon { width: 3rem; height: 3rem; }
+    .mc-game-card { padding: var(--s-2); }
+    .mc-game-card__icon { width: 2.5rem; height: 2.5rem; }
     .mc-stats { gap: var(--s-3); }
-    .mc-plate__more ul { grid-template-columns: minmax(0, 1fr); }
+    .mc-sudoku__panel { padding: var(--s-2); border-radius: var(--r-l); }
     .mc-pad button { min-height: 3rem; }
-    .mc-recipe summary { grid-template-columns: minmax(0, 1fr) auto; padding: var(--s-2); }
-    .mc-recipe__n { display: none; }
-    .mc-recipe__body { padding: 0 var(--s-2) var(--s-2); }
-    .mc-stage__cap { font: var(--t-h4); }
+    .mc-recipe { grid-template-columns: minmax(0, 1fr); }
+    .mc-recipe__tile { place-items: center; padding: var(--s-2); }
+    .mc-recipe__tile :global(svg) { width: 2.5rem; height: 2.5rem; }
+    .mc-ep { grid-template-columns: 7.5rem minmax(0, 1fr); }
+    .mc-empty { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); padding: var(--s-4); }
   }
   @media (prefers-reduced-motion: reduce) {
     .mc-board :global(button), .mc-board.is-shake, .mc-words__word.is-in, .mc-words.is-wrong, .mc-grid.is-solved :global([role='gridcell']) { animation: none; transition: none; }
     .mc-board :global(button.is-lit), .mc-board :global(button.is-wrong) { transform: none; }
+    .mc-stage__poster img, .mc-stage__btn, .mc-recipe__more summary :global(svg) { transition: none; }
   }
 </style>

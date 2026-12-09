@@ -1,5 +1,5 @@
 ---
-import { getSite, href, settings, IS_PREVIEW } from '../lib/content.js';
+import { getSite, href, settings, SHOW_REVIEW_NOTES } from '../lib/content.js';
 import { pathIsLive } from '../lib/routes.js';
 import Newsletter from './Newsletter.astro';
 
@@ -34,11 +34,11 @@ const isLive = (h: string) => /^(https?:|#|mailto:)/.test(h) || pathIsLive(local
               <li>
                 {isLive(l.href)
                   ? <a href={href(locale, l.href)} {...(l.external ? { rel: 'noopener' } : {})}>{l.label}</a>
-                  : <span>{l.label}{IS_PREVIEW ? ' (unpublished)' : ''}</span>}
+                  : <span>{l.label}{SHOW_REVIEW_NOTES ? ' (unpublished)' : ''}</span>}
               </li>
             ))}
             {col.contact_slots && contactLinks.map((l: any) => <li><a href={l.href} {...(l.external ? { rel: 'noopener' } : {})}>{l.label}</a></li>)}
-            {col.contact_slots && IS_PREVIEW && !contactLinks.length && (
+            {col.contact_slots && SHOW_REVIEW_NOTES && !contactLinks.length && (
               <li><span class="pending small">[email] · [social links] — not supplied</span></li>
             )}
           </ul>
