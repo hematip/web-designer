@@ -1345,3 +1345,4 @@ Requirements:
 > **Note 2026-12-09 (landing revision) — Memory Corner, pending agency approval.** The Human Benchmark links and their note are removed (owner: the page does not link out). New games intro: "Two short games for recall and pattern recognition, played right here on the page." The hero reuses the approved-pending title, intro and two actions; the chapter cards use the chapter names and lines already listed above.
 
 - 2026-12-09 (owner): footer slogan written "LIVE WELL STAY WELL" without the comma (was "LIVE WELL, STAY WELL"). Pending agency approval.
+- 2026-12-09 (owner): Memory Corner "Food for memory" heading "Eat well, STAY well" (was "Eat well, live well"). Pending agency approval.
