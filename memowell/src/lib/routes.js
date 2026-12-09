@@ -10,6 +10,8 @@ export const PAGES = [
   { path: '/science', id: 'professionals', view: 'Professionals' },
   // The case-reports page was removed at the client's direction (2026-11-30); its address redirects to /science.
   { path: '/memory-health', id: 'memory-health', view: 'BlogIndex' },
+  // Memory Corner (2026-12-09): games, sudoku, food for memory and the podcast.
+  { path: '/memory-corner', id: 'memory-corner', view: 'MemoryCorner' },
   // One About page (client direction 2026-11-25): availability, partners and contact are its sections; their old
   // addresses redirect there (astro.config.mjs). Their content files stay the sections' sources.
   { path: '/about', id: 'about', view: 'About' },

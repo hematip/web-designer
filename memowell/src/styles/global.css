@@ -470,6 +470,11 @@ a:hover { color: var(--royal-hover); text-decoration-thickness: 0.14em; }
 .lang-switch .is-unavailable { color: var(--ink-soft); cursor: default; text-decoration: underline dotted; text-underline-offset: 0.25em; }
 
 .site-header__menu-btn { display: none; }
+/* Six menu items (Memory Corner, 2026-12-09): tighter links just above the menu-button breakpoint keep the bar on one line. */
+@media (min-width: 75rem) and (max-width: 87.49rem) {
+  .site-nav__link, .site-nav__toggle { padding-inline: 0.75rem; }
+  .site-header__bar { column-gap: var(--s-1); }
+}
 @media (max-width: 74.99rem) {
   .site-nav, .site-header__bar > .lang-switch { display: none; }
   .site-header__menu-btn {

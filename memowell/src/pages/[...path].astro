@@ -8,12 +8,13 @@ import BlogIndex from '../views/BlogIndex.astro';
 import Article from '../views/Article.astro';
 import About from '../views/About.astro';
 import Legal from '../views/Legal.astro';
+import MemoryCorner from '../views/MemoryCorner.astro';
 
 export function getStaticPaths() {
   return buildRoutes();
 }
 
-const views = { Home, Product, WhoItsFor, Professionals, BlogIndex, Article, About, Legal };
+const views = { Home, Product, WhoItsFor, Professionals, BlogIndex, Article, About, Legal, MemoryCorner };
 const { view, ...props } = Astro.props;
 const View = views[view];
 ---

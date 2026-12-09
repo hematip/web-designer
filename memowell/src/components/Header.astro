@@ -2,11 +2,13 @@
 import Icon from './Icon.astro';
 import LangSwitch from './LangSwitch.astro';
 import { getSite, href } from '../lib/content.js';
+import { pathIsLive } from '../lib/routes.js';
 
 interface Props { locale: string; routePath: string }
 const { locale, routePath } = Astro.props;
 const siteStrings = getSite(locale);
-const site = siteStrings.data;
+// Items whose page is not generated in this build (a draft page in production) are left out of the menus.
+const site = { ...siteStrings.data, nav: siteStrings.data.nav.filter((n: any) => n.children || pathIsLive(locale, n.href)) };
 const ui = site.ui;
 const isCurrent = (p: string) => p === routePath;
 // Children may be sections of the item's own page (About, since 2026-11-25): the item is current on that page.

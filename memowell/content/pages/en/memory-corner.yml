@@ -1,0 +1,199 @@
+# Memory Corner (new page, owner's request 2026-12-09): two memory games, a sudoku, food for memory with recipes, and
+# the podcast gallery. ALL COPY ON THIS PAGE IS NEW and pending agency approval; the food section's research summary
+# also needs scientific-officer approval. Draft: shown on the review build only until approved.
+status: draft
+meta_title: "Memory Corner: memory games, sudoku, food and podcast | Memowell®"
+meta_description: "Two short memory games, a daily sudoku, everyday recipes built on what research says about food and memory, and the Memowell® podcast."
+sections:
+  - id: intro
+    heading: "Memory Corner"
+    body: |-
+      A few minutes for your mind: two short memory games, a sudoku, food ideas drawn from the research, and our podcast.
+    jump_label: "On this page"
+
+  # ---------- 1. Memory games (built for this site; scores stay on the visitor's own device) ----------
+  - id: games
+    nav: "Memory games"
+    kicker: "Memory games"
+    heading: "Two short games for your memory"
+    body: |-
+      Each takes two or three minutes. Play them as often as you like and try to beat your own best score.
+    note: "These are games, not medical tests. A score here says nothing about your health. If changes in your memory worry you, talk to your doctor."
+    best_label: "Your best"
+    score_label: "Score"
+    level_label: "Level"
+    lives_label: "Lives"
+    start: "Start"
+    again: "Play again"
+    pattern:
+      tab: "Pattern memory"
+      title: "Pattern memory"
+      how: "Some squares light up for a moment. When they go dark, tap the same squares. Each level adds one more square. Three wrong taps in a level cost a life; you have three lives."
+      watch: "Watch the squares"
+      your_turn: "Your turn: tap the squares that lit up"
+      level_done: "Well done. Next level"
+      life_lost: "A life lost. Try this level again"
+      over: "Game over. You reached level {n}."
+      board_label: "Pattern board"
+      tile_label: "Square {n}"
+    words:
+      tab: "Word memory"
+      title: "Word memory"
+      how: "Words appear one at a time. If the word has already appeared in this game, choose Seen. If it is new, choose New. Three wrong answers end the game."
+      seen: "Seen"
+      new: "New"
+      over: "Game over. You remembered {n} words."
+      right: "Right"
+      wrong: "Not quite"
+      list: "garden river window candle orange pocket ladder blanket mirror pillow kitchen basket button carpet castle wallet violin anchor bridge camera forest helmet island jacket kettle lemon magnet needle ocean parrot pencil rabbit saddle spoon tiger tomato tunnel valley wagon whistle zipper apple barrel bottle cabinet canyon carrot cereal cherry chimney cloud coffee collar copper cotton cradle desert diamond dinner dolphin donkey dragon drawer eagle engine fabric feather fence finger flower fountain garlic giraffe glove guitar hammer harbor honey hunter jungle kitten lantern leather letter lizard locket marble meadow melon menu monkey mountain museum napkin nest notebook onion palace panther parcel pepper piano picnic pigeon planet plate pocket pond potato puzzle quilt radio raisin record ribbon rocket saucer scarf shadow shell shovel silver sister snail soap spider statue stove sugar summer sunset sweater table teapot temple thread ticket tower tractor train trumpet turtle umbrella velvet village violet walnut water whale winter wizard yogurt bakery balcony bicycle biscuit blossom bucket butter cabbage cactus camel canoe captain cookie crayon crystal curtain daisy dentist doctor dresser elbow falcon farmer ferry folder freezer gallery garage goose grape harvest hedge hollow iron jacket jelly kayak lamb lettuce library lobster mango maple market meadow mitten mushroom necklace orchard oven painter pancake pebble pirate plum poster pumpkin raven saddle sailor salad sandal shelf slipper soldier spinach stamp sunflower teacher tennis thimble tulip vase waffle wheat willow"
+
+  # ---------- 2. Sudoku (generated in the browser; every puzzle has one solution) ----------
+  - id: sudoku
+    nav: "Sudoku"
+    kicker: "Sudoku"
+    heading: "A sudoku for today"
+    body: |-
+      Fill the grid so that every row, every column and every 3×3 box holds the numbers 1 to 9 once. Choose a level and start; a new puzzle is a tap away.
+    levels: { easy: "Easy", medium: "Medium", hard: "Hard" }
+    level_label: "Level"
+    new_game: "New puzzle"
+    erase: "Erase"
+    notes: "Notes"
+    notes_on: "Notes on"
+    check: "Check"
+    check_ok: "So far, so good: no mistakes."
+    check_bad: "{n} squares need another look. They are marked."
+    check_bad_one: "One square needs another look. It is marked."
+    solved: "Solved. Well done."
+    keys_hint: "Keyboard: arrow keys to move, 1 to 9 to fill, Backspace to clear, N for notes."
+    board_label: "Sudoku grid"
+    cell_label: "Row {r}, column {c}"
+    empty: "empty"
+    given: "given"
+
+  # ---------- 3. Food for memory (research summary needs scientific-officer approval) ----------
+  - id: food
+    nav: "Food for memory"
+    kicker: "Food for memory"
+    heading: "Food for memory: what the research says, and what to cook"
+    body: |-
+      No single food protects memory. Researchers have looked instead at whole eating patterns. The best studied for the brain is the MIND diet, which draws on the Mediterranean diet and the DASH diet for blood pressure.
+
+      In a US study that followed about 900 older adults for four to five years, people whose meals were closest to the MIND pattern had lower rates of Alzheimer's disease and slower memory decline. Leafy greens stood out: in the same group, people who ate about one serving a day had slower memory decline than those who rarely ate them. Studies like these show a link, not proof that the food was the cause.
+
+      In 2023 a three-year trial of 604 older adults compared the MIND diet with their usual diet, both with a small cut in calories. Memory and thinking scores improved in both groups, and the difference between them was small. Eating well remains good for the heart and blood vessels, which the brain depends on.
+    sources: ["10.1016/j.jalz.2014.11.009", "10.1016/j.jalz.2015.04.011", "10.1212/WNL.0000000000004815", "10.1056/NEJMoa2302368"]
+    photo:
+      src: "/img/photos/wellness-lunch"
+      width: 1600
+      height: 1063
+      widths: [640, 1024, 1600]
+      focus: "50% 40%"
+      alt: "Two people setting a garden table for a shared meal"
+    more_title: "Often"
+    more:
+      - { name: "Green leafy vegetables", detail: "Spinach, kale, lettuce: most days" }
+      - { name: "Other vegetables", detail: "At least once a day" }
+      - { name: "Berries", detail: "Two or more times a week" }
+      - { name: "Nuts", detail: "A handful, most days" }
+      - { name: "Beans and lentils", detail: "Three or more times a week" }
+      - { name: "Whole grains", detail: "Every day" }
+      - { name: "Fish", detail: "At least once a week" }
+      - { name: "Poultry", detail: "Twice a week" }
+      - { name: "Olive oil", detail: "Your main cooking fat" }
+    less_title: "Less often"
+    less:
+      - { name: "Red and processed meat" }
+      - { name: "Butter and margarine" }
+      - { name: "Cheese" }
+      - { name: "Pastries and sweets" }
+      - { name: "Fried and fast food" }
+    caution: "If you take a blood thinner such as warfarin, keep the amount of leafy greens you eat steady, and ask your doctor before changing your diet."
+    recipes_title: "Four everyday recipes"
+    recipes_body: "Simple dishes built from the foods above."
+    time_label: "Time"
+    serves_label: "Serves"
+    ingredients_label: "Ingredients"
+    method_label: "Method"
+    open_label: "Show the recipe"
+    close_label: "Hide the recipe"
+    recipes:
+      - name: "Berry and walnut overnight oats"
+        meal: "Breakfast"
+        time: "10 minutes, plus a night in the fridge"
+        serves: "2"
+        ingredients:
+          - "100 g rolled oats"
+          - "250 ml milk or unsweetened plant milk"
+          - "4 tablespoons plain yogurt"
+          - "150 g blueberries or mixed berries"
+          - "2 tablespoons chopped walnuts"
+          - "1 teaspoon honey (optional)"
+        method:
+          - "Stir the oats, milk and yogurt together in a bowl or two jars."
+          - "Cover and leave in the fridge overnight."
+          - "In the morning, top with the berries and walnuts, and a little honey if you like."
+      - name: "Spinach, chickpea and lemon salad"
+        meal: "Lunch"
+        time: "15 minutes"
+        serves: "2"
+        ingredients:
+          - "100 g baby spinach"
+          - "1 tin chickpeas (400 g), drained and rinsed"
+          - "1 cucumber, diced"
+          - "10 cherry tomatoes, halved"
+          - "A small red onion, thinly sliced"
+          - "2 tablespoons olive oil and the juice of half a lemon"
+          - "A handful of toasted almonds"
+        method:
+          - "Whisk the olive oil and lemon juice with a pinch of salt and pepper."
+          - "Toss the spinach, chickpeas, cucumber, tomatoes and onion with the dressing."
+          - "Scatter the almonds on top and serve."
+      - name: "Baked salmon with lentils and greens"
+        meal: "Dinner"
+        time: "30 minutes"
+        serves: "2"
+        ingredients:
+          - "2 salmon fillets"
+          - "1 tin green or brown lentils (400 g), drained"
+          - "2 large handfuls of kale or spinach"
+          - "1 garlic clove, chopped"
+          - "2 tablespoons olive oil"
+          - "1 lemon"
+        method:
+          - "Heat the oven to 200 °C. Put the salmon on a lined tray, drizzle with a little olive oil and lemon juice, and bake for 12 to 15 minutes."
+          - "Meanwhile, warm the garlic in the rest of the olive oil, add the greens and stir until they wilt."
+          - "Add the lentils and a squeeze of lemon, heat through and season."
+          - "Serve the salmon on the lentils and greens."
+      - name: "Lentil and vegetable soup"
+        meal: "Any time"
+        time: "40 minutes"
+        serves: "4"
+        ingredients:
+          - "200 g red lentils, rinsed"
+          - "1 onion, 2 carrots and 2 celery sticks, diced"
+          - "2 garlic cloves, chopped"
+          - "1 teaspoon ground cumin"
+          - "1.2 litres vegetable stock"
+          - "2 tablespoons olive oil"
+          - "A handful of spinach and a squeeze of lemon to finish"
+        method:
+          - "Soften the onion, carrots and celery in the olive oil for 8 minutes."
+          - "Add the garlic and cumin and stir for a minute."
+          - "Add the lentils and stock, bring to the boil and simmer for 20 to 25 minutes, until the lentils are soft."
+          - "Stir in the spinach, add the lemon, and season to taste."
+
+  # ---------- 4. Podcast (YouTube). Add each episode in the CMS: paste the YouTube link and the title. ----------
+  - id: podcast
+    nav: "Podcast"
+    kicker: "Podcast"
+    heading: "The Memowell® podcast"
+    body: |-
+      Conversations about memory, ageing well and caring for someone you love. New episodes appear here as they are published on our YouTube channel.
+    channel_label: "Watch on YouTube"
+    channel_url: ""
+    play_label: "Play"
+    now_playing: "Now playing"
+    episodes_label: "Episodes"
+    # Each video: { youtube: "https://www.youtube.com/watch?v=…" (or the 11-character ID), title: "…", date: "2026-12-01" }
+    videos: []

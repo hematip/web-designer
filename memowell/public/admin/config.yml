@@ -169,6 +169,125 @@ collections:
             required: false
             i18n: true
             field: { label: Column, name: column, widget: string }
+          - { label: "Memory Corner: chapter link label", name: nav, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: kicker", name: kicker, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: chapter links label (screen readers)", name: jump_label, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: 'your best' label", name: best_label, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: 'score' label", name: score_label, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: 'level' label", name: level_label, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: 'lives' label", name: lives_label, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: start button", name: start, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: play-again button", name: again, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: new puzzle button", name: new_game, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: erase button", name: erase, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: notes button", name: notes, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: notes button, when on", name: notes_on, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: check button", name: check, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: check: no mistakes", name: check_ok, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: check: mistakes ({n} = how many)", name: check_bad, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: check: one mistake", name: check_bad_one, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: solved message", name: solved, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: keyboard hint", name: keys_hint, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: board name (screen readers)", name: board_label, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: cell name ({r} row, {c} column)", name: cell_label, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: 'empty' (screen readers)", name: empty, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: 'given' (screen readers)", name: given, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: 'often' list title", name: more_title, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: 'less often' list title", name: less_title, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: caution note", name: caution, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: recipes title", name: recipes_title, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: recipes intro", name: recipes_body, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: 'time' label", name: time_label, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: 'serves' label", name: serves_label, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: 'ingredients' label", name: ingredients_label, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: 'method' label", name: method_label, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: hide-recipe label", name: close_label, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: YouTube channel button", name: channel_label, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: YouTube channel link", name: channel_url, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: 'play' label", name: play_label, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: 'now playing' label", name: now_playing, widget: string, required: false, i18n: true }
+          - { label: "Memory Corner: 'episodes' label", name: episodes_label, widget: string, required: false, i18n: true }
+          - label: "Memory Corner: pattern game text"
+            name: pattern
+            widget: object
+            required: false
+            i18n: true
+            fields:
+              - { label: Tab, name: tab, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: How to play, name: how, widget: text }
+              - { label: While squares light, name: watch, widget: string }
+              - { label: Your turn, name: your_turn, widget: string }
+              - { label: Level done, name: level_done, widget: string }
+              - { label: Life lost, name: life_lost, widget: string }
+              - { label: "Game over ({n} = level)", name: over, widget: string }
+              - { label: Board name (screen readers), name: board_label, widget: string }
+              - { label: "Square name ({n} = number)", name: tile_label, widget: string }
+          - label: "Memory Corner: word game text"
+            name: words
+            widget: object
+            required: false
+            i18n: true
+            fields:
+              - { label: Tab, name: tab, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: How to play, name: how, widget: text }
+              - { label: Seen button, name: seen, widget: string }
+              - { label: New button, name: new, widget: string }
+              - { label: "Game over ({n} = score)", name: over, widget: string }
+              - { label: Right answer, name: right, widget: string }
+              - { label: Wrong answer, name: wrong, widget: string }
+              - { label: "Word list (words separated by spaces, 150 or more)", name: list, widget: text }
+          - label: "Memory Corner: sudoku levels"
+            name: levels
+            widget: object
+            required: false
+            i18n: true
+            fields:
+              - { label: Easy, name: easy, widget: string }
+              - { label: Medium, name: medium, widget: string }
+              - { label: Hard, name: hard, widget: string }
+          - label: "Memory Corner: foods to eat often"
+            name: more
+            widget: list
+            required: false
+            i18n: true
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Food, name: name, widget: string }
+              - { label: How often, name: detail, widget: string, required: false }
+          - label: "Memory Corner: foods to eat less often"
+            name: less
+            widget: list
+            required: false
+            i18n: true
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Food, name: name, widget: string }
+          - label: "Memory Corner: recipes"
+            name: recipes
+            widget: list
+            required: false
+            i18n: true
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Meal, name: meal, widget: string, required: false }
+              - { label: Time, name: time, widget: string, required: false }
+              - { label: Serves, name: serves, widget: string, required: false }
+              - { label: Ingredients, name: ingredients, widget: list, field: { label: Ingredient, name: item, widget: string } }
+              - { label: Method (one step per entry), name: method, widget: list, field: { label: Step, name: step, widget: string } }
+          - label: "Memory Corner: podcast videos (newest first)"
+            name: videos
+            widget: list
+            required: false
+            i18n: true
+            summary: "{{fields.title}}"
+            hint: "Paste the YouTube link of each episode and its title. The first one opens on the stage."
+            fields:
+              - { label: "YouTube link (or video ID)", name: youtube, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: "Date (optional)", name: date, widget: datetime, required: false, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
           - label: "Studies table rows"
             name: rows
             widget: list

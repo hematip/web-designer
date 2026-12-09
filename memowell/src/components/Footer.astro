@@ -30,7 +30,7 @@ const isLive = (h: string) => /^(https?:|#|mailto:)/.test(h) || pathIsLive(local
         <div class:list={['site-footer__column', { 'site-footer__column--company': col.products }]}>
           <h2>{col.title}</h2>
           <ul>
-            {col.links.map((l: any) => (
+            {col.links.filter((l: any) => !l.hide_until_live || isLive(l.href)).map((l: any) => (
               <li>
                 {isLive(l.href)
                   ? <a href={href(locale, l.href)} {...(l.external ? { rel: 'noopener' } : {})}>{l.label}</a>

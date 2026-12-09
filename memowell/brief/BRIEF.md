@@ -1337,3 +1337,5 @@ Requirements:
 | Hosting provider | Deployment | Client |
 
 > **Note 2026-12-09 — article cover alt text (pending agency approval).** The eight draft articles now use existing library photographs as interim covers. Each has new descriptive alt text (`cover_alt` in the article file), written factually from the photograph; it is new copy and is pending agency approval.
+
+> **Note 2026-12-09 — new page "Memory Corner" (/memory-corner), pending agency approval.** All copy on this page is new (content/pages/en/memory-corner.yml): the page intro, both memory games' instructions and messages, the sudoku text, the food-for-memory research summary, the MIND food lists, the warfarin caution, four recipes, and the podcast intro. The research summary also needs the scientific officer's approval (sources: DOI 10.1016/j.jalz.2014.11.009, 10.1016/j.jalz.2015.04.011, 10.1212/WNL.0000000000004815, 10.1056/NEJMoa2302368). Status: draft (review build only). Open items: YouTube channel link and the episode links.
