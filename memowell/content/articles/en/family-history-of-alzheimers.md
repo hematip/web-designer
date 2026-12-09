@@ -6,6 +6,8 @@ order: 5
 title: "Family history of Alzheimer's disease: what the risk figures mean"
 summary: "A parent or sibling with Alzheimer's disease raises your own risk, but risk is not a forecast. What the figure means and what to do with it."
 category: "alzheimers-and-mci"
+cover: "/images/editorial/family-history-of-alzheimers-cover.webp"
+cover_alt: "An older woman and her adult daughter walking arm in arm along a seafront promenade"
 author: ""
 published: ""
 last_reviewed: ""

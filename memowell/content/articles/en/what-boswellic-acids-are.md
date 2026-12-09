@@ -6,6 +6,8 @@ order: 8
 title: "What boswellic acids are, and why absorption matters"
 summary: "The active compounds in frankincense resin have a long history and a modern problem: the body absorbs very little of them. What K-Vie™ does about it."
 category: "inflammation-and-the-nervous-system"
+cover: "/images/editorial/what-boswellic-acids-are-cover.webp"
+cover_alt: "A capsule beside pieces of golden frankincense resin"
 author: ""
 published: ""
 last_reviewed: ""

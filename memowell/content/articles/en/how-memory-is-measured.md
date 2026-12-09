@@ -6,6 +6,8 @@ order: 4
 title: "How memory is measured: MMSE, CDR and RAVLT explained"
 summary: "MMSE, CDR and RAVLT are the tests behind the numbers on this site. Here is what each one measures, who gives it, and what a score does and does not say."
 category: "memory-health"
+cover: "/images/editorial/how-memory-is-measured-cover.webp"
+cover_alt: "A woman reading printed charts and results at a desk"
 author: ""
 published: ""
 last_reviewed: ""

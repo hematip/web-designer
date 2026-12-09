@@ -6,6 +6,8 @@ order: 1
 title: "What is mild cognitive impairment, and how is it different from ageing?"
 summary: "MCI is a measurable change in memory or thinking that is more than ordinary ageing and less than dementia. Here is how doctors tell the two apart."
 category: "alzheimers-and-mci"
+cover: "/images/editorial/what-is-mild-cognitive-impairment-cover.webp"
+cover_alt: "A man holding a notebook talking with a doctor in a clinic room"
 author: ""
 published: ""
 last_reviewed: ""

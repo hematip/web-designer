@@ -1335,3 +1335,5 @@ Requirements:
 | Logo files for Health Canada and mednet.ca (client 2026-11-30: to come from Ms Jahani; no Alzheimer's Association logo) | Any trust marks | Client |
 | "Essential content" question left unanswered by the client | Possible extra section | Client |
 | Hosting provider | Deployment | Client |
+
+> **Note 2026-12-09 — article cover alt text (pending agency approval).** The eight draft articles now use existing library photographs as interim covers. Each has new descriptive alt text (`cover_alt` in the article file), written factually from the photograph; it is new copy and is pending agency approval.

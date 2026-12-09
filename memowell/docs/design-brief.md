@@ -1968,3 +1968,10 @@ The client moved the preview to Netlify: https://memowell.netlify.app, built on 
   - sources: 14px.
 - The 8px-grid spacing from 09f26cc is kept.
 - Arabic fix, same day: the "neurons" label now sits under the right end of "86 billion". Before, the figure used `justify-items: end`, which in RTL means the left edge, so the label landed on the left.
+
+### 2026-12-09 — Interim article covers from the existing photo library
+
+- The eight draft articles on /memory-health now carry a `cover` and `cover_alt` taken from the site's own photo library (`public/img/photos/`), cropped once to the 12:7 article-hero ratio at 1600 px and saved as `public/images/editorial/<slug>-cover.webp`; the 592:280 card crops from the same file.
+- Pairing (subject first, no repeats; the approved "family notebook" article keeps its own photograph, so the calendar photo is not reused): brain fog → family-pause; family history → caregiver-walk; forgetting names → hcp-evidence; how memory is measured → pro-reading; inflammation → lab-inflammation; talking to a parent → wellness-lunch; boswellic acids → capsule-resin; MCI → patient-routine.
+- These are interim. The generated covers (Kondor brand route) remain blocked until the kondor-studio plugin is released with corrected pins; when they arrive, only the `cover` path in each article changes.
+- Checked at 1440, 390, /ar/ and reduced motion: all covers load, no broken images, crops keep faces in frame.

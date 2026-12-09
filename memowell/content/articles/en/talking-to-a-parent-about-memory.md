@@ -6,6 +6,8 @@ order: 7
 title: "Talking to a parent about memory without frightening them"
 summary: "How to raise the subject of memory with a parent so that it opens a conversation rather than closing one."
 category: "for-caregivers"
+cover: "/images/editorial/talking-to-a-parent-about-memory-cover.webp"
+cover_alt: "Two people setting a garden table for a shared meal"
 author: ""
 published: ""
 last_reviewed: ""

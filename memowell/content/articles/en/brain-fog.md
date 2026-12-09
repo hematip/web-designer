@@ -6,6 +6,8 @@ order: 6
 title: "Brain fog: a word people use for several different things"
 summary: "Brain fog is not a diagnosis. It is a description that covers several different things, from poor sleep to delirium. Sorting them out is the first step."
 category: "memory-health"
+cover: "/images/editorial/brain-fog-cover.webp"
+cover_alt: "An older woman resting her head in her hand at a kitchen table while a younger woman sits with her"
 author: ""
 published: ""
 last_reviewed: ""

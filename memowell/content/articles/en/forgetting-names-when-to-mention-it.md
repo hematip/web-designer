@@ -6,6 +6,8 @@ order: 2
 title: "Forgetting names: when is it worth mentioning to a doctor?"
 summary: "Everyone forgets a name now and then. A few patterns are worth describing to a doctor, and this article lists them."
 category: "memory-health"
+cover: "/images/editorial/forgetting-names-when-to-mention-it-cover.webp"
+cover_alt: "A doctor and a patient going through notes together at a desk"
 author: ""
 published: ""
 last_reviewed: ""

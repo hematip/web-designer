@@ -7,6 +7,8 @@ order: 3
 title: "What inflammation in the nervous system means"
 summary: "Researchers have linked inflammation in the nervous system to the protein build-up seen in Alzheimer's disease. Here is what that means."
 category: "inflammation-and-the-nervous-system"
+cover: "/images/editorial/inflammation-in-the-nervous-system-cover.webp"
+cover_alt: "Two scientists in lab coats reviewing results beside a microscope"
 author: ""
 published: ""
 last_reviewed: ""
