@@ -132,7 +132,11 @@ const metrics = (composition.rail ?? []).map((n: string) => {
                   {resRowB ? <p class="rs-label rs-label--side"><span class="rs-label__study" set:html={mdInline(resRowB.study)} /><span class="rs-label__pop">{resRowB.population}</span></p> : <span />}
                   <div class="prose dx-prose rs-text" set:html={md(resParas[2])} />
                 </div>
-                <div class="rs-band" data-rs-band><div class="rs-band__text" set:html={md(resParas[3])} /></div>
+                {/* The conclusion with its sources right under it (client 2026-12-09), no hairline of their own. */}
+                <div class="rs-close" data-rs-band>
+                  <div class="rs-band"><div class="rs-band__text" set:html={md(resParas[3])} /></div>
+                  <Sources dois={narrative.sources} locale={locale} class="dx-sources rs-sources" />
+                </div>
               </Fragment>
             ) : (
               <Fragment>
@@ -140,7 +144,7 @@ const metrics = (composition.rail ?? []).map((n: string) => {
                 <div class="prose dx-prose dx-prose--cols" data-reveal set:html={md(narrative.body)} />
               </Fragment>
             )}
-            <Sources dois={narrative.sources} locale={locale} class="dx-sources" reveal />
+            {resParas.length !== 4 && <Sources dois={narrative.sources} locale={locale} class="dx-sources" reveal />}
           </div>
         </div>
       </section>
@@ -433,7 +437,9 @@ const metrics = (composition.rail ?? []).map((n: string) => {
   /* The conclusion (client 2026-12-08: the navy band was too loud for what it says): body-size text in a quiet frame,
      set apart from the study rows by space and a hairline, not by colour or scale. No fill, only the frame's line
      (client 2026-12-08). */
-  .rs-band { margin-block-start: var(--s-3); padding: var(--rs-pad); border: 1px solid var(--line-strong); border-radius: var(--r-m); background: transparent; }
+  .rs-close { display: grid; gap: var(--s-2); margin-block-start: var(--s-3); }
+  .dx-main :global(.dx-sources.rs-sources) { padding: 0; border: 0; }
+  .rs-band { padding: var(--rs-pad); border: 1px solid var(--line-strong); border-radius: var(--r-m); background: transparent; }
   .rs-band__text { max-width: 52rem; }
   .rs-band__text :global(p) { margin: 0; font: var(--t-body); color: var(--ink-soft); text-wrap: pretty; }
 

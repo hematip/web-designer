@@ -1938,3 +1938,9 @@ The client moved the preview to Netlify: https://memowell.netlify.app, built on 
 
 - Client: «اینجا جای سابسکرایب نیست». The sign-up is removed from the article page, where it sat between the text and the sources. It stays in the footer and in the Memory health page head.
 - Client report: "Sorry, the sign-up did not go through". The service answered `{"success":"false","message":"This form needs Activation…"}`, confirmed with a test to a reserved example.com address. FormSubmit holds every message for info@kondor.ae until "Activate Form" is clicked in the email it sent on the first submission. The page reported the failure honestly, with the email-app fallback. Nothing changes in code; delivery starts once the form is activated.
+
+## 2026-12-09 — Science results: sources under the conclusion
+
+- Client: «Sources رو ببر زیر کادر Therefore بذار و یکی از دیوایدر ها رو حذف کن». The results section's sources line now sits 16px under the conclusion frame and rises in with it.
+- It has no hairline of its own: of the two dividers under the frame, the sources' rule is gone and the section's own boundary stays.
+- Other Science sections keep their sources line as before.
