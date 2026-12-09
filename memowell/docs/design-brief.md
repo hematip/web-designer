@@ -2044,3 +2044,8 @@ Owner: the page need not follow the other pages' template ("you can remove the h
 - "People with mild cognitive impairment": the client's photograph of a father and daughter with a photo album (`album-afternoon`, 2000 × 2000; replaces the follow-up appointment on /who-its-for and the routine photo in the home gallery). The client first assigned it to "past mid-life", then corrected it to MCI; past mid-life keeps the seaside walk.
 - "People with a family history of Alzheimer's disease" (/who-its-for): the planner-at-home photograph, previously on the Alzheimer's row (as on the home gallery already). The Alzheimer's row takes the family photograph that was on the family-history row, so no photo appears twice on the page.
 - Both client images show the Memowell bottle as supplied; nothing was generated.
+
+### 2026-12-09 — Who benefits: "People past mid-life" photograph
+
+- The client's photograph of a mother and son playing backgammon on a white terrace (`backgammon-terrace`, 1493 × 2000) replaces the seaside walk on /who-its-for and in the home "Who can benefit" gallery. The seaside walk stays on /memory-health. The bottle is in the client's image; nothing was generated.
+- Housekeeping: four review screenshots committed by mistake in 09b6335 removed from the repository.

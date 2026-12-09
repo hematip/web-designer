@@ -36,13 +36,13 @@ sections:
     sources: ["10.1186/s12974-020-01820-6"]
 
   - id: approaching-65
-    # Illustrative photography (AI-generated, reused from the site's library; 2026-12-01 redesign). Needs client approval: see README.
+    # Client-supplied photograph (2026-12-09), illustrative; the bottle is in the client's image.
     photo:
-      src: "/img/photos/caregiver-walk"
-      width: 1600
+      src: "/img/photos/backgammon-terrace"
+      width: 1493
       height: 2000
-      widths: [640, 1024, 1600]
-      focus: "50% 35%"
+      widths: [640, 1024, 1493]
+      focus: "55% 40%"
       alt: ""
     eyebrow: "Past mid-life"
     heading: "People past mid-life"
