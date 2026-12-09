@@ -1950,3 +1950,9 @@ The client moved the preview to Netlify: https://memowell.netlify.app, built on 
 - Client: «این صفحه رو به ورژن قبلی برگردون». `src/views/WhoItsFor.astro` and `src/scripts/who-scenes.js` are restored exactly as they were before 47930d0: the framed cards and their scroll scenes.
 - The Option A editorial rows (47930d0) stay in git history and can be restored from there.
 - Copy, sources and photographs are the same in both versions.
+
+## 2026-12-09 — Who benefits: lighter card shadow
+
+- Client: «سایه کارت ها رو الویتشون رو کمتر کن».
+- The cast shadow is lighter: was `0 40px 80px -56px` at 0.5, now `0 24px 48px -32px` at 0.16.
+- The hairline inset that frames each card is unchanged.
