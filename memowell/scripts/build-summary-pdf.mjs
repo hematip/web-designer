@@ -125,7 +125,7 @@ footer .brand{color:var(--navy);font-weight:600;margin:0}
 <footer>
   <p>${site.product_disclaimer}</p>
   <p>${site.general_disclaimer}</p>
-  <p class="brand">Memowell® · Kondor Pharma, Canada · NPN 80107357 · LIVE WELL, STAY WELL · memowell.kondorpharma.com</p>
+  <p class="brand">Memowell® · Kondor Pharma, Canada · NPN 80107357 · LIVE WELL STAY WELL · memowell.kondorpharma.com</p>
 </footer>
 </div></body></html>`;
 

@@ -68,9 +68,9 @@ footer_columns:
       - { label: "Terms of use", href: "/terms" }
       - { label: "General disclaimer", href: "#disclaimer" }
 
-# Last footer line. "LIVE WELL, STAY WELL" is the catalogue slogan, unchanged.
+# Last footer line. "LIVE WELL STAY WELL": the catalogue slogan, without the comma (owner, 2026-12-09).
 # The NPN only has meaning in the Canadian context (AR version must not read it as a local licence).
-footer_last_line: "Memowell® · Kondor Pharma, Canada · NPN 80107357 · LIVE WELL, STAY WELL"
+footer_last_line: "Memowell® · Kondor Pharma, Canada · NPN 80107357 · LIVE WELL STAY WELL"
 
 # Decorative "facts in hand" note (homepage + /memowell summary). Title = approved /memowell heading;
 # row labels are fragments of approved copy (/memowell §2 & §3 headings, §6 sentence, home §5 heading). Flagged for agency check.

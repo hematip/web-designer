@@ -61,7 +61,7 @@ for (const l of fixed) {
   const prose = clean(l.replace(/\[[^\]]+\]/g, ''));
   if (prose && !allText.includes(prose)) fail(`repeated text missing: "${prose}"`);
 }
-const lastLine = 'Memowell® · Kondor Pharma, Canada · NPN 80107357 · LIVE WELL, STAY WELL';
+const lastLine = 'Memowell® · Kondor Pharma, Canada · NPN 80107357 · LIVE WELL STAY WELL';
 if (!allText.includes(lastLine)) fail('last footer line missing');
 
 // 2. Banned words (brief Part 4 writing rules) and FDA.

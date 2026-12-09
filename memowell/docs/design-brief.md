@@ -2030,3 +2030,10 @@ Owner: the page need not follow the other pages' template ("you can remove the h
 ### 2026-12-09 — "Before you start" cards: thin icon rings
 
 - At the owner's request the round frame around each card icon is now a 1px cyan hairline (was a 0.35rem soft ring).
+
+### 2026-12-09 — /memowell: timeline, capsule, glass card; footer slogan
+
+- "Over the weeks" timeline: each week's dot now sits centred on the line (the dot was 4px toward the text; measured equal at 1440, 390 and /ar/).
+- Composition stage: the upper capsule on the end side (beside "Bacosides from *Bacopa*") moved outward and down, closer to its entry (x 104 → 111%, y −5 → 12%; mirrored in RTL).
+- "How to take it": the glass shape is smaller (80% → clamp(26rem, 72%, 30rem) of the column) and its statement uses the h4 role; the title and the sentence each set on two lines at 1440, 1024, 390 and in RTL.
+- Footer: the catalogue slogan is written "LIVE WELL STAY WELL" without the comma (owner, 2026-12-09) — footer slogan, last footer line, the summary PDF line and the content check.
