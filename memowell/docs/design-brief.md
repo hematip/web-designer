@@ -2067,3 +2067,8 @@ Owner: the page need not follow the other pages' template ("you can remove the h
 ### 2026-12-09 — Home: "inflammation and memory" photograph
 
 - The client's photograph of two researchers at the bench, one taking notes (`lab-notebook`, 1620 × 1080, focus 50% 30%), replaces the 2026-11-22 lab image in the home "One thing researchers are looking at: inflammation and memory" section. Both faces and the bottle stay in the crop at 1440, 1024, 390 and /ar/. The bottle is in the client's image; nothing was generated.
+
+### 2026-12-09 — Home: "Start the conversation with your doctor" photograph
+
+- The client's photograph of a doctor talking with an older couple in a consulting room (`doctor-family`, 1620 × 1080) replaces `doctor-office` in the home "With your doctor" band. The bottle is in the client's image; nothing was generated.
+- The cyan wave covers the photo's start edge on wide screens, so the crop is set per width: phones show all three faces (focus 40% 40%); desktops from 80rem keep the doctor, the woman, the joined hands and the bottle (55%); narrower desktops (56.25–80rem), where the strip is too narrow for both women, lead with the doctor and the bottle (70%); RTL, where the wave is on the other edge, 80%. The overrides use `.photo img` so they win over the Photo component's own focus rule.
