@@ -45,19 +45,18 @@ const film = { src: '/video/hero-names', poster: '/video/hero-names-poster.webp'
 const whyPhoto = photoOf(locale, 'home', 'why');
 const proPhoto = photoOf(locale, 'home', 'professionals');
 const wherePhoto = photoOf(locale, 'home', 'doctor');
-// One existing illustrative scene per group, in the document's order: active mid-life (value memory), the seaside
-// walk (past mid-life), the planner at home (relatives and carers), the follow-up appointment (MCI), the pharmacy
+// One illustrative scene per group, in the document's order: breakfast with a book (value memory), the seaside
+// walk (past mid-life), the planner at home (relatives and carers), the photo album (MCI), the pharmacy
 // conversation (living with Alzheimer's).
 const whoPhotos = [
-  // 2026-12-01: the terrace lunch by name (the product page's "How to take it" photo is now the packshot, which put a
-  // bottle in the "people who value memory" frame).
-  { src: '/img/photos/wellness-lunch', width: 2000, height: 1328, widths: [640, 1024, 1600, 2000], alt: '' },
+  // 2026-12-09 (client): the first (value memory) and fourth (MCI) are the client's photographs, as on /who-its-for.
+  { src: '/img/photos/reader-kitchen', width: 880, height: 1168, widths: [640, 880], alt: '' },
   photoOf(locale, 'memory-health', 'intro'),
   { src: '/img/photos/caregiver-planner', width: 1600, height: 2000, widths: [640, 1024, 1600], alt: '' },
-  photoOf(locale, 'who-its-for', 'intro'),
+  { src: '/img/photos/album-afternoon', width: 2000, height: 2000, widths: [640, 1024, 1600, 2000], alt: '' },
   { src: '/img/photos/where-pharmacy', width: 1600, height: 2143, widths: [640, 1024, 1600], alt: '' },
 ];
-const whoPhotoFocus = ['40% 0%', '50% 26%', '50% 12%', '55% 24%', '50% 40%'];
+const whoPhotoFocus = ['50% 22%', '50% 26%', '50% 12%', '45% 36%', '50% 40%'];
 // Formulation story: one chapter per stage of the 3D scene (resin → capsule).
 const chapters: { label: string; body?: string }[] = formulation.chapters ?? [];
 ---

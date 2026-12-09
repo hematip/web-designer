@@ -2037,3 +2037,10 @@ Owner: the page need not follow the other pages' template ("you can remove the h
 - Composition stage: the upper capsule on the end side (beside "Bacosides from *Bacopa*") moved outward and down, closer to its entry (x 104 → 111%, y −5 → 12%; mirrored in RTL).
 - "How to take it": the glass shape is smaller (80% → clamp(26rem, 72%, 30rem) of the column) and its statement uses the h4 role; the title and the sentence each set on two lines at 1440, 1024, 390 and in RTL.
 - Footer: the catalogue slogan is written "LIVE WELL STAY WELL" without the comma (owner, 2026-12-09) — footer slogan, last footer line, the summary PDF line and the content check.
+
+### 2026-12-09 — Who benefits: client photographs (on /who-its-for and the home "Who can benefit" gallery)
+
+- "People who value better memory…": the client's photograph of a man reading at the kitchen counter over breakfast (`reader-kitchen`, 880 × 1168, replaces the terrace lunch).
+- "People with mild cognitive impairment": the client's photograph of a father and daughter with a photo album (`album-afternoon`, 2000 × 2000; replaces the follow-up appointment on /who-its-for and the routine photo in the home gallery). The client first assigned it to "past mid-life", then corrected it to MCI; past mid-life keeps the seaside walk.
+- "People with a family history of Alzheimer's disease" (/who-its-for): the planner-at-home photograph, previously on the Alzheimer's row (as on the home gallery already). The Alzheimer's row takes the family photograph that was on the family-history row, so no photo appears twice on the page.
+- Both client images show the Memowell bottle as supplied; nothing was generated.
