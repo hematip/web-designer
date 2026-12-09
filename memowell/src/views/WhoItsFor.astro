@@ -1,11 +1,10 @@
 ---
-// Who can benefit. Redesigned 2026-12-08 (client: the framed cards and their scroll motion looked "AI" and unprofessional;
-// option A chosen): the five groups are editorial rows on the 12-column grid, in the Science page's language — a hairline
-// between rows, the group's number and stage on a rail that stays beside the text while it is read, the approved text,
-// and the photograph in a plain frame (site radius, no shadow) on the end side. Motion is the site's own text motion
-// plus one quiet rise for each photograph; nothing is scrubbed, scaled or clipped. The closing is a navy panel inside
-// the grid with "86 billion" as a still figure. Copy is the approved copy, unchanged; photographs are illustrative and
-// reused from the site's library. Reduced motion and no-JS: everything stands in place.
+// Who can benefit (2026-12-01, client): after the page head, each of the five groups is a framed card — its own
+// photograph in a frame with the label's arched corner, beside the approved text — and the cards come up one by one
+// as the page is scrolled (a Framer-style scroll reveal, built with GSAP like the rest of the site: who-scenes.js).
+// Photograph and text swap sides from card to card. Copy is the approved copy, unchanged; stage labels (eyebrow) are
+// structural; the photographs are illustrative and reused from the site's library. Reduced motion and no-JS: the
+// cards stand in place.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Sources from '../components/Sources.astro';
@@ -35,34 +34,32 @@ const ui = site.ui;
   <PageHead locale={locale} title={intro.heading} body={intro.body} accent="Memowell®" kicker={navLabel} />
 
 
-  <div class="wf" data-wf>
+  <div class="wf-groups" data-wf-groups>
     {groups.map((g: any, i: number) => {
       const photo = photoOf(locale, 'who-its-for', g.id);
       const parts = splitFirst(g.body);
       return (
-        <section class="wf-row" id={g.id} aria-labelledby={`${g.id}-title`}>
-          <div class="wrap wf-row__grid">
-            <aside class="wf-row__rail" aria-hidden="true">
-              <span class="wf-row__n">{String(i + 1).padStart(2, '0')}</span>
-              <span class="wf-row__stage">{stageOf(g)}</span>
-            </aside>
-            <div class="wf-row__copy">
-              <p class="visually-hidden">{stageOf(g)}</p>
-              <h2 id={`${g.id}-title`} class="wf-row__title">{g.heading}</h2>
-              <div class="prose wf-row__prose" set:html={parts.first} />
-              {parts.rest && (
-                <details class="wf-row__more" data-wf-more>
-                  <summary><span class="wf-row__more-open">{ui.read_more ?? 'Read more'}</span><span class="wf-row__more-close">{ui.read_less ?? 'Show less'}</span><span class="wf-row__chev" aria-hidden="true"></span></summary>
-                  <div class="prose wf-row__prose wf-row__rest" set:html={parts.rest} />
-                </details>
+        <section class:list={['wf-card', { 'wf-card--flip': i % 2 === 1 }]} id={g.id} aria-labelledby={`${g.id}-title`} data-wf-card>
+          <div class="wf-card__wrap">
+            <div class="wf-card__frame" data-wf-frame data-text-motion="off">
+              {photo && (
+                <div class="wf-card__media" data-wf-media>
+                  <Photo photo={photo} variant="fill" sizes="(min-width: 64rem) 42vw, 92vw" />
+                </div>
               )}
-              <Sources dois={g.sources} locale={locale} class="wf-row__sources" />
-            </div>
-            {photo && (
-              <div class="wf-row__media" data-reveal>
-                <Photo photo={photo} variant="portrait" sizes="(min-width: 64rem) 34vw, 92vw" />
+              <div class="wf-card__copy" data-wf-copy>
+                <p class="wf-card__stage"><span class="wf-card__dot" aria-hidden="true"></span>{stageOf(g)}</p>
+                <h2 id={`${g.id}-title`} class="wf-card__title">{g.heading}</h2>
+                <div class="prose wf-card__prose" set:html={parts.first} />
+                {parts.rest && (
+                  <details class="wf-card__more" data-wf-more>
+                    <summary><span class="wf-card__more-open">{ui.read_more ?? 'Read more'}</span><span class="wf-card__more-close">{ui.read_less ?? 'Show less'}</span><span class="wf-card__chev" aria-hidden="true"></span></summary>
+                    <div class="prose wf-card__prose wf-card__rest" set:html={parts.rest} />
+                  </details>
+                )}
+                <Sources dois={g.sources} locale={locale} class="wf-card__sources" />
               </div>
-            )}
+            </div>
           </div>
         </section>
       );
@@ -70,23 +67,23 @@ const ui = site.ui;
   </div>
 
   {closing && (
-    <!-- The closing: a navy panel inside the grid, the site's panel radius on every corner. "86 billion" is a still,
-         large figure on the start side (decorative, aria-hidden: the approved text carries the fact); the approved
-         text on the end side. -->
-    <section class="wf-close" id={closing.id} aria-labelledby="wf-close-title">
-      <div class="wrap">
-        <div class="wf-close__panel is-dark">
-          {closing.figure && (
-            <p class="wf-close__figure" aria-hidden="true">
-              <span class="wf-close__num"><span class="wf-close__count">{closing.figure.split(' ')[0]}</span>{' '}{closing.figure.split(' ').slice(1).join(' ')}</span>
-              {closing.figure_label && <span class="wf-close__unit">{closing.figure_label}</span>}
-            </p>
-          )}
-          <div class="wf-close__copy">
-            <h2 id="wf-close-title" class="wf-close__title">{closing.heading}</h2>
-            <div class="prose wf-close__prose" set:html={md(closing.body)} />
-            <Sources dois={closing.sources} locale={locale} class="wf-close__sources" />
-          </div>
+    <!-- The closing (redesign 2026-12-01, client: different from the cards above, and "86 billion" in motion): a full
+         deep-navy band, not a card. A quiet field of small points (the neurons) fills it; "86 billion" counts up from
+         zero and "billion" rises after it when the band arrives. The figure and the field are decorative (aria-hidden):
+         the approved text carries the fact. Reduced motion and no-JS: the resolved figure and a still field. -->
+    <section class="wf-close is-dark" id={closing.id} aria-labelledby="wf-close-title" data-wf-close data-text-motion="off">
+      <canvas class="wf-close__field" aria-hidden="true" data-wf-field></canvas>
+      <div class="wrap wf-close__inner">
+        {closing.figure && (
+          <p class="wf-close__figure" aria-hidden="true">
+            <span class="wf-close__num"><span class="wf-close__count" data-wf-count>{closing.figure.split(' ')[0]}</span>{' '}<span class="wf-close__word-mask"><span class="wf-close__word" data-wf-word>{closing.figure.split(' ').slice(1).join(' ')}</span></span></span>
+            {closing.figure_label && <span class="wf-close__unit" data-wf-unit>{closing.figure_label}</span>}
+          </p>
+        )}
+        <div class="wf-close__copy" data-wf-close-copy>
+          <h2 id="wf-close-title" class="wf-close__title">{closing.heading}</h2>
+          <div class="prose wf-close__prose" set:html={md(closing.body)} />
+          <Sources dois={closing.sources} locale={locale} class="wf-close__sources" />
         </div>
       </div>
     </section>
@@ -95,86 +92,89 @@ const ui = site.ui;
 </Base>
 
 <script>
-  // "Read more" changes a row's height: re-measure the scroll triggers below it.
-  import { ScrollTrigger } from '../scripts/motion.js';
-  document.querySelectorAll('[data-wf-more]').forEach((d) => {
-    d.addEventListener('toggle', () => requestAnimationFrame(() => ScrollTrigger.refresh()));
-  });
+  import '../scripts/who-scenes.js';
 </script>
 
 <style>
-  /* ---- The five groups: editorial rows on the 12-column grid ---- */
-  .wf { padding-block: var(--sp-48-64-96) 0; }
-  .wf-row { scroll-margin-top: calc(var(--header-h) + 1rem); }
-  .wf-row__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sp-16-24-40); row-gap: var(--s-4); align-items: start; }
-  /* A hairline between rows (none above the first, which follows the page head). */
-  .wf-row__grid::before { content: ''; grid-column: 1 / -1; height: 1px; margin-block: var(--sp-48-64-96) var(--s-1); background: var(--line); }
-  .wf-row:first-child .wf-row__grid::before { content: none; }
-  .wf-row__rail { grid-column: 1 / -1; display: flex; align-items: baseline; gap: var(--s-2); }
-  .wf-row__n { font: var(--t-h3); letter-spacing: -0.01em; color: var(--blue-bright); font-variant-numeric: tabular-nums; }
-  .wf-row__stage { font: var(--t-eyebrow); color: var(--ink-soft); }
-  .wf-row__copy { grid-column: 1 / -1; display: grid; align-content: start; gap: var(--s-3); justify-items: start; min-width: 0; }
-  .wf-row__title { margin: 0; max-width: 24ch; font: var(--t-h2); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
-  :global([dir='rtl']) .wf-row__title { max-width: none; }
-  .wf-row__prose { max-width: 40rem; font: var(--t-body); color: var(--ink-soft); }
-  .wf-row__prose :global(p) { margin: 0; text-wrap: pretty; }
-  .wf-row__prose :global(p + p), .wf-row__prose :global(ul + p), .wf-row__prose :global(p + ul) { margin-block-start: 1rem; }
-  .wf-row__media { grid-column: 1 / -1; }
-  .wf-row__media :global(.photo) { border-radius: var(--r-m); }
-
-  /* "Read more": the site's disclosure — an outlined button whose chevron turns; the rest of the text opens in place. */
-  .wf-row__more { display: grid; gap: var(--s-3); justify-items: start; width: 100%; }
-  .wf-row__more summary { display: inline-flex; align-items: center; gap: var(--s-1); cursor: pointer; list-style: none; min-height: 2.75rem; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink); font: 600 0.9375rem/1.2 var(--font-body); transition: background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out); }
-  .wf-row__more summary::-webkit-details-marker { display: none; }
-  .wf-row__more summary:hover { background: var(--paper-2); border-color: var(--ink-soft); }
-  .wf-row__more summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  .wf-row__chev { width: 0.45rem; height: 0.45rem; border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor; rotate: 45deg; translate: 0 -0.15rem; transition: rotate 0.3s var(--ease-out), translate 0.3s var(--ease-out); }
-  .wf-row__more[open] .wf-row__chev { rotate: 225deg; translate: 0 0.1rem; }
-  .wf-row__more-close { display: none; }
-  .wf-row__more[open] .wf-row__more-open { display: none; }
-  .wf-row__more[open] .wf-row__more-close { display: inline; }
-  .wf-row__more[open] summary { order: 2; }
-  @media (prefers-reduced-motion: reduce) { .wf-row__chev { transition: none; } }
-  /* The six difficulties (Alzheimer's row): a plain list with the site's bullet, two across on wide screens. */
-  .wf-row__prose :global(ul) { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-1) var(--s-4); }
-  .wf-row__prose :global(ul li) { display: flex; gap: 1rem; align-items: baseline; margin: 0; }
-  .wf-row__prose :global(ul li::before) { content: ''; flex: none; width: 0.42em; height: 1.05em; border-radius: 999px; translate: 0 0.18em; rotate: 18deg; background: linear-gradient(var(--cyan-stripe), var(--cyan)); }
-  :global([dir='rtl']) .wf-row__prose :global(ul li::before) { rotate: -18deg; }
-  .wf-row :global(.wf-row__sources) { margin: 0; padding-block-start: var(--s-2); border-block-start: 1px solid var(--line); justify-self: stretch; max-width: 40rem; }
-
-  /* Wide: number and stage on a rail that stays beside the text; text in five columns; photograph in four. */
-  @media (min-width: 64rem) {
-    .wf-row__rail { grid-column: 1 / span 2; flex-direction: column; gap: var(--s-1); position: sticky; top: calc(var(--header-h) + var(--s-4)); }
-    .wf-row__copy { grid-column: 3 / span 6; }
-    .wf-row__media { grid-column: 9 / span 4; position: sticky; top: calc(var(--header-h) + var(--s-4)); }
+  /* ---- The five cards: a frame each, photograph and text side by side, swapping sides ---- */
+  .wf-groups { display: grid; gap: var(--sp-32-40-72); padding-block: var(--sp-56-56-96) 0; overflow-x: clip; }
+  /* The cards take the header bar's width (client 2026-12-01), not the narrower content column. */
+  .wf-card__wrap { width: calc(100% - 2 * var(--gutter)); max-width: calc(var(--max) + 2 * var(--gutter) - 2rem); margin-inline: auto; }
+  .wf-card__frame {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch;
+    border-radius: var(--r-l); border-start-start-radius: clamp(3rem, 7vw, 6rem); overflow: hidden;
+    background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 40px 80px -56px rgba(27, 42, 90, 0.5);
+    transform-origin: 50% 100%;
   }
-  @media (max-width: 63.99rem) {
-    .wf-row__media { order: -1; grid-row: 2; }
-    .wf-row__media :global(.photo) { aspect-ratio: 4 / 3; }
-  }
-  @media (max-width: 47.99rem) { .wf-row__prose :global(ul) { grid-template-columns: 1fr; } }
+  .wf-card--flip .wf-card__frame { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border-start-start-radius: var(--r-l); border-start-end-radius: clamp(3rem, 7vw, 6rem); }
+  .wf-card--flip .wf-card__media { order: 2; }
+  .wf-card__media { position: relative; min-height: 26rem; overflow: hidden; }
+  .wf-card__media :global(.photo) { position: absolute; inset: 0; border-radius: 0; height: 100%; }
+  .wf-card__copy { display: grid; align-content: start; gap: var(--s-3); padding: var(--sp-32-40-56); min-width: 0; }
+  .wf-card__stage { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; font: var(--t-eyebrow); color: var(--blue-bright); }
+  .wf-card__dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 0.25rem rgba(6, 178, 200, 0.16); }
+  .wf-card__title { margin: 0; max-width: 28ch; font: var(--t-h2); letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+  :global([dir='rtl']) .wf-card__title { max-width: none; }
+  .wf-card__prose { max-width: 40rem; font: var(--t-body); color: var(--ink-soft); }
+  .wf-card__prose :global(p) { margin: 0; }
+  .wf-card__prose :global(p + p), .wf-card__prose :global(ul + p), .wf-card__prose :global(p + ul) { margin-block-start: 1rem; }
+  /* "Read more": a quiet disclosure under the first paragraph; the rest of the text opens in place. */
+  .wf-card__more { display: grid; gap: var(--s-3); }
+  .wf-card__more summary { display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start; cursor: pointer; list-style: none; min-height: 2.75rem; padding: 0.5rem 1rem; border-radius: 999px; border: 1.5px solid var(--line-strong); color: var(--ink); font: 700 0.9375rem/1.2 var(--font-body); transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out); }
+  .wf-card__more summary::-webkit-details-marker { display: none; }
+  .wf-card__more summary:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .wf-card__more summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .wf-card__chev { width: 0.5rem; height: 0.5rem; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; rotate: 45deg; translate: 0 -0.15rem; transition: rotate 0.3s var(--ease-out), translate 0.3s var(--ease-out); }
+  .wf-card__more[open] .wf-card__chev { rotate: 225deg; translate: 0 0.1rem; }
+  .wf-card__more-close { display: none; }
+  .wf-card__more[open] .wf-card__more-open { display: none; }
+  .wf-card__more[open] .wf-card__more-close { display: inline; }
+  .wf-card__more[open] summary { order: 2; }
+  .wf-card__more[open] .wf-card__rest { animation: wf-more-in 0.5s var(--ease-out) both; }
+  @keyframes wf-more-in { from { opacity: 0; transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .wf-card__more[open] .wf-card__rest { animation: none; } }
+  /* The six difficulties (Alzheimer's card): small tiles, two across. */
+  .wf-card__prose :global(ul) { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .wf-card__prose :global(ul li) { position: relative; margin: 0; padding: 1rem 1rem 1rem 2.5rem; border-radius: 14px; background: var(--paper-2); color: var(--ink-soft); font: var(--t-body); }
+  .wf-card__prose :global(ul li::before) { content: ''; position: absolute; inset-inline-start: 1rem; top: 1.65rem; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--cyan); }
+  :global([dir='rtl']) .wf-card__prose :global(ul li) { padding: 1rem 2.5rem 1rem 1rem; }
+  .wf-card :global(.wf-card__sources) { margin: 0; padding-block-start: var(--s-2); border-block-start: 1px solid var(--line); }
 
-  /* ---- Closing: a navy panel inside the grid; the figure still, on the start side ---- */
-  .wf-close { padding-block: var(--sp-64-64-112) var(--section); }
-  .wf-close__panel {
-    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sp-16-24-40); row-gap: var(--s-5); align-items: center;
-    padding: var(--sp-48-64-80); border-radius: var(--r-xl); background: var(--brand-gradient-diag); color: var(--on-dark-soft);
+  /* ---- Closing: a full deep-navy band with a field of points, the figure large on the start side ---- */
+  .wf-close {
+    position: relative; isolation: isolate; overflow: hidden; margin-block-start: var(--sp-64-64-112);
+    padding-block: var(--sp-80-80-144); color: var(--on-dark-soft);
+    background: radial-gradient(70% 90% at 12% 40%, rgba(6, 178, 200, 0.18), transparent 60%), var(--brand-gradient-diag);
+    border-radius: clamp(3rem, 8vw, 7rem) clamp(3rem, 8vw, 7rem) 0 0;
   }
-  .wf-close__figure { grid-column: 1 / span 6; margin: 0; display: grid; gap: var(--s-2); }
+  .wf-close__field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+  .wf-close__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--sp-16-24-40); row-gap: var(--s-5); align-items: center; }
+  .wf-close__figure { grid-column: 1 / span 6; margin: 0; display: grid; gap: 1rem; }
   .wf-close__num { display: block; font: var(--t-figure); color: #fff; white-space: nowrap; }
-  .wf-close__count { color: var(--cyan); font-variant-numeric: tabular-nums; }
+  .wf-close__count { display: inline-block; min-width: 1.15em; color: var(--cyan); font-variant-numeric: tabular-nums; }
+  .wf-close__word-mask { display: inline-block; overflow: clip; vertical-align: bottom; padding-block-end: 0.06em; }
+  .wf-close__word { display: inline-block; }
   .wf-close__unit { font: var(--t-eyebrow); color: var(--cyan-stripe); }
   :global([dir='rtl']) .wf-close__num { direction: ltr; text-align: right; }
   :global([dir='rtl']) .wf-close__figure { justify-items: end; }
-  .wf-close__copy { grid-column: 7 / span 6; display: grid; gap: var(--s-3); justify-items: start; min-width: 0; }
+  .wf-close__copy { grid-column: 8 / span 5; display: grid; gap: var(--s-3); justify-items: start; min-width: 0; }
   .wf-close__title { margin: 0; max-width: 28ch; font: var(--t-h2); letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
   .wf-close__prose { font: var(--t-body); color: var(--on-dark-soft); }
   .wf-close__prose :global(p) { margin: 0; }
   .wf-close__prose :global(p + p) { margin-block-start: 1rem; }
   .wf-close__prose :global(em) { color: #fff; }
   .wf-close :global(.wf-close__sources) { margin: 0; padding-block-start: var(--s-2); border-block-start: 1px solid rgba(255, 255, 255, 0.16); }
+
+  /* ---- Narrower screens: photograph above the text ---- */
   @media (max-width: 63.99rem) {
+    .wf-card__frame, .wf-card--flip .wf-card__frame { grid-template-columns: 1fr; }
+    .wf-card--flip .wf-card__media { order: 0; }
+    .wf-card__media { min-height: 0; aspect-ratio: 16 / 10; }
     .wf-close__figure, .wf-close__copy { grid-column: 1 / -1; }
     .wf-close__num { white-space: normal; }
+  }
+  @media (max-width: 47.99rem) {
+    .wf-card__media { aspect-ratio: 4 / 3; }
+    .wf-card__prose :global(ul) { grid-template-columns: 1fr; }
   }
 </style>

@@ -1944,3 +1944,9 @@ The client moved the preview to Netlify: https://memowell.netlify.app, built on 
 - Client: «Sources رو ببر زیر کادر Therefore بذار و یکی از دیوایدر ها رو حذف کن». The results section's sources line now sits 16px under the conclusion frame and rises in with it.
 - It has no hairline of its own: of the two dividers under the frame, the sources' rule is gone and the section's own boundary stays.
 - Other Science sections keep their sources line as before.
+
+## 2026-12-09 — Who benefits: back to the previous version
+
+- Client: «این صفحه رو به ورژن قبلی برگردون». `src/views/WhoItsFor.astro` and `src/scripts/who-scenes.js` are restored exactly as they were before 47930d0: the framed cards and their scroll scenes.
+- The Option A editorial rows (47930d0) stay in git history and can be restored from there.
+- Copy, sources and photographs are the same in both versions.
