@@ -1956,3 +1956,14 @@ The client moved the preview to Netlify: https://memowell.netlify.app, built on 
 - Client: «سایه کارت ها رو الویتشون رو کمتر کن».
 - The cast shadow is lighter: was `0 40px 80px -56px` at 0.5, now `0 24px 48px -32px` at 0.16.
 - The hairline inset that frames each card is unchanged.
+
+## 2026-12-09 — Who benefits closing: previous type sizes
+
+- Client: «این سکشن رو هم به ورژن قبل برگردون، ورژنی که فونت 86 billion neurons بزرگتر بود».
+- The closing band's type is back to its sizes before e145994 (the site-wide type scale):
+  - "86 billion": `clamp(4rem, 1.5rem + 8.5vw, 10.5rem)`, 700, line height 0.88, tracking −0.05em;
+  - "NEURONS": 14px uppercase, tracked 0.22em (no tracking or capitals in Arabic);
+  - title: up to 44px, 20ch;
+  - text: 17/1.7;
+  - sources: 14px.
+- The 8px-grid spacing from 09f26cc is kept.
