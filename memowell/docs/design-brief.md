@@ -2049,3 +2049,8 @@ Owner: the page need not follow the other pages' template ("you can remove the h
 
 - The client's photograph of a mother and son playing backgammon on a white terrace (`backgammon-terrace`, 1493 × 2000) replaces the seaside walk on /who-its-for and in the home "Who can benefit" gallery. The seaside walk stays on /memory-health. The bottle is in the client's image; nothing was generated.
 - Housekeeping: four review screenshots committed by mistake in 09b6335 removed from the repository.
+
+### 2026-12-09 — Professionals: "Report what you observed" photograph; article removed
+
+- /science/professionals, "Report what you observed": the client's photograph of a pharmacist at the counter with a tablet (`pharmacist-tablet`, 1080 × 1920) replaces the temporary library image (`partners-counter`, which stays in the media folder). The bottle is in the client's image; nothing was generated.
+- At the owner's request the article "A family notebook, one photograph at a time" is removed from the site (its Markdown file and its editorial image). No other page linked to it.
