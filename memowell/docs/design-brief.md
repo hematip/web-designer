@@ -2022,3 +2022,7 @@ Owner: the page need not follow the other pages' template ("you can remove the h
 ### 2026-12-09 — Memowell® page: new "Before you start" photograph
 
 - The client supplied a new photograph for the "Before you start" section (/memowell): a doctor talking with an older couple at a consulting-room table, the Memowell® bottle on the table, a scan on the screen behind. It replaces `researcher-lab` (all locales; the section reads its photo from the English page). Saved as `public/img/photos/consult-couple-{640,1024,1493}.webp` (portrait source, 1493 × 2000; no upscaling). The section keeps its 4:3 frame with the arched corner and the label's striped shape behind it; focus 50% 38% keeps the three faces and the bottle in view. Checked at 1440, 390 and /ar/.
+
+### 2026-12-09 — "Before you start": two words no longer bold
+
+- At the owner's request, "pregnancy" and "breastfeeding" in the "Why under a doctor's supervision?" paragraph are plain text (wording unchanged; "under a doctor's supervision" stays bold).
