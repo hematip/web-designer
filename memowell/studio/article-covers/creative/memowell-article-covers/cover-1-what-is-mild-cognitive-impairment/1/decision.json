@@ -1,0 +1,1286 @@
+{
+  "schema": "creative-first-council-1",
+  "brief_sha256": "d0c7081d0c3772272769fdc348d16e3d669f491d406dbac79fc13b61443b1638",
+  "strategy": {
+    "objective": "Give the Memory health article 'What is mild cognitive impairment, and how is it different from ageing?' one cover photograph that makes its subject recognisable in the list and on the article page, in the site's calm and honest manner and as one family with the other seven covers, so a worried reader picks the right article and trusts what follows.",
+    "audience_decision": "Picture the midlife adult who has noticed a change in themselves or in a parent, and the older parent who wants to stay independent; when people appear they are capable adults in their own kitchens, streets and gardens, never cases, symptoms or patients.",
+    "tension": "Readers want reassurance and a next step, yet a supplement brand's pictures are easily read as a promise; the covers have to feel warm and human without hinting that anything will be cured, restored or proven by the product.",
+    "desired_response": "The reader thinks 'this one is about my situation, and this site explains it straight', opens the article, and later feels ready to raise the subject with a doctor or pharmacist.",
+    "success_criteria": [
+      "A reader can match the cover to its article title without reading the caption.",
+      "The cover sits with the other seven covers and the family-notebook photograph as one family in the two-column list.",
+      "The cover implies no cure, recovery, before-and-after, brain, mechanism, product effect or diagnosis.",
+      "No face in the cover repeats anywhere else in the series or with people already on the site, and no doctor appears.",
+      "The cover keeps its subject and any face clear of the frosted band at the card and hero crops."
+    ],
+    "evidence": [
+      {
+        "skill": "creative-brief-lead",
+        "field": "DP06",
+        "decision": "Cast the midlife adult and the independent older parent as capable people in everyday settings, never as cases."
+      },
+      {
+        "skill": "creative-brief-lead",
+        "field": "DP57",
+        "decision": "Treat every picture as a claim: no cure, recovery, mechanism or product-effect cue anywhere in the series."
+      },
+      {
+        "skill": "creative-project-strategist",
+        "field": "TS",
+        "decision": "The cover serves discovery in the article list; its job is to make the right article findable and the next step feel calm."
+      },
+      {
+        "skill": "creative-director",
+        "field": "VS",
+        "decision": "Brand governance and exact assets rank above mood references, so product, logo, stripes and glow stay out of editorial photographs."
+      },
+      {
+        "skill": "creative-identity-reviewer",
+        "field": "DP67",
+        "decision": "Authority comes from accuracy and restraint rather than a white coat, so the series needs no doctor."
+      }
+    ],
+    "held_decisions": [
+      {
+        "field": "DP54",
+        "decision": "Check whether daily behaviour supports timing",
+        "gap_id": "G1",
+        "skill": "creative-project-strategist"
+      },
+      {
+        "field": "DP55",
+        "decision": "Check whether a habit supports the intended mechanism",
+        "gap_id": "G1",
+        "skill": "creative-project-strategist"
+      },
+      {
+        "field": "DP55",
+        "decision": "Review habit-led ideas",
+        "gap_id": "G1",
+        "skill": "creative-director"
+      },
+      {
+        "field": "DP69",
+        "decision": "Constrain the broad direction to the documented form language.",
+        "gap_id": "G1",
+        "skill": "creative-director"
+      },
+      {
+        "field": "DP54",
+        "decision": "Hold claims of everyday use without evidence",
+        "gap_id": "G1",
+        "skill": "identity-strategist"
+      },
+      {
+        "field": "DP55",
+        "decision": "Separate rituals from observed use",
+        "gap_id": "G1",
+        "skill": "identity-strategist"
+      },
+      {
+        "field": "DP75",
+        "decision": "Keep any new logo-system decision on hold pending an exact registered source",
+        "gap_id": "G1",
+        "skill": "identity-strategist"
+      },
+      {
+        "field": "DP75",
+        "decision": "Separate a mark proposal from a governed asset",
+        "gap_id": "G1",
+        "skill": "identity-visual-designer"
+      }
+    ],
+    "project_unknowns": [
+      "The article body is a draft awaiting scientific-officer approval; the cover may need revisiting if the article's scope changes.",
+      "Whether the cover needs a visible 'illustrative image' note, given the approved brief's rule that generated people must not be presented as patients, doctors or testimonials.",
+      "Cover description (alt text) wording is new copy and needs agency approval under the site's verbatim-copy rule.",
+      "Current market fit is held: business stage, sales strategy, marketing strategy and competitor review are missing from the Brand Brain."
+    ]
+  },
+  "direction": {
+    "schema": "creative-direction-record-1",
+    "status": "proposed",
+    "project_id": "memowell-article-covers",
+    "request_id": "cover-1-what-is-mild-cognitive-impairment",
+    "revision": 1,
+    "brand_binding": {
+      "brand": "Kondor Pharma",
+      "knowledge_version": "2026.11.22",
+      "binding_sha256": "27929ba1a724e756d46c0a696c270caf806d570148330ec2c06c94f551d162ec"
+    },
+    "intake_sha256": "7fc68a2f73bb572a533c105a3e945cab0ea740ba2662489ef5ff48967e5e9374",
+    "proposal": {
+      "schema": "creative-direction-proposal-1",
+      "intake_sha256": "7fc68a2f73bb572a533c105a3e945cab0ea740ba2662489ef5ff48967e5e9374",
+      "approach": "creative",
+      "approach_reason": "This is one single editorial photograph that names one article's subject inside a series of eight; there is no sequence for a reader to follow, so a creative route with one clear subject serves the goal, the general audience and the list-and-hero medium better than a narrative.",
+      "routes": [
+        {
+          "id": "lived-moments",
+          "title": "Lived moments: a person in every cover",
+          "inference": "Readers recognise themselves faster in a person than in an object, and the family-notebook photograph already shows a father and son at home, so carrying people into all eight covers would make the list feel like one human guide.",
+          "creative_decision": "Every cover is an unposed, documentary-feeling moment of an ordinary person getting on with life, in daylight, at home or close by; mood warm, unhurried and observant. For this article, cover 1 of the series of eight: Mild cognitive impairment: a woman in her early seventies adding an item to a handwritten list on her fridge door, shopping bag on her arm.",
+          "validation_question": "Can a reader match each person's moment to its article title without the caption, and does any face read as a patient case study?",
+          "tradeoff": "Strongest human warmth and closest to the notebook photograph, but it needs eleven new distinct faces, the inflammation, measurement and resin covers feel staged with a person placed in them, several covers risk presenting a generated person as a patient, and the brain-fog cover can read as a tired person labelled by a symptom.",
+          "evidence_fields": [
+            {
+              "skill": "creative-brief-lead",
+              "field": "DP06"
+            },
+            {
+              "skill": "creative-director",
+              "field": "TS"
+            },
+            {
+              "skill": "creative-identity-reviewer",
+              "field": "VS"
+            }
+          ]
+        },
+        {
+          "id": "quiet-evidence",
+          "title": "Quiet evidence: still lifes of real things",
+          "inference": "The articles are explanations and the brand earns trust through accuracy and calm, so real objects in daylight can carry each subject without casting anyone as a patient or a symptom.",
+          "creative_decision": "No people at all; each cover is a still life of the real things the article talks about, set in a lived room or plain workroom with window light; mood quiet, tidy and matter-of-fact. For this article, cover 1 of the series of eight: Mild cognitive impairment: a fridge door with one short handwritten list under a magnet, a shopping bag and car keys on the counter below.",
+          "validation_question": "Do the empty-room covers feel calm and useful in the list, or do they read as someone missing?",
+          "tradeoff": "No casting risk, no patient presentation and the easiest crops, but the list loses the human warmth of the notebook photograph and the brand's person-first presence; the relationship articles become empty chairs and coats, which can read as absence or loss.",
+          "evidence_fields": [
+            {
+              "skill": "creative-brief-lead",
+              "field": "DP57"
+            },
+            {
+              "skill": "creative-director",
+              "field": "DP59"
+            },
+            {
+              "skill": "creative-identity-reviewer",
+              "field": "LS"
+            }
+          ]
+        },
+        {
+          "id": "people-and-things",
+          "title": "People for lived moments, real things for the science",
+          "inference": "Four articles start from something a person lives through and four explain a process, a test or a symptom; matching the subject to what each article does keeps people at the centre where the article is about them and keeps the science factual where a person would only be decoration or a label.",
+          "creative_decision": "Articles about a lived situation show people in ordinary, capable moments; articles that explain a process, a test or a symptom show the real objects involved; every cover in the series shares one daylight world of lived-in homes and plain workrooms, natural materials and colour that comes from the scene; mood warm, calm and straightforward. For this article, cover 1 of the series of eight: Mild cognitive impairment (people): a woman in her early seventies adding an item to a handwritten list on her fridge door, shopping bag on her arm, getting on with her day.",
+          "validation_question": "Seen as the two-column list beside the notebook photograph, do the people and object covers read as one guide, and can each be matched to its title?",
+          "tradeoff": "The grid mixes two registers, so it holds together only if light, materials and colour stay shared; four covers have no person in them, and the seven new faces still need careful, clearly distinct casting.",
+          "evidence_fields": [
+            {
+              "skill": "creative-brief-lead",
+              "field": "DP06"
+            },
+            {
+              "skill": "creative-brief-lead",
+              "field": "DP57"
+            },
+            {
+              "skill": "creative-project-strategist",
+              "field": "DP50"
+            },
+            {
+              "skill": "creative-director",
+              "field": "VS"
+            },
+            {
+              "skill": "creative-identity-reviewer",
+              "field": "DP67"
+            }
+          ]
+        }
+      ],
+      "selected_route": "people-and-things",
+      "selection_reason": "People for lived moments, real things for the science keeps people at the centre of the four articles about living with a worry or a conversation, as the brand's human-presence rule and the notebook photograph ask, while the four explanation articles show the actual things the science or symptom concerns, so no generated person is cast as a patient or a symptom and no doctor is needed. It needs seven new faces rather than eleven, keeps the brain-fog and science covers clear of claim risk, and still gives every article one subject a reader can name. Lived moments came close but forces a person into the science covers; Quiet evidence is the safest but empties the relationship articles.",
+      "fixed_elements": [
+        "One master photograph for this article, with the single subject named in the selected route; it is cover 1 of a series of eight covers made under the same route and must sit with them as one family.",
+        "No Memowell bottle or capsule, no logo, and no text, numbers or legible writing in any picture; lists, forms and books stay unreadable.",
+        "The people are one woman in her early seventies, each a distinct, specific, photorealistic individual with a written casting line; their faces must not resemble anyone in the other covers of the series or already on the site, including the father and son in the family-notebook photograph.",
+        "No doctor or specialist appears; if one is ever added at the user's request it is @dr in medical attire.",
+        "No cure, recovery, before-and-after, mist clearing, brain, mechanism, product or product-effect cue.",
+        "No coloured line graphics, stripes, sparkles or underlines; no heavy shadow, glow, heavy grade or glossy, airbrushed finish; real skin, real wear and believable homes.",
+        "The picture keeps a calm, uneventful zone that the site's frosted author/date and category band can rest on without covering a face, an active hand or the subject.",
+        "One shared world with the rest of the series: daylight from a believable source, lived-in homes and plain workrooms, natural materials, colour coming from the scene itself.",
+        "Set without current market data at the user's choice («۱ ادامه بدون دادهٔ بازار»); the current-market-fit check stays held."
+      ],
+      "specialist_freedom": [
+        "Composition, camera position, lens, framing and where the calm zone sits inside the 592:280 card crop and the 12:7 and 4:3 hero crops.",
+        "Exact casting of each person shown within the stated ages and the distinctness rule, plus wardrobe, expression and gesture.",
+        "Light direction, time of day and grading within natural daylight, and the incidental props that complete each scene inside the fixed elements.",
+        "Prompting and model use under the brand's image-model rule and and the draft cover description for agency approval.",
+        "Whether a visible illustrative-image note is added, once the user decides."
+      ],
+      "held_decisions": [
+        {
+          "field": "DP54",
+          "decision": "Check whether daily behaviour supports timing",
+          "gap_id": "G1",
+          "skill": "creative-project-strategist"
+        },
+        {
+          "field": "DP55",
+          "decision": "Check whether a habit supports the intended mechanism",
+          "gap_id": "G1",
+          "skill": "creative-project-strategist"
+        },
+        {
+          "field": "DP55",
+          "decision": "Review habit-led ideas",
+          "gap_id": "G1",
+          "skill": "creative-director"
+        },
+        {
+          "field": "DP69",
+          "decision": "Constrain the broad direction to the documented form language.",
+          "gap_id": "G1",
+          "skill": "creative-director"
+        },
+        {
+          "field": "DP54",
+          "decision": "Hold claims of everyday use without evidence",
+          "gap_id": "G1",
+          "skill": "identity-strategist"
+        },
+        {
+          "field": "DP55",
+          "decision": "Separate rituals from observed use",
+          "gap_id": "G1",
+          "skill": "identity-strategist"
+        },
+        {
+          "field": "DP75",
+          "decision": "Keep any new logo-system decision on hold pending an exact registered source",
+          "gap_id": "G1",
+          "skill": "identity-strategist"
+        },
+        {
+          "field": "DP75",
+          "decision": "Separate a mark proposal from a governed asset",
+          "gap_id": "G1",
+          "skill": "identity-visual-designer"
+        }
+      ],
+      "destination_notes": {
+        "publication": "Design and deliver one cover image asset for 'What is mild cognitive impairment, and how is it different from ageing?' from the selected route through the brand image generator, composed so the website can crop it to the 592:280 card under its frosted band and to the 12:7 and 4:3 hero; the image carries no text or logo, and the website places it with a drafted cover description for agency approval. Generate nothing until the user approves this direction in chat, show the production route and cost before any paid generation, and run the brand's visual-identity QA on the delivered file."
+      },
+      "roundtable": {
+        "contributions": [
+          {
+            "role": "creative-brief-lead",
+            "interpretation": "The people reading these articles are mostly midlife adults worried about themselves or a parent, and the parents themselves; some have memory problems. A cover is the first thing they meet in the list, so it has to say the article's subject plainly and must never make the reader feel diagnosed.",
+            "proposal": "Give each cover one recognisable everyday subject tied to the situation its article opens with, with no symbol that needs decoding, and keep any person shown in an ordinary, capable role rather than as a case.",
+            "role_field": "DP06",
+            "identity_field": "LS",
+            "identity_application": "The voice asks for dignity and continuity and warns against framing people by their deficits, so a person shown as a symptom would break it; people are shown managing, talking or walking, never struggling."
+          },
+          {
+            "role": "creative-project-strategist",
+            "interpretation": "On this site the article list is a discovery step: a reader arrives with one worry and should leave with a calm next step, usually a talk with a doctor. The picture only has to make the right article findable and the mood trustworthy; the article does the explaining.",
+            "proposal": "Split the series by what each article does: the lived-situation articles (MCI, names, family history, talking to a parent) show that situation with people, and the explanation articles (inflammation, testing, boswellic acids, brain fog) show the physical things involved, so no person becomes the label for a condition.",
+            "role_field": "TS",
+            "identity_field": "DP67",
+            "identity_application": "A guide points at the real subject of an explanation instead of dramatising it; a bench, a test table or raw resin keep the science covers factual while the human covers keep the person as protagonist."
+          },
+          {
+            "role": "creative-director",
+            "interpretation": "The family-notebook photograph sets the bar: bright home daylight, a real activity, unforced expressions, white walls with soft blue touches. Eight more covers have to sit beside it as one family and must never look generated, glossy or staged.",
+            "proposal": "Hold the eight together with one shared world rather than one shared subject: light from a real window or open sky, lived-in homes and plain workrooms, natural materials, blue only where it occurs naturally, no prop that carries a claim, and a calm zone in each picture for the site's frosted band.",
+            "role_field": "VS",
+            "identity_field": "VS",
+            "identity_application": "Brand governance and the exact assets outrank mood references, so the bottle, capsule and logo stay out entirely and moodboard habits such as stripes or glow are not carried into these photographs."
+          },
+          {
+            "role": "creative-identity-reviewer",
+            "interpretation": "The real risk in this set is claims and casting rather than style: a supplement brand's covers can easily suggest a recovery, a brain, a doctor's endorsement, or show the same generated face twice.",
+            "proposal": "Write a separate casting line for every person in the series, keep every face new to the site, keep doctors out, and test each subject against the claim list: no cure, no before-and-after, no mist clearing, no brain, no mechanism, and the resin shown as plant material, never next to a capsule or bottle.",
+            "role_field": "DP67",
+            "identity_field": "VS",
+            "identity_application": "The guide archetype earns authority through accuracy and calm, not through a white coat, and the asset rules reserve the registered doctor character for scenes that truly need her while keeping the product out of editorial photographs."
+          }
+        ],
+        "critiques": [
+          {
+            "reviewer": "creative-brief-lead",
+            "target": "creative-project-strategist",
+            "issue": "Splitting the series by article type risks a list that reads as two unrelated sets, which weakens the page as one guide.",
+            "repair": "Alternate people and object covers through one shared world of daylight and lived spaces, and keep the object covers domestic or plainly practical so a reader still senses a person nearby.",
+            "role_field": "DP06",
+            "identity_field": "LS",
+            "identity_application": "Calm continuity across the list is part of the voice itself; abrupt changes of register would feel like advertising."
+          },
+          {
+            "reviewer": "creative-brief-lead",
+            "target": "creative-director",
+            "issue": "A shared world described only through light and materials could still produce eight interchangeable stock interiors that do not say which article is which.",
+            "repair": "Name one concrete subject per article inside the route itself and test each by asking whether a reader could match it to its title without the caption.",
+            "role_field": "DP57",
+            "identity_field": "LS",
+            "identity_application": "Plain, specific statements before decoration is how the brand writes headlines, and a cover is read like a headline."
+          },
+          {
+            "reviewer": "creative-brief-lead",
+            "target": "creative-identity-reviewer",
+            "issue": "A long list of prohibitions can push the designer toward subjects so cautious that the people look posed and blank.",
+            "repair": "Pair each prohibition with what is welcome: warm, ordinary expressions, moments caught mid-activity, and real imperfection in skin, clothes and homes.",
+            "role_field": "DP06",
+            "identity_field": "DP67",
+            "identity_application": "The guide is calm but not cold, so restraint has to leave room for warmth rather than remove it."
+          },
+          {
+            "reviewer": "creative-project-strategist",
+            "target": "creative-brief-lead",
+            "issue": "Tying each cover to the article's opening situation works for the lived articles, but the inflammation and boswellic acids articles open with science, and forcing a person into them would look staged.",
+            "repair": "Use the opening-situation test for the four lived articles and show the physical object of study for the explanation articles.",
+            "role_field": "TS",
+            "identity_field": "DP67",
+            "identity_application": "A guide explains the thing itself; a staged reader holding a paper adds no understanding."
+          },
+          {
+            "reviewer": "creative-project-strategist",
+            "target": "creative-director",
+            "issue": "The calm zone for the frosted band is a site requirement, and if it is treated as optional it will fill up with props or faces.",
+            "repair": "Record the calm zone as a fixed element of every cover and leave its exact place and size to the website designer.",
+            "role_field": "DP50",
+            "identity_field": "VS",
+            "identity_application": "The glass band is the brand's own panel rule on this site, so the photograph has to leave it a quiet surface rather than compete with it."
+          },
+          {
+            "reviewer": "creative-project-strategist",
+            "target": "creative-identity-reviewer",
+            "issue": "Keeping doctors out everywhere could leave the measurement article with no sense of where these tests actually happen.",
+            "repair": "Show the clinic through its objects, a table, a pencil, a wristwatch and a clipboard, instead of a clinician; if the user later wants a person there, it is @dr in medical attire only.",
+            "role_field": "TS",
+            "identity_field": "VS",
+            "identity_application": "The asset rules allow a doctor only as the registered character, so objects carry the setting while the owner's preference for no doctor is kept."
+          },
+          {
+            "reviewer": "creative-director",
+            "target": "creative-brief-lead",
+            "issue": "'No symbol that needs decoding' could push covers toward a literal picture of the title, such as a person frowning over a forgotten name.",
+            "repair": "Keep the situation literal but the feeling warm: the names cover becomes a friendly greeting on a pavement, not a struggle to remember.",
+            "role_field": "DP50",
+            "identity_field": "LS",
+            "identity_application": "Warm but not sentimental, calm but not passive: the moment is ordinary and kind rather than anxious."
+          },
+          {
+            "reviewer": "creative-director",
+            "target": "creative-project-strategist",
+            "issue": "The object covers could drift into clinical sterility and break the home-daylight family set by the notebook photograph.",
+            "repair": "Set the object covers in the same lived spaces and daylight as the people covers: a kitchen, a hallway, a bedside, a small bench by a window; never a black studio backdrop or a floating packshot.",
+            "role_field": "TS",
+            "identity_field": "VS",
+            "identity_application": "Physical truth and believable light keep still lifes in the brand's world rather than in generic science imagery."
+          },
+          {
+            "reviewer": "creative-director",
+            "target": "creative-identity-reviewer",
+            "issue": "Casting lines alone do not stop sameness; generated faces tend to converge on one age, one smile and one skin finish.",
+            "repair": "Spread the seven people from the mid-forties to the early eighties with different origins, builds, hair and clothing, and compare them side by side with the people already on the site before anything is approved.",
+            "role_field": "VS",
+            "identity_field": "DP67",
+            "identity_application": "A guide shows real people as they are, so faces keep texture and individuality instead of a polished standard look."
+          },
+          {
+            "reviewer": "creative-identity-reviewer",
+            "target": "creative-brief-lead",
+            "issue": "An 'ordinary, capable role' on the MCI cover can still present a generated person as a patient, which the site's approved brief does not allow.",
+            "repair": "Show that woman doing an everyday task with no medical cue, never caption her as having MCI, and ask the user whether an illustrative-image note is required on people covers.",
+            "role_field": "DP67",
+            "identity_field": "LS",
+            "identity_application": "Honest wording extends to images: nothing in the picture or its description should state a condition the person was never shown to have."
+          },
+          {
+            "reviewer": "creative-identity-reviewer",
+            "target": "creative-project-strategist",
+            "issue": "A laboratory bench on the inflammation cover could be read as Kondor's own lab and imply product research behind the article.",
+            "repair": "Keep the bench generic and unbranded, with no product, capsule, powder or label, so it reads as research in general rather than this supplement.",
+            "role_field": "VS",
+            "identity_field": "VS",
+            "identity_application": "Exact assets appear only where the brief calls for them, and this brief calls for none."
+          },
+          {
+            "reviewer": "creative-identity-reviewer",
+            "target": "creative-director",
+            "issue": "'Blue touches' could be taken as permission to grade the pictures toward the product colour, which would turn editorial photographs into brand advertising.",
+            "repair": "Let colour come from the scene itself; blue may appear only where it is natural, such as a shirt or a mug, never as a grade, tint or glow.",
+            "role_field": "VS",
+            "identity_field": "VS",
+            "identity_application": "One restrained product colour family on a natural base is the rule for branded visuals; an editorial cover needs even less of it."
+          }
+        ],
+        "resolution": {
+          "decision": "Articles about a lived situation show people in ordinary, capable moments; articles that explain a process, a test or a symptom show the real objects involved; every cover in the series shares one daylight world of lived-in homes and plain workrooms, natural materials and colour that comes from the scene; mood warm, calm and straightforward. For this article, cover 1 of the series of eight: Mild cognitive impairment (people): a woman in her early seventies adding an item to a handwritten list on her fridge door, shopping bag on her arm, getting on with her day.",
+          "limits": "The direction covers the subjects, mood and fixed rules of this editorial cover, one of a series of eight,; framing, casting detail, light and grading belong to the Publication designer. A people cover must not be captioned or described as patients, the illustrative-note question stays open for the user, the article drafts still await scientific approval, and the direction was made without current market data, so the current-market-fit check and the habit, timing and form-language decisions held for missing evidence remain held.",
+          "responses": [
+            {
+              "reviewer": "creative-brief-lead",
+              "target": "creative-project-strategist",
+              "disposition": "adopted",
+              "reason": "The shared daylight world is now a fixed element and the object covers are set in domestic or plainly practical spaces."
+            },
+            {
+              "reviewer": "creative-brief-lead",
+              "target": "creative-director",
+              "disposition": "adopted",
+              "reason": "Every route now names one concrete subject per article and carries the title-matching test as its validation question."
+            },
+            {
+              "reviewer": "creative-brief-lead",
+              "target": "creative-identity-reviewer",
+              "disposition": "adapted",
+              "reason": "Prohibitions stay in fixed elements while expression and gesture are left to the designer within a warm, mid-activity brief."
+            },
+            {
+              "reviewer": "creative-project-strategist",
+              "target": "creative-brief-lead",
+              "disposition": "adopted",
+              "reason": "The selected route applies the opening-situation test to the four lived articles and shows objects of study for the other four."
+            },
+            {
+              "reviewer": "creative-project-strategist",
+              "target": "creative-director",
+              "disposition": "adopted",
+              "reason": "The calm zone is a fixed element of every cover; its place and size sit in specialist freedom."
+            },
+            {
+              "reviewer": "creative-project-strategist",
+              "target": "creative-identity-reviewer",
+              "disposition": "adopted",
+              "reason": "The measurement cover shows the pencil, wristwatch and clipboard on a clinic table, with @dr reserved for a later user request."
+            },
+            {
+              "reviewer": "creative-director",
+              "target": "creative-brief-lead",
+              "disposition": "adopted",
+              "reason": "The names cover is a friendly pavement greeting with a warm, searching smile rather than visible strain."
+            },
+            {
+              "reviewer": "creative-director",
+              "target": "creative-project-strategist",
+              "disposition": "adopted",
+              "reason": "All four object covers sit in a kitchen-like, hallway, bedside or window-lit bench setting under the same daylight."
+            },
+            {
+              "reviewer": "creative-director",
+              "target": "creative-identity-reviewer",
+              "disposition": "adopted",
+              "reason": "The seven people are spread across stated ages and must be compared with the site's existing people before approval."
+            },
+            {
+              "reviewer": "creative-identity-reviewer",
+              "target": "creative-brief-lead",
+              "disposition": "adapted",
+              "reason": "The MCI cover keeps its everyday task and no medical cue; whether a visible illustrative note is needed goes to the user as an open question."
+            },
+            {
+              "reviewer": "creative-identity-reviewer",
+              "target": "creative-project-strategist",
+              "disposition": "adopted",
+              "reason": "The inflammation bench is described as plain and unbranded with no product, capsule, powder or label."
+            },
+            {
+              "reviewer": "creative-identity-reviewer",
+              "target": "creative-director",
+              "disposition": "adopted",
+              "reason": "The shared world now says colour comes from the scene itself, and grading or tinting toward the product colour is excluded."
+            }
+          ]
+        }
+      }
+    },
+    "held_decisions": [
+      {
+        "field": "DP54",
+        "decision": "Check whether daily behaviour supports timing",
+        "gap_id": "G1",
+        "skill": "creative-project-strategist"
+      },
+      {
+        "field": "DP55",
+        "decision": "Check whether a habit supports the intended mechanism",
+        "gap_id": "G1",
+        "skill": "creative-project-strategist"
+      },
+      {
+        "field": "DP55",
+        "decision": "Review habit-led ideas",
+        "gap_id": "G1",
+        "skill": "creative-director"
+      },
+      {
+        "field": "DP69",
+        "decision": "Constrain the broad direction to the documented form language.",
+        "gap_id": "G1",
+        "skill": "creative-director"
+      },
+      {
+        "field": "DP54",
+        "decision": "Hold claims of everyday use without evidence",
+        "gap_id": "G1",
+        "skill": "identity-strategist"
+      },
+      {
+        "field": "DP55",
+        "decision": "Separate rituals from observed use",
+        "gap_id": "G1",
+        "skill": "identity-strategist"
+      },
+      {
+        "field": "DP75",
+        "decision": "Keep any new logo-system decision on hold pending an exact registered source",
+        "gap_id": "G1",
+        "skill": "identity-strategist"
+      },
+      {
+        "field": "DP75",
+        "decision": "Separate a mark proposal from a governed asset",
+        "gap_id": "G1",
+        "skill": "identity-visual-designer"
+      }
+    ],
+    "project_unknowns": [
+      "The article body is a draft awaiting scientific-officer approval; the cover may need revisiting if the article's scope changes.",
+      "Whether the cover needs a visible 'illustrative image' note, given the approved brief's rule that generated people must not be presented as patients, doctors or testimonials.",
+      "Cover description (alt text) wording is new copy and needs agency approval under the site's verbatim-copy rule.",
+      "Current market fit is held: business stage, sales strategy, marketing strategy and competitor review are missing from the Brand Brain."
+    ],
+    "specialist_handoffs": [
+      {
+        "schema": "creative-specialist-handoff-1",
+        "status": "proposed",
+        "project_id": "memowell-article-covers",
+        "request_id": "cover-1-what-is-mild-cognitive-impairment",
+        "revision": 1,
+        "brand_binding": {
+          "brand": "Kondor Pharma",
+          "knowledge_version": "2026.11.22",
+          "binding_sha256": "27929ba1a724e756d46c0a696c270caf806d570148330ec2c06c94f551d162ec"
+        },
+        "intake_sha256": "7fc68a2f73bb572a533c105a3e945cab0ea740ba2662489ef5ff48967e5e9374",
+        "proposal_sha256": "b2be76dce16c94e55dac76489fb2a456a228eacbffafbe1b96ff6f98fa2d19aa",
+        "capability": "publication",
+        "objective": "The draft article 'What is mild cognitive impairment, and how is it different from ageing?' on Memowell's /memory-health page has no photograph, so its list card and article page fall back to the category brand cover. It needs one cover photograph that tells a general reader, at a glance and without words in the image, what the article is about, in Memowell's calm and evidence-led manner, without implying a cure, a recovery, a product effect or a diagnosis. The one master must survive two crops: the list card (592:280) under the site's frosted author/category band, and the article hero (12:7, 4:3 on phones). It is cover 1 of a series of eight covers that share one approved route and must read as one family in the list.",
+        "expected_output": "One article cover photograph (image asset, wide master cropped to the 592:280 card and the 12:7 hero) for 'What is mild cognitive impairment, and how is it different from ageing?'",
+        "selected_route": {
+          "id": "people-and-things",
+          "title": "People for lived moments, real things for the science",
+          "inference": "Four articles start from something a person lives through and four explain a process, a test or a symptom; matching the subject to what each article does keeps people at the centre where the article is about them and keeps the science factual where a person would only be decoration or a label.",
+          "creative_decision": "Articles about a lived situation show people in ordinary, capable moments; articles that explain a process, a test or a symptom show the real objects involved; every cover in the series shares one daylight world of lived-in homes and plain workrooms, natural materials and colour that comes from the scene; mood warm, calm and straightforward. For this article, cover 1 of the series of eight: Mild cognitive impairment (people): a woman in her early seventies adding an item to a handwritten list on her fridge door, shopping bag on her arm, getting on with her day.",
+          "validation_question": "Seen as the two-column list beside the notebook photograph, do the people and object covers read as one guide, and can each be matched to its title?",
+          "tradeoff": "The grid mixes two registers, so it holds together only if light, materials and colour stay shared; four covers have no person in them, and the seven new faces still need careful, clearly distinct casting.",
+          "evidence_fields": [
+            {
+              "skill": "creative-brief-lead",
+              "field": "DP06"
+            },
+            {
+              "skill": "creative-brief-lead",
+              "field": "DP57"
+            },
+            {
+              "skill": "creative-project-strategist",
+              "field": "DP50"
+            },
+            {
+              "skill": "creative-director",
+              "field": "VS"
+            },
+            {
+              "skill": "creative-identity-reviewer",
+              "field": "DP67"
+            }
+          ]
+        },
+        "selected_evidence": [
+          {
+            "field": "DP06",
+            "decision": "Separate persona from observed audience needs",
+            "knowledge_version": "2026.11.22",
+            "status": "sourced",
+            "usage": "conceptual_direction",
+            "evidence": {
+              "path": "references/sources/rev03/audience.md",
+              "sha256": "1f07b1908e99e42ede3420c6cdb8bf7ee6d0db14687158627d370b7bd017a241",
+              "locator": "## Rev03 page 0010",
+              "start_line": 176,
+              "end_line": 226,
+              "span_sha256": "fd3ae65c5239b1bc4f9f0c3d622b0d83e2c1fb401e89c63d5b49fd28740e8c04",
+              "excerpt": "## Rev03 page 0010\n\nAudience Personas\nPersona 1 - The Proactive Capacity Preserver\nInner statement\n“I want to protect the abilities I will need later, before I am forced to react.”\nDimension\nStrategic definition\nProfile\nAge 42-65; educated; middle-to-upper income; health-\nconscious; often managing career and family health.\nCore job\nBuild a credible, sustainable routine that supports \ncognitive and physical capacity.\nPrimary pain\nOverchoice, contradictory claims and fear of taking \nineffective products.\nDecision logic\nResearch-led; compares ingredients, evidence, licensing \nand practitioner opinion.\nEmotional trigger\nFamily history, milestone birthday, visible decline in a peer \nor parent.\nTrust requirement\nTransparent formulation, quality system, licensed claims \nand expert material.\nLikely objection\n“I do not need this yet” or “There is not enough proof.”\nPrimary channels\nGoogle, LinkedIn, podcasts, pharmacy, practitioner, long-\nform education.\nBest message\nResponsible action today protects the choices available \ntomorrow.\nPersona 2 - The Independent Healthy Ager\nInner statement\n“I want to keep managing my own life and stay present for my family.”\nDimension\nStrategic definition\nPr",
+              "excerpt_truncated": true
+            },
+            "limitation": "Master audience personas from Rev03. Use the selected product profile for product work.",
+            "skill": "creative-brief-lead"
+          },
+          {
+            "field": "DP57",
+            "decision": "Carry the brand boundaries into intake",
+            "knowledge_version": "2026.11.22",
+            "status": "sourced",
+            "usage": "brand_rule",
+            "evidence": {
+              "path": "references/sources/rev03/brand-world.md",
+              "sha256": "48a696e9852e76d1c29590a1acf9878bb2078446e34a1bd36935e5269ce5e69b",
+              "locator": "## Rev03 page 0579",
+              "start_line": 1157,
+              "end_line": 1202,
+              "span_sha256": "865ce329c77a85943dab46f50cec36ef7cbb274f296f3c4c3194dda3eb130fe9",
+              "excerpt": "## Rev03 page 0579\n\n12 / BOUNDARIES\nNO CLAIM BEYOND THE EVIDENCE\nORGANIZATIONAL OPERATING SYSTEM\nFINAL AND LOCKED\nLOCKED DEFINITION\nDEFINITION\nKondor grants freedom to educate, adapt and create only inside explicit boundaries for scope, evidence transfer, \npublic claims, audience level, partner readiness, safe use and expansion.\nCORE THESIS\nCreative strength, scientific interest or commercial pressure can never compensate for missing evidence, permission, fit or \naccountability.\nSTRATEGIC PURPOSE\nConvert every Enemy into a testable stop rule with a clear consequence and escalation path.\nOPERATING INTERPRETATION\nBoundaries do not make the city timid. They make responsible confidence possible. A boundary breach triggers pause, relabel, review, referral or stop - not \nsilent compromise.\nOPERATING ARCHITECTURE\nELEMENT\nOPERATING MEANING\nNo universal bioregulation claim\nCurrent scope remains inflammation-focused until separately evidenced \nand approved.\nNo evidence transfer\nDo not move results across products, formulas, populations or outcomes \nwithout substantiation.\nNo unauthorized treatment language\nConsumer/retail communication cannot claim cure, treatment, \nprevention or recovery wi",
+              "excerpt_truncated": true
+            },
+            "limitation": "Strategic boundaries and claim ceiling; use the scoped claim gate for public communication.",
+            "skill": "creative-brief-lead"
+          },
+          {
+            "field": "DP50",
+            "decision": "Ground the brand lens",
+            "knowledge_version": "2026.11.22",
+            "status": "sourced",
+            "usage": "conceptual_direction",
+            "evidence": {
+              "path": "references/sources/rev03/brand-world.md",
+              "sha256": "48a696e9852e76d1c29590a1acf9878bb2078446e34a1bd36935e5269ce5e69b",
+              "locator": "## Rev03 page 0564",
+              "start_line": 644,
+              "end_line": 688,
+              "span_sha256": "c279e933f937d5c9fed62078edf1a025bbbb18c0366dc35cd78553c7c9bce4a1",
+              "excerpt": "## Rev03 page 0564\n\n05 / CULTURE\nREGULATE CULTURE\nCULTURAL AND SELECTION SYSTEM\nFINAL AND LOCKED - DESIGNED CULTURE\nLOCKED DEFINITION\nDEFINITION\nREGULATE Culture is the human and social operating code of Kondor City. It trains people to read before \nreacting, make evidence visible, guide rather than dominate, understand systems, listen to context, adapt \nresponsibly, translate clearly and evolve through learning.\nCORE THESIS\nBioregulation becomes credible only when it changes how people think, speak, decide, teach, hand off responsibility and learn \ntogether.\nSTRATEGIC PURPOSE\nTurn the scientific idea into a repeatable culture that can govern employees, educators, partners, pharmacy interactions and citizen experience.\nOPERATING INTERPRETATION\nThis is not a list of biological systems. It is a culture for people. Each letter is an observable social norm that later becomes a Daily Behavior, Habit, Boundary or \nRole.\nOPERATING ARCHITECTURE\nELEMENT\nOPERATING MEANING\nR - Read before reacting\nStart with the response, context and person before recommending a \nproduct or message.\nE - Evidence before assertion\nName the source, proof level and limitation before using certainty.\nG - Guide, do",
+              "excerpt_truncated": true
+            },
+            "limitation": "Designed brand culture; it does not prove community behaviour.",
+            "skill": "creative-project-strategist"
+          },
+          {
+            "field": "VS",
+            "decision": "Carry the visual identity constraints into the shared direction.",
+            "knowledge_version": "2026.11.22",
+            "status": "sourced",
+            "usage": "brand_rule",
+            "evidence": {
+              "path": "references/external-skills/kondor-brand-creative/references/visual-style-system.md",
+              "sha256": "6c4b7f0653427fd30dac25519a1d9ac24ec5f330c7ad68e614d8e38936a41616",
+              "locator": "## Reference hierarchy",
+              "start_line": 21,
+              "end_line": 31,
+              "span_sha256": "8c571a01220efe6b5791bd604663f19e7966a19a25ffec213239356d0f1f92c9",
+              "excerpt": "## Reference hierarchy\nWhen references disagree, prioritize:\n1. official brand strategy and design governance in `references/brand/`,\n2. product packaging and exact brand assets,\n3. product-specific audience intelligence,\n4. uploaded audience/product moodboards as execution references.\n\nMoodboards guide scene tone and casting. They do not override identity, claim, color, logo, or dignity rules.\n\n---",
+              "excerpt_truncated": false
+            },
+            "limitation": "Use the scoped documented hierarchy for identity references and production decisions.",
+            "skill": "creative-director"
+          },
+          {
+            "field": "DP67",
+            "decision": "Check personality and character implications of the concept",
+            "knowledge_version": "2026.11.22",
+            "status": "sourced",
+            "usage": "brand_rule",
+            "evidence": {
+              "path": "references/sources/kondor-brain/skills/kondor-copywriter/SOURCE-SKILL.md",
+              "sha256": "49bba87b2bf89e53354e339f6b1ea301a638a79e3077019dc8f80d1f8cd7d054",
+              "locator": "- Archetype: **THE SCIENTIFIC GUIDE.**",
+              "start_line": 36,
+              "end_line": 37,
+              "span_sha256": "c5c4b7c5d2cb0ff91b59d8081eadefaf25d44d8837090a138a71250638a3aacc",
+              "excerpt": "   - Archetype: **THE SCIENTIFIC GUIDE.**\n2. **Kondor City Canvas** — write with REGULATE: read before reacting; evidence before assertion; guide, do not dominate; understand the whole; listen for signals; adapt responsibly; translate science clearly; evolve through learning.",
+              "excerpt_truncated": false,
+              "end_locator": "evolve through learning."
+            },
+            "limitation": "Brand role and editorial positioning only. Keep human agency and point to the source. No observed behavior, repeat-habit, product claim, medical recommendation or marketing approval follows from this archetype.",
+            "skill": "creative-identity-reviewer"
+          }
+        ],
+        "selection_reason": "People for lived moments, real things for the science keeps people at the centre of the four articles about living with a worry or a conversation, as the brand's human-presence rule and the notebook photograph ask, while the four explanation articles show the actual things the science or symptom concerns, so no generated person is cast as a patient or a symptom and no doctor is needed. It needs seven new faces rather than eleven, keeps the brain-fog and science covers clear of claim risk, and still gives every article one subject a reader can name. Lived moments came close but forces a person into the science covers; Quiet evidence is the safest but empties the relationship articles.",
+        "intent": "Design and deliver one cover image asset for 'What is mild cognitive impairment, and how is it different from ageing?' from the selected route through the brand image generator, composed so the website can crop it to the 592:280 card under its frosted band and to the 12:7 and 4:3 hero; the image carries no text or logo, and the website places it with a drafted cover description for agency approval. Generate nothing until the user approves this direction in chat, show the production route and cost before any paid generation, and run the brand's visual-identity QA on the delivered file.",
+        "fixed_elements": [
+          "One master photograph for this article, with the single subject named in the selected route; it is cover 1 of a series of eight covers made under the same route and must sit with them as one family.",
+          "No Memowell bottle or capsule, no logo, and no text, numbers or legible writing in any picture; lists, forms and books stay unreadable.",
+          "The people are one woman in her early seventies, each a distinct, specific, photorealistic individual with a written casting line; their faces must not resemble anyone in the other covers of the series or already on the site, including the father and son in the family-notebook photograph.",
+          "No doctor or specialist appears; if one is ever added at the user's request it is @dr in medical attire.",
+          "No cure, recovery, before-and-after, mist clearing, brain, mechanism, product or product-effect cue.",
+          "No coloured line graphics, stripes, sparkles or underlines; no heavy shadow, glow, heavy grade or glossy, airbrushed finish; real skin, real wear and believable homes.",
+          "The picture keeps a calm, uneventful zone that the site's frosted author/date and category band can rest on without covering a face, an active hand or the subject.",
+          "One shared world with the rest of the series: daylight from a believable source, lived-in homes and plain workrooms, natural materials, colour coming from the scene itself.",
+          "Set without current market data at the user's choice («۱ ادامه بدون دادهٔ بازار»); the current-market-fit check stays held."
+        ],
+        "specialist_freedom": [
+          "Composition, camera position, lens, framing and where the calm zone sits inside the 592:280 card crop and the 12:7 and 4:3 hero crops.",
+          "Exact casting of each person shown within the stated ages and the distinctness rule, plus wardrobe, expression and gesture.",
+          "Light direction, time of day and grading within natural daylight, and the incidental props that complete each scene inside the fixed elements.",
+          "Prompting and model use under the brand's image-model rule and and the draft cover description for agency approval.",
+          "Whether a visible illustrative-image note is added, once the user decides."
+        ],
+        "held_decisions": [
+          {
+            "field": "DP54",
+            "decision": "Check whether daily behaviour supports timing",
+            "gap_id": "G1",
+            "skill": "creative-project-strategist"
+          },
+          {
+            "field": "DP55",
+            "decision": "Check whether a habit supports the intended mechanism",
+            "gap_id": "G1",
+            "skill": "creative-project-strategist"
+          },
+          {
+            "field": "DP55",
+            "decision": "Review habit-led ideas",
+            "gap_id": "G1",
+            "skill": "creative-director"
+          },
+          {
+            "field": "DP69",
+            "decision": "Constrain the broad direction to the documented form language.",
+            "gap_id": "G1",
+            "skill": "creative-director"
+          },
+          {
+            "field": "DP54",
+            "decision": "Hold claims of everyday use without evidence",
+            "gap_id": "G1",
+            "skill": "identity-strategist"
+          },
+          {
+            "field": "DP55",
+            "decision": "Separate rituals from observed use",
+            "gap_id": "G1",
+            "skill": "identity-strategist"
+          },
+          {
+            "field": "DP75",
+            "decision": "Keep any new logo-system decision on hold pending an exact registered source",
+            "gap_id": "G1",
+            "skill": "identity-strategist"
+          },
+          {
+            "field": "DP75",
+            "decision": "Separate a mark proposal from a governed asset",
+            "gap_id": "G1",
+            "skill": "identity-visual-designer"
+          }
+        ],
+        "project_unknowns": [
+          "The article body is a draft awaiting scientific-officer approval; the cover may need revisiting if the article's scope changes.",
+          "Whether the cover needs a visible 'illustrative image' note, given the approved brief's rule that generated people must not be presented as patients, doctors or testimonials.",
+          "Cover description (alt text) wording is new copy and needs agency approval under the site's verbatim-copy rule.",
+          "Current market fit is held: business stage, sales strategy, marketing strategy and competitor review are missing from the Brand Brain."
+        ],
+        "constraints": [
+          "market_waiver: {\"choice\": \"proceed_without_market\", \"user_answer\": \"۱ ادامه بدون دادهٔ بازار\", \"missing\": [\"business_stage\", \"sales_strategy\", \"marketing_strategy\", \"competitor_review\"]}. The direction is made without current market data and the current-market-fit decision stays held.",
+          "Gap G1 / DP69 Form Language: the user gave no override; the brand working default applies (read the unchanged authoritative Kondor source for this task and leave unmapped facts unknown).",
+          "Never the Memowell bottle or capsule, no logo and no text in any image (composite-first; the site places its own band and type).",
+          "Casting: every person is a distinct, specific photorealistic individual with a written casting per person; no repeated face across the series of eight covers.",
+          "Doctors or specialists only as @dr in medical attire (OWNER-20261102-DR); owner preference is to avoid doctors in this cover unless a route truly needs one.",
+          "No coloured line graphics, no headline underline, no heavy shadows, no glossy or AI-looking imagery; calm, honest, evidence-led Scientific Guide tone.",
+          "Visuals count as claims: no cure, before/after, restored memory, fog-lifting, brain imagery or mechanism; the boswellic acids article must not imply product efficacy.",
+          "The site lays a frosted-glass band over the lower part of every card image, so each picture needs a calm lower area; exact framing stays with the website studio's designer.",
+          "Image production later follows the brand's model rule (Seedream 5.0 Pro, else GPT Image 2.6 Sunburst) and runs only after the user approves the direction in chat."
+        ],
+        "locked_copy": [],
+        "acceptance_criteria": [
+          "The cover has one clear subject that a reader can link to its article title without a caption.",
+          "The cover reads as one family with the other seven covers and the existing 'A family notebook' photograph: natural daylight, real homes and real objects, calm and unposed, no glossy or AI-smooth look.",
+          "The cover shows no Memowell bottle or capsule, no logo, and no text, number or legible writing inside the image.",
+          "The cover implies no cure, recovery, before/after, fog lifting into clarity, restored memory, a brain or a mechanism, and no supplement effect.",
+          "Every person shown is a distinct, specific, photorealistic individual whose face repeats nowhere else in the series or on the site; no doctor appears.",
+          "No coloured line graphics, no underline, no heavy shadow and no artificial glow or heavy grade.",
+          "The master keeps a quiet lower area so the card's frosted author/date and category band never covers a face, a hand doing something, or the subject, and it still reads at the 12:7 and 4:3 hero crops.",
+          "The user approves the direction in chat before any image is generated."
+        ],
+        "approach": "creative",
+        "roundtable": {
+          "sha256": "db9f5941c603aea2fef83fc2da2918efe5f1beffdad9e38b0396b89b048cc1d9",
+          "decision": "Articles about a lived situation show people in ordinary, capable moments; articles that explain a process, a test or a symptom show the real objects involved; every cover in the series shares one daylight world of lived-in homes and plain workrooms, natural materials and colour that comes from the scene; mood warm, calm and straightforward. For this article, cover 1 of the series of eight: Mild cognitive impairment (people): a woman in her early seventies adding an item to a handwritten list on her fridge door, shopping bag on her arm, getting on with her day.",
+          "limits": "The direction covers the subjects, mood and fixed rules of this editorial cover, one of a series of eight,; framing, casting detail, light and grading belong to the Publication designer. A people cover must not be captioned or described as patients, the illustrative-note question stays open for the user, the article drafts still await scientific approval, and the direction was made without current market data, so the current-market-fit check and the habit, timing and form-language decisions held for missing evidence remain held."
+        },
+        "identity_consultation": {
+          "sha256": "8478938ff520653e8139c0d95ccb97df4b342933394c2c34bbb7f99d58b7b72c",
+          "issuer": {
+            "name": "identity-studio",
+            "version": "0.15.51"
+          },
+          "production_authorized": false
+        }
+      }
+    ],
+    "approach": "creative"
+  },
+  "reviewed_submission": {
+    "brief_sha256": "d0c7081d0c3772272769fdc348d16e3d669f491d406dbac79fc13b61443b1638",
+    "strategy": {
+      "objective": "Give the Memory health article 'What is mild cognitive impairment, and how is it different from ageing?' one cover photograph that makes its subject recognisable in the list and on the article page, in the site's calm and honest manner and as one family with the other seven covers, so a worried reader picks the right article and trusts what follows.",
+      "audience_decision": "Picture the midlife adult who has noticed a change in themselves or in a parent, and the older parent who wants to stay independent; when people appear they are capable adults in their own kitchens, streets and gardens, never cases, symptoms or patients.",
+      "tension": "Readers want reassurance and a next step, yet a supplement brand's pictures are easily read as a promise; the covers have to feel warm and human without hinting that anything will be cured, restored or proven by the product.",
+      "desired_response": "The reader thinks 'this one is about my situation, and this site explains it straight', opens the article, and later feels ready to raise the subject with a doctor or pharmacist.",
+      "success_criteria": [
+        "A reader can match the cover to its article title without reading the caption.",
+        "The cover sits with the other seven covers and the family-notebook photograph as one family in the two-column list.",
+        "The cover implies no cure, recovery, before-and-after, brain, mechanism, product effect or diagnosis.",
+        "No face in the cover repeats anywhere else in the series or with people already on the site, and no doctor appears.",
+        "The cover keeps its subject and any face clear of the frosted band at the card and hero crops."
+      ],
+      "evidence": [
+        {
+          "skill": "creative-brief-lead",
+          "field": "DP06",
+          "decision": "Cast the midlife adult and the independent older parent as capable people in everyday settings, never as cases."
+        },
+        {
+          "skill": "creative-brief-lead",
+          "field": "DP57",
+          "decision": "Treat every picture as a claim: no cure, recovery, mechanism or product-effect cue anywhere in the series."
+        },
+        {
+          "skill": "creative-project-strategist",
+          "field": "TS",
+          "decision": "The cover serves discovery in the article list; its job is to make the right article findable and the next step feel calm."
+        },
+        {
+          "skill": "creative-director",
+          "field": "VS",
+          "decision": "Brand governance and exact assets rank above mood references, so product, logo, stripes and glow stay out of editorial photographs."
+        },
+        {
+          "skill": "creative-identity-reviewer",
+          "field": "DP67",
+          "decision": "Authority comes from accuracy and restraint rather than a white coat, so the series needs no doctor."
+        }
+      ],
+      "held_decisions": [
+        {
+          "field": "DP54",
+          "decision": "Check whether daily behaviour supports timing",
+          "gap_id": "G1",
+          "skill": "creative-project-strategist"
+        },
+        {
+          "field": "DP55",
+          "decision": "Check whether a habit supports the intended mechanism",
+          "gap_id": "G1",
+          "skill": "creative-project-strategist"
+        },
+        {
+          "field": "DP55",
+          "decision": "Review habit-led ideas",
+          "gap_id": "G1",
+          "skill": "creative-director"
+        },
+        {
+          "field": "DP69",
+          "decision": "Constrain the broad direction to the documented form language.",
+          "gap_id": "G1",
+          "skill": "creative-director"
+        },
+        {
+          "field": "DP54",
+          "decision": "Hold claims of everyday use without evidence",
+          "gap_id": "G1",
+          "skill": "identity-strategist"
+        },
+        {
+          "field": "DP55",
+          "decision": "Separate rituals from observed use",
+          "gap_id": "G1",
+          "skill": "identity-strategist"
+        },
+        {
+          "field": "DP75",
+          "decision": "Keep any new logo-system decision on hold pending an exact registered source",
+          "gap_id": "G1",
+          "skill": "identity-strategist"
+        },
+        {
+          "field": "DP75",
+          "decision": "Separate a mark proposal from a governed asset",
+          "gap_id": "G1",
+          "skill": "identity-visual-designer"
+        }
+      ],
+      "project_unknowns": [
+        "The article body is a draft awaiting scientific-officer approval; the cover may need revisiting if the article's scope changes.",
+        "Whether the cover needs a visible 'illustrative image' note, given the approved brief's rule that generated people must not be presented as patients, doctors or testimonials.",
+        "Cover description (alt text) wording is new copy and needs agency approval under the site's verbatim-copy rule.",
+        "Current market fit is held: business stage, sales strategy, marketing strategy and competitor review are missing from the Brand Brain."
+      ]
+    },
+    "direction_proposal": {
+      "schema": "creative-direction-proposal-1",
+      "intake_sha256": "7fc68a2f73bb572a533c105a3e945cab0ea740ba2662489ef5ff48967e5e9374",
+      "approach": "creative",
+      "approach_reason": "This is one single editorial photograph that names one article's subject inside a series of eight; there is no sequence for a reader to follow, so a creative route with one clear subject serves the goal, the general audience and the list-and-hero medium better than a narrative.",
+      "routes": [
+        {
+          "id": "lived-moments",
+          "title": "Lived moments: a person in every cover",
+          "inference": "Readers recognise themselves faster in a person than in an object, and the family-notebook photograph already shows a father and son at home, so carrying people into all eight covers would make the list feel like one human guide.",
+          "creative_decision": "Every cover is an unposed, documentary-feeling moment of an ordinary person getting on with life, in daylight, at home or close by; mood warm, unhurried and observant. For this article, cover 1 of the series of eight: Mild cognitive impairment: a woman in her early seventies adding an item to a handwritten list on her fridge door, shopping bag on her arm.",
+          "validation_question": "Can a reader match each person's moment to its article title without the caption, and does any face read as a patient case study?",
+          "tradeoff": "Strongest human warmth and closest to the notebook photograph, but it needs eleven new distinct faces, the inflammation, measurement and resin covers feel staged with a person placed in them, several covers risk presenting a generated person as a patient, and the brain-fog cover can read as a tired person labelled by a symptom.",
+          "evidence_fields": [
+            {
+              "skill": "creative-brief-lead",
+              "field": "DP06"
+            },
+            {
+              "skill": "creative-director",
+              "field": "TS"
+            },
+            {
+              "skill": "creative-identity-reviewer",
+              "field": "VS"
+            }
+          ]
+        },
+        {
+          "id": "quiet-evidence",
+          "title": "Quiet evidence: still lifes of real things",
+          "inference": "The articles are explanations and the brand earns trust through accuracy and calm, so real objects in daylight can carry each subject without casting anyone as a patient or a symptom.",
+          "creative_decision": "No people at all; each cover is a still life of the real things the article talks about, set in a lived room or plain workroom with window light; mood quiet, tidy and matter-of-fact. For this article, cover 1 of the series of eight: Mild cognitive impairment: a fridge door with one short handwritten list under a magnet, a shopping bag and car keys on the counter below.",
+          "validation_question": "Do the empty-room covers feel calm and useful in the list, or do they read as someone missing?",
+          "tradeoff": "No casting risk, no patient presentation and the easiest crops, but the list loses the human warmth of the notebook photograph and the brand's person-first presence; the relationship articles become empty chairs and coats, which can read as absence or loss.",
+          "evidence_fields": [
+            {
+              "skill": "creative-brief-lead",
+              "field": "DP57"
+            },
+            {
+              "skill": "creative-director",
+              "field": "DP59"
+            },
+            {
+              "skill": "creative-identity-reviewer",
+              "field": "LS"
+            }
+          ]
+        },
+        {
+          "id": "people-and-things",
+          "title": "People for lived moments, real things for the science",
+          "inference": "Four articles start from something a person lives through and four explain a process, a test or a symptom; matching the subject to what each article does keeps people at the centre where the article is about them and keeps the science factual where a person would only be decoration or a label.",
+          "creative_decision": "Articles about a lived situation show people in ordinary, capable moments; articles that explain a process, a test or a symptom show the real objects involved; every cover in the series shares one daylight world of lived-in homes and plain workrooms, natural materials and colour that comes from the scene; mood warm, calm and straightforward. For this article, cover 1 of the series of eight: Mild cognitive impairment (people): a woman in her early seventies adding an item to a handwritten list on her fridge door, shopping bag on her arm, getting on with her day.",
+          "validation_question": "Seen as the two-column list beside the notebook photograph, do the people and object covers read as one guide, and can each be matched to its title?",
+          "tradeoff": "The grid mixes two registers, so it holds together only if light, materials and colour stay shared; four covers have no person in them, and the seven new faces still need careful, clearly distinct casting.",
+          "evidence_fields": [
+            {
+              "skill": "creative-brief-lead",
+              "field": "DP06"
+            },
+            {
+              "skill": "creative-brief-lead",
+              "field": "DP57"
+            },
+            {
+              "skill": "creative-project-strategist",
+              "field": "DP50"
+            },
+            {
+              "skill": "creative-director",
+              "field": "VS"
+            },
+            {
+              "skill": "creative-identity-reviewer",
+              "field": "DP67"
+            }
+          ]
+        }
+      ],
+      "selected_route": "people-and-things",
+      "selection_reason": "People for lived moments, real things for the science keeps people at the centre of the four articles about living with a worry or a conversation, as the brand's human-presence rule and the notebook photograph ask, while the four explanation articles show the actual things the science or symptom concerns, so no generated person is cast as a patient or a symptom and no doctor is needed. It needs seven new faces rather than eleven, keeps the brain-fog and science covers clear of claim risk, and still gives every article one subject a reader can name. Lived moments came close but forces a person into the science covers; Quiet evidence is the safest but empties the relationship articles.",
+      "fixed_elements": [
+        "One master photograph for this article, with the single subject named in the selected route; it is cover 1 of a series of eight covers made under the same route and must sit with them as one family.",
+        "No Memowell bottle or capsule, no logo, and no text, numbers or legible writing in any picture; lists, forms and books stay unreadable.",
+        "The people are one woman in her early seventies, each a distinct, specific, photorealistic individual with a written casting line; their faces must not resemble anyone in the other covers of the series or already on the site, including the father and son in the family-notebook photograph.",
+        "No doctor or specialist appears; if one is ever added at the user's request it is @dr in medical attire.",
+        "No cure, recovery, before-and-after, mist clearing, brain, mechanism, product or product-effect cue.",
+        "No coloured line graphics, stripes, sparkles or underlines; no heavy shadow, glow, heavy grade or glossy, airbrushed finish; real skin, real wear and believable homes.",
+        "The picture keeps a calm, uneventful zone that the site's frosted author/date and category band can rest on without covering a face, an active hand or the subject.",
+        "One shared world with the rest of the series: daylight from a believable source, lived-in homes and plain workrooms, natural materials, colour coming from the scene itself.",
+        "Set without current market data at the user's choice («۱ ادامه بدون دادهٔ بازار»); the current-market-fit check stays held."
+      ],
+      "specialist_freedom": [
+        "Composition, camera position, lens, framing and where the calm zone sits inside the 592:280 card crop and the 12:7 and 4:3 hero crops.",
+        "Exact casting of each person shown within the stated ages and the distinctness rule, plus wardrobe, expression and gesture.",
+        "Light direction, time of day and grading within natural daylight, and the incidental props that complete each scene inside the fixed elements.",
+        "Prompting and model use under the brand's image-model rule and and the draft cover description for agency approval.",
+        "Whether a visible illustrative-image note is added, once the user decides."
+      ],
+      "held_decisions": [
+        {
+          "field": "DP54",
+          "decision": "Check whether daily behaviour supports timing",
+          "gap_id": "G1",
+          "skill": "creative-project-strategist"
+        },
+        {
+          "field": "DP55",
+          "decision": "Check whether a habit supports the intended mechanism",
+          "gap_id": "G1",
+          "skill": "creative-project-strategist"
+        },
+        {
+          "field": "DP55",
+          "decision": "Review habit-led ideas",
+          "gap_id": "G1",
+          "skill": "creative-director"
+        },
+        {
+          "field": "DP69",
+          "decision": "Constrain the broad direction to the documented form language.",
+          "gap_id": "G1",
+          "skill": "creative-director"
+        },
+        {
+          "field": "DP54",
+          "decision": "Hold claims of everyday use without evidence",
+          "gap_id": "G1",
+          "skill": "identity-strategist"
+        },
+        {
+          "field": "DP55",
+          "decision": "Separate rituals from observed use",
+          "gap_id": "G1",
+          "skill": "identity-strategist"
+        },
+        {
+          "field": "DP75",
+          "decision": "Keep any new logo-system decision on hold pending an exact registered source",
+          "gap_id": "G1",
+          "skill": "identity-strategist"
+        },
+        {
+          "field": "DP75",
+          "decision": "Separate a mark proposal from a governed asset",
+          "gap_id": "G1",
+          "skill": "identity-visual-designer"
+        }
+      ],
+      "destination_notes": {
+        "publication": "Design and deliver one cover image asset for 'What is mild cognitive impairment, and how is it different from ageing?' from the selected route through the brand image generator, composed so the website can crop it to the 592:280 card under its frosted band and to the 12:7 and 4:3 hero; the image carries no text or logo, and the website places it with a drafted cover description for agency approval. Generate nothing until the user approves this direction in chat, show the production route and cost before any paid generation, and run the brand's visual-identity QA on the delivered file."
+      },
+      "roundtable": {
+        "contributions": [
+          {
+            "role": "creative-brief-lead",
+            "interpretation": "The people reading these articles are mostly midlife adults worried about themselves or a parent, and the parents themselves; some have memory problems. A cover is the first thing they meet in the list, so it has to say the article's subject plainly and must never make the reader feel diagnosed.",
+            "proposal": "Give each cover one recognisable everyday subject tied to the situation its article opens with, with no symbol that needs decoding, and keep any person shown in an ordinary, capable role rather than as a case.",
+            "role_field": "DP06",
+            "identity_field": "LS",
+            "identity_application": "The voice asks for dignity and continuity and warns against framing people by their deficits, so a person shown as a symptom would break it; people are shown managing, talking or walking, never struggling."
+          },
+          {
+            "role": "creative-project-strategist",
+            "interpretation": "On this site the article list is a discovery step: a reader arrives with one worry and should leave with a calm next step, usually a talk with a doctor. The picture only has to make the right article findable and the mood trustworthy; the article does the explaining.",
+            "proposal": "Split the series by what each article does: the lived-situation articles (MCI, names, family history, talking to a parent) show that situation with people, and the explanation articles (inflammation, testing, boswellic acids, brain fog) show the physical things involved, so no person becomes the label for a condition.",
+            "role_field": "TS",
+            "identity_field": "DP67",
+            "identity_application": "A guide points at the real subject of an explanation instead of dramatising it; a bench, a test table or raw resin keep the science covers factual while the human covers keep the person as protagonist."
+          },
+          {
+            "role": "creative-director",
+            "interpretation": "The family-notebook photograph sets the bar: bright home daylight, a real activity, unforced expressions, white walls with soft blue touches. Eight more covers have to sit beside it as one family and must never look generated, glossy or staged.",
+            "proposal": "Hold the eight together with one shared world rather than one shared subject: light from a real window or open sky, lived-in homes and plain workrooms, natural materials, blue only where it occurs naturally, no prop that carries a claim, and a calm zone in each picture for the site's frosted band.",
+            "role_field": "VS",
+            "identity_field": "VS",
+            "identity_application": "Brand governance and the exact assets outrank mood references, so the bottle, capsule and logo stay out entirely and moodboard habits such as stripes or glow are not carried into these photographs."
+          },
+          {
+            "role": "creative-identity-reviewer",
+            "interpretation": "The real risk in this set is claims and casting rather than style: a supplement brand's covers can easily suggest a recovery, a brain, a doctor's endorsement, or show the same generated face twice.",
+            "proposal": "Write a separate casting line for every person in the series, keep every face new to the site, keep doctors out, and test each subject against the claim list: no cure, no before-and-after, no mist clearing, no brain, no mechanism, and the resin shown as plant material, never next to a capsule or bottle.",
+            "role_field": "DP67",
+            "identity_field": "VS",
+            "identity_application": "The guide archetype earns authority through accuracy and calm, not through a white coat, and the asset rules reserve the registered doctor character for scenes that truly need her while keeping the product out of editorial photographs."
+          }
+        ],
+        "critiques": [
+          {
+            "reviewer": "creative-brief-lead",
+            "target": "creative-project-strategist",
+            "issue": "Splitting the series by article type risks a list that reads as two unrelated sets, which weakens the page as one guide.",
+            "repair": "Alternate people and object covers through one shared world of daylight and lived spaces, and keep the object covers domestic or plainly practical so a reader still senses a person nearby.",
+            "role_field": "DP06",
+            "identity_field": "LS",
+            "identity_application": "Calm continuity across the list is part of the voice itself; abrupt changes of register would feel like advertising."
+          },
+          {
+            "reviewer": "creative-brief-lead",
+            "target": "creative-director",
+            "issue": "A shared world described only through light and materials could still produce eight interchangeable stock interiors that do not say which article is which.",
+            "repair": "Name one concrete subject per article inside the route itself and test each by asking whether a reader could match it to its title without the caption.",
+            "role_field": "DP57",
+            "identity_field": "LS",
+            "identity_application": "Plain, specific statements before decoration is how the brand writes headlines, and a cover is read like a headline."
+          },
+          {
+            "reviewer": "creative-brief-lead",
+            "target": "creative-identity-reviewer",
+            "issue": "A long list of prohibitions can push the designer toward subjects so cautious that the people look posed and blank.",
+            "repair": "Pair each prohibition with what is welcome: warm, ordinary expressions, moments caught mid-activity, and real imperfection in skin, clothes and homes.",
+            "role_field": "DP06",
+            "identity_field": "DP67",
+            "identity_application": "The guide is calm but not cold, so restraint has to leave room for warmth rather than remove it."
+          },
+          {
+            "reviewer": "creative-project-strategist",
+            "target": "creative-brief-lead",
+            "issue": "Tying each cover to the article's opening situation works for the lived articles, but the inflammation and boswellic acids articles open with science, and forcing a person into them would look staged.",
+            "repair": "Use the opening-situation test for the four lived articles and show the physical object of study for the explanation articles.",
+            "role_field": "TS",
+            "identity_field": "DP67",
+            "identity_application": "A guide explains the thing itself; a staged reader holding a paper adds no understanding."
+          },
+          {
+            "reviewer": "creative-project-strategist",
+            "target": "creative-director",
+            "issue": "The calm zone for the frosted band is a site requirement, and if it is treated as optional it will fill up with props or faces.",
+            "repair": "Record the calm zone as a fixed element of every cover and leave its exact place and size to the website designer.",
+            "role_field": "DP50",
+            "identity_field": "VS",
+            "identity_application": "The glass band is the brand's own panel rule on this site, so the photograph has to leave it a quiet surface rather than compete with it."
+          },
+          {
+            "reviewer": "creative-project-strategist",
+            "target": "creative-identity-reviewer",
+            "issue": "Keeping doctors out everywhere could leave the measurement article with no sense of where these tests actually happen.",
+            "repair": "Show the clinic through its objects, a table, a pencil, a wristwatch and a clipboard, instead of a clinician; if the user later wants a person there, it is @dr in medical attire only.",
+            "role_field": "TS",
+            "identity_field": "VS",
+            "identity_application": "The asset rules allow a doctor only as the registered character, so objects carry the setting while the owner's preference for no doctor is kept."
+          },
+          {
+            "reviewer": "creative-director",
+            "target": "creative-brief-lead",
+            "issue": "'No symbol that needs decoding' could push covers toward a literal picture of the title, such as a person frowning over a forgotten name.",
+            "repair": "Keep the situation literal but the feeling warm: the names cover becomes a friendly greeting on a pavement, not a struggle to remember.",
+            "role_field": "DP50",
+            "identity_field": "LS",
+            "identity_application": "Warm but not sentimental, calm but not passive: the moment is ordinary and kind rather than anxious."
+          },
+          {
+            "reviewer": "creative-director",
+            "target": "creative-project-strategist",
+            "issue": "The object covers could drift into clinical sterility and break the home-daylight family set by the notebook photograph.",
+            "repair": "Set the object covers in the same lived spaces and daylight as the people covers: a kitchen, a hallway, a bedside, a small bench by a window; never a black studio backdrop or a floating packshot.",
+            "role_field": "TS",
+            "identity_field": "VS",
+            "identity_application": "Physical truth and believable light keep still lifes in the brand's world rather than in generic science imagery."
+          },
+          {
+            "reviewer": "creative-director",
+            "target": "creative-identity-reviewer",
+            "issue": "Casting lines alone do not stop sameness; generated faces tend to converge on one age, one smile and one skin finish.",
+            "repair": "Spread the seven people from the mid-forties to the early eighties with different origins, builds, hair and clothing, and compare them side by side with the people already on the site before anything is approved.",
+            "role_field": "VS",
+            "identity_field": "DP67",
+            "identity_application": "A guide shows real people as they are, so faces keep texture and individuality instead of a polished standard look."
+          },
+          {
+            "reviewer": "creative-identity-reviewer",
+            "target": "creative-brief-lead",
+            "issue": "An 'ordinary, capable role' on the MCI cover can still present a generated person as a patient, which the site's approved brief does not allow.",
+            "repair": "Show that woman doing an everyday task with no medical cue, never caption her as having MCI, and ask the user whether an illustrative-image note is required on people covers.",
+            "role_field": "DP67",
+            "identity_field": "LS",
+            "identity_application": "Honest wording extends to images: nothing in the picture or its description should state a condition the person was never shown to have."
+          },
+          {
+            "reviewer": "creative-identity-reviewer",
+            "target": "creative-project-strategist",
+            "issue": "A laboratory bench on the inflammation cover could be read as Kondor's own lab and imply product research behind the article.",
+            "repair": "Keep the bench generic and unbranded, with no product, capsule, powder or label, so it reads as research in general rather than this supplement.",
+            "role_field": "VS",
+            "identity_field": "VS",
+            "identity_application": "Exact assets appear only where the brief calls for them, and this brief calls for none."
+          },
+          {
+            "reviewer": "creative-identity-reviewer",
+            "target": "creative-director",
+            "issue": "'Blue touches' could be taken as permission to grade the pictures toward the product colour, which would turn editorial photographs into brand advertising.",
+            "repair": "Let colour come from the scene itself; blue may appear only where it is natural, such as a shirt or a mug, never as a grade, tint or glow.",
+            "role_field": "VS",
+            "identity_field": "VS",
+            "identity_application": "One restrained product colour family on a natural base is the rule for branded visuals; an editorial cover needs even less of it."
+          }
+        ],
+        "resolution": {
+          "decision": "Articles about a lived situation show people in ordinary, capable moments; articles that explain a process, a test or a symptom show the real objects involved; every cover in the series shares one daylight world of lived-in homes and plain workrooms, natural materials and colour that comes from the scene; mood warm, calm and straightforward. For this article, cover 1 of the series of eight: Mild cognitive impairment (people): a woman in her early seventies adding an item to a handwritten list on her fridge door, shopping bag on her arm, getting on with her day.",
+          "limits": "The direction covers the subjects, mood and fixed rules of this editorial cover, one of a series of eight,; framing, casting detail, light and grading belong to the Publication designer. A people cover must not be captioned or described as patients, the illustrative-note question stays open for the user, the article drafts still await scientific approval, and the direction was made without current market data, so the current-market-fit check and the habit, timing and form-language decisions held for missing evidence remain held.",
+          "responses": [
+            {
+              "reviewer": "creative-brief-lead",
+              "target": "creative-project-strategist",
+              "disposition": "adopted",
+              "reason": "The shared daylight world is now a fixed element and the object covers are set in domestic or plainly practical spaces."
+            },
+            {
+              "reviewer": "creative-brief-lead",
+              "target": "creative-director",
+              "disposition": "adopted",
+              "reason": "Every route now names one concrete subject per article and carries the title-matching test as its validation question."
+            },
+            {
+              "reviewer": "creative-brief-lead",
+              "target": "creative-identity-reviewer",
+              "disposition": "adapted",
+              "reason": "Prohibitions stay in fixed elements while expression and gesture are left to the designer within a warm, mid-activity brief."
+            },
+            {
+              "reviewer": "creative-project-strategist",
+              "target": "creative-brief-lead",
+              "disposition": "adopted",
+              "reason": "The selected route applies the opening-situation test to the four lived articles and shows objects of study for the other four."
+            },
+            {
+              "reviewer": "creative-project-strategist",
+              "target": "creative-director",
+              "disposition": "adopted",
+              "reason": "The calm zone is a fixed element of every cover; its place and size sit in specialist freedom."
+            },
+            {
+              "reviewer": "creative-project-strategist",
+              "target": "creative-identity-reviewer",
+              "disposition": "adopted",
+              "reason": "The measurement cover shows the pencil, wristwatch and clipboard on a clinic table, with @dr reserved for a later user request."
+            },
+            {
+              "reviewer": "creative-director",
+              "target": "creative-brief-lead",
+              "disposition": "adopted",
+              "reason": "The names cover is a friendly pavement greeting with a warm, searching smile rather than visible strain."
+            },
+            {
+              "reviewer": "creative-director",
+              "target": "creative-project-strategist",
+              "disposition": "adopted",
+              "reason": "All four object covers sit in a kitchen-like, hallway, bedside or window-lit bench setting under the same daylight."
+            },
+            {
+              "reviewer": "creative-director",
+              "target": "creative-identity-reviewer",
+              "disposition": "adopted",
+              "reason": "The seven people are spread across stated ages and must be compared with the site's existing people before approval."
+            },
+            {
+              "reviewer": "creative-identity-reviewer",
+              "target": "creative-brief-lead",
+              "disposition": "adapted",
+              "reason": "The MCI cover keeps its everyday task and no medical cue; whether a visible illustrative note is needed goes to the user as an open question."
+            },
+            {
+              "reviewer": "creative-identity-reviewer",
+              "target": "creative-project-strategist",
+              "disposition": "adopted",
+              "reason": "The inflammation bench is described as plain and unbranded with no product, capsule, powder or label."
+            },
+            {
+              "reviewer": "creative-identity-reviewer",
+              "target": "creative-director",
+              "disposition": "adopted",
+              "reason": "The shared world now says colour comes from the scene itself, and grading or tinting toward the product colour is excluded."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

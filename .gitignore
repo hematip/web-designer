@@ -1,0 +1,6 @@
+
+# Studio brand-strategy packets: cached, rebuildable from the brand plugin, tens of MB each (2026-12-09).
+# The small records beside them (briefs, councils, decisions, receipts) stay tracked.
+memowell/studio/**/intake.json
+memowell/studio/**/review-input.json
+memowell/studio/article-covers/sp/

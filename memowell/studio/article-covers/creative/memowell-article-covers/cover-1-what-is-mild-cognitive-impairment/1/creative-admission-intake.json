@@ -1,0 +1,30 @@
+{
+  "schema": "creative-request-admission-1",
+  "request": {
+    "instruction": {
+      "project_id": "memowell-article-covers",
+      "request_id": "cover-1-what-is-mild-cognitive-impairment",
+      "revision": 1,
+      "user_request": "خودت برای همه مقالات تصویر کاور جنریت کن بذار. (Website Memowell, /memory-health: one cover photograph for the draft article 'What is mild cognitive impairment, and how is it different from ageing?' (cover 1 of 8; one request per cover). One master serves the list card (592:280) and the article hero (12:7). Delivered by Publication as an image asset for the website. Route C 'people and things' was approved by the user: «مسیر C تأیید». User answer on market data: «۱ ادامه بدون دادهٔ بازار». Form Language: brand working default.)",
+      "destinations": [
+        {
+          "capability": "publication",
+          "expected_output": "One article cover photograph (image asset, wide master cropped to the 592:280 card and the 12:7 hero) for 'What is mild cognitive impairment, and how is it different from ageing?'",
+          "contract": "creative-specialist-handoff-1"
+        }
+      ]
+    },
+    "project_paths": {
+      "publication": "/home/user/web-designer/memowell/studio/article-covers/publication-what-is-mild-cognitive-impairment.json"
+    }
+  },
+  "request_sha256": "0c8253091901740e38f4e4a5dda7af39dfe282055e32aa56d163bf66a220cdcf",
+  "mode": "new_direction",
+  "brand_binding": {
+    "brand": "Kondor Pharma",
+    "knowledge_version": "2026.11.22",
+    "binding_sha256": "27929ba1a724e756d46c0a696c270caf806d570148330ec2c06c94f551d162ec"
+  },
+  "knowledge_root": "/root/.claude/plugins/synced/cb671b66-03b3-42a4-81d6-eee63edd72ba_b02b78b1-e2a7-4012-ab68-a7addfdfce84/kondor-studio/skills/kondor-knowledge",
+  "owner": "creative-studio"
+}

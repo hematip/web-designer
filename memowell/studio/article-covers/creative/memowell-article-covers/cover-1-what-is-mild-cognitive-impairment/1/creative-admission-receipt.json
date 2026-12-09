@@ -1,0 +1,22 @@
+{
+  "schema": "creative-request-admission-1",
+  "status": "ready",
+  "mode": "new_direction",
+  "request_sha256": "0c8253091901740e38f4e4a5dda7af39dfe282055e32aa56d163bf66a220cdcf",
+  "intake_sha256": "93311a2b50829710177672f56580c25605de25aedb779030d115a67573efa6b1",
+  "brand_binding": {
+    "brand": "Kondor Pharma",
+    "knowledge_version": "2026.11.22",
+    "binding_sha256": "27929ba1a724e756d46c0a696c270caf806d570148330ec2c06c94f551d162ec"
+  },
+  "destinations": [
+    "publication"
+  ],
+  "dispatches": {
+    "publication": {
+      "path": "/home/user/web-designer/memowell/studio/article-covers/creative/memowell-article-covers/cover-1-what-is-mild-cognitive-impairment/1/dispatch/publication.json",
+      "sha256": "43b4484c31c973a65053873af0e7cafb62759be7589de26d76b4289faed4dec7"
+    }
+  },
+  "production_authorized": false
+}
