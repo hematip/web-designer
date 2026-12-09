@@ -10,6 +10,7 @@
 backend:
   name: github
   repo: hematip/web-designer
+  auth_scope: public_repo
   branch: claude/Memowell-Kondor
   squash_merges: true
 local_backend: true
