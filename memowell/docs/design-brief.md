@@ -1933,3 +1933,8 @@ The client moved the preview to Netlify: https://memowell.netlify.app, built on 
 - Decap's GitHub backend now writes to `claude/Memowell-Kondor`, the branch Netlify publishes, instead of `main`. Under the editorial workflow each edit is a `cms/…` pull request against that branch; Publish merges it and Netlify rebuilds. `site_url` and `display_url` point to https://memowell.netlify.app until launch.
 - The CMS had not been loading at all: Decap rejected the config because two `list` fields (Photo → Available widths; Form → Fields left out) used `i18n: duplicate`, which Decap accepts only as true or false on such lists. Both now use `i18n: true`; the values live only in the English files, and the code falls back when they are missing. The editor now opens on "Login with GitHub".
 - Sign-in needs Netlify's GitHub OAuth provider to be installed (Netlify UI); that cannot be done from the repository.
+
+## 2026-12-09 — Newsletter out of the article; form activation
+
+- Client: «اینجا جای سابسکرایب نیست». The sign-up is removed from the article page, where it sat between the text and the sources. It stays in the footer and in the Memory health page head.
+- Client report: "Sorry, the sign-up did not go through". The service answered `{"success":"false","message":"This form needs Activation…"}`, confirmed with a test to a reserved example.com address. FormSubmit holds every message for info@kondor.ae until "Activate Form" is clicked in the email it sent on the first submission. The page reported the failure honestly, with the email-app fallback. Nothing changes in code; delivery starts once the form is activated.

@@ -1277,7 +1277,7 @@ Requirements:
 - **Sending.** Every form is emailed to info@kondor.ae through FormSubmit, a third-party form service.
   - The first submission sends an activation email to info@kondor.ae; delivery starts once "Activate Form" is clicked.
   - The privacy policy must name the form service, and the newsletter list held by Kondor Pharma.
-- **Newsletter sign-up, new copy, not in Part 4:**
+- **Newsletter sign-up, new copy, not in Part 4** (in the footer and the Memory health page head; removed from articles 2026-12-09):
   - Heading: "Memory health, by email"
   - Text: "New Memory health articles and research updates on Memowell®, sent to your inbox."
   - Email field label: "Your email"

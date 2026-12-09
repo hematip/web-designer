@@ -129,7 +129,7 @@ ui:
   not_found_body: "This page does not exist. Use the menu, or go to the home page."
 
 # Newsletter sign-up (2026-12-08, client request; new copy, pending agency approval — BRIEF Part 7 note). Shown in the
-# footer, in the Memory health page head and after each article's text.
+# footer and in the Memory health page head (not inside articles, client 2026-12-09).
 newsletter:
   heading: "Memory health, by email"
   body: "New Memory health articles and research updates on Memowell®, sent to your inbox."

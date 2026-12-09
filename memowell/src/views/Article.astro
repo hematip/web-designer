@@ -9,7 +9,6 @@ import Base from '../layouts/Base.astro';
 import Action from '../components/Action.astro';
 import Pending from '../components/Pending.astro';
 import ArticleCover from '../components/ArticleCover.astro';
-import Newsletter from '../components/Newsletter.astro';
 import { getPage, getSite, section, href, md, getArticlesWithFallback, doiUrl, refLabel, formatDate, fill, siteBase } from '../lib/content.js';
 
 const { locale, routePath, slug } = Astro.props;
@@ -61,8 +60,6 @@ const shares = [
       {body
         ? <div class="prose article__prose" set:html={md(body)} />
         : <Pending label="article body" detail={`Not written — must not be invented. Built from: ${a.built_from}. Needs scientific-officer approval before publication.`} />}
-
-      <Newsletter locale={locale} variant="article" />
 
       <aside class="article__panel" aria-labelledby={a.sources?.length ? 'sources-title' : undefined}>
         {a.sources?.length > 0 && (

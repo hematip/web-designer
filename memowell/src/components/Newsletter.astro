@@ -5,11 +5,11 @@
 // sign-up), with the same honest states as the enquiry forms (src/scripts/forms.js): "Sending…", then signed up, or
 // not sent with the email-app fallback. Without the endpoint the block is not shown at all (nothing to sign up to).
 // Variants: `footer` (a row above the footer's link columns), `head` (inside the Memory health page head, on the
-// brand gradient), `article` (after the article text, in the reading column, before sources).
+// brand gradient). Not inside articles (client 2026-12-09: "this is not the place for subscribe").
 import { getSite, href, settings } from '../lib/content.js';
 import { pathIsLive } from '../lib/routes.js';
 
-interface Props { locale: string; variant?: 'footer' | 'head' | 'article'; id?: string }
+interface Props { locale: string; variant?: 'footer' | 'head'; id?: string }
 const { locale, variant = 'footer', id = `newsletter-${variant}` } = Astro.props;
 const site = getSite(locale).data;
 const t = site.newsletter ?? {};
@@ -84,9 +84,6 @@ const privacyLive = pathIsLive(locale, '/privacy');
   /* Footer: a row between the masthead and the link columns, parted by the same hairline. */
   .nl--footer { padding-block: var(--s-5); border-block-start: 1px solid var(--line-strong); }
 
-  /* Article: after the text, in the 720px reading column; hairlines above and below, no box. */
-  .nl--article { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); padding-block: var(--s-5); border-block: 1px solid var(--line); }
-  .nl--article .nl__copy, .nl--article .nl__form { grid-column: 1 / -1; }
 
   /* Memory health page head: on the brand gradient, beside the intro. */
   .nl--head { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); width: 100%; max-width: 32rem; padding-block-start: var(--s-3); border-block-start: 1px solid rgba(255, 255, 255, 0.22); }
