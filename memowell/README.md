@@ -92,7 +92,7 @@ Full record: `docs/design-brief.md` → "Version 2".
 
 Also on hosting:
 
-- Set the Decap `backend` in `public/admin/config.yml`: the GitHub repository, or `git-gateway` on Netlify.
+- Decap `backend` (2026-12-09): GitHub `hematip/web-designer`, branch `claude/Memowell-Kondor`, the branch Netlify publishes from. Each edit opens a `cms/…` pull request against it, and Publish merges it, which rebuilds https://memowell.netlify.app. Sign-in needs Netlify's GitHub OAuth provider (Netlify → Site configuration → Access control → OAuth → Install provider → GitHub, with a GitHub OAuth app whose callback is `https://api.netlify.com/auth/done`). At launch, change `branch`, `site_url` and `display_url`.
 - Serve `dist/404.html` for unknown paths.
 
 ---

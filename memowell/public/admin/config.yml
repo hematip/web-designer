@@ -1,13 +1,16 @@
 # Decap CMS configuration for the Memowell site.
 # Paths are relative to the repository root (the site lives in memowell/).
 #
-# Backend: the hosting provider is still open (brief Part 9). Replace `repo` and, if hosting on
-# Netlify, switch to `name: git-gateway`. For local editing run `npm run cms` (decap-server) and open
-# http://localhost:4321/admin/ while `npm run dev` is running — local_backend is used automatically.
+# Backend (2026-12-09, client: "the CMS should save to this branch"): GitHub, on the branch Netlify publishes from
+# (claude/Memowell-Kondor), so a published change rebuilds https://memowell.netlify.app. Each edit opens a cms/…
+# pull request against that branch (editorial workflow); "Publish" merges it. Sign-in goes through Netlify's GitHub
+# OAuth provider (Netlify → Site configuration → Access control → OAuth → GitHub). When the site moves to its own
+# domain and branch, change `branch`, `site_url` and `display_url`. For local editing run `npm run cms` (decap-server)
+# and open http://localhost:4321/admin/ while `npm run dev` is running — local_backend is used automatically.
 backend:
   name: github
   repo: hematip/web-designer
-  branch: main
+  branch: claude/Memowell-Kondor
   squash_merges: true
 local_backend: true
 
@@ -17,8 +20,8 @@ publish_mode: editorial_workflow
 
 media_folder: memowell/public/uploads
 public_folder: /uploads
-site_url: https://memowell.kondorpharma.com
-display_url: https://memowell.kondorpharma.com
+site_url: https://memowell.netlify.app
+display_url: https://memowell.netlify.app
 logo_url: /brand/memowell-logo-colour-transparent.png
 
 i18n:
@@ -120,7 +123,7 @@ collections:
               - { label: "File base (e.g. /img/photos/hcp-evidence)", name: src, widget: string, i18n: duplicate }
               - { label: "Width of the largest file (px)", name: width, widget: number, i18n: duplicate }
               - { label: "Height of the largest file (px)", name: height, widget: number, i18n: duplicate }
-              - { label: "Available widths", name: widths, widget: list, required: false, i18n: duplicate, field: { label: Width, name: w, widget: number } }
+              - { label: "Available widths", name: widths, widget: list, required: false, i18n: true, field: { label: Width, name: w, widget: number } }
               - { label: "Focus point (CSS object-position, e.g. 70% 40%)", name: focus, widget: string, required: false, i18n: duplicate }
               - { label: "Image description (alt text; leave empty if decorative)", name: alt, widget: string, required: false, i18n: true }
               - { label: "Visible note on the image", name: note, widget: string, required: false, i18n: true }
@@ -152,7 +155,7 @@ collections:
           - { label: "Form", name: form, widget: select, required: false, i18n: duplicate, options: [general, scientific, feedback, partnership] }
           - { label: "Text beside the submit button", name: beside_submit, widget: text, required: false, i18n: true }
           - { label: "Button that opens the form", name: open_label, widget: string, required: false, i18n: true, hint: "When set, the form stays folded behind this button until it is pressed (open without JavaScript)." }
-          - { label: "Fields left out of this form", name: omit_fields, widget: list, required: false, i18n: duplicate, hint: "Field names from Settings → forms, e.g. country." }
+          - { label: "Fields left out of this form", name: omit_fields, widget: list, required: false, i18n: true, hint: "Field names from Settings → forms, e.g. country." }
           - { label: "Professional prompt", name: pro_prompt, widget: string, required: false, i18n: true }
           - { label: "Professional link", name: pro_action, widget: object, required: false, i18n: true, fields: *action }
           - { label: "Categories label", name: categories_label, widget: string, required: false, i18n: true }

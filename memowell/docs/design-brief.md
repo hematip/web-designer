@@ -1927,3 +1927,9 @@ Client: «فایل PDF رو ری دیزاین کن… تمام CTA BUTTON ها �
 The client moved the preview to Netlify: https://memowell.netlify.app, built on every push to `claude/Memowell-Kondor`.
 - `PREVIEW_URL` in `src/lib/content.js` now names that address, so canonical, og:url, og:image and the share links point to Netlify. Before this change they still pointed to the old Vercel address.
 - The Vercel workflow no longer runs on push (the team is overdue), so pushes stop leaving a failed check. It can still be run by hand.
+
+## 2026-12-09 — CMS saves to the review branch
+
+- Decap's GitHub backend now writes to `claude/Memowell-Kondor`, the branch Netlify publishes, instead of `main`. Under the editorial workflow each edit is a `cms/…` pull request against that branch; Publish merges it and Netlify rebuilds. `site_url` and `display_url` point to https://memowell.netlify.app until launch.
+- The CMS had not been loading at all: Decap rejected the config because two `list` fields (Photo → Available widths; Form → Fields left out) used `i18n: duplicate`, which Decap accepts only as true or false on such lists. Both now use `i18n: true`; the values live only in the English files, and the code falls back when they are missing. The editor now opens on "Login with GitHub".
+- Sign-in needs Netlify's GitHub OAuth provider to be installed (Netlify UI); that cannot be done from the repository.
