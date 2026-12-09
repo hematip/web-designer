@@ -1975,3 +1975,7 @@ The client moved the preview to Netlify: https://memowell.netlify.app, built on 
 - Pairing (subject first, no repeats; the approved "family notebook" article keeps its own photograph, so the calendar photo is not reused): brain fog → family-pause; family history → caregiver-walk; forgetting names → hcp-evidence; how memory is measured → pro-reading; inflammation → lab-inflammation; talking to a parent → wellness-lunch; boswellic acids → capsule-resin; MCI → patient-routine.
 - These are interim. The generated covers (Kondor brand route) remain blocked until the kondor-studio plugin is released with corrected pins; when they arrive, only the `cover` path in each article changes.
 - Checked at 1440, 390, /ar/ and reduced motion: all covers load, no broken images, crops keep faces in frame.
+
+### 2026-12-09 — Newsletter removed from the Memory health page head
+
+- At the owner's request the subscribe form no longer sits in the /memory-health page head (all locales). The head is back to title and intro. The newsletter remains in the footer on every page. The `head` variant is kept in `Newsletter.astro` but is unused.
