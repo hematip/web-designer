@@ -1,0 +1,101 @@
+{
+  "provider": "higgsfield",
+  "tool": "models_get",
+  "arguments": {
+    "action": "get",
+    "model_id": "seedream_v5_pro"
+  },
+  "connector_tool": "mcp__Higgsfield__models_explore",
+  "checked_at": "2026-12-08T17:30:58.215131+00:00",
+  "evidence_class": "tool_result",
+  "note": "Truthful record: the live Higgsfield connector exposes no models_get tool; the model-get operation is models_explore(action=get). Account counters (supports_unlim, unlim, free_gens) removed per adapter contract.",
+  "model": {
+    "id": "seedream_v5_pro",
+    "name": "Seedream 5.0 Pro",
+    "provider_name": "Bytedance",
+    "description": "Pro-tier visual reasoning, instruction-based editing, up to 2K",
+    "output_type": "image",
+    "parameters": [
+      {
+        "name": "resolution",
+        "required": "optional",
+        "type": "string",
+        "description": "Output resolution tier.",
+        "options": [
+          "1k",
+          "1.5k",
+          "2k"
+        ],
+        "default": "2k"
+      },
+      {
+        "name": "width",
+        "required": "optional",
+        "type": "number",
+        "description": "Optional output width stored with the generation. Whole number.",
+        "min": 1,
+        "nullable": true
+      },
+      {
+        "name": "height",
+        "required": "optional",
+        "type": "number",
+        "description": "Optional output height stored with the generation. Whole number.",
+        "min": 1,
+        "nullable": true
+      },
+      {
+        "name": "remove_bg",
+        "required": "optional",
+        "type": "bool",
+        "description": "Remove the background from the generated image.",
+        "default": false
+      },
+      {
+        "name": "is_inpaint",
+        "required": "optional",
+        "type": "bool",
+        "description": "Treat the request as an inpaint/edit of the reference image(s) instead of a fresh generation.",
+        "default": false
+      }
+    ],
+    "medias": [
+      {
+        "name": "medias",
+        "type": "image",
+        "roles": [
+          "image_references"
+        ],
+        "description": "Media roles: image_references — Reference images to guide the generation (style, composition, subject). At most 10. (array)"
+      }
+    ],
+    "aspect_ratios": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "16:9",
+      "9:16",
+      "3:2",
+      "2:3",
+      "21:9"
+    ],
+    "tags": [
+      "editing",
+      "instruction",
+      "reasoning",
+      "pro",
+      "2k",
+      "unlim"
+    ]
+  },
+  "actual_tool": "models_explore",
+  "contract_name_note": "'models_get' is the adapter's contract name for this call, per the owner decision; the call actually made was models_explore(action=get). Response unaltered.",
+  "owner_decision": {
+    "path": "owner-decision-models-get-alias.json",
+    "sha256": "e27abd4cc879375ddf96318a97482d80ee0fe985c35634883a4a5c5836d86119"
+  },
+  "source_record": {
+    "path": "seedream-schema-live.json",
+    "sha256": "8e9ea51f4644fccd1c3adf5f89c201e5b897b714eb9b3fced7f71f04891eb7d0"
+  }
+}

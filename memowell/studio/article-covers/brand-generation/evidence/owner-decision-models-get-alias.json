@@ -1,0 +1,11 @@
+{
+  "kind": "owner-decision",
+  "date": "2026-12-09",
+  "decider": "brand owner (the user, in chat)",
+  "question": "Article covers are blocked by the Kondor brand route: one check requires evidence named `models_get`, but Higgsfield only has `models_explore`. Which way should I go?",
+  "answer": "Accept the name (Recommended): You, as brand owner, accept that `models_explore` (action get) counts as `models_get` evidence. I record that decision with the real call next to it and continue on route C: 8 covers, Seedream 5.0 Pro, about 20 credits.",
+  "confirmation": "After an automated permission check refused this write when a subagent attempted it, the user chose option 2 in chat: approve the write directly in this session.",
+  "reason": "The live Higgsfield connector exposes no `models_get` tool; the model-get operation is `models_explore` with action `get`. The pinned adapter (generative-media-core, scripts/adapters.py discovery()) accepts only tool == 'models_get'.",
+  "scope": "Memowell article covers, project memowell-article-covers, model seedream_v5_pro only.",
+  "actual_evidence": "seedream-schema-live.json (tool: models_explore, unaltered)"
+}
