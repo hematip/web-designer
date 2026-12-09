@@ -1967,3 +1967,4 @@ The client moved the preview to Netlify: https://memowell.netlify.app, built on 
   - text: 17/1.7;
   - sources: 14px.
 - The 8px-grid spacing from 09f26cc is kept.
+- Arabic fix, same day: the "neurons" label now sits under the right end of "86 billion". Before, the figure used `justify-items: end`, which in RTL means the left edge, so the label landed on the left.
