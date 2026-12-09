@@ -1,7 +1,7 @@
 # Memory Corner (new page, owner's request 2026-12-09): two memory games, a sudoku, food for memory with recipes, and
 # the podcast gallery. ALL COPY ON THIS PAGE IS NEW and pending agency approval; the food section's research summary
 # also needs scientific-officer approval. Draft: shown on the review build only until approved.
-# Revised 2026-12-09 after the client's UX/UI report (hero, quick cards, game cards with Human Benchmark links, research
+# Revised 2026-12-09 after the client's UX/UI report (hero, quick cards, game cards, research
 # cards, recipe cards, podcast featured episode and empty state; no internal notes shown to visitors).
 status: draft
 meta_title: "Memory Corner: memory games, sudoku, food and podcast | Memowell®"
@@ -24,16 +24,12 @@ sections:
     kicker: "Memory games"
     heading: "Challenge your memory"
     body: |-
-      Short games for recall, attention and pattern recognition. Play two of them here, or try two more on Human Benchmark.
+      Two short games for recall and pattern recognition, played right here on the page.
     note: "These games are for fun and self-exploration. They are not medical or diagnostic tests. Your scores stay on this device and are not collected. If changes in your memory worry you, talk to your doctor."
     picker_label: "Choose a game"
     play_here: "Play here"
     playing: "Playing now"
-    external_note: "Human Benchmark challenges open humanbenchmark.com in a new tab. It is a separate website with its own terms and privacy policy."
     new_tab: "(opens in a new tab)"
-    external:
-      - { name: "Visual Memory", detail: "Human Benchmark's squares challenge, on its own website.", href: "https://humanbenchmark.com/tests/memory", action: "Open challenge" }
-      - { name: "Verbal Memory", detail: "Human Benchmark's seen-or-new words challenge, on its own website.", href: "https://humanbenchmark.com/tests/verbal-memory", action: "Open challenge" }
     best_label: "Your best"
     score_label: "Score"
     level_label: "Level"

@@ -176,7 +176,6 @@ collections:
           - { label: "Memory Corner: game cards label (screen readers)", name: picker_label, widget: string, required: false, i18n: true }
           - { label: "Memory Corner: 'play here' on a game card", name: play_here, widget: string, required: false, i18n: true }
           - { label: "Memory Corner: 'playing now' on the chosen game card", name: playing, widget: string, required: false, i18n: true }
-          - { label: "Memory Corner: note under the game cards", name: external_note, widget: string, required: false, i18n: true }
           - { label: "Memory Corner: '(opens in a new tab)' (screen readers)", name: new_tab, widget: string, required: false, i18n: true }
           - { label: "Memory Corner: sudoku progress ({n} = squares left)", name: progress, widget: string, required: false, i18n: true }
           - { label: "Memory Corner: sudoku progress, one square left", name: progress_one, widget: string, required: false, i18n: true }
@@ -258,17 +257,6 @@ collections:
               - { label: Easy, name: easy, widget: string }
               - { label: Medium, name: medium, widget: string }
               - { label: Hard, name: hard, widget: string }
-          - label: "Memory Corner: Human Benchmark challenges (open in a new tab)"
-            name: external
-            widget: list
-            required: false
-            i18n: true
-            summary: "{{fields.name}}"
-            fields:
-              - { label: Name, name: name, widget: string }
-              - { label: Line, name: detail, widget: string }
-              - { label: Link, name: href, widget: string }
-              - { label: Button, name: action, widget: string }
           - label: "Memory Corner: recipes"
             name: recipes
             widget: list

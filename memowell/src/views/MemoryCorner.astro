@@ -8,11 +8,10 @@
 //    visitor presses play (privacy-enhanced embed).
 // All copy is new (content/pages/en/memory-corner.yml) and pending approval; the page is a draft (review build only).
 // Revised 2026-12-09 after the client's UX/UI report and prototype, in the site's own tokens: the promise as the hero
-// title with two actions, four quick-entry cards, four game cards (two played here, two Human Benchmark links), the
+// title with two actions, four quick-entry cards, two game cards, the
 // sudoku in its own panel with progress, recipe cards (no research or sources), a featured episode beside the
 // list, and a visitor-facing empty state. No internal or approval notes, and no professional band (owner 2026-12-09).
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import { getPage, section, md, photoOf, formatDate } from '../lib/content.js';
@@ -45,45 +44,60 @@ const wordList = String(games.words?.list ?? '').split(/\s+/).filter(Boolean);
 const sudokuText = JSON.stringify(sudoku);
 const fill9 = Array.from({ length: 9 }, (_, i) => i + 1);
 const chapterIcons: Record<string, string> = { games: 'tiles', sudoku: 'grid', food: 'bowl', podcast: 'play' };
+const chapterNo = Object.fromEntries(chapters.map((c: any, i: number) => [c.id, String(i + 1).padStart(2, '0')]));
+// The hero board: 4 × 4 squares; the four chapters start on these squares (a small pattern) and the other twelve are
+// plain game squares.
+const slots = [{ r: 0, c: 1 }, { r: 1, c: 3 }, { r: 2, c: 0 }, { r: 3, c: 2 }];
+const boardTiles = Array.from({ length: 16 }, (_, i) => ({ r: Math.floor(i / 4), c: i % 4 })).filter((t) => !slots.some((s) => s.r === t.r && s.c === t.c));
 // Recipe tiles take the catalogue's pale washes in turn (no food photography yet: see the brief).
 const tones = ['--sky', '--cyan-soft', '--paper-2', '--sky'];
 ---
 <Base locale={locale} routePath={routePath} title={page.meta_title} description={page.meta_description} fallback={fallback} status={page.status}>
-  <PageHead locale={locale} title={intro.heading} body={intro.body}>
-    <div class="btn-row mc-hero-actions">
-      {(intro.actions ?? []).map((a: any, i: number) => (
-        <a class:list={['btn', i === 0 ? 'btn--light' : 'btn--secondary']} href={a.href}>{a.label}<Icon name="arrow" class="arrow mc-down" /></a>
-      ))}
+  <!-- Hero (owner 2026-12-09: this page may leave the inner-page template and read as its own landing page). The
+       pattern-memory board is the opening: its tiles light in short sequences, as in the game; with the scroll four of
+       them grow into the page's four chapters (games, sudoku, food, podcast) and the rest of the board steps back.
+       No-JS and reduced motion: the resolved four cards. Scene: src/scripts/mc-scene.js. -->
+  <section class="mc-hero" data-mc-hero aria-labelledby="mc-hero-title">
+    <div class="wrap mc-hero__grid">
+      <div class="mc-hero__copy">
+        <h1 class="mc-hero__title" id="mc-hero-title" data-split="load">{intro.heading}</h1>
+        <div class="mc-hero__lead" set:html={md(intro.body)} />
+        <div class="btn-row mc-hero__actions">
+          {(intro.actions ?? []).map((a: any, i: number) => (
+            <a class:list={['btn', { 'btn--secondary': i > 0 }]} href={a.href}>{a.label}<Icon name="arrow" class="arrow" /></a>
+          ))}
+        </div>
+      </div>
+      <nav class="mc-board-stage" aria-label={intro.jump_label} data-mc-board>
+        <span class="mc-plate" aria-hidden="true" data-mc-plate></span>
+        {boardTiles.map((t) => <span class="mc-tile" aria-hidden="true" data-mc-tile style={`--r:${t.r};--c:${t.c}`}></span>)}
+        <ul role="list">
+          {chapters.map((c: any, i: number) => (
+            <li>
+              <a class={`mc-chap mc-chap--${c.id}`} href={`#${c.id}`} data-mc-chap style={`--r:${slots[i].r};--c:${slots[i].c};--R:${Math.floor(i / 2)};--C:${i % 2}`}>
+                <span class="mc-chap__face" aria-hidden="true" data-mc-face><Icon name={chapterIcons[c.id]} class={c.id === 'podcast' ? 'mc-fill' : ''} /></span>
+                <span class="mc-chap__icon" aria-hidden="true" data-mc-reveal><Icon name={chapterIcons[c.id]} class={c.id === 'podcast' ? 'mc-fill' : ''} /></span>
+                <span class="mc-chap__n" aria-hidden="true" data-mc-reveal>{String(i + 1).padStart(2, '0')}</span>
+                <span class="mc-chap__text" data-mc-reveal><span class="mc-chap__title">{c.nav}</span><span class="mc-chap__line">{c.card_line}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
-  </PageHead>
-
-  <!-- Quick entry (client's UX/UI report, 2026-12-09): the four chapters as cards, one way in to each. -->
-  <nav class="wrap mc-quick" aria-label={intro.jump_label}>
-    <ul role="list">
-      {chapters.map((c: any, i: number) => (
-        <li>
-          <a class="mc-quick__card" href={`#${c.id}`}>
-            <span class="mc-quick__icon" aria-hidden="true"><Icon name={chapterIcons[c.id]} class={c.id === 'podcast' ? 'mc-fill' : ''} /></span>
-            <span class="mc-quick__text"><span class="mc-quick__title">{c.nav}</span><span class="mc-quick__line">{c.card_line}</span></span>
-            <span class="mc-quick__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+  </section>
 
   <!-- 1 · Memory games -->
   <section class="section mc-games" id="games" aria-labelledby="games-title">
     <div class="wrap">
       <header class="ed-head mc-head">
-        <span class="ed-kicker">{games.kicker}</span>
+        <span class="mc-mark mc-mark--games"><span class="mc-mark__tile" aria-hidden="true"><Icon name={chapterIcons.games} class={"games" === "podcast" ? "mc-fill" : ""} /></span><span class="mc-mark__n" aria-hidden="true">{chapterNo.games}</span><span class="ed-kicker">{games.kicker}</span></span>
         <h2 class="ed-title" id="games-title">{games.heading}</h2>
         <div class="ed-lead" set:html={md(games.body)} />
       </header>
 
       <div data-games data-text={gameText} data-words={JSON.stringify(wordList)} data-text-motion="off">
-        <!-- Four game cards: the two played here switch the table below (tabs); the two Human Benchmark challenges open
-             their own website in a new tab (embedding it would bring its ads and tracking into the page). -->
+        <!-- The two game cards switch the table below (tabs). No outside links (owner 2026-12-09): both games are built here. -->
         <div class="mc-picker">
           <div class="mc-picker__tabs" role="tablist" aria-label={games.picker_label}>
             {(['pattern', 'words'] as const).map((g, i) => (
@@ -95,20 +109,7 @@ const tones = ['--sky', '--cyan-soft', '--paper-2', '--sky'];
               </button>
             ))}
           </div>
-          <ul class="mc-picker__links" role="list">
-            {(games.external ?? []).map((x: any) => (
-              <li>
-                <a class="mc-game-card mc-game-card--ext" href={x.href} target="_blank" rel="noopener">
-                  <span class="mc-game-card__icon" aria-hidden="true"><Icon name="external" /></span>
-                  <span class="mc-game-card__title">{x.name}</span>
-                  <span class="mc-game-card__line">{x.detail}</span>
-                  <span class="mc-game-card__cta">{x.action}<span class="visually-hidden"> {games.new_tab}</span></span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
-        <p class="mc-ext-note">{games.external_note}</p>
 
         <div class="mc-table">
           <!-- Pattern memory -->
@@ -160,7 +161,7 @@ const tones = ['--sky', '--cyan-soft', '--paper-2', '--sky'];
   <section class="section mc-sudoku" id="sudoku" aria-labelledby="sudoku-title">
     <div class="wrap">
       <header class="ed-head mc-head">
-        <span class="ed-kicker">{sudoku.kicker}</span>
+        <span class="mc-mark mc-mark--sudoku"><span class="mc-mark__tile" aria-hidden="true"><Icon name={chapterIcons.sudoku} class={"sudoku" === "podcast" ? "mc-fill" : ""} /></span><span class="mc-mark__n" aria-hidden="true">{chapterNo.sudoku}</span><span class="ed-kicker">{sudoku.kicker}</span></span>
         <h2 class="ed-title" id="sudoku-title">{sudoku.heading}</h2>
         <div class="ed-lead" set:html={md(sudoku.body)} />
       </header>
@@ -201,7 +202,7 @@ const tones = ['--sky', '--cyan-soft', '--paper-2', '--sky'];
     <div class="wrap">
       <div class="mc-food__top">
         <header class="ed-head mc-head">
-          <span class="ed-kicker">{food.kicker}</span>
+          <span class="mc-mark mc-mark--food"><span class="mc-mark__tile" aria-hidden="true"><Icon name={chapterIcons.food} class={"food" === "podcast" ? "mc-fill" : ""} /></span><span class="mc-mark__n" aria-hidden="true">{chapterNo.food}</span><span class="ed-kicker">{food.kicker}</span></span>
           <h2 class="ed-title" id="food-title">{food.heading}</h2>
           <div class="ed-lead" set:html={md(food.body)} />
         </header>
@@ -248,7 +249,7 @@ const tones = ['--sky', '--cyan-soft', '--paper-2', '--sky'];
       <div class="wrap">
         <div class="mc-podcast__head">
           <header class="ed-head mc-head">
-            <span class="ed-kicker">{podcast.kicker}</span>
+            <span class="mc-mark mc-mark--podcast"><span class="mc-mark__tile" aria-hidden="true"><Icon name={chapterIcons.podcast} class={"podcast" === "podcast" ? "mc-fill" : ""} /></span><span class="mc-mark__n" aria-hidden="true">{chapterNo.podcast}</span><span class="ed-kicker">{podcast.kicker}</span></span>
             <h2 class="ed-title" id="podcast-title">{podcast.heading}</h2>
             <div class="ed-lead" set:html={md(podcast.body)} />
           </header>
@@ -308,70 +309,110 @@ const tones = ['--sky', '--cyan-soft', '--paper-2', '--sky'];
 
 <script>
   import '../scripts/memory-corner.js';
+  import '../scripts/mc-scene.js';
 </script>
 
 <style>
-  /* ---------- Hero actions and quick entry ---------- */
-  .mc-hero-actions :global(svg) { width: 1.25rem; height: 1.25rem; }
-  .mc-quick { padding-block-start: var(--sp-32-40-56); }
-  .mc-quick ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
-  .mc-quick__card {
-    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-2); align-items: center; height: 100%; padding: var(--s-2) var(--s-3) var(--s-2) var(--s-2);
-    border: 1px solid var(--line); border-radius: var(--r-m); background: #fff; color: var(--ink); text-decoration: none;
-    transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+  /* ---------- Hero: the board that becomes the four chapters ---------- */
+  .mc-hero {
+    position: relative; overflow: clip; display: grid; align-items: center; min-height: 100svh;
+    padding-block: calc(var(--header-h) + var(--s-5)) var(--s-6);
+    background: linear-gradient(180deg, var(--sky) 0%, var(--paper) 100%);
   }
-  :global([dir='rtl']) .mc-quick__card { padding: var(--s-2) var(--s-2) var(--s-2) var(--s-3); }
-  .mc-quick__card:hover { border-color: var(--navy); }
-  .mc-quick__icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: var(--r-s); background: var(--sky); color: var(--navy); transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
-  .mc-quick__icon :global(svg) { width: 1.5rem; height: 1.5rem; }
-  .mc-quick__card:hover .mc-quick__icon { background: var(--navy); color: #fff; }
-  .mc-quick__text { display: grid; gap: 0.125rem; min-width: 0; }
-  .mc-quick__title { font: var(--t-h4); color: var(--ink); }
-  .mc-quick__line { font: var(--t-small); color: var(--ink-soft); }
-  .mc-quick__n { align-self: start; font: var(--t-note); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .mc-hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-48-64-80); align-items: center; }
+  .mc-hero__copy { display: grid; gap: var(--s-4); justify-items: start; }
+  .mc-hero__title { max-width: 11ch; font: 600 clamp(3rem, 1.6rem + 4.6vw, 6rem)/0.98 var(--font-display); letter-spacing: -0.035em; color: var(--ink); text-wrap: balance; }
+  .mc-hero__lead { max-width: 34rem; font-size: var(--fs-lead); line-height: 1.55; color: var(--ink-soft); }
+  .mc-hero__actions { margin: 0; }
+
+  .mc-board-stage { position: relative; width: min(100%, 36rem, calc(100svh - var(--header-h) - 8rem)); aspect-ratio: 1; justify-self: end; --g: 2.5%; --t: 23.125%; --k: 25.625%; }
+  .mc-board-stage ul { margin: 0; padding: 0; list-style: none; }
+  .mc-plate { position: absolute; inset: -4%; border-radius: var(--r-xl); background: var(--navy); opacity: 0; }
+  .mc-tile { position: absolute; left: calc(var(--c) * var(--k)); top: calc(var(--r) * var(--k)); width: var(--t); height: var(--t); border-radius: var(--r-m); background: rgba(255, 255, 255, 0.12); opacity: 0; transition: background-color 0.35s var(--ease); }
+  .mc-tile.is-lit { background: var(--cyan-stripe); }
+  /* Resolved composition (no-JS, reduced motion, and the end of the scene): four cards, two by two. */
+  .mc-chap {
+    position: absolute; left: calc(var(--C) * 51.25%); top: calc(var(--R) * 51.25%); width: 48.75%; height: 48.75%;
+    display: block; overflow: hidden; border-radius: var(--r-l); text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line);
+    transition: border-color 0.2s var(--ease);
+  }
+  :global([dir='rtl']) .mc-chap { left: auto; right: calc(var(--C) * 51.25%); }
+  .mc-chap--games { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .mc-chap--food { background: var(--cyan-soft); border-color: var(--cyan-soft); }
+  .mc-chap--podcast { background: var(--brand-gradient-diag); border-color: transparent; color: #fff; }
+  .mc-chap:hover { border-color: var(--blue-bright); }
+  .mc-chap:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .mc-chap__face { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; color: currentColor; }
+  .mc-chap__face :global(svg) { width: 38%; height: 38%; max-width: 3rem; max-height: 3rem; }
+  .mc-chap--sudoku .mc-chap__face, .mc-chap--food .mc-chap__face { color: var(--navy); }
+  .mc-chap__icon { position: absolute; inset-block-start: 10%; inset-inline-start: 10%; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--r-s); background: var(--sky); color: var(--navy); }
+  .mc-chap--games .mc-chap__icon, .mc-chap--podcast .mc-chap__icon { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .mc-chap--food .mc-chap__icon { background: #fff; }
+  .mc-chap__icon :global(svg) { width: 1.5rem; height: 1.5rem; }
+  .mc-chap__n { position: absolute; inset-block-start: 10%; inset-inline-end: 10%; font: var(--t-note); font-variant-numeric: tabular-nums; opacity: 0.8; }
+  .mc-chap__text { position: absolute; inset-inline: 10%; inset-block-end: 10%; display: grid; gap: 0.25rem; }
+  .mc-chap__title { font: var(--t-h4); }
+  .mc-chap__line { font: var(--t-small); opacity: 0.85; }
+
+  /* Before state (motion only; the scene script tweens from it to the cards): the board, the chapters as squares. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .mc-plate { opacity: 1; }
+    :global(html.js) .mc-tile { opacity: 1; }
+    :global(html.js) .mc-chap { left: calc(var(--c) * var(--k)); top: calc(var(--r) * var(--k)); width: var(--t); height: var(--t); border-radius: var(--r-m); }
+    :global(html.js[dir='rtl']) .mc-chap { left: calc(var(--c) * var(--k)); right: auto; }
+    :global(html.js) .mc-chap__face { opacity: 1; }
+    /* On the navy board the games square starts lit (the game's own cyan) and turns navy as it becomes its card. */
+    :global(html.js) .mc-chap--games { background-color: var(--cyan-stripe); border-color: var(--cyan-stripe); color: var(--ink); }
+    :global(html.js) .mc-chap [data-mc-reveal] { opacity: 0; }
+  }
+
+  /* Chapter marks: the same square heads each chapter, so the card and its section read as one thing. */
+  .mc-mark { display: inline-flex; align-items: center; gap: var(--s-1); }
+  .mc-mark__tile { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--r-s); background: var(--sky); color: var(--navy); }
+  .mc-mark__tile :global(svg) { width: 1.25rem; height: 1.25rem; }
+  .mc-mark--games .mc-mark__tile { background: var(--navy); color: #fff; }
+  .mc-mark--food .mc-mark__tile { background: var(--cyan-soft); }
+  .mc-mark--podcast .mc-mark__tile { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .mc-mark__n { font: var(--t-eyebrow); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .mc-podcast .mc-mark__n { color: var(--on-dark-mute); }
+  .mc-mark .ed-kicker { margin: 0; }
 
   .mc-head { margin-block-end: var(--sp-32-40-56); }
+  .mc-hero + .mc-games, :global(.pin-spacer) + .mc-games { padding-block-start: var(--s-5); }
   section[id] { scroll-margin-top: calc(var(--header-h) + 1rem); }
   :global(.mc-fill) { fill: currentColor; }
 
   /* ---------- 1 · Games: four cards, then the table ---------- */
-  .mc-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
-  .mc-picker__tabs, .mc-picker__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
-  .mc-picker__links li { display: grid; }
+  .mc-picker { margin-block-end: var(--s-3); }
+  .mc-picker__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
   .mc-game-card {
-    display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-1); justify-items: start; width: 100%; height: 100%; padding: var(--s-3);
-    border: 1px solid var(--line-strong); border-radius: var(--r-m); background: #fff; color: var(--ink); font: inherit; text-align: start; text-decoration: none; cursor: pointer;
-    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'icon title cta' 'icon line cta'; column-gap: var(--s-3); row-gap: 0.25rem;
+    align-items: center; width: 100%; height: 100%; padding: var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-m); background: #fff; color: var(--ink);
+    font: inherit; text-align: start; cursor: pointer; transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
   }
   .mc-game-card:hover { border-color: var(--navy); }
-  .mc-game-card__icon { display: grid; place-items: center; width: 3rem; height: 3rem; margin-block-end: var(--s-1); border-radius: var(--r-s); background: var(--sky); color: var(--navy); }
+  .mc-game-card__icon { grid-area: icon; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: var(--r-s); background: var(--sky); color: var(--navy); }
   .mc-game-card__icon :global(svg) { width: 1.5rem; height: 1.5rem; }
-  .mc-game-card__title { font: var(--t-h4); color: var(--ink); }
-  .mc-game-card__line { font: var(--t-small); color: var(--ink-soft); }
-  .mc-game-card__cta { display: inline-flex; align-items: center; gap: 0.5rem; margin-block-start: var(--s-1); font: 600 1rem/1.5 var(--font-body); color: var(--blue-bright); }
+  .mc-game-card__title { grid-area: title; align-self: end; font: var(--t-h4); color: var(--ink); }
+  .mc-game-card__line { grid-area: line; align-self: start; font: var(--t-small); color: var(--ink-soft); }
+  .mc-game-card__cta { grid-area: cta; display: inline-flex; align-items: center; gap: 0.5rem; font: 600 1rem/1.5 var(--font-body); color: var(--blue-bright); white-space: nowrap; }
   .mc-game-card__on { display: none; }
   .mc-game-card[aria-selected='true'] { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
   .mc-game-card[aria-selected='true'] .mc-game-card__icon { background: var(--navy); color: #fff; }
   .mc-game-card[aria-selected='true'] .mc-game-card__off { display: none; }
   .mc-game-card[aria-selected='true'] .mc-game-card__on { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--navy); }
   .mc-game-card__on::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--cyan-stripe); }
-  .mc-game-card--ext { background: var(--paper-2); border-color: var(--line); }
-  .mc-ext-note { margin-block: var(--s-2) var(--s-3); font: var(--t-note); color: var(--ink-soft); }
 
   .mc-table {
     position: relative; isolation: isolate; overflow: clip; border-radius: var(--r-xl); background: var(--brand-gradient-diag); color: var(--on-dark);
     padding: var(--sp-24-32-48);
   }
-  /* The label's stripe field, quiet, in the table's far corner. */
-  .mc-table::before {
-    content: ''; position: absolute; z-index: -1; pointer-events: none; inset-inline-end: -12%; bottom: -30%; width: 55%; aspect-ratio: 1.3;
-    opacity: 0.16; mix-blend-mode: screen; background: repeating-linear-gradient(-38deg, var(--cyan-stripe) 0 4px, transparent 4px 12px);
-    -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
-  }
   .mc-table :is(button, [tabindex]):focus-visible { outline: 3px solid var(--focus-on-dark); outline-offset: 3px; }
 
   .mc-game { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-32-40-64); align-items: center; }
   .mc-game[hidden] { display: none; }
+  /* .btn sets display, which would otherwise win over [hidden]: Start must go away while a game runs. */
+  .mc-game [data-start][hidden] { display: none; }
   .mc-game__side { display: grid; gap: var(--s-3); justify-items: start; align-content: start; }
   .mc-game__title { font: var(--t-h3); color: #fff; }
   .mc-game__how { font: var(--t-body); color: var(--on-dark-soft); max-width: 34rem; }
@@ -557,17 +598,29 @@ const tones = ['--sky', '--cyan-soft', '--paper-2', '--sky'];
   .mc-empty__body { margin-block-start: var(--s-1); font: var(--t-body); color: var(--on-dark-soft); }
 
   /* ---------- Narrow screens ---------- */
-  @media (max-width: 74.99rem) {
-    .mc-quick ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The hero stacks where the scene stops pinning (motion.js MQ.mobile, 56.25rem). */
+  @media (max-width: 56.24rem) {
+    .mc-hero { min-height: 0; }
+    .mc-hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+    .mc-board-stage { justify-self: center; width: min(100%, 32rem); }
   }
   @media (max-width: 63.99rem) {
-    .mc-picker, .mc-game, .mc-sudoku__panel, .mc-food__top, .mc-show, .mc-recipes { grid-template-columns: minmax(0, 1fr); }
+    .mc-game, .mc-sudoku__panel, .mc-food__top, .mc-show, .mc-recipes { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 39.99rem) {
-    .mc-quick ul { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
-    .mc-quick__icon { width: 3rem; height: 3rem; }
-    .mc-game-card { padding: var(--s-2); }
-    .mc-game-card__icon { width: 2.5rem; height: 2.5rem; }
+    .mc-hero { padding-block-end: var(--s-5); }
+    .mc-board-stage { width: 88%; }
+    .mc-chap { border-radius: var(--r-m); }
+    .mc-chap__icon { width: 2.5rem; height: 2.5rem; inset-block-start: 9%; inset-inline-start: 9%; }
+    .mc-chap__icon :global(svg) { width: 1.25rem; height: 1.25rem; }
+    .mc-chap__text { inset-inline: 9%; inset-block-end: 9%; }
+    .mc-chap__title { font: 600 1.0625rem/1.3 var(--font-display); }
+    .mc-chap__line { display: none; }
+    .mc-chap__n { inset-block-start: 9%; inset-inline-end: 9%; }
+    .mc-picker__tabs { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
+    .mc-game-card { padding: var(--s-2); column-gap: var(--s-2); grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'icon title' 'icon line' 'icon cta'; }
+    .mc-game-card__icon { width: 3rem; height: 3rem; align-self: start; }
+    .mc-game-card__cta { margin-block-start: 0.25rem; }
     .mc-stats { gap: var(--s-3); }
     .mc-sudoku__panel { padding: var(--s-2); border-radius: var(--r-l); }
     .mc-pad button { min-height: 3rem; }
