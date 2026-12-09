@@ -2058,3 +2058,8 @@ Owner: the page need not follow the other pages' template ("you can remove the h
 ### 2026-12-09 — Memory Corner: Food for memory heading
 
 - At the owner's request the "Food for memory" heading reads "Eat well, STAY well" (was "Eat well, live well"), echoing the catalogue slogan. Casing as the owner wrote it.
+
+### 2026-12-09 — Memory Corner: Food for memory as a full-frame header
+
+- The owner found the Food for memory photograph too small. The section now opens with a full-width band (paper-2 ground, 30–42rem tall): the terrace photograph takes the end 68% of the band and fades into the ground on its start edge; the mark, "Eat well, STAY well" and the lead sit on the plain ground on the start side, clear of the couple's faces (focus 28% 20%). No radius, no shadow. Mirrored in RTL (photo on the left, text on the right). Phones: the photograph full width (4:3) above the text, fading into the ground at its foot. The recipes follow below unchanged.
+- Checked at 1440, 1024, 390 and /ar/, reduced motion; no horizontal overflow, no errors.
