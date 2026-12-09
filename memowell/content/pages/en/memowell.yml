@@ -109,14 +109,15 @@ sections:
     heading: "Before you start"
     # Redesign 2026-11-29 (client, with the bex-web-design skill): the opening statement beside a consultation
     # photograph, the three things to check as labelled points (point_labels, in order), and the supervision note.
-    # The photograph is `researcher-lab` (illustrative, AI-generated; official bottle cutout composited on the shelf;
-    # unused since 2026-11-22). Needs client approval: see README.
+    # The photograph (client-supplied 2026-12-09, replaces `researcher-lab`): a doctor with an older couple at a
+    # consulting-room table, the bottle on the table. Portrait source shown in the section's 4:3 frame; the focus keeps
+    # the three faces and the bottle in view.
     photo:
-      src: "/img/photos/researcher-lab"
-      width: 1600
-      height: 1197
-      widths: [640, 1024, 1600]
-      focus: "50% 45%"
+      src: "/img/photos/consult-couple"
+      width: 1493
+      height: 2000
+      widths: [640, 1024, 1493]
+      focus: "50% 38%"
       alt: ""
     point_labels: ["Check your health history", "Watch the first days", "Keep your prescriptions"]
     body: |-

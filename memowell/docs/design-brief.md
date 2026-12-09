@@ -2018,3 +2018,7 @@ Owner: the page need not follow the other pages' template ("you can remove the h
 - **Removed (owner).** The two Human Benchmark cards and their note: both games are built on the page and the page does not link out. The games intro now says the two games are played here. The striped corner pattern on the dark game table is removed (owner: it looked ugly behind the board).
 - **Fixed.** The game's Start button stayed visible during play ("Your turn" beside "Start"), because the button style overrode `hidden`. It now hides while a game runs.
 - Checked: 1440 (start, midpoint, resolved, reverse, #food entry), 1024, 390 (plays on view), /ar/, reduced motion; no overflow, no console errors; games, sudoku and tabs exercised again.
+
+### 2026-12-09 — Memowell® page: new "Before you start" photograph
+
+- The client supplied a new photograph for the "Before you start" section (/memowell): a doctor talking with an older couple at a consulting-room table, the Memowell® bottle on the table, a scan on the screen behind. It replaces `researcher-lab` (all locales; the section reads its photo from the English page). Saved as `public/img/photos/consult-couple-{640,1024,1493}.webp` (portrait source, 1493 × 2000; no upscaling). The section keeps its 4:3 frame with the arched corner and the label's striped shape behind it; focus 50% 38% keeps the three faces and the bottle in view. Checked at 1440, 390 and /ar/.
