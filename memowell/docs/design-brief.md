@@ -2026,3 +2026,7 @@ Owner: the page need not follow the other pages' template ("you can remove the h
 ### 2026-12-09 — "Before you start": two words no longer bold
 
 - At the owner's request, "pregnancy" and "breastfeeding" in the "Why under a doctor's supervision?" paragraph are plain text (wording unchanged; "under a doctor's supervision" stays bold).
+
+### 2026-12-09 — "Before you start" cards: thin icon rings
+
+- At the owner's request the round frame around each card icon is now a 1px cyan hairline (was a 0.35rem soft ring).
